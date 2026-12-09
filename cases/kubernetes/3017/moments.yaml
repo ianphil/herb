@@ -1,0 +1,268 @@
+# Annotated moments for KEP-3017. Hand-authored; resolved by scripts/timeline.py.
+# IDs are stable: never renumber; add new moments with the next free ID.
+moments:
+- id: T01
+  moment: problem_known
+  class: external
+  design_dependent: false
+  basis: User-reported behavior of existing system
+  summary: "Bug report: CrashLoopBackOff StatefulSet pods cannot be evicted during `kubectl drain` because their PDB allows 0 disruptions (k/k#72320)."
+  anchors:
+  - {source: k8s-issue-72320, at: "2018-12-25", kind: issue_opened}
+- id: T02
+  moment: evidence_obtained
+  class: evidence
+  design_dependent: false
+  basis: Root-cause analysis of existing behavior
+  summary: "mortent: the disruption controller counts only Ready pods as healthy, and the pod phase stays Running while containers crash, so disruptionsAllowed drops to 0 and eviction is refused."
+  anchors:
+  - {source: k8s-issue-72320, at: "2019-11-18", actor: mortent}
+- id: T03
+  moment: requirement_added
+  class: external
+  design_dependent: false
+  basis: Operator impact
+  summary: "Operators report impact: broken dev workloads block cluster-autoscaler, an outage could not self-heal because a drain stalled; a related report covers Pending/unready pods (k/k#80389)."
+  anchors:
+  - {source: k8s-issue-80389, at: "2019-07-20", kind: issue_opened}
+  - {source: k8s-issue-72320, at: "2019-08-23", actor: 2rs2ts}
+  - {source: k8s-issue-72320, at: "2019-11-25T02", actor: DavidWHarvey}
+- id: T04
+  moment: implementation_began
+  class: decision
+  design_dependent: false
+  basis: Incremental fixes to existing eviction logic, before the KEP
+  summary: "First partial fix: allow eviction of Pending pods under a PDB (michaelgugino #81175 then #83906, merged 2020-05-29), deliberately scoped to the Pending phase only."
+  anchors:
+  - {source: kubernetes-pr-81175.json, at: "2019-08-08", kind: pr_opened}
+  - {source: kubernetes-pr-83906.json, at: "2019-10-14", kind: pr_opened}
+  - {source: kubernetes-pr-83906.json, at: "2020-05-29", kind: pr_merged}
+- id: T05
+  moment: alternative_proposed
+  class: decision
+  design_dependent: false
+  basis: Client-side workaround
+  summary: "Client-side alternative: `kubectl drain --disable-eviction` deletes instead of evicting, bypassing PDBs entirely (#85571, merged 2019-12-04)."
+  anchors:
+  - {source: kubernetes-pr-85571.json, at: "2019-12-04", kind: pr_merged}
+- id: T06
+  moment: constraint_added
+  class: external
+  design_dependent: false
+  basis: Safety argument about existing semantics
+  summary: "Safety concern: a not-ready pod may still hold unreplicated data (databases replicating); forcing eviction risks data loss (johngmyers on #80389)."
+  anchors:
+  - {source: k8s-issue-80389, at: "2020-05-26T16", actor: johngmyers}
+- id: T07
+  moment: decision_made
+  class: decision
+  design_dependent: false
+  basis: Second incremental fix
+  summary: "Second partial fix (#94381): allow evicting an unhealthy pod when enough healthy pods satisfy the PDB, guarded by ResourceVersion; smarterclayton approves ('PDB should not block where the app is already unhealthy'). Pods remain blocked when the budget is already violated."
+  anchors:
+  - {source: kubernetes-pr-94381.json, at: "2020-08-31", kind: pr_opened}
+  - {source: kubernetes-pr-94381.json, at: "2020-10-20T21", actor: smarterclayton}
+  - {source: kubernetes-pr-94381.json, at: "2020-10-21", kind: pr_merged}
+- id: T08
+  moment: decision_made
+  class: decision
+  design_dependent: false
+  basis: Maintainer stance on remaining case
+  summary: "mortent: evicting crashlooping pods when the budget is violated is considered unsafe; that case requires manual intervention. Users ask for it to be configurable with a safe default."
+  anchors:
+  - {source: k8s-issue-72320, at: "2021-02-16T00", actor: mortent}
+  - {source: k8s-issue-72320, at: "2021-02-16T13:52", actor: skraga}
+- id: T09
+  moment: alternative_proposed
+  class: decision
+  design_dependent: false
+  basis: Behaviour-change proposal
+  summary: "deads2k's WIP #105296: always allow evicting not-ready pods (they are already disrupted). liggitt supports it; michaelgugino objects (readiness gates used to pre-disrupt, docs promise maxUnavailable=0 blocks drains)."
+  anchors:
+  - {source: kubernetes-pr-105296.json, at: "2021-09-27", kind: pr_opened}
+  - {source: kubernetes-pr-105296.json, at: "2021-09-28T13:01", actor: liggitt}
+  - {source: kubernetes-pr-105296.json, at: "2021-09-28T13:03", actor: michaelgugino}
+- id: T10
+  moment: decision_made
+  class: decision
+  design_dependent: false
+  basis: Process decision
+  summary: "smarterclayton holds #105296: a behaviour change of GA PDBs is KEP territory; suggests letting the PDB specify the behaviour (opt-in), e.g. when data lives only on a PV. Discussed at SIG Apps 2021-10-04."
+  anchors:
+  - {source: kubernetes-pr-105296.json, at: "2021-09-28T15:22", actor: smarterclayton}
+  - {source: kubernetes-pr-105296.json, at: "2021-09-28T19:53", actor: smarterclayton}
+  - {source: sig-apps-meeting-notes, at: "2021-10-04", kind: meeting_agenda_item}
+- id: T11
+  moment: alternative_proposed
+  class: decision
+  design_dependent: true
+  basis: First KEP design
+  summary: "KEP-3017 opened (mortent): PDB field podHealthyPolicy with values PodReady (default) or PodRunning, changing which pods the disruption controller and eviction count as healthy. Presented at SIG Apps."
+  anchors:
+  - {source: enhancements-issue-3017, at: "2021-10-24", kind: issue_opened}
+  - {source: enhancements-pr-3018, at: "2021-10-24", kind: pr_opened}
+  - {source: sig-apps-meeting-notes, at: "2021-11-01", kind: meeting_agenda_item}
+- id: T12
+  moment: decision_made
+  class: decision
+  design_dependent: true
+  basis: Alpha KEP approval
+  summary: "KEP merged for alpha 1.24 (beta 1.25, GA 1.26 planned); PRR (wojtek-t) requires upgrade/downgrade testing and more for beta."
+  anchors:
+  - {source: enhancements-pr-3018, at: "2022-02-03T09:03", actor: wojtek-t}
+  - {source: enhancements-pr-3018, at: "2022-02-03", kind: pr_merged}
+- id: T13
+  moment: implementation_began
+  class: decision
+  design_dependent: true
+  basis: Implementation of the first design
+  summary: "First implementation #108233 (mortent); soltysh requests feature-gate field clearing and alpha docs."
+  anchors:
+  - {source: kubernetes-pr-108233.json, at: "2022-02-20", kind: pr_opened}
+  - {source: kubernetes-pr-108233.json, at: "2022-03-28T11:19", actor: soltysh}
+- id: T14
+  moment: delay
+  class: outcome
+  design_dependent: false
+  basis: Implementation stalled for lack of author bandwidth
+  delay_cause: review_bandwidth
+  summary: "Missed 1.24 code freeze; removed from milestone. #108233 goes idle until ravisantoshgudimetla offers to take over (blocking OpenShift features)."
+  anchors:
+  - {source: enhancements-issue-3017, at: "2022-03-30", actor: gracenng}
+  - {source: kubernetes-pr-108233.json, at: "2022-07-18", actor: ravisantoshgudimetla}
+- id: T15
+  moment: implementation_began
+  class: decision
+  design_dependent: true
+  basis: New owners restart implementation
+  summary: "Retargeted to alpha 1.26; atiratree and ravisantoshgudimetla split work into API (#113375) and implementation (#113376) PRs."
+  anchors:
+  - {source: enhancements-pr-3546, at: "2022-09-29", kind: pr_merged}
+  - {source: kubernetes-pr-113375.json, at: "2022-10-27", kind: pr_opened}
+  - {source: kubernetes-pr-113376.json, at: "2022-10-27", kind: pr_opened}
+- id: T16
+  moment: review_finding
+  class: evidence
+  design_dependent: true
+  basis: Finding against the KEP's mechanism
+  summary: "liggitt: changing the disruption controller's healthy count has no clear use case; the need is only whether eviction may ignore the budget for unready pods. Neither PodReady nor PodRunning fixes the original problem (#105296)."
+  anchors:
+  - {source: kubernetes-pr-113375-inline, at: "2022-11-08T18:06", actor: liggitt}
+  - {source: kubernetes-pr-113375.json, at: "2022-11-08T18:20", actor: liggitt}
+- id: T17
+  moment: decision_revised
+  class: decision
+  design_dependent: true
+  basis: Design changed in response to review
+  summary: "Redesign within days: eviction-only field unhealthyPodEvictionPolicy with IfHealthyBudget (default) and AlwaysAllow; disruption controller unchanged; #113376 closed, scope merged into #113375. Named 'Unhealthy' not 'Unready' for future health definitions."
+  anchors:
+  - {source: kubernetes-pr-113375-inline, at: "2022-11-10T15:46", actor: atiratree}
+  - {source: kubernetes-pr-113376.json, at: "2022-11-10", actor: atiratree}
+- id: T18
+  moment: delay
+  class: outcome
+  design_dependent: true
+  basis: Redesign landed after code freeze
+  delay_cause: release_process
+  summary: "Missed 1.26 code freeze during the redesign; release team grants an exception and restores the milestone."
+  anchors:
+  - {source: enhancements-issue-3017, at: "2022-11-09T01", actor: rhockenbury}
+  - {source: kubernetes-pr-113375.json, at: "2022-11-09T13", actor: leonardpahlke}
+- id: T19
+  moment: review_finding
+  class: evidence
+  design_dependent: true
+  basis: API-review findings
+  summary: "API review: pointer field, +enum, document valid values and unknown-value handling; decide before beta whether to make the default explicit via defaulting."
+  anchors:
+  - {source: kubernetes-pr-113375-inline, at: "2022-11-08T16:38", actor: liggitt}
+  - {source: kubernetes-pr-113375-inline, at: "2022-11-10T18:23", actor: liggitt}
+- id: T20
+  moment: released_to_users
+  class: outcome
+  design_dependent: true
+  basis: Alpha delivery
+  stage: alpha
+  release: v1.26
+  summary: "Alpha merged (#113375) and ships in 1.26 behind PDBUnhealthyPodEvictionPolicy; origin issue #72320 closed in favour of the KEP."
+  anchors:
+  - {source: kubernetes-pr-113375.json, at: "2022-11-11", kind: pr_merged}
+  - {source: k8s-issue-72320, at: "2022-12-19T19:27", actor: liggitt}
+- id: T21
+  moment: decision_revised
+  class: decision
+  design_dependent: true
+  basis: KEP rewritten to match the shipped design
+  summary: "KEP rewritten from PodHealthyPolicy to UnhealthyPodEvictionPolicy; directory name kept to preserve links (liggitt)."
+  anchors:
+  - {source: enhancements-pr-3677, at: "2022-12-08T18:35", actor: liggitt}
+  - {source: enhancements-pr-3677, at: "2022-12-20", kind: pr_merged}
+- id: T22
+  moment: feedback_received
+  class: outcome
+  design_dependent: true
+  basis: Users confirm the fix
+  summary: "Original reporter thanks the team for fixing the long-standing issue."
+  anchors:
+  - {source: k8s-issue-72320, at: "2022-12-21", actor: tatsuhiro-t}
+- id: T23
+  moment: released_to_users
+  class: outcome
+  design_dependent: true
+  basis: Beta delivery
+  stage: beta
+  release: v1.27
+  summary: "Beta KEP (#3777) and promotion (#115363) plus a warning event for PDBs that find unmanaged pods (#115861); ships enabled by default in 1.27."
+  anchors:
+  - {source: enhancements-pr-3777, at: "2023-02-08", kind: pr_merged}
+  - {source: kubernetes-pr-115363.json, at: "2023-02-16", kind: pr_merged}
+  - {source: kubernetes-pr-115861.json, at: "2023-03-03", kind: pr_merged}
+- id: T24
+  moment: delay
+  class: outcome
+  design_dependent: false
+  basis: GA not attempted for a year, then missed freeze
+  delay_cause: engineering
+  summary: "GA planned for 1.28 is not attempted; targeted for 1.30 but the GA PR (#123428) is not merge-ready at code freeze and the feature is removed from 1.30."
+  anchors:
+  - {source: enhancements-pr-4469, at: "2024-02-05", kind: pr_merged}
+  - {source: kubernetes-pr-123428.json, at: "2024-02-21", kind: pr_opened}
+  - {source: enhancements-issue-3017, at: "2024-03-06", actor: salehsedghpour}
+- id: T25
+  moment: released_to_users
+  class: outcome
+  design_dependent: true
+  basis: GA delivery
+  stage: stable
+  release: v1.31
+  summary: "GA in 1.31: KEP update (#4669), promotion with e2e tests (#123428)."
+  anchors:
+  - {source: enhancements-pr-4669, at: "2024-06-06", kind: pr_merged}
+  - {source: kubernetes-pr-123428.json, at: "2024-06-26", kind: pr_merged}
+- id: T26
+  moment: feedback_received
+  class: outcome
+  design_dependent: false
+  basis: Test flake after GA
+  summary: "Readiness flake in the new e2e test after GA (#125800, fixed by #125832); feature gate removed in 2025 (#129500)."
+  anchors:
+  - {source: k8s-issue-125800, at: "2024-06-29", kind: issue_opened}
+  - {source: kubernetes-pr-125832.json, at: "2024-07", kind: pr_merged}
+  - {source: kubernetes-pr-129500.json, at: "2025", kind: pr_merged}
+missing:
+- id: M01
+  missing_kind: discussion
+  summary: "kubernetes-sig-apps mailing-list thread on not-ready eviction (linked from #105296) and the 1.26 code-freeze exception email were not collected."
+  searched: "PR comments, SIG Apps notes; Google Groups not exported"
+- id: M02
+  missing_kind: delay_rationale
+  summary: "Why GA was not attempted in 1.28/1.29 and why #123428 was not ready for 1.30 is not stated."
+  searched: "tracking issue, #123428 comments, KEP PRs #4469/#4669"
+- id: M03
+  missing_kind: adoption
+  summary: "No measured adoption of AlwaysAllow; no follow-up defects found against the eviction behaviour."
+  searched: "collect.py search on gate/field names; annual reports"
+- id: M04
+  missing_kind: recording
+  summary: "SIG Apps recordings (2021-10-04, 2021-11-01, 2022-09-19) not transcribed; the tracking issue's discussion link is a YouTube playlist."
+  searched: "meeting notes"

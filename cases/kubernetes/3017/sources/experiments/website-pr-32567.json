@@ -1,0 +1,224 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjg0NjM=",
+    "is_bot": false,
+    "login": "mortent",
+    "name": "Morten Torkildsen"
+  },
+  "body": "Placeholder PR\r\n\r\nEnhancement issue: https://github.com/kubernetes/enhancements/issues/3017\r\nKubernetes PR: https://github.com/kubernetes/kubernetes/pull/108233",
+  "closedAt": "2022-04-27T06:19:41Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAxF--s5AYG8m",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">👷</span> Deploy Preview for *kubernetes-io-vnext-staging* processing.\n\n\n|  Name | Link |\n|---------------------------------|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | af326ae1837f8c652b03c198d7b23c2912b76cfd |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-vnext-staging/deploys/624106895abc5400095259c0 |",
+      "createdAt": "2022-03-28T00:40:35Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/32567#issuecomment-1080061734",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5AYG-d",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **NOT APPROVED**\n\nThis pull-request has been approved by:\nTo complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please assign **pi-victor** after the PR has been reviewed.\nYou can assign the PR to them by writing `/assign @pi-victor` in a comment when ready.\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fwebsite).\n\n<details open>\nNeeds approval from an approver in each of these files:\n\n- **[content/en/OWNERS](https://github.com/kubernetes/website/blob/dev-1.24/content/en/OWNERS)**\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[\"pi-victor\"]} -->",
+      "createdAt": "2022-03-28T00:40:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/32567#issuecomment-1080061853",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5AYHXy",
+      "author": {
+        "login": "tengqm"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "what's happening to the other gates in the table?\r\n",
+      "createdAt": "2022-03-28T00:44:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/32567#issuecomment-1080063474",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5AYHil",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@tengqm Yeah, I was wondering the same thing. I will figure it out.",
+      "createdAt": "2022-03-28T00:46:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/32567#issuecomment-1080064165",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5AZqUe",
+      "author": {
+        "login": "mehabhalodiya"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign",
+      "createdAt": "2022-03-28T10:20:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/32567#issuecomment-1080468766",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5AdF27",
+      "author": {
+        "login": "mehabhalodiya"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/sig apps",
+      "createdAt": "2022-03-29T03:40:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/32567#issuecomment-1081367995",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5BbD74",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mortent: PR needs rebase.\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2022-04-13T06:35:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/32567#issuecomment-1097613048",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5CKqrg",
+      "author": {
+        "login": "mehabhalodiya"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mortent any updates?\r\nI see that the enhancement issue is no more tracked!\r\nI recommend that you keep this text ready for a future branch, but close this PR.",
+      "createdAt": "2022-04-26T17:59:26Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/32567#issuecomment-1110092512",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5CMjt8",
+      "author": {
+        "login": "mehabhalodiya"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "The v1.24 milestone no longer tracks the KEP that this PR supports. Thanks for your effort on this documentation; I recommend saving this work for a future release.\r\n\r\n/close\r\n\r\nIf you feel that this PR has been closed in error, please feel free to reopen it against another branch.\r\nThank you!",
+      "createdAt": "2022-04-27T06:19:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/32567#issuecomment-1110588284",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5CMjw6",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mehabhalodiya: Closed this PR.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/website/pull/32567#issuecomment-1110588284):\n\n>The v1.24 milestone no longer tracks the KEP that this PR supports. Thanks for your effort on this documentation; I recommend saving this work for a future release.\r\n>\r\n>/close\r\n>\r\n>If you feel that this PR has been closed in error, please feel free to reopen it against another branch.\r\n>Thank you!\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2022-04-27T06:19:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/32567#issuecomment-1110588474",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5CMjw7",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mehabhalodiya: Closed this PR.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/website/pull/32567#issuecomment-1110588285):\n\n>The v1.24 milestone no longer tracks the KEP that this PR supports. Thanks for your effort on this documentation; I recommend saving this work for a future release.\r\n>\r\n>/close\r\n>\r\n>If you feel that this PR has been closed in error, please feel free to reopen it against another branch.\r\n>Thank you!\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2022-04-27T06:19:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/32567#issuecomment-1110588475",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5CQK-a",
+      "author": {
+        "login": "nate-double-u"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/milestone clear",
+      "createdAt": "2022-04-27T22:18:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/32567#issuecomment-1111535514",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2022-03-28T00:51:05Z",
+      "authors": [
+        {
+          "email": "mortent@google.com",
+          "id": "MDQ6VXNlcjg0NjM=",
+          "login": "mortent",
+          "name": "Morten Torkildsen"
+        }
+      ],
+      "committedDate": "2022-03-28T00:51:05Z",
+      "messageBody": "",
+      "messageHeadline": "[WIP] Documentation for PodHealthyPolicy",
+      "oid": "af326ae1837f8c652b03c198d7b23c2912b76cfd"
+    }
+  ],
+  "createdAt": "2022-03-28T00:40:30Z",
+  "files": [
+    {
+      "path": "content/en/docs/reference/command-line-tools-reference/feature-gates.md",
+      "additions": 1,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": null,
+  "number": 32567,
+  "reviews": [],
+  "state": "CLOSED",
+  "title": "[WIP] Documentation for PodHealthyPolicy",
+  "url": "https://github.com/kubernetes/website/pull/32567"
+}

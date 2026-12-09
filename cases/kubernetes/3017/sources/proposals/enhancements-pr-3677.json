@@ -1,0 +1,179 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjM2NDg4Mzg=",
+    "is_bot": false,
+    "login": "atiratree",
+    "name": "Filip Křepinský"
+  },
+  "body": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: changes to reflect the [implementation](https://github.com/kubernetes/kubernetes/pull/113375) that was considerably altered as compared to this KEP \r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3017\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments:",
+  "closedAt": "2022-12-20T09:19:45Z",
+  "comments": [
+    {
+      "id": "IC_kwDOA3OuhM5P-mD0",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @liggitt \r\n/assign @soltysh ",
+      "createdAt": "2022-12-08T00:40:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3677#issuecomment-1341808884",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5QDyAq",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "content changes lgtm, I would actually keep the directory name the same and avoid renaming the files and losing history",
+      "createdAt": "2022-12-08T18:35:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "HOORAY",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/pull/3677#issuecomment-1343168554",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5QJIsD",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "+1, I have removed the rename and keeping the old name `3017-pod-healthy-policy-for-pdb`, a bit inconsitent but pragmatic as all the old links will keep working",
+      "createdAt": "2022-12-09T17:27:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3677#issuecomment-1344572163",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5QQwe7",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm\r\n/approve",
+      "createdAt": "2022-12-12T14:07:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3677#issuecomment-1346570171",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5RAYgQ",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/enhancements/pull/3677#\" title=\"Author self-approved\">atiratree</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3677#issuecomment-1346570171\" title=\"Approved\">liggitt</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3677#pullrequestreview-1212707385\" title=\"Approved\">ravisantoshgudimetla</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3677#pullrequestreview-1224130973\" title=\"Approved\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fenhancements).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[keps/sig-apps/OWNERS](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/OWNERS)~~ [soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2022-12-20T09:17:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3677#issuecomment-1359054864",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5RMfKs",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@soltysh created a followup for the nits: https://github.com/kubernetes/enhancements/pull/3701",
+      "createdAt": "2022-12-21T23:50:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3677#issuecomment-1362227884",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2022-12-08T00:05:42Z",
+      "authors": [
+        {
+          "email": "atiratree@gmail.com",
+          "id": "MDQ6VXNlcjM2NDg4Mzg=",
+          "login": "atiratree",
+          "name": "Filip Křepinský"
+        }
+      ],
+      "committedDate": "2022-12-08T00:30:18Z",
+      "messageBody": "- to reflect the implementation",
+      "messageHeadline": "KEP-3017: rewrite PodHealthyPolicy KEP into UnhealthyPodEvictionPolicy",
+      "oid": "ecbac28d82c502dac2b2be99e3db3c6c3a6dc519"
+    }
+  ],
+  "createdAt": "2022-12-08T00:12:42Z",
+  "files": [
+    {
+      "path": "keps/sig-apps/3017-pod-healthy-policy-for-pdb/README.md",
+      "additions": 148,
+      "deletions": 78,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2022-12-20T09:19:45Z",
+  "number": 3677,
+  "reviews": [
+    {
+      "id": "PRR_kwDOA3OuhM5ISHI5",
+      "author": {
+        "login": "ravisantoshgudimetla"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "The changes LGTM. Thanks for making these changes @atiratree ",
+      "submittedAt": "2022-12-11T14:40:37Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "HOORAY",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "ecbac28d82c502dac2b2be99e3db3c6c3a6dc519"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5I9sGd",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/approve",
+      "submittedAt": "2022-12-20T09:16:56Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "ecbac28d82c502dac2b2be99e3db3c6c3a6dc519"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "KEP-3017: rewrite PodHealthyPolicy KEP into UnhealthyPodEvictionPolicy",
+  "url": "https://github.com/kubernetes/enhancements/pull/3677"
+}

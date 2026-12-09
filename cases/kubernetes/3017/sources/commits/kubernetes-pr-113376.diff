@@ -1,0 +1,2779 @@
+diff --git a/api/openapi-spec/swagger.json b/api/openapi-spec/swagger.json
+index b9489afac4e32..4ee4b9ba6fdf9 100644
+--- a/api/openapi-spec/swagger.json
++++ b/api/openapi-spec/swagger.json
+@@ -12241,6 +12241,10 @@
+           "$ref": "#/definitions/io.k8s.apimachinery.pkg.util.intstr.IntOrString",
+           "description": "An eviction is allowed if at least \"minAvailable\" pods selected by \"selector\" will still be available after the eviction, i.e. even in the absence of the evicted pod.  So for example you can prevent all voluntary evictions by specifying \"100%\"."
+         },
++        "podHealthyPolicy": {
++          "description": "PodHealthyPolicy defines the criteria for when the disruption controller should consider a pod to be healthy.\n\nIf no policy is specified, the default behavior will be used. It means only pods that are both Running and Ready will be considered healthy by the disruption controller and counted when computing \"disruptionsAllowed\". Pods in the Running phase can be evicted only if the protected application by the PDB is not disrupted.\n\nThis field is alpha-level. The disruption controller uses this field when the feature gate PDBPodHealthyPolicy is enabled (disabled by default).",
++          "type": "string"
++        },
+         "selector": {
+           "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector",
+           "description": "Label query over pods whose evictions are managed by the disruption budget. A null selector will match no pods, while an empty ({}) selector will select all pods within the namespace.",
+diff --git a/api/openapi-spec/v3/apis__policy__v1_openapi.json b/api/openapi-spec/v3/apis__policy__v1_openapi.json
+index 7f360d499ddc3..d0d9ade73670f 100644
+--- a/api/openapi-spec/v3/apis__policy__v1_openapi.json
++++ b/api/openapi-spec/v3/apis__policy__v1_openapi.json
+@@ -113,6 +113,10 @@
+             ],
+             "description": "An eviction is allowed if at least \"minAvailable\" pods selected by \"selector\" will still be available after the eviction, i.e. even in the absence of the evicted pod.  So for example you can prevent all voluntary evictions by specifying \"100%\"."
+           },
++          "podHealthyPolicy": {
++            "description": "PodHealthyPolicy defines the criteria for when the disruption controller should consider a pod to be healthy.\n\nIf no policy is specified, the default behavior will be used. It means only pods that are both Running and Ready will be considered healthy by the disruption controller and counted when computing \"disruptionsAllowed\". Pods in the Running phase can be evicted only if the protected application by the PDB is not disrupted.\n\nThis field is alpha-level. The disruption controller uses this field when the feature gate PDBPodHealthyPolicy is enabled (disabled by default).",
++            "type": "string"
++          },
+           "selector": {
+             "allOf": [
+               {
+diff --git a/pkg/api/pod/util.go b/pkg/api/pod/util.go
+index 61d74bf177c2d..f1df51ed3453b 100644
+--- a/pkg/api/pod/util.go
++++ b/pkg/api/pod/util.go
+@@ -233,6 +233,11 @@ func visitContainerConfigmapNames(container *api.Container, visitor Visitor) boo
+ 	return true
+ }
+ 
++// IsPodRunning returns true if the phase of the pod is PodRunning; false otherwise.
++func IsPodRunning(pod *api.Pod) bool {
++	return pod.Status.Phase == api.PodRunning
++}
++
+ // IsPodReady returns true if a pod is ready; false otherwise.
+ func IsPodReady(pod *api.Pod) bool {
+ 	return IsPodReadyConditionTrue(pod.Status)
+diff --git a/pkg/api/v1/pod/util.go b/pkg/api/v1/pod/util.go
+index dc526b62eb27c..efa483d5aae44 100644
+--- a/pkg/api/v1/pod/util.go
++++ b/pkg/api/v1/pod/util.go
+@@ -292,6 +292,11 @@ func IsPodAvailable(pod *v1.Pod, minReadySeconds int32, now metav1.Time) bool {
+ 	return false
+ }
+ 
++// IsPodRunning returns true if the phase of the pod is PodRunning; false otherwise.
++func IsPodRunning(pod *v1.Pod) bool {
++	return pod.Status.Phase == v1.PodRunning
++}
++
+ // IsPodReady returns true if a pod is ready; false otherwise.
+ func IsPodReady(pod *v1.Pod) bool {
+ 	return IsPodReadyConditionTrue(pod.Status)
+diff --git a/pkg/apis/policy/types.go b/pkg/apis/policy/types.go
+index f7da6c251973d..5e09fa6ca057a 100644
+--- a/pkg/apis/policy/types.go
++++ b/pkg/apis/policy/types.go
+@@ -42,8 +42,44 @@ type PodDisruptionBudgetSpec struct {
+ 	// by specifying 0. This is a mutually exclusive setting with "minAvailable".
+ 	// +optional
+ 	MaxUnavailable *intstr.IntOrString
++
++	// PodHealthyPolicy defines the criteria for when the disruption controller
++	// should consider a pod to be healthy.
++	//
++	// If no policy is specified, the default behavior will be used. It means
++	// only pods that are both Running and Ready will be considered healthy by
++	// the disruption controller and counted when computing "disruptionsAllowed".
++	// Pods in the Running phase can be evicted only if the protected application
++	// by the PDB is not disrupted.
++	//
++	// This field is alpha-level. The disruption controller uses this field when
++	// the feature gate PDBPodHealthyPolicy is enabled (disabled by default).
++	// +optional
++	PodHealthyPolicy PodHealthyPolicy
+ }
+ 
++// PodHealthyPolicy defines the policy when a pod are considered healthy and therefore
++// covered by a PodDisruptionBudget.
++type PodHealthyPolicy string
++
++const (
++	// PodReady policy means that only pods that are both Running and Ready
++	// will be considered healthy by the disruption controller and counted
++	// when computing "disruptionsAllowed".
++	// Any pods that are not Ready are considered to already be disrupted and
++	// can be evicted regardless of whether the criteria in a PDB is met.
++	// This means Running pods of a disrupted application might not have a chance
++	// to become Ready.
++	PodReady PodHealthyPolicy = "PodReady"
++
++	// PodRunning policy means that pods that are in the Running phase
++	// will be considered healthy by the disruption controller and counted
++	// when computing "disruptionsAllowed", regardless of whether they are
++	// Ready or not.
++	// Any pods in the Running phase will be subject to the PDB for eviction.
++	PodRunning PodHealthyPolicy = "PodRunning"
++)
++
+ // PodDisruptionBudgetStatus represents information about the status of a
+ // PodDisruptionBudget. Status may trail the actual state of a system.
+ type PodDisruptionBudgetStatus struct {
+diff --git a/pkg/apis/policy/v1/zz_generated.conversion.go b/pkg/apis/policy/v1/zz_generated.conversion.go
+index d3b7077bf0158..8f71557c63218 100644
+--- a/pkg/apis/policy/v1/zz_generated.conversion.go
++++ b/pkg/apis/policy/v1/zz_generated.conversion.go
+@@ -187,6 +187,7 @@ func autoConvert_v1_PodDisruptionBudgetSpec_To_policy_PodDisruptionBudgetSpec(in
+ 	out.MinAvailable = (*intstr.IntOrString)(unsafe.Pointer(in.MinAvailable))
+ 	out.Selector = (*metav1.LabelSelector)(unsafe.Pointer(in.Selector))
+ 	out.MaxUnavailable = (*intstr.IntOrString)(unsafe.Pointer(in.MaxUnavailable))
++	out.PodHealthyPolicy = policy.PodHealthyPolicy(in.PodHealthyPolicy)
+ 	return nil
+ }
+ 
+@@ -199,6 +200,7 @@ func autoConvert_policy_PodDisruptionBudgetSpec_To_v1_PodDisruptionBudgetSpec(in
+ 	out.MinAvailable = (*intstr.IntOrString)(unsafe.Pointer(in.MinAvailable))
+ 	out.Selector = (*metav1.LabelSelector)(unsafe.Pointer(in.Selector))
+ 	out.MaxUnavailable = (*intstr.IntOrString)(unsafe.Pointer(in.MaxUnavailable))
++	out.PodHealthyPolicy = v1.PodHealthyPolicy(in.PodHealthyPolicy)
+ 	return nil
+ }
+ 
+diff --git a/pkg/apis/policy/v1beta1/zz_generated.conversion.go b/pkg/apis/policy/v1beta1/zz_generated.conversion.go
+index c816951d6afd8..3b3538246efd5 100644
+--- a/pkg/apis/policy/v1beta1/zz_generated.conversion.go
++++ b/pkg/apis/policy/v1beta1/zz_generated.conversion.go
+@@ -452,6 +452,7 @@ func autoConvert_v1beta1_PodDisruptionBudgetSpec_To_policy_PodDisruptionBudgetSp
+ 	out.MinAvailable = (*intstr.IntOrString)(unsafe.Pointer(in.MinAvailable))
+ 	out.Selector = (*v1.LabelSelector)(unsafe.Pointer(in.Selector))
+ 	out.MaxUnavailable = (*intstr.IntOrString)(unsafe.Pointer(in.MaxUnavailable))
++	out.PodHealthyPolicy = policy.PodHealthyPolicy(in.PodHealthyPolicy)
+ 	return nil
+ }
+ 
+@@ -464,6 +465,7 @@ func autoConvert_policy_PodDisruptionBudgetSpec_To_v1beta1_PodDisruptionBudgetSp
+ 	out.MinAvailable = (*intstr.IntOrString)(unsafe.Pointer(in.MinAvailable))
+ 	out.Selector = (*v1.LabelSelector)(unsafe.Pointer(in.Selector))
+ 	out.MaxUnavailable = (*intstr.IntOrString)(unsafe.Pointer(in.MaxUnavailable))
++	out.PodHealthyPolicy = v1beta1.PodHealthyPolicy(in.PodHealthyPolicy)
+ 	return nil
+ }
+ 
+diff --git a/pkg/apis/policy/validation/validation.go b/pkg/apis/policy/validation/validation.go
+index fb529b3d6bc58..0264a410cd83b 100644
+--- a/pkg/apis/policy/validation/validation.go
++++ b/pkg/apis/policy/validation/validation.go
+@@ -29,10 +29,12 @@ import (
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+ 	"k8s.io/apimachinery/pkg/util/sets"
+ 	"k8s.io/apimachinery/pkg/util/validation/field"
++	utilfeature "k8s.io/apiserver/pkg/util/feature"
+ 	appsvalidation "k8s.io/kubernetes/pkg/apis/apps/validation"
+ 	"k8s.io/kubernetes/pkg/apis/core"
+ 	apivalidation "k8s.io/kubernetes/pkg/apis/core/validation"
+ 	"k8s.io/kubernetes/pkg/apis/policy"
++	"k8s.io/kubernetes/pkg/features"
+ )
+ 
+ const (
+@@ -78,6 +80,17 @@ func ValidatePodDisruptionBudgetSpec(spec policy.PodDisruptionBudgetSpec, opts P
+ 
+ 	allErrs = append(allErrs, unversionedvalidation.ValidateLabelSelector(spec.Selector, labelSelectorValidationOptions, fldPath.Child("selector"))...)
+ 
++	if utilfeature.DefaultFeatureGate.Enabled(features.PDBPodHealthyPolicy) {
++		supportedPolicies := sets.NewString(
++			"",
++			string(policy.PodReady),
++			string(policy.PodRunning),
++		)
++		if !supportedPolicies.Has(string(spec.PodHealthyPolicy)) {
++			allErrs = append(allErrs, field.NotSupported(fldPath.Child("podHealthyPolicy"), spec.PodHealthyPolicy, supportedPolicies.List()))
++		}
++	}
++
+ 	return allErrs
+ }
+ 
+diff --git a/pkg/apis/policy/validation/validation_test.go b/pkg/apis/policy/validation/validation_test.go
+index 0902328d4f31f..4fcbcf07fa126 100644
+--- a/pkg/apis/policy/validation/validation_test.go
++++ b/pkg/apis/policy/validation/validation_test.go
+@@ -28,8 +28,11 @@ import (
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+ 	"k8s.io/apimachinery/pkg/util/intstr"
+ 	"k8s.io/apimachinery/pkg/util/validation/field"
++	utilfeature "k8s.io/apiserver/pkg/util/feature"
++	featuregatetesting "k8s.io/component-base/featuregate/testing"
+ 	api "k8s.io/kubernetes/pkg/apis/core"
+ 	"k8s.io/kubernetes/pkg/apis/policy"
++	"k8s.io/kubernetes/pkg/features"
+ 	"k8s.io/utils/pointer"
+ )
+ 
+@@ -98,6 +101,85 @@ func TestValidateMinAvailablePodAndMaxUnavailableDisruptionBudgetSpec(t *testing
+ 	}
+ }
+ 
++func TestValidatePodHealthyPolicyDisruptionBudgetSpec(t *testing.T) {
++	c1 := intstr.FromString("10%")
++	testCases := []struct {
++		name                   string
++		pdbSpec                policy.PodDisruptionBudgetSpec
++		enablePodHealthyPolicy bool
++		expectErr              bool
++	}{
++		{
++			name: "does not validate Invalid PodHealthyPolicy with feature gate off",
++			pdbSpec: policy.PodDisruptionBudgetSpec{
++				MinAvailable:     &c1,
++				PodHealthyPolicy: "Invalid",
++			},
++			enablePodHealthyPolicy: false,
++			expectErr:              false,
++		},
++		{
++			name: "does not validate valid empty PodHealthyPolicy with feature gate off",
++			pdbSpec: policy.PodDisruptionBudgetSpec{
++				MinAvailable:     &c1,
++				PodHealthyPolicy: "",
++			},
++			enablePodHealthyPolicy: false,
++			expectErr:              false,
++		},
++		{
++			name: "does not validate valid PodHealthyPolicy with feature gate off",
++			pdbSpec: policy.PodDisruptionBudgetSpec{
++				MinAvailable:     &c1,
++				PodHealthyPolicy: policy.PodRunning,
++			},
++			enablePodHealthyPolicy: false,
++			expectErr:              false,
++		},
++		{
++			name: "invalid PodHealthyPolicy",
++			pdbSpec: policy.PodDisruptionBudgetSpec{
++				MinAvailable:     &c1,
++				PodHealthyPolicy: "Invalid",
++			},
++			enablePodHealthyPolicy: true,
++			expectErr:              true,
++		},
++		{
++			name: "valid empty PodHealthyPolicy",
++			pdbSpec: policy.PodDisruptionBudgetSpec{
++				MinAvailable:     &c1,
++				PodHealthyPolicy: "",
++			},
++			enablePodHealthyPolicy: true,
++			expectErr:              false,
++		},
++		{
++			name: "valid PodHealthyPolicy",
++			pdbSpec: policy.PodDisruptionBudgetSpec{
++				MinAvailable:     &c1,
++				PodHealthyPolicy: policy.PodRunning,
++			},
++			enablePodHealthyPolicy: true,
++			expectErr:              false,
++		},
++	}
++
++	for _, tc := range testCases {
++		t.Run(tc.name, func(t *testing.T) {
++			defer featuregatetesting.SetFeatureGateDuringTest(t, utilfeature.DefaultFeatureGate, features.PDBPodHealthyPolicy, tc.enablePodHealthyPolicy)()
++
++			errs := ValidatePodDisruptionBudgetSpec(tc.pdbSpec, PodDisruptionBudgetValidationOptions{true}, field.NewPath("foo"))
++			if len(errs) == 0 && tc.expectErr {
++				t.Errorf("unexpected success for %v", tc.pdbSpec)
++			}
++			if len(errs) != 0 && !tc.expectErr {
++				t.Errorf("unexpected failure for %v", tc.pdbSpec)
++			}
++		})
++	}
++}
++
+ func TestValidatePodDisruptionBudgetStatus(t *testing.T) {
+ 	const expectNoErrors = false
+ 	const expectErrors = true
+diff --git a/pkg/controller/disruption/disruption.go b/pkg/controller/disruption/disruption.go
+index ca8d24665a5ac..0e1ec1ecca226 100644
+--- a/pkg/controller/disruption/disruption.go
++++ b/pkg/controller/disruption/disruption.go
+@@ -35,6 +35,7 @@ import (
+ 	"k8s.io/apimachinery/pkg/util/intstr"
+ 	utilruntime "k8s.io/apimachinery/pkg/util/runtime"
+ 	"k8s.io/apimachinery/pkg/util/wait"
++	utilfeature "k8s.io/apiserver/pkg/util/feature"
+ 	corev1apply "k8s.io/client-go/applyconfigurations/core/v1"
+ 	"k8s.io/client-go/discovery"
+ 	appsv1informers "k8s.io/client-go/informers/apps/v1"
+@@ -54,6 +55,7 @@ import (
+ 	"k8s.io/klog/v2"
+ 	apipod "k8s.io/kubernetes/pkg/api/v1/pod"
+ 	"k8s.io/kubernetes/pkg/controller"
++	kubefeatures "k8s.io/kubernetes/pkg/features"
+ 	"k8s.io/utils/clock"
+ )
+ 
+@@ -712,7 +714,7 @@ func (dc *DisruptionController) trySync(ctx context.Context, pdb *policy.PodDisr
+ 
+ 	currentTime := dc.clock.Now()
+ 	disruptedPods, recheckTime := dc.buildDisruptedPodMap(pods, pdb, currentTime)
+-	currentHealthy := countHealthyPods(pods, disruptedPods, currentTime)
++	currentHealthy := countHealthyPods(pods, pdb, disruptedPods, currentTime)
+ 	err = dc.updatePdbStatus(ctx, pdb, currentHealthy, desiredHealthy, expectedCount, disruptedPods)
+ 
+ 	if err == nil && recheckTime != nil {
+@@ -873,7 +875,9 @@ func (dc *DisruptionController) getExpectedScale(ctx context.Context, pdb *polic
+ 	return
+ }
+ 
+-func countHealthyPods(pods []*v1.Pod, disruptedPods map[string]metav1.Time, currentTime time.Time) (currentHealthy int32) {
++func countHealthyPods(pods []*v1.Pod, pdb *policy.PodDisruptionBudget, disruptedPods map[string]metav1.Time, currentTime time.Time) (currentHealthy int32) {
++	podHealthy := podHealthyFunc(pdb)
++
+ 	for _, pod := range pods {
+ 		// Pod is being deleted.
+ 		if pod.DeletionTimestamp != nil {
+@@ -883,7 +887,7 @@ func countHealthyPods(pods []*v1.Pod, disruptedPods map[string]metav1.Time, curr
+ 		if disruptionTime, found := disruptedPods[pod.Name]; found && disruptionTime.Time.Add(DeletionTimeout).After(currentTime) {
+ 			continue
+ 		}
+-		if apipod.IsPodReady(pod) {
++		if podHealthy(pod) {
+ 			currentHealthy++
+ 		}
+ 	}
+@@ -891,6 +895,20 @@ func countHealthyPods(pods []*v1.Pod, disruptedPods map[string]metav1.Time, curr
+ 	return
+ }
+ 
++func podHealthyFunc(pdb *policy.PodDisruptionBudget) func(*v1.Pod) bool {
++	if !utilfeature.DefaultFeatureGate.Enabled(kubefeatures.PDBPodHealthyPolicy) {
++		return apipod.IsPodReady
++	}
++	podHealthyPolicy := pdb.Spec.PodHealthyPolicy
++	var podHealthy func(*v1.Pod) bool
++	if podHealthyPolicy == "" || podHealthyPolicy == policy.PodReady {
++		podHealthy = apipod.IsPodReady
++	} else {
++		podHealthy = apipod.IsPodRunning
++	}
++	return podHealthy
++}
++
+ // Builds new PodDisruption map, possibly removing items that refer to non-existing, already deleted
+ // or not-deleted at all items. Also returns an information when this check should be repeated.
+ func (dc *DisruptionController) buildDisruptedPodMap(pods []*v1.Pod, pdb *policy.PodDisruptionBudget, currentTime time.Time) (map[string]metav1.Time, *time.Time) {
+diff --git a/pkg/controller/disruption/disruption_test.go b/pkg/controller/disruption/disruption_test.go
+index d5d60f33bf338..ded609d2e642b 100644
+--- a/pkg/controller/disruption/disruption_test.go
++++ b/pkg/controller/disruption/disruption_test.go
+@@ -43,6 +43,7 @@ import (
+ 	"k8s.io/apimachinery/pkg/util/intstr"
+ 	"k8s.io/apimachinery/pkg/util/uuid"
+ 	"k8s.io/apimachinery/pkg/util/wait"
++	utilfeature "k8s.io/apiserver/pkg/util/feature"
+ 	discoveryfake "k8s.io/client-go/discovery/fake"
+ 	"k8s.io/client-go/informers"
+ 	"k8s.io/client-go/kubernetes/fake"
+@@ -50,9 +51,11 @@ import (
+ 	core "k8s.io/client-go/testing"
+ 	"k8s.io/client-go/tools/cache"
+ 	"k8s.io/client-go/util/workqueue"
++	featuregatetesting "k8s.io/component-base/featuregate/testing"
+ 	"k8s.io/klog/v2"
+ 	_ "k8s.io/kubernetes/pkg/apis/core/install"
+ 	"k8s.io/kubernetes/pkg/controller"
++	"k8s.io/kubernetes/pkg/features"
+ 	clocktesting "k8s.io/utils/clock/testing"
+ 	utilpointer "k8s.io/utils/pointer"
+ )
+@@ -299,6 +302,7 @@ func newPod(t *testing.T, name string) (*v1.Pod, string) {
+ 		},
+ 		Spec: v1.PodSpec{},
+ 		Status: v1.PodStatus{
++			Phase: v1.PodRunning,
+ 			Conditions: []v1.PodCondition{
+ 				{Type: v1.PodReady, Status: v1.ConditionTrue},
+ 			},
+@@ -1539,6 +1543,95 @@ func waitForCacheCount(store cache.Store, n int) error {
+ 	})
+ }
+ 
++func createPDBWithPolicy(t *testing.T, policyName policy.PodHealthyPolicy) *policy.PodDisruptionBudget {
++	pdb, _ := newMinAvailablePodDisruptionBudget(t, intstr.FromInt(1))
++	pdb.Spec.PodHealthyPolicy = policyName
++	return pdb
++}
++
++func createRunningPodAndReadyPodAndPendingPod(t *testing.T) []*v1.Pod {
++	pod1, _ := newPod(t, "running-1")
++	pod2, _ := newPod(t, "running-and-ready-2")
++	pod1.Status = v1.PodStatus{
++		Phase: v1.PodRunning,
++	}
++	pod3, _ := newPod(t, "scheduled-3")
++	pod3.Status = v1.PodStatus{
++		Phase: v1.PodPending,
++	}
++	return []*v1.Pod{pod1, pod2, pod3}
++}
++
++func TestCountHealthyPods(t *testing.T) {
++	pod1, _ := newPod(t, "running-and-ready-1")
++	pod2, _ := newPod(t, "running-and-ready-2")
++	pdb, _ := newMinAvailablePodDisruptionBudget(t, intstr.FromInt(1))
++	testCases := map[string]struct {
++		pods                    []*v1.Pod
++		pdb                     *policy.PodDisruptionBudget
++		podHealthyEnabled       bool
++		expectedPodHealthyCount int32
++	}{
++		"PodHealthyPolicy disabled: 2 pod in ready state": {
++			pods:                    []*v1.Pod{pod1, pod2},
++			podHealthyEnabled:       false,
++			pdb:                     pdb,
++			expectedPodHealthyCount: 2,
++		},
++		"PodHealthyPolicy disabled: 1 pod in ready state with wrong healthy policy": {
++			pods:                    createRunningPodAndReadyPodAndPendingPod(t),
++			podHealthyEnabled:       false,
++			pdb:                     createPDBWithPolicy(t, policy.PodRunning),
++			expectedPodHealthyCount: 1,
++		},
++		"PodHealthyPolicy enabled but policy not set in PDB spec: 2 pod in ready state": {
++			pods:                    []*v1.Pod{pod1, pod2},
++			podHealthyEnabled:       true,
++			pdb:                     createPDBWithPolicy(t, ""),
++			expectedPodHealthyCount: 2,
++		},
++		"PodHealthyPolicy enabled but policy not set in PDB spec: 1 pod in ready state": {
++			pods:                    createRunningPodAndReadyPodAndPendingPod(t),
++			podHealthyEnabled:       true,
++			pdb:                     createPDBWithPolicy(t, ""),
++			expectedPodHealthyCount: 1,
++		},
++		"PodHealthyPolicy enabled but policy set to Ready: 2 pod in ready state": {
++			pods:                    []*v1.Pod{pod1, pod2},
++			podHealthyEnabled:       true,
++			pdb:                     createPDBWithPolicy(t, policy.PodReady),
++			expectedPodHealthyCount: 2,
++		},
++		"PodHealthyPolicy enabled but policy set to Ready, 1 pod in ready state": {
++			pods:                    createRunningPodAndReadyPodAndPendingPod(t),
++			podHealthyEnabled:       true,
++			pdb:                     createPDBWithPolicy(t, policy.PodReady),
++			expectedPodHealthyCount: 1,
++		},
++		"PodHealthyPolicy enabled but policy set to Running: 2 pod running state": {
++			pods:                    []*v1.Pod{pod1, pod2},
++			podHealthyEnabled:       true,
++			pdb:                     createPDBWithPolicy(t, policy.PodRunning),
++			expectedPodHealthyCount: 2,
++		},
++		"PodHealthyPolicy enabled but policy set to Running, 2 pod in running state": {
++			pods:                    createRunningPodAndReadyPodAndPendingPod(t),
++			podHealthyEnabled:       true,
++			pdb:                     createPDBWithPolicy(t, policy.PodRunning),
++			expectedPodHealthyCount: 2,
++		},
++	}
++	for tn, tc := range testCases {
++		t.Run(tn, func(t *testing.T) {
++			defer featuregatetesting.SetFeatureGateDuringTest(t, utilfeature.DefaultFeatureGate, features.PDBPodHealthyPolicy, tc.podHealthyEnabled)()
++			actualPodHealthyCount := countHealthyPods(tc.pods, tc.pdb, nil, time.Now())
++			if actualPodHealthyCount != tc.expectedPodHealthyCount {
++				t.Errorf("expected podhealthy count %v but got %v", tc.expectedPodHealthyCount, actualPodHealthyCount)
++			}
++		})
++	}
++}
++
+ // TestMain adds klog flags to make debugging tests easier.
+ func TestMain(m *testing.M) {
+ 	klog.InitFlags(flag.CommandLine)
+diff --git a/pkg/features/kube_features.go b/pkg/features/kube_features.go
+index 07a213a181283..e74de88755645 100644
+--- a/pkg/features/kube_features.go
++++ b/pkg/features/kube_features.go
+@@ -617,6 +617,13 @@ const (
+ 	// Permits kubelet to run with swap enabled
+ 	NodeSwap featuregate.Feature = "NodeSwap"
+ 
++	// owner: @mortent, @atiratree, @ravig
++	// kep: http://kep.k8s.io/3018
++	// alpha: v1.26
++	//
++	// Enables PodHealthyPolicy for PodDisruptionBudgets
++	PDBPodHealthyPolicy featuregate.Feature = "PDBPodHealthyPolicy"
++
+ 	// owner: @haircommander
+ 	// kep: https://kep.k8s.io/2364
+ 	// alpha: v1.23
+@@ -1035,6 +1042,8 @@ var defaultKubernetesFeatureGates = map[featuregate.Feature]featuregate.FeatureS
+ 
+ 	NodeSwap: {Default: false, PreRelease: featuregate.Alpha},
+ 
++	PDBPodHealthyPolicy: {Default: false, PreRelease: featuregate.Alpha},
++
+ 	PodAndContainerStatsFromCRI: {Default: false, PreRelease: featuregate.Alpha},
+ 
+ 	PodDeletionCost: {Default: true, PreRelease: featuregate.Beta},
+diff --git a/pkg/generated/openapi/zz_generated.openapi.go b/pkg/generated/openapi/zz_generated.openapi.go
+index de89e58a0b9a7..8cc2fcb2f1a05 100644
+--- a/pkg/generated/openapi/zz_generated.openapi.go
++++ b/pkg/generated/openapi/zz_generated.openapi.go
+@@ -38116,6 +38116,13 @@ func schema_k8sio_api_policy_v1_PodDisruptionBudgetSpec(ref common.ReferenceCall
+ 							Ref:         ref("k8s.io/apimachinery/pkg/util/intstr.IntOrString"),
+ 						},
+ 					},
++					"podHealthyPolicy": {
++						SchemaProps: spec.SchemaProps{
++							Description: "PodHealthyPolicy defines the criteria for when the disruption controller should consider a pod to be healthy.\n\nIf no policy is specified, the default behavior will be used. It means only pods that are both Running and Ready will be considered healthy by the disruption controller and counted when computing \"disruptionsAllowed\". Pods in the Running phase can be evicted only if the protected application by the PDB is not disrupted.\n\nThis field is alpha-level. The disruption controller uses this field when the feature gate PDBPodHealthyPolicy is enabled (disabled by default).",
++							Type:        []string{"string"},
++							Format:      "",
++						},
++					},
+ 				},
+ 			},
+ 		},
+@@ -38553,6 +38560,13 @@ func schema_k8sio_api_policy_v1beta1_PodDisruptionBudgetSpec(ref common.Referenc
+ 							Ref:         ref("k8s.io/apimachinery/pkg/util/intstr.IntOrString"),
+ 						},
+ 					},
++					"podHealthyPolicy": {
++						SchemaProps: spec.SchemaProps{
++							Description: "PodHealthyPolicy defines the criteria for when the disruption controller should consider a pod to be healthy.\n\nIf no policy is specified, the default behavior will be used. It means only pods that are both Running and Ready will be considered healthy by the disruption controller and counted when computing \"disruptionsAllowed\". Pods in the Running phase can be evicted only if the protected application by the PDB is not disrupted.\n\nThis field is alpha-level. The disruption controller uses this field when the feature gate PDBPodHealthyPolicy is enabled (disabled by default).",
++							Type:        []string{"string"},
++							Format:      "",
++						},
++					},
+ 				},
+ 			},
+ 		},
+diff --git a/pkg/registry/core/pod/storage/eviction.go b/pkg/registry/core/pod/storage/eviction.go
+index 844c27e475c4b..5d4124a4198a3 100644
+--- a/pkg/registry/core/pod/storage/eviction.go
++++ b/pkg/registry/core/pod/storage/eviction.go
+@@ -226,10 +226,33 @@ func (r *EvictionREST) Create(ctx context.Context, name string, obj runtime.Obje
+ 		pdb := &pdbs[0]
+ 		pdbName = pdb.Name
+ 
+-		// If the pod is not ready, it doesn't count towards healthy and we should not decrement
+-		if !podutil.IsPodReady(pod) && pdb.Status.CurrentHealthy >= pdb.Status.DesiredHealthy && pdb.Status.DesiredHealthy > 0 {
+-			updateDeletionOptions = true
+-			return nil
++		switch {
++		// If the pod healthy policy is not enabled, or no pod healthy policy is specified,
++		// just continue to use the original default behavior.
++		case !feature.DefaultFeatureGate.Enabled(features.PDBPodHealthyPolicy) || pdb.Spec.PodHealthyPolicy == "":
++			// If the pod is not ready, it doesn't count towards currentHealthy and desiredHealthy and we should not decrement disruptionsAllowed,
++			// then application guarded by the PDB is not disrupted at the moment and deleting unready pod will not disrupt it
++			if !podutil.IsPodReady(pod) && pdb.Status.CurrentHealthy >= pdb.Status.DesiredHealthy && pdb.Status.DesiredHealthy > 0 {
++				// make sure the pod status hasn't changed status before we delete
++				updateDeletionOptions = true
++				return nil
++			}
++		case pdb.Spec.PodHealthyPolicy == policyv1.PodReady:
++			// If the pod is not ready, it doesn't count towards currentHealthy and desiredHealthy and we should not decrement disruptionsAllowed.
++			// This can cause inability of the disrupted application to come back up since its perspective running pods can be evicted without consulting the PDB,
++			// this applies to the new pods and also to the pods that have been ready but became unready after.
++			//
++			// If the pod is ready, then it should be guarded by the PDB.
++			if !podutil.IsPodReady(pod) {
++				// make sure the pod status hasn't changed status before we delete
++				updateDeletionOptions = true
++				return nil
++			}
++		case pdb.Spec.PodHealthyPolicy == policyv1.PodRunning:
++			// nothing to do: all running pods should be counted and recognized in the PDB status, so we should decrement disruptionsAllowed.
++			// Pending pods are deleted via the canIgnorePDB check, so we should be left only with Running pods here
++		default:
++			return errors.NewInternalError(fmt.Errorf("invalid PodHealthyPolicy in the %v PodDisruptionBudget, which the eviction subresource does not support", pdbName))
+ 		}
+ 
+ 		refresh := false
+diff --git a/pkg/registry/core/pod/storage/eviction_test.go b/pkg/registry/core/pod/storage/eviction_test.go
+index 92cc0a3c082cf..7945f6043cd43 100644
+--- a/pkg/registry/core/pod/storage/eviction_test.go
++++ b/pkg/registry/core/pod/storage/eviction_test.go
+@@ -19,6 +19,8 @@ package storage
+ import (
+ 	"context"
+ 	"errors"
++	"fmt"
++	"strings"
+ 	"testing"
+ 
+ 	policyv1 "k8s.io/api/policy/v1"
+@@ -28,24 +30,29 @@ import (
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
++	"k8s.io/apimachinery/pkg/util/sets"
+ 	"k8s.io/apimachinery/pkg/watch"
+ 	genericapirequest "k8s.io/apiserver/pkg/endpoints/request"
+ 	"k8s.io/apiserver/pkg/registry/rest"
++	utilfeature "k8s.io/apiserver/pkg/util/feature"
+ 	"k8s.io/client-go/kubernetes/fake"
++	featuregatetesting "k8s.io/component-base/featuregate/testing"
+ 	podapi "k8s.io/kubernetes/pkg/api/pod"
+ 	api "k8s.io/kubernetes/pkg/apis/core"
+ 	"k8s.io/kubernetes/pkg/apis/policy"
++	"k8s.io/kubernetes/pkg/features"
+ )
+ 
+ func TestEviction(t *testing.T) {
+ 	testcases := []struct {
+ 		name     string
+ 		pdbs     []runtime.Object
++		policies sets.Set[policyv1.PodHealthyPolicy]
+ 		eviction *policy.Eviction
+ 
+ 		badNameInURL bool
+ 
+-		expectError   bool
++		expectError   string
+ 		expectDeleted bool
+ 		podPhase      api.PodPhase
+ 		podName       string
+@@ -58,9 +65,10 @@ func TestEviction(t *testing.T) {
+ 				Status:     policyv1.PodDisruptionBudgetStatus{DisruptionsAllowed: 0},
+ 			}},
+ 			eviction:    &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t1", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
+-			expectError: true,
++			expectError: "Cannot evict pod as it would violate the pod's disruption budget.: TooManyRequests: The disruption budget foo needs 0 healthy pods and has 0 currently",
+ 			podPhase:    api.PodRunning,
+ 			podName:     "t1",
++			policies:    sets.New[policyv1.PodHealthyPolicy]("", policyv1.PodRunning), // PodReady would terminate the pod since Running pods are not guarded by this policy
+ 		},
+ 		{
+ 			name: "matching pdbs with no disruptions allowed, pod pending",
+@@ -70,7 +78,7 @@ func TestEviction(t *testing.T) {
+ 				Status:     policyv1.PodDisruptionBudgetStatus{DisruptionsAllowed: 0},
+ 			}},
+ 			eviction:      &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t2", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
+-			expectError:   false,
++			expectError:   "",
+ 			podPhase:      api.PodPending,
+ 			expectDeleted: true,
+ 			podName:       "t2",
+@@ -83,7 +91,7 @@ func TestEviction(t *testing.T) {
+ 				Status:     policyv1.PodDisruptionBudgetStatus{DisruptionsAllowed: 0},
+ 			}},
+ 			eviction:      &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t3", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
+-			expectError:   false,
++			expectError:   "",
+ 			podPhase:      api.PodSucceeded,
+ 			expectDeleted: true,
+ 			podName:       "t3",
+@@ -96,7 +104,7 @@ func TestEviction(t *testing.T) {
+ 				Status:     policyv1.PodDisruptionBudgetStatus{DisruptionsAllowed: 0},
+ 			}},
+ 			eviction:      &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t4", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
+-			expectError:   false,
++			expectError:   "",
+ 			podPhase:      api.PodFailed,
+ 			expectDeleted: true,
+ 			podName:       "t4",
+@@ -132,97 +140,123 @@ func TestEviction(t *testing.T) {
+ 			}},
+ 			badNameInURL: true,
+ 			eviction:     &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t7", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
+-			expectError:  true,
++			expectError:  "name in URL does not match name in Eviction object: BadRequest",
+ 			podName:      "t7",
+ 		},
+ 	}
+ 
+-	for _, tc := range testcases {
+-		t.Run(tc.name, func(t *testing.T) {
+-			testContext := genericapirequest.WithNamespace(genericapirequest.NewContext(), metav1.NamespaceDefault)
+-			storage, _, statusStorage, server := newStorage(t)
+-			defer server.Terminate(t)
+-			defer storage.Store.DestroyFunc()
+-
+-			pod := validNewPod()
+-			pod.Name = tc.podName
+-			pod.Labels = map[string]string{"a": "true"}
+-			pod.Spec.NodeName = "foo"
+-			if _, err := storage.Create(testContext, pod, nil, &metav1.CreateOptions{}); err != nil {
+-				t.Error(err)
++	for _, podHealthyPolicy := range []policyv1.PodHealthyPolicy{"", policyv1.PodReady, policyv1.PodRunning} {
++		for _, tc := range testcases {
++			if len(tc.policies) > 0 && !tc.policies.Has(podHealthyPolicy) {
++				continue
+ 			}
++			t.Run(fmt.Sprintf("%v with %v policy", tc.name, podHealthyPolicy), func(t *testing.T) {
++				defer featuregatetesting.SetFeatureGateDuringTest(t, utilfeature.DefaultFeatureGate, features.PDBPodHealthyPolicy, true)()
++				testContext := genericapirequest.WithNamespace(genericapirequest.NewContext(), metav1.NamespaceDefault)
++				storage, _, statusStorage, server := newStorage(t)
++				defer server.Terminate(t)
++				defer storage.Store.DestroyFunc()
+ 
+-			if tc.podPhase != "" {
+-				pod.Status.Phase = tc.podPhase
+-				_, _, err := statusStorage.Update(testContext, pod.Name, rest.DefaultUpdatedObjectInfo(pod), rest.ValidateAllObjectFunc, rest.ValidateAllObjectUpdateFunc, false, &metav1.UpdateOptions{})
+-				if err != nil {
+-					t.Errorf("Unexpected error: %v", err)
++				pod := validNewPod()
++				pod.Name = tc.podName
++				pod.Labels = map[string]string{"a": "true"}
++				pod.Spec.NodeName = "foo"
++
++				for _, pdb := range tc.pdbs {
++					pdb.(*policyv1.PodDisruptionBudget).Spec.PodHealthyPolicy = podHealthyPolicy
+ 				}
+-			}
+ 
+-			client := fake.NewSimpleClientset(tc.pdbs...)
+-			evictionRest := newEvictionStorage(storage.Store, client.PolicyV1())
++				if _, err := storage.Create(testContext, pod, nil, &metav1.CreateOptions{}); err != nil {
++					t.Error(err)
++				}
+ 
+-			name := pod.Name
+-			if tc.badNameInURL {
+-				name += "bad-name"
+-			}
++				if tc.podPhase != "" {
++					pod.Status.Phase = tc.podPhase
++					_, _, err := statusStorage.Update(testContext, pod.Name, rest.DefaultUpdatedObjectInfo(pod), rest.ValidateAllObjectFunc, rest.ValidateAllObjectUpdateFunc, false, &metav1.UpdateOptions{})
++					if err != nil {
++						t.Errorf("Unexpected error: %v", err)
++					}
++				}
+ 
+-			_, err := evictionRest.Create(testContext, name, tc.eviction, nil, &metav1.CreateOptions{})
+-			//_, err = evictionRest.Create(testContext, name, tc.eviction, nil, &metav1.CreateOptions{})
+-			if (err != nil) != tc.expectError {
+-				t.Errorf("expected error=%v, got %v; name %v", tc.expectError, err, pod.Name)
+-				return
+-			}
+-			if tc.badNameInURL {
+-				if err == nil {
+-					t.Error("expected error here, but got nil")
++				client := fake.NewSimpleClientset(tc.pdbs...)
++				evictionRest := newEvictionStorage(storage.Store, client.PolicyV1())
++
++				name := pod.Name
++				if tc.badNameInURL {
++					name += "bad-name"
++				}
++
++				_, err := evictionRest.Create(testContext, name, tc.eviction, nil, &metav1.CreateOptions{})
++				gotErr := errToString(err)
++				if gotErr != tc.expectError {
++					t.Errorf("error mismatch: expected %v, got %v; name %v", tc.expectError, gotErr, pod.Name)
+ 					return
+ 				}
+-				if err.Error() != "name in URL does not match name in Eviction object" {
+-					t.Errorf("got unexpected error: %v", err)
++				if tc.badNameInURL {
++					if err == nil {
++						t.Error("expected error here, but got nil")
++						return
++					}
++					if err.Error() != "name in URL does not match name in Eviction object" {
++						t.Errorf("got unexpected error: %v", err)
++					}
++				}
++				if tc.expectError != "" {
++					return
+ 				}
+-			}
+-			if tc.expectError {
+-				return
+-			}
+ 
+-			existingPod, err := storage.Get(testContext, pod.Name, &metav1.GetOptions{})
+-			if tc.expectDeleted {
+-				if !apierrors.IsNotFound(err) {
+-					t.Errorf("expected to be deleted, lookup returned %#v", existingPod)
++				existingPod, err := storage.Get(testContext, pod.Name, &metav1.GetOptions{})
++				if tc.expectDeleted {
++					if !apierrors.IsNotFound(err) {
++						t.Errorf("expected to be deleted, lookup returned %#v", existingPod)
++					}
++					return
++				} else if apierrors.IsNotFound(err) {
++					t.Errorf("expected graceful deletion, got %v", err)
++					return
+ 				}
+-				return
+-			} else if apierrors.IsNotFound(err) {
+-				t.Errorf("expected graceful deletion, got %v", err)
+-				return
+-			}
+ 
+-			if err != nil {
+-				t.Errorf("%#v", err)
+-				return
+-			}
++				if err != nil {
++					t.Errorf("%#v", err)
++					return
++				}
+ 
+-			if existingPod.(*api.Pod).DeletionTimestamp == nil {
+-				t.Errorf("expected gracefully deleted pod with deletionTimestamp set, got %#v", existingPod)
+-			}
+-		})
++				if existingPod.(*api.Pod).DeletionTimestamp == nil {
++					t.Errorf("expected gracefully deleted pod with deletionTimestamp set, got %#v", existingPod)
++				}
++			})
++		}
+ 	}
+ }
+ 
+-func TestEvictionIngorePDB(t *testing.T) {
++func TestEvictionIgnorePDB(t *testing.T) {
+ 	testcases := []struct {
+ 		name     string
+ 		pdbs     []runtime.Object
++		policies sets.Set[policyv1.PodHealthyPolicy]
+ 		eviction *policy.Eviction
+ 
+-		expectError         bool
++		expectError         string
+ 		podPhase            api.PodPhase
+ 		podName             string
+ 		expectedDeleteCount int
+ 		podTerminating      bool
+ 		prc                 *api.PodCondition
+ 	}{
++		{
++			name: "pdbs disruptions allowed, pod pending, first delete conflict, pod becomes running, continueToPDBs, unknown PodHealthyPolicy",
++			pdbs: []runtime.Object{&policyv1.PodDisruptionBudget{
++				ObjectMeta: metav1.ObjectMeta{Name: "foo", Namespace: "default"},
++				Spec:       policyv1.PodDisruptionBudgetSpec{Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"a": "true"}}, PodHealthyPolicy: "Unknown"},
++				Status:     policyv1.PodDisruptionBudgetStatus{DisruptionsAllowed: 1},
++			}},
++			eviction:            &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t3", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
++			expectError:         "Internal error occurred: invalid PodHealthyPolicy in the foo PodDisruptionBudget, which the eviction subresource does not support: InternalError",
++			podPhase:            api.PodPending,
++			podName:             "t3",
++			expectedDeleteCount: 1,
++			policies:            sets.New[policyv1.PodHealthyPolicy](""), // run only once (we set our own policy manually)
++		},
+ 		{
+ 			name: "pdbs No disruptions allowed, pod pending, first delete conflict, pod still pending, pod deleted successfully",
+ 			pdbs: []runtime.Object{&policyv1.PodDisruptionBudget{
+@@ -231,12 +265,12 @@ func TestEvictionIngorePDB(t *testing.T) {
+ 				Status:     policyv1.PodDisruptionBudgetStatus{DisruptionsAllowed: 0},
+ 			}},
+ 			eviction:            &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t1", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
+-			expectError:         false,
++			expectError:         "",
+ 			podPhase:            api.PodPending,
+ 			podName:             "t1",
+ 			expectedDeleteCount: 3,
+ 		},
+-		// This test case is critical.  If it is removed or broken we may
++		// This test case is critical. If it is removed or broken we may
+ 		// regress and allow a pod to be deleted without checking PDBs when the
+ 		// pod should not be deleted.
+ 		{
+@@ -247,10 +281,31 @@ func TestEvictionIngorePDB(t *testing.T) {
+ 				Status:     policyv1.PodDisruptionBudgetStatus{DisruptionsAllowed: 0},
+ 			}},
+ 			eviction:            &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t2", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
+-			expectError:         true,
++			expectError:         "Cannot evict pod as it would violate the pod's disruption budget.: TooManyRequests: The disruption budget foo needs 0 healthy pods and has 0 currently",
+ 			podPhase:            api.PodPending,
+ 			podName:             "t2",
+ 			expectedDeleteCount: 1,
++			policies:            sets.New[policyv1.PodHealthyPolicy]("", policyv1.PodRunning), // PodReady does not continueToPDBs, but straight to deletion
++		},
++
++		{
++			name: "pdbs No disruptions allowed, pod pending, first delete conflict, pod becomes running, skip PDB check, conflict",
++			pdbs: []runtime.Object{&policyv1.PodDisruptionBudget{
++				ObjectMeta: metav1.ObjectMeta{Name: "foo", Namespace: "default"},
++				Spec:       policyv1.PodDisruptionBudgetSpec{Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"a": "true"}}},
++				Status:     policyv1.PodDisruptionBudgetStatus{DisruptionsAllowed: 0},
++			}},
++			eviction:            &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t2", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
++			expectError:         "Cannot evict pod as it would violate the pod's disruption budget.: TooManyRequests: The disruption budget foo is still being processed by the server.",
++			podPhase:            api.PodPending,
++			podName:             "t2",
++			podTerminating:      false,
++			expectedDeleteCount: 2,
++			prc: &api.PodCondition{
++				Type:   api.PodReady,
++				Status: api.ConditionFalse,
++			},
++			policies: sets.New[policyv1.PodHealthyPolicy](policyv1.PodReady), // "", PodRunning continueToPDBs
+ 		},
+ 		{
+ 			name: "pdbs disruptions allowed, pod pending, first delete conflict, pod becomes running, continueToPDBs",
+@@ -260,10 +315,11 @@ func TestEvictionIngorePDB(t *testing.T) {
+ 				Status:     policyv1.PodDisruptionBudgetStatus{DisruptionsAllowed: 1},
+ 			}},
+ 			eviction:            &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t3", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
+-			expectError:         false,
++			expectError:         "",
+ 			podPhase:            api.PodPending,
+ 			podName:             "t3",
+ 			expectedDeleteCount: 2,
++			policies:            sets.New[policyv1.PodHealthyPolicy]("", policyv1.PodRunning), // PodReady does not continueToPDBs, but straight to deletion if pod not ready
+ 		},
+ 		{
+ 			name: "pod pending, always conflict on delete",
+@@ -273,7 +329,7 @@ func TestEvictionIngorePDB(t *testing.T) {
+ 				Status:     policyv1.PodDisruptionBudgetStatus{DisruptionsAllowed: 0},
+ 			}},
+ 			eviction:            &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t4", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
+-			expectError:         true,
++			expectError:         `Operation cannot be fulfilled on tests "2": message: Conflict`,
+ 			podPhase:            api.PodPending,
+ 			podName:             "t4",
+ 			expectedDeleteCount: EvictionsRetry.Steps,
+@@ -286,7 +342,7 @@ func TestEvictionIngorePDB(t *testing.T) {
+ 				Status:     policyv1.PodDisruptionBudgetStatus{DisruptionsAllowed: 0},
+ 			}},
+ 			eviction:            &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t5", Namespace: "default"}, DeleteOptions: metav1.NewRVDeletionPrecondition("userProvided")},
+-			expectError:         true,
++			expectError:         `Operation cannot be fulfilled on tests "2": message: Conflict`,
+ 			podPhase:            api.PodPending,
+ 			podName:             "t5",
+ 			expectedDeleteCount: 1,
+@@ -299,7 +355,7 @@ func TestEvictionIngorePDB(t *testing.T) {
+ 				Status:     policyv1.PodDisruptionBudgetStatus{DisruptionsAllowed: 0},
+ 			}},
+ 			eviction:            &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t6", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(300)},
+-			expectError:         false,
++			expectError:         "",
+ 			podName:             "t6",
+ 			expectedDeleteCount: 1,
+ 			podTerminating:      true,
+@@ -310,14 +366,14 @@ func TestEvictionIngorePDB(t *testing.T) {
+ 				ObjectMeta: metav1.ObjectMeta{Name: "foo", Namespace: "default"},
+ 				Spec:       policyv1.PodDisruptionBudgetSpec{Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"a": "true"}}},
+ 				Status: policyv1.PodDisruptionBudgetStatus{
+-					// This simulates 3 pods desired, our pod healthy, unhealthy pod is not ours.
++					// This simulates 3 pods expected, our pod healthy, unhealthy pod is not ours.
+ 					DisruptionsAllowed: 0,
+ 					CurrentHealthy:     2,
+ 					DesiredHealthy:     2,
+ 				},
+ 			}},
+ 			eviction:            &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t7", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
+-			expectError:         true,
++			expectError:         "Cannot evict pod as it would violate the pod's disruption budget.: TooManyRequests: The disruption budget foo needs 2 healthy pods and has 2 currently",
+ 			podName:             "t7",
+ 			expectedDeleteCount: 0,
+ 			podTerminating:      false,
+@@ -327,20 +383,42 @@ func TestEvictionIngorePDB(t *testing.T) {
+ 				Status: api.ConditionTrue,
+ 			},
+ 		},
++		{
++			name: "matching pdbs with disruptions allowed, pod running, pod healthy, healthy pod ours, deletes pod by honoring the PDB",
++			pdbs: []runtime.Object{&policyv1.PodDisruptionBudget{
++				ObjectMeta: metav1.ObjectMeta{Name: "foo", Namespace: "default"},
++				Spec:       policyv1.PodDisruptionBudgetSpec{Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"a": "true"}}},
++				Status: policyv1.PodDisruptionBudgetStatus{
++					DisruptionsAllowed: 1,
++					CurrentHealthy:     3,
++					DesiredHealthy:     3,
++				},
++			}},
++			eviction:            &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t8", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
++			expectError:         "",
++			podName:             "t8",
++			expectedDeleteCount: 1,
++			podTerminating:      false,
++			podPhase:            api.PodRunning,
++			prc: &api.PodCondition{
++				Type:   api.PodReady,
++				Status: api.ConditionTrue,
++			},
++		},
+ 		{
+ 			name: "matching pdbs with no disruptions allowed, pod running, pod unhealthy, unhealthy pod ours",
+ 			pdbs: []runtime.Object{&policyv1.PodDisruptionBudget{
+ 				ObjectMeta: metav1.ObjectMeta{Name: "foo", Namespace: "default"},
+ 				Spec:       policyv1.PodDisruptionBudgetSpec{Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"a": "true"}}},
+ 				Status: policyv1.PodDisruptionBudgetStatus{
+-					// This simulates 3 pods desired, our pod unhealthy
++					// This simulates 3 pods expected, our pod unhealthy
+ 					DisruptionsAllowed: 0,
+ 					CurrentHealthy:     2,
+ 					DesiredHealthy:     2,
+ 				},
+ 			}},
+ 			eviction:            &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t8", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
+-			expectError:         false,
++			expectError:         "",
+ 			podName:             "t8",
+ 			expectedDeleteCount: 1,
+ 			podTerminating:      false,
+@@ -349,6 +427,49 @@ func TestEvictionIngorePDB(t *testing.T) {
+ 				Type:   api.PodReady,
+ 				Status: api.ConditionFalse,
+ 			},
++			policies: sets.New[policyv1.PodHealthyPolicy]("", policyv1.PodReady), // PodRunning would count running pod as healthy and would not delete it
++		},
++		{
++			name: "matching pdbs with no disruptions allowed, pod running, pod unhealthy, unhealthy pod ours, skips the PDB check and deletes",
++			pdbs: []runtime.Object{&policyv1.PodDisruptionBudget{
++				ObjectMeta: metav1.ObjectMeta{Name: "foo", Namespace: "default"},
++				Spec:       policyv1.PodDisruptionBudgetSpec{Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"a": "true"}}},
++				Status:     policyv1.PodDisruptionBudgetStatus{DisruptionsAllowed: 0},
++			}},
++			eviction:            &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t8", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
++			expectError:         "",
++			podName:             "t8",
++			expectedDeleteCount: 1,
++			podTerminating:      false,
++			podPhase:            api.PodRunning,
++			prc: &api.PodCondition{
++				Type:   api.PodReady,
++				Status: api.ConditionFalse,
++			},
++			policies: sets.New[policyv1.PodHealthyPolicy](policyv1.PodReady), // "", PodRunning would not skip the PDB check
++		},
++		{
++			name: "matching pdbs with no disruptions allowed, pod running, pod healthy, healthy pod ours and violates PDB",
++			pdbs: []runtime.Object{&policyv1.PodDisruptionBudget{
++				ObjectMeta: metav1.ObjectMeta{Name: "foo", Namespace: "default"},
++				Spec:       policyv1.PodDisruptionBudgetSpec{Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"a": "true"}}},
++				Status: policyv1.PodDisruptionBudgetStatus{
++					// This simulates 3 pods expected, our pod healthy
++					DisruptionsAllowed: 0,
++					CurrentHealthy:     2,
++					DesiredHealthy:     2,
++				},
++			}},
++			eviction:            &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t8", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
++			expectError:         "Cannot evict pod as it would violate the pod's disruption budget.: TooManyRequests: The disruption budget foo needs 2 healthy pods and has 2 currently",
++			podName:             "t8",
++			expectedDeleteCount: 0,
++			podPhase:            api.PodRunning,
++			prc: &api.PodCondition{
++				Type:   api.PodReady,
++				Status: api.ConditionFalse,
++			},
++			policies: sets.New[policyv1.PodHealthyPolicy](policyv1.PodRunning), // "" and PodReady would delete the unready pod
+ 		},
+ 		{
+ 			// This case should return the 529 retry error.
+@@ -357,14 +478,14 @@ func TestEvictionIngorePDB(t *testing.T) {
+ 				ObjectMeta: metav1.ObjectMeta{Name: "foo", Namespace: "default"},
+ 				Spec:       policyv1.PodDisruptionBudgetSpec{Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"a": "true"}}},
+ 				Status: policyv1.PodDisruptionBudgetStatus{
+-					// This simulates 3 pods desired, our pod unhealthy
++					// This simulates 3 pods expected, our pod unhealthy
+ 					DisruptionsAllowed: 0,
+ 					CurrentHealthy:     2,
+ 					DesiredHealthy:     2,
+ 				},
+ 			}},
+ 			eviction:            &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t9", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
+-			expectError:         true,
++			expectError:         "Cannot evict pod as it would violate the pod's disruption budget.: TooManyRequests: The disruption budget foo is still being processed by the server.",
+ 			podName:             "t9",
+ 			expectedDeleteCount: 1,
+ 			podTerminating:      false,
+@@ -373,6 +494,30 @@ func TestEvictionIngorePDB(t *testing.T) {
+ 				Type:   api.PodReady,
+ 				Status: api.ConditionFalse,
+ 			},
++			policies: sets.New[policyv1.PodHealthyPolicy]("", policyv1.PodReady), // PodRunning would count running pod as healthy
++		},
++		{
++			name: "matching pdbs with disruptions allowed, pod running, pod healthy, healthy pod ours, continueToPDBs, resource version conflict, conflict check not set",
++			pdbs: []runtime.Object{&policyv1.PodDisruptionBudget{
++				ObjectMeta: metav1.ObjectMeta{Name: "foo", Namespace: "default"},
++				Spec:       policyv1.PodDisruptionBudgetSpec{Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"a": "true"}}},
++				Status: policyv1.PodDisruptionBudgetStatus{
++					DisruptionsAllowed: 1,
++					CurrentHealthy:     3,
++					DesiredHealthy:     3,
++				},
++			}},
++			eviction:            &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t9", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
++			expectError:         "Operation cannot be fulfilled on tests \"2\": message: Conflict",
++			podName:             "t9",
++			expectedDeleteCount: 1,
++			podTerminating:      false,
++			podPhase:            api.PodRunning,
++			prc: &api.PodCondition{
++				Type:   api.PodReady,
++				Status: api.ConditionFalse,
++			},
++			policies: sets.New[policyv1.PodHealthyPolicy](policyv1.PodRunning), // "", PodReady would count try to delete without checking PDB
+ 		},
+ 		{
+ 			// This case should return the 529 retry error.
+@@ -381,14 +526,14 @@ func TestEvictionIngorePDB(t *testing.T) {
+ 				ObjectMeta: metav1.ObjectMeta{Name: "foo", Namespace: "default"},
+ 				Spec:       policyv1.PodDisruptionBudgetSpec{Selector: &metav1.LabelSelector{MatchLabels: map[string]string{"a": "true"}}},
+ 				Status: policyv1.PodDisruptionBudgetStatus{
+-					// This simulates 3 pods desired, our pod unhealthy
++					// This simulates 3 pods expected, our pod unhealthy
+ 					DisruptionsAllowed: 0,
+ 					CurrentHealthy:     2,
+ 					DesiredHealthy:     2,
+ 				},
+ 			}},
+ 			eviction:            &policy.Eviction{ObjectMeta: metav1.ObjectMeta{Name: "t10", Namespace: "default"}, DeleteOptions: metav1.NewDeleteOptions(0)},
+-			expectError:         true,
++			expectError:         "test designed to error: BadRequest",
+ 			podName:             "t10",
+ 			expectedDeleteCount: 1,
+ 			podTerminating:      false,
+@@ -397,53 +542,66 @@ func TestEvictionIngorePDB(t *testing.T) {
+ 				Type:   api.PodReady,
+ 				Status: api.ConditionFalse,
+ 			},
++			policies: sets.New[policyv1.PodHealthyPolicy]("", policyv1.PodReady), // PodRunning would count running pod as healthy
+ 		},
+ 	}
+ 
+-	for _, tc := range testcases {
+-		t.Run(tc.name, func(t *testing.T) {
+-			testContext := genericapirequest.WithNamespace(genericapirequest.NewContext(), metav1.NamespaceDefault)
+-			ms := &mockStore{
+-				deleteCount: 0,
++	for _, podHealthyPolicy := range []policyv1.PodHealthyPolicy{"", policyv1.PodReady, policyv1.PodRunning} {
++		for _, tc := range testcases {
++			if len(tc.policies) > 0 && !tc.policies.Has(podHealthyPolicy) {
++				continue
+ 			}
++			t.Run(fmt.Sprintf("%v with %v policy", tc.name, podHealthyPolicy), func(t *testing.T) {
++				defer featuregatetesting.SetFeatureGateDuringTest(t, utilfeature.DefaultFeatureGate, features.PDBPodHealthyPolicy, true)()
++				testContext := genericapirequest.WithNamespace(genericapirequest.NewContext(), metav1.NamespaceDefault)
++				ms := &mockStore{
++					deleteCount: 0,
++				}
+ 
+-			pod := validNewPod()
+-			pod.Name = tc.podName
+-			pod.Labels = map[string]string{"a": "true"}
+-			pod.Spec.NodeName = "foo"
+-			if tc.podPhase != "" {
+-				pod.Status.Phase = tc.podPhase
+-			}
++				pod := validNewPod()
++				pod.Name = tc.podName
++				pod.Labels = map[string]string{"a": "true"}
++				pod.Spec.NodeName = "foo"
++				if tc.podPhase != "" {
++					pod.Status.Phase = tc.podPhase
++				}
+ 
+-			if tc.podTerminating {
+-				currentTime := metav1.Now()
+-				pod.ObjectMeta.DeletionTimestamp = &currentTime
+-			}
++				for _, pdb := range tc.pdbs {
++					if p := pdb.(*policyv1.PodDisruptionBudget); p.Spec.PodHealthyPolicy == "" {
++						p.Spec.PodHealthyPolicy = podHealthyPolicy
++					}
++				}
+ 
+-			// Setup pod condition
+-			if tc.prc != nil {
+-				if !podapi.UpdatePodCondition(&pod.Status, tc.prc) {
+-					t.Fatalf("Unable to update pod ready condition")
++				if tc.podTerminating {
++					currentTime := metav1.Now()
++					pod.ObjectMeta.DeletionTimestamp = &currentTime
+ 				}
+-			}
+ 
+-			client := fake.NewSimpleClientset(tc.pdbs...)
+-			evictionRest := newEvictionStorage(ms, client.PolicyV1())
++				// Setup pod condition
++				if tc.prc != nil {
++					if !podapi.UpdatePodCondition(&pod.Status, tc.prc) {
++						t.Fatalf("Unable to update pod ready condition")
++					}
++				}
+ 
+-			name := pod.Name
+-			ms.pod = pod
++				client := fake.NewSimpleClientset(tc.pdbs...)
++				evictionRest := newEvictionStorage(ms, client.PolicyV1())
+ 
+-			_, err := evictionRest.Create(testContext, name, tc.eviction, nil, &metav1.CreateOptions{})
+-			if (err != nil) != tc.expectError {
+-				t.Errorf("expected error=%v, got %v; name %v", tc.expectError, err, pod.Name)
+-				return
+-			}
++				name := pod.Name
++				ms.pod = pod
+ 
+-			if tc.expectedDeleteCount != ms.deleteCount {
+-				t.Errorf("expected delete count=%v, got %v; name %v", tc.expectedDeleteCount, ms.deleteCount, pod.Name)
+-			}
++				_, err := evictionRest.Create(testContext, name, tc.eviction, nil, &metav1.CreateOptions{})
++				gotErr := errToString(err)
++				if gotErr != tc.expectError {
++					t.Errorf("error mismatch: expected %v, got %v; name %v", tc.expectError, gotErr, pod.Name)
++					return
++				}
+ 
+-		})
++				if tc.expectedDeleteCount != ms.deleteCount {
++					t.Errorf("expected delete count=%v, got %v; name %v", tc.expectedDeleteCount, ms.deleteCount, pod.Name)
++				}
++			})
++		}
+ 	}
+ }
+ 
+@@ -692,3 +850,21 @@ func (ms *mockStore) ConvertToTable(ctx context.Context, object runtime.Object,
+ 
+ func (ms *mockStore) Destroy() {
+ }
++
++func errToString(err error) string {
++	result := ""
++	if err != nil {
++		result = err.Error()
++		if statusErr, ok := err.(*apierrors.StatusError); ok {
++			result += fmt.Sprintf(": %v", statusErr.ErrStatus.Reason)
++			if statusErr.ErrStatus.Details != nil {
++				for _, cause := range statusErr.ErrStatus.Details.Causes {
++					if !strings.HasSuffix(err.Error(), cause.Message) {
++						result += fmt.Sprintf(": %v", cause.Message)
++					}
++				}
++			}
++		}
++	}
++	return result
++}
+diff --git a/pkg/registry/policy/poddisruptionbudget/strategy.go b/pkg/registry/policy/poddisruptionbudget/strategy.go
+index 9be2b55ffd669..59c5d710875ce 100644
+--- a/pkg/registry/policy/poddisruptionbudget/strategy.go
++++ b/pkg/registry/policy/poddisruptionbudget/strategy.go
+@@ -26,9 +26,11 @@ import (
+ 	"k8s.io/apimachinery/pkg/util/validation/field"
+ 	genericapirequest "k8s.io/apiserver/pkg/endpoints/request"
+ 	"k8s.io/apiserver/pkg/storage/names"
++	utilfeature "k8s.io/apiserver/pkg/util/feature"
+ 	"k8s.io/kubernetes/pkg/api/legacyscheme"
+ 	"k8s.io/kubernetes/pkg/apis/policy"
+ 	"k8s.io/kubernetes/pkg/apis/policy/validation"
++	"k8s.io/kubernetes/pkg/features"
+ 	"sigs.k8s.io/structured-merge-diff/v4/fieldpath"
+ )
+ 
+@@ -68,6 +70,8 @@ func (podDisruptionBudgetStrategy) PrepareForCreate(ctx context.Context, obj run
+ 	podDisruptionBudget.Status = policy.PodDisruptionBudgetStatus{}
+ 
+ 	podDisruptionBudget.Generation = 1
++
++	dropDisabledFields(&podDisruptionBudget.Spec, nil)
+ }
+ 
+ // PrepareForUpdate clears fields that are not allowed to be set by end users on update.
+@@ -83,6 +87,8 @@ func (podDisruptionBudgetStrategy) PrepareForUpdate(ctx context.Context, obj, ol
+ 	if !apiequality.Semantic.DeepEqual(oldPodDisruptionBudget.Spec, newPodDisruptionBudget.Spec) {
+ 		newPodDisruptionBudget.Generation = oldPodDisruptionBudget.Generation + 1
+ 	}
++
++	dropDisabledFields(&newPodDisruptionBudget.Spec, &oldPodDisruptionBudget.Spec)
+ }
+ 
+ // Validate validates a new PodDisruptionBudget.
+@@ -182,3 +188,26 @@ func hasInvalidLabelValueInLabelSelector(pdb *policy.PodDisruptionBudget) bool {
+ 	}
+ 	return false
+ }
++
++// dropDisabledFields removes disabled fields from the pod disruption budget spec.
++// This should be called from PrepareForCreate/PrepareForUpdate for all resources containing a pod disruption budget spec.
++func dropDisabledFields(pdbSpec, oldPDBSpec *policy.PodDisruptionBudgetSpec) {
++	if !utilfeature.DefaultFeatureGate.Enabled(features.PDBPodHealthyPolicy) {
++		if podHealthyPolicyInUse(oldPDBSpec) {
++			// prevent updates to the field, so invalid values cannot be set when validation is off
++			pdbSpec.PodHealthyPolicy = oldPDBSpec.PodHealthyPolicy
++		} else {
++			pdbSpec.PodHealthyPolicy = ""
++		}
++	}
++}
++
++func podHealthyPolicyInUse(oldPDBSpec *policy.PodDisruptionBudgetSpec) bool {
++	if oldPDBSpec == nil {
++		return false
++	}
++	if len(oldPDBSpec.PodHealthyPolicy) > 0 {
++		return true
++	}
++	return false
++}
+diff --git a/pkg/registry/policy/poddisruptionbudget/strategy_test.go b/pkg/registry/policy/poddisruptionbudget/strategy_test.go
+index 3aef68575c04d..bb6a027afe145 100644
+--- a/pkg/registry/policy/poddisruptionbudget/strategy_test.go
++++ b/pkg/registry/policy/poddisruptionbudget/strategy_test.go
+@@ -17,15 +17,166 @@ limitations under the License.
+ package poddisruptionbudget
+ 
+ import (
++	"reflect"
+ 	"testing"
+ 
++	"github.com/google/go-cmp/cmp"
++
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+ 	"k8s.io/apimachinery/pkg/util/intstr"
+ 	genericapirequest "k8s.io/apiserver/pkg/endpoints/request"
++	utilfeature "k8s.io/apiserver/pkg/util/feature"
++	featuregatetesting "k8s.io/component-base/featuregate/testing"
+ 	"k8s.io/kubernetes/pkg/apis/policy"
++	"k8s.io/kubernetes/pkg/features"
+ )
+ 
++type podHealthyPolicyStrategyTestCase struct {
++	name                                             string
++	enablePodHealthyPolicy                           bool
++	disablePDBPodHealthyPolicyFeatureGateAfterCreate bool
++	podHealthyPolicy                                 policy.PodHealthyPolicy
++	expectedPodHealthyPolicy                         policy.PodHealthyPolicy
++	expectedValidationErr                            bool
++	updatePodHealthyPolicy                           policy.PodHealthyPolicy
++	expectedUpdatePodHealthyPolicy                   policy.PodHealthyPolicy
++	expectedValidationUpdateErr                      bool
++}
++
+ func TestPodDisruptionBudgetStrategy(t *testing.T) {
++	tests := map[string]bool{
++		"PodDisruptionBudget strategy with PDBPodHealthyPolicy feature gate disabled": false,
++		"PodDisruptionBudget strategy with PDBPodHealthyPolicy feature gate enabled":  true,
++	}
++
++	for name, enablePodHealthyPolicy := range tests {
++		t.Run(name, func(t *testing.T) {
++			defer featuregatetesting.SetFeatureGateDuringTest(t, utilfeature.DefaultFeatureGate, features.PDBPodHealthyPolicy, enablePodHealthyPolicy)()
++			testPodDisruptionBudgetStrategy(t)
++		})
++	}
++
++	healthyPolicyTests := []podHealthyPolicyStrategyTestCase{
++		{
++			name:                   "PodDisruptionBudget strategy with FeatureGate disabled should remove podHealthyPolicy",
++			enablePodHealthyPolicy: false,
++			podHealthyPolicy:       policy.PodRunning,
++			updatePodHealthyPolicy: policy.PodRunning,
++		},
++		{
++			name:                   "PodDisruptionBudget strategy with FeatureGate disabled should remove invalid podHealthyPolicy",
++			enablePodHealthyPolicy: false,
++			podHealthyPolicy:       "Invalid",
++			updatePodHealthyPolicy: "Invalid",
++		},
++		{
++			name:                   "PodDisruptionBudget strategy with FeatureGate enabled",
++			enablePodHealthyPolicy: true,
++		},
++		{
++			name:                           "PodDisruptionBudget strategy with FeatureGate enabled should respect podHealthyPolicy",
++			enablePodHealthyPolicy:         true,
++			podHealthyPolicy:               policy.PodReady,
++			expectedPodHealthyPolicy:       policy.PodReady,
++			updatePodHealthyPolicy:         policy.PodRunning,
++			expectedUpdatePodHealthyPolicy: policy.PodRunning,
++		},
++		{
++			name:                   "PodDisruptionBudget strategy with FeatureGate enabled should fail invalid podHealthyPolicy",
++			enablePodHealthyPolicy: true,
++			podHealthyPolicy:       "Invalid",
++			expectedValidationErr:  true,
++		},
++		{
++			name:                        "PodDisruptionBudget strategy with FeatureGate enabled should fail invalid podHealthyPolicy when updated",
++			enablePodHealthyPolicy:      true,
++			updatePodHealthyPolicy:      "Invalid",
++			expectedValidationUpdateErr: true,
++		},
++		{
++			name:                   "PodDisruptionBudget strategy with podHealthyPolicy should be preserved when feature gate is disabled",
++			enablePodHealthyPolicy: true,
++			disablePDBPodHealthyPolicyFeatureGateAfterCreate: true,
++			podHealthyPolicy:               policy.PodReady,
++			expectedPodHealthyPolicy:       policy.PodReady,
++			updatePodHealthyPolicy:         policy.PodRunning,
++			expectedUpdatePodHealthyPolicy: policy.PodReady,
++		},
++	}
++
++	for _, tc := range healthyPolicyTests {
++		t.Run(tc.name, func(t *testing.T) {
++			testPodDisruptionBudgetStrategyWithPodHealthyPolicy(t, tc)
++		})
++	}
++}
++
++func testPodDisruptionBudgetStrategyWithPodHealthyPolicy(t *testing.T, tc podHealthyPolicyStrategyTestCase) {
++	defer featuregatetesting.SetFeatureGateDuringTest(t, utilfeature.DefaultFeatureGate, features.PDBPodHealthyPolicy, tc.enablePodHealthyPolicy)()
++	ctx := genericapirequest.NewDefaultContext()
++	if !Strategy.NamespaceScoped() {
++		t.Errorf("PodDisruptionBudget must be namespace scoped")
++	}
++	if Strategy.AllowCreateOnUpdate() {
++		t.Errorf("PodDisruptionBudget should not allow create on update")
++	}
++
++	validSelector := map[string]string{"a": "b"}
++	minAvailable := intstr.FromInt(3)
++	pdb := &policy.PodDisruptionBudget{
++		ObjectMeta: metav1.ObjectMeta{Name: "abc", Namespace: metav1.NamespaceDefault},
++		Spec: policy.PodDisruptionBudgetSpec{
++			MinAvailable:     &minAvailable,
++			Selector:         &metav1.LabelSelector{MatchLabels: validSelector},
++			PodHealthyPolicy: tc.podHealthyPolicy,
++		},
++	}
++
++	Strategy.PrepareForCreate(ctx, pdb)
++	errs := Strategy.Validate(ctx, pdb)
++	if len(errs) != 0 {
++		if !tc.expectedValidationErr {
++			t.Errorf("Unexpected error validating %v", errs)
++		}
++		return // no point going further when we have invalid PDB
++	}
++	if len(errs) == 0 && tc.expectedValidationErr {
++		t.Errorf("Expected error validating")
++	}
++	if pdb.Spec.PodHealthyPolicy != tc.expectedPodHealthyPolicy {
++		t.Errorf("Unexpected PodHealthyPolicy set: expected %v, got %v", tc.expectedPodHealthyPolicy, pdb.Spec.PodHealthyPolicy)
++	}
++	if tc.disablePDBPodHealthyPolicyFeatureGateAfterCreate {
++		defer featuregatetesting.SetFeatureGateDuringTest(t, utilfeature.DefaultFeatureGate, features.PDBPodHealthyPolicy, false)()
++	}
++
++	newPdb := &policy.PodDisruptionBudget{
++		ObjectMeta: metav1.ObjectMeta{Name: pdb.Name, Namespace: pdb.Namespace},
++		Spec:       pdb.Spec,
++	}
++	if len(tc.updatePodHealthyPolicy) > 0 {
++		newPdb.Spec.PodHealthyPolicy = tc.updatePodHealthyPolicy
++	}
++
++	// Nothing in Spec changes: OK
++	Strategy.PrepareForUpdate(ctx, newPdb, pdb)
++	errs = Strategy.ValidateUpdate(ctx, newPdb, pdb)
++
++	if len(errs) != 0 {
++		if !tc.expectedValidationUpdateErr {
++			t.Errorf("Unexpected error updating PodDisruptionBudget %v", errs)
++		}
++		return // no point going further when we have invalid PDB
++	}
++	if len(errs) == 0 && tc.expectedValidationUpdateErr {
++		t.Errorf("Expected error updating PodDisruptionBudget")
++	}
++	if newPdb.Spec.PodHealthyPolicy != tc.expectedUpdatePodHealthyPolicy {
++		t.Errorf("Unexpected PodHealthyPolicy set: expected %v, got %v", tc.expectedUpdatePodHealthyPolicy, newPdb.Spec.PodHealthyPolicy)
++	}
++}
++
++func testPodDisruptionBudgetStrategy(t *testing.T) {
+ 	ctx := genericapirequest.NewDefaultContext()
+ 	if !Strategy.NamespaceScoped() {
+ 		t.Errorf("PodDisruptionBudget must be namespace scoped")
+@@ -210,3 +361,82 @@ func TestPodDisruptionBudgetStatusValidationByApiVersion(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestDropDisabledFields(t *testing.T) {
++	tests := map[string]struct {
++		oldSpec                *policy.PodDisruptionBudgetSpec
++		newSpec                *policy.PodDisruptionBudgetSpec
++		expectNewSpec          *policy.PodDisruptionBudgetSpec
++		enablePodHealthyPolicy bool
++	}{
++		"disabled clears pod healthy policy": {
++			enablePodHealthyPolicy: false,
++			oldSpec:                nil,
++			newSpec:                specWithPodHealthyPolicy(policy.PodRunning),
++			expectNewSpec:          specWithPodHealthyPolicy(""),
++		},
++		"disabled does not allow updating pod healthy policy": {
++			enablePodHealthyPolicy: false,
++			oldSpec:                specWithPodHealthyPolicy(""),
++			newSpec:                specWithPodHealthyPolicy(policy.PodRunning),
++			expectNewSpec:          specWithPodHealthyPolicy(""),
++		},
++		"disabled preserves old pod healthy policy when both old and new have it": {
++			enablePodHealthyPolicy: false,
++			oldSpec:                specWithPodHealthyPolicy(policy.PodRunning),
++			newSpec:                specWithPodHealthyPolicy(policy.PodRunning),
++			expectNewSpec:          specWithPodHealthyPolicy(policy.PodRunning),
++		},
++		"disabled does not update pod healthy policy": {
++			enablePodHealthyPolicy: false,
++			oldSpec:                specWithPodHealthyPolicy(policy.PodRunning),
++			newSpec:                specWithPodHealthyPolicy(policy.PodRunning),
++			expectNewSpec:          specWithPodHealthyPolicy(policy.PodRunning),
++		},
++		"enabled preserve pod healthy policy": {
++			enablePodHealthyPolicy: true,
++			oldSpec:                nil,
++			newSpec:                specWithPodHealthyPolicy(policy.PodRunning),
++			expectNewSpec:          specWithPodHealthyPolicy(policy.PodRunning),
++		},
++		"enabled allows updating pod healthy policy": {
++			enablePodHealthyPolicy: true,
++			oldSpec:                specWithPodHealthyPolicy(""),
++			newSpec:                specWithPodHealthyPolicy(policy.PodRunning),
++			expectNewSpec:          specWithPodHealthyPolicy(policy.PodRunning),
++		},
++		"enabled preserve pod healthy policy when both old and new have it": {
++			enablePodHealthyPolicy: true,
++			oldSpec:                specWithPodHealthyPolicy(policy.PodRunning),
++			newSpec:                specWithPodHealthyPolicy(policy.PodRunning),
++			expectNewSpec:          specWithPodHealthyPolicy(policy.PodRunning),
++		},
++		"enabled updates pod healthy policy": {
++			enablePodHealthyPolicy: true,
++			oldSpec:                specWithPodHealthyPolicy(policy.PodRunning),
++			newSpec:                specWithPodHealthyPolicy(policy.PodReady),
++			expectNewSpec:          specWithPodHealthyPolicy(policy.PodReady),
++		},
++	}
++
++	for name, tc := range tests {
++		t.Run(name, func(t *testing.T) {
++			defer featuregatetesting.SetFeatureGateDuringTest(t, utilfeature.DefaultFeatureGate, features.PDBPodHealthyPolicy, tc.enablePodHealthyPolicy)()
++
++			oldSpecBefore := tc.oldSpec.DeepCopy()
++			dropDisabledFields(tc.newSpec, tc.oldSpec)
++			if !reflect.DeepEqual(tc.newSpec, tc.expectNewSpec) {
++				t.Error(cmp.Diff(tc.newSpec, tc.expectNewSpec))
++			}
++			if !reflect.DeepEqual(tc.oldSpec, oldSpecBefore) {
++				t.Error(cmp.Diff(tc.oldSpec, oldSpecBefore))
++			}
++		})
++	}
++}
++
++func specWithPodHealthyPolicy(podHealthyPolicy policy.PodHealthyPolicy) *policy.PodDisruptionBudgetSpec {
++	return &policy.PodDisruptionBudgetSpec{
++		PodHealthyPolicy: podHealthyPolicy,
++	}
++}
+diff --git a/staging/src/k8s.io/api/policy/v1/generated.pb.go b/staging/src/k8s.io/api/policy/v1/generated.pb.go
+index cba6ca4bbd6f5..cecfafa362305 100644
+--- a/staging/src/k8s.io/api/policy/v1/generated.pb.go
++++ b/staging/src/k8s.io/api/policy/v1/generated.pb.go
+@@ -201,58 +201,60 @@ func init() {
+ }
+ 
+ var fileDescriptor_2d50488813b2d18e = []byte{
+-	// 808 bytes of a gzipped FileDescriptorProto
+-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xbc, 0x96, 0xcf, 0x8f, 0xdb, 0x44,
+-	0x14, 0xc7, 0xe3, 0xcd, 0x66, 0x59, 0xa6, 0x49, 0xb4, 0x0c, 0x0b, 0x2c, 0x39, 0x38, 0x28, 0xa7,
+-	0x82, 0xd4, 0x31, 0xdb, 0x22, 0xb4, 0xaa, 0x04, 0xa2, 0x6e, 0x56, 0x50, 0xd4, 0x25, 0xd5, 0x2c,
+-	0x08, 0x09, 0x81, 0xc4, 0xc4, 0x7e, 0xcd, 0x0e, 0xb1, 0x3d, 0xd6, 0xcc, 0x38, 0x34, 0x27, 0xf8,
+-	0x13, 0xf8, 0x17, 0xf8, 0x53, 0x38, 0xb1, 0x27, 0xd4, 0x63, 0xc5, 0x21, 0x62, 0xcd, 0x3f, 0x82,
+-	0x3c, 0x76, 0x7e, 0x38, 0xf1, 0xaa, 0x59, 0x0e, 0xbd, 0x79, 0xde, 0x7b, 0xdf, 0xcf, 0x9b, 0xf7,
+-	0xe6, 0xcd, 0xc8, 0xe8, 0x93, 0xf1, 0x89, 0x22, 0x5c, 0x38, 0xe3, 0x64, 0x08, 0x32, 0x02, 0x0d,
+-	0xca, 0x99, 0x40, 0xe4, 0x0b, 0xe9, 0x14, 0x0e, 0x16, 0x73, 0x27, 0x16, 0x01, 0xf7, 0xa6, 0xce,
+-	0xe4, 0xd8, 0x19, 0x41, 0x04, 0x92, 0x69, 0xf0, 0x49, 0x2c, 0x85, 0x16, 0xf8, 0x30, 0x8f, 0x22,
+-	0x2c, 0xe6, 0x24, 0x8f, 0x22, 0x93, 0xe3, 0xce, 0x9d, 0x11, 0xd7, 0x17, 0xc9, 0x90, 0x78, 0x22,
+-	0x74, 0x46, 0x62, 0x24, 0x1c, 0x13, 0x3c, 0x4c, 0x9e, 0x9a, 0x95, 0x59, 0x98, 0xaf, 0x1c, 0xd2,
+-	0xf9, 0x68, 0x99, 0x2a, 0x64, 0xde, 0x05, 0x8f, 0x40, 0x4e, 0x9d, 0x78, 0x3c, 0xca, 0x0c, 0xca,
+-	0x09, 0x41, 0xb3, 0x8a, 0xd4, 0x1d, 0xe7, 0x3a, 0x95, 0x4c, 0x22, 0xcd, 0x43, 0xd8, 0x10, 0x7c,
+-	0xfc, 0x32, 0x81, 0xf2, 0x2e, 0x20, 0x64, 0x1b, 0xba, 0x7b, 0xd7, 0xe9, 0x12, 0xcd, 0x03, 0x87,
+-	0x47, 0x5a, 0x69, 0xb9, 0x2e, 0xea, 0xfd, 0x6d, 0xa1, 0xfd, 0xd3, 0x09, 0xf7, 0x34, 0x17, 0x11,
+-	0xfe, 0x11, 0xed, 0x67, 0x55, 0xf8, 0x4c, 0xb3, 0x23, 0xeb, 0x3d, 0xeb, 0xf6, 0xad, 0xbb, 0x1f,
+-	0x92, 0x65, 0xe3, 0x16, 0x50, 0x12, 0x8f, 0x47, 0x99, 0x41, 0x91, 0x2c, 0x9a, 0x4c, 0x8e, 0xc9,
+-	0x60, 0xf8, 0x13, 0x78, 0xfa, 0x0c, 0x34, 0x73, 0xf1, 0xe5, 0xac, 0x5b, 0x4b, 0x67, 0x5d, 0xb4,
+-	0xb4, 0xd1, 0x05, 0x15, 0x07, 0xa8, 0xe5, 0x43, 0x00, 0x1a, 0x06, 0x71, 0x96, 0x51, 0x1d, 0xed,
+-	0x98, 0x34, 0xf7, 0xb6, 0x4b, 0xd3, 0x5f, 0x95, 0xba, 0x6f, 0xa4, 0xb3, 0x6e, 0xab, 0x64, 0xa2,
+-	0x65, 0x78, 0xef, 0xf7, 0x1d, 0xf4, 0xe6, 0x13, 0xe1, 0xf7, 0xb9, 0x92, 0x89, 0x31, 0xb9, 0x89,
+-	0x3f, 0x02, 0xfd, 0x0a, 0xea, 0x1c, 0xa0, 0x5d, 0x15, 0x83, 0x57, 0x94, 0x77, 0x87, 0x54, 0x8d,
+-	0x1f, 0xa9, 0xd8, 0xda, 0x79, 0x0c, 0x9e, 0xdb, 0x2c, 0xd0, 0xbb, 0xd9, 0x8a, 0x1a, 0x10, 0xfe,
+-	0x16, 0xed, 0x29, 0xcd, 0x74, 0xa2, 0x8e, 0xea, 0x06, 0xe9, 0x6c, 0x8f, 0x34, 0x32, 0xb7, 0x5d,
+-	0x40, 0xf7, 0xf2, 0x35, 0x2d, 0x70, 0xbd, 0x3f, 0x2d, 0xf4, 0x4e, 0x85, 0xea, 0x31, 0x57, 0x1a,
+-	0x7f, 0xbf, 0xd1, 0x27, 0xb2, 0x5d, 0x9f, 0x32, 0xb5, 0xe9, 0xd2, 0x41, 0x91, 0x75, 0x7f, 0x6e,
+-	0x59, 0xe9, 0xd1, 0x57, 0xa8, 0xc1, 0x35, 0x84, 0xd9, 0x0c, 0xd4, 0x6f, 0xdf, 0xba, 0xfb, 0xfe,
+-	0xd6, 0x15, 0xb9, 0xad, 0x82, 0xda, 0x78, 0x94, 0xe9, 0x69, 0x8e, 0xe9, 0xfd, 0xb5, 0x53, 0x59,
+-	0x49, 0xd6, 0x44, 0xfc, 0x14, 0x35, 0x43, 0x1e, 0x3d, 0x98, 0x30, 0x1e, 0xb0, 0x61, 0x00, 0x2f,
+-	0x3d, 0xf5, 0xec, 0xca, 0x90, 0xfc, 0xca, 0x90, 0x47, 0x91, 0x1e, 0xc8, 0x73, 0x2d, 0x79, 0x34,
+-	0x72, 0x0f, 0xd2, 0x59, 0xb7, 0x79, 0xb6, 0x42, 0xa2, 0x25, 0x2e, 0xfe, 0x01, 0xed, 0x2b, 0x08,
+-	0xc0, 0xd3, 0x42, 0xde, 0x6c, 0xb4, 0x1f, 0xb3, 0x21, 0x04, 0xe7, 0x85, 0xd4, 0x6d, 0x66, 0x2d,
+-	0x9b, 0xaf, 0xe8, 0x02, 0x89, 0x03, 0xd4, 0x0e, 0xd9, 0xb3, 0x6f, 0x22, 0xb6, 0x28, 0xa4, 0xfe,
+-	0x3f, 0x0b, 0xc1, 0xe9, 0xac, 0xdb, 0x3e, 0x2b, 0xb1, 0xe8, 0x1a, 0xbb, 0xf7, 0x47, 0x03, 0xbd,
+-	0x7b, 0xed, 0x40, 0xe1, 0x2f, 0x11, 0x16, 0x43, 0x05, 0x72, 0x02, 0xfe, 0xe7, 0xf9, 0xa3, 0xc2,
+-	0x45, 0x64, 0x1a, 0x5b, 0x77, 0x3b, 0xc5, 0x01, 0xe1, 0xc1, 0x46, 0x04, 0xad, 0x50, 0xe1, 0x5f,
+-	0x50, 0xcb, 0xcf, 0xb3, 0x80, 0xff, 0x44, 0xf8, 0xf3, 0x91, 0x70, 0x6f, 0x38, 0xe4, 0xa4, 0xbf,
+-	0x0a, 0x39, 0x8d, 0xb4, 0x9c, 0xba, 0x6f, 0x15, 0x5b, 0x69, 0x95, 0x7c, 0xb4, 0x9c, 0x2f, 0x2b,
+-	0xc6, 0x5f, 0x20, 0xd5, 0x83, 0x20, 0x10, 0x3f, 0x83, 0x6f, 0x9a, 0xdb, 0x58, 0x16, 0xd3, 0xdf,
+-	0x88, 0xa0, 0x15, 0x2a, 0xfc, 0x29, 0x6a, 0x7b, 0x89, 0x94, 0x10, 0xe9, 0x2f, 0x80, 0x05, 0xfa,
+-	0x62, 0x7a, 0xb4, 0x6b, 0x38, 0x6f, 0x17, 0x9c, 0xf6, 0xc3, 0x92, 0x97, 0xae, 0x45, 0x67, 0x7a,
+-	0x1f, 0x14, 0x97, 0xe0, 0xcf, 0xf5, 0x8d, 0xb2, 0xbe, 0x5f, 0xf2, 0xd2, 0xb5, 0x68, 0x7c, 0x82,
+-	0x9a, 0xf0, 0x2c, 0x06, 0x6f, 0xde, 0xcb, 0x3d, 0xa3, 0x3e, 0x2c, 0xd4, 0xcd, 0xd3, 0x15, 0x1f,
+-	0x2d, 0x45, 0x62, 0x0f, 0x21, 0x4f, 0x44, 0x3e, 0xcf, 0x9f, 0xe6, 0xd7, 0xcc, 0x19, 0x38, 0xdb,
+-	0xcd, 0xef, 0xc3, 0xb9, 0x6e, 0xf9, 0x30, 0x2e, 0x4c, 0x8a, 0xae, 0x60, 0x3b, 0x01, 0xc2, 0x9b,
+-	0xc7, 0x84, 0x0f, 0x50, 0x7d, 0x0c, 0x53, 0x33, 0x3e, 0xaf, 0xd3, 0xec, 0x13, 0x7f, 0x86, 0x1a,
+-	0x13, 0x16, 0x24, 0x50, 0xdc, 0xa3, 0x0f, 0xb6, 0xdb, 0xc7, 0xd7, 0x3c, 0x04, 0x9a, 0x0b, 0xef,
+-	0xef, 0x9c, 0x58, 0xee, 0xfd, 0xcb, 0x2b, 0xbb, 0xf6, 0xfc, 0xca, 0xae, 0xbd, 0xb8, 0xb2, 0x6b,
+-	0xbf, 0xa6, 0xb6, 0x75, 0x99, 0xda, 0xd6, 0xf3, 0xd4, 0xb6, 0x5e, 0xa4, 0xb6, 0xf5, 0x4f, 0x6a,
+-	0x5b, 0xbf, 0xfd, 0x6b, 0xd7, 0xbe, 0x3b, 0xac, 0xfa, 0x89, 0xf8, 0x2f, 0x00, 0x00, 0xff, 0xff,
+-	0x8d, 0x9b, 0x69, 0xee, 0x74, 0x08, 0x00, 0x00,
++	// 840 bytes of a gzipped FileDescriptorProto
++	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xbc, 0x96, 0xcf, 0x6f, 0xe3, 0x44,
++	0x14, 0xc7, 0xe3, 0xa6, 0x29, 0xdd, 0xd9, 0x24, 0x0a, 0x43, 0x81, 0x90, 0x83, 0xb3, 0xca, 0xa9,
++	0x20, 0x76, 0x4c, 0x77, 0x11, 0xaa, 0x56, 0x02, 0xb1, 0xde, 0x54, 0xb0, 0x68, 0x4b, 0xaa, 0x29,
++	0x08, 0x84, 0x40, 0x62, 0x62, 0xbf, 0x4d, 0x87, 0xd8, 0x1e, 0xcb, 0x33, 0x0e, 0x9b, 0x13, 0xfc,
++	0x09, 0xfc, 0x0b, 0xdc, 0xf8, 0x37, 0x38, 0xd1, 0xe3, 0x1e, 0x57, 0x1c, 0x22, 0x6a, 0xfe, 0x0b,
++	0x4e, 0xc8, 0x63, 0xe7, 0x87, 0x13, 0x57, 0x9b, 0x72, 0xe0, 0x96, 0x79, 0xef, 0x7d, 0x3f, 0xcf,
++	0xef, 0xc7, 0x8c, 0x82, 0x3e, 0x1c, 0x1f, 0x4b, 0xc2, 0x85, 0x35, 0x8e, 0x87, 0x10, 0x05, 0xa0,
++	0x40, 0x5a, 0x13, 0x08, 0x5c, 0x11, 0x59, 0xb9, 0x83, 0x85, 0xdc, 0x0a, 0x85, 0xc7, 0x9d, 0xa9,
++	0x35, 0x39, 0xb2, 0x46, 0x10, 0x40, 0xc4, 0x14, 0xb8, 0x24, 0x8c, 0x84, 0x12, 0xf8, 0x20, 0x8b,
++	0x22, 0x2c, 0xe4, 0x24, 0x8b, 0x22, 0x93, 0xa3, 0xce, 0xdd, 0x11, 0x57, 0x17, 0xf1, 0x90, 0x38,
++	0xc2, 0xb7, 0x46, 0x62, 0x24, 0x2c, 0x1d, 0x3c, 0x8c, 0x9f, 0xea, 0x93, 0x3e, 0xe8, 0x5f, 0x19,
++	0xa4, 0xf3, 0xfe, 0x32, 0x95, 0xcf, 0x9c, 0x0b, 0x1e, 0x40, 0x34, 0xb5, 0xc2, 0xf1, 0x28, 0x35,
++	0x48, 0xcb, 0x07, 0xc5, 0x4a, 0x52, 0x77, 0xac, 0xeb, 0x54, 0x51, 0x1c, 0x28, 0xee, 0xc3, 0x86,
++	0xe0, 0x83, 0x97, 0x09, 0xa4, 0x73, 0x01, 0x3e, 0xdb, 0xd0, 0xdd, 0xbf, 0x4e, 0x17, 0x2b, 0xee,
++	0x59, 0x3c, 0x50, 0x52, 0x45, 0xeb, 0xa2, 0xde, 0x9f, 0x06, 0xda, 0x3f, 0x99, 0x70, 0x47, 0x71,
++	0x11, 0xe0, 0xef, 0xd1, 0x7e, 0x5a, 0x85, 0xcb, 0x14, 0x6b, 0x1b, 0x77, 0x8c, 0xc3, 0xdb, 0xf7,
++	0xde, 0x23, 0xcb, 0xc6, 0x2d, 0xa0, 0x24, 0x1c, 0x8f, 0x52, 0x83, 0x24, 0x69, 0x34, 0x99, 0x1c,
++	0x91, 0xc1, 0xf0, 0x07, 0x70, 0xd4, 0x29, 0x28, 0x66, 0xe3, 0xcb, 0x59, 0xb7, 0x92, 0xcc, 0xba,
++	0x68, 0x69, 0xa3, 0x0b, 0x2a, 0xf6, 0x50, 0xc3, 0x05, 0x0f, 0x14, 0x0c, 0xc2, 0x34, 0xa3, 0x6c,
++	0xef, 0xe8, 0x34, 0xf7, 0xb7, 0x4b, 0xd3, 0x5f, 0x95, 0xda, 0xaf, 0x26, 0xb3, 0x6e, 0xa3, 0x60,
++	0xa2, 0x45, 0x78, 0xef, 0xd7, 0x1d, 0xf4, 0xda, 0x99, 0x70, 0xfb, 0x5c, 0x46, 0xb1, 0x36, 0xd9,
++	0xb1, 0x3b, 0x02, 0xf5, 0x3f, 0xd4, 0x39, 0x40, 0xbb, 0x32, 0x04, 0x27, 0x2f, 0xef, 0x2e, 0x29,
++	0x5b, 0x3f, 0x52, 0xf2, 0x69, 0xe7, 0x21, 0x38, 0x76, 0x3d, 0x47, 0xef, 0xa6, 0x27, 0xaa, 0x41,
++	0xf8, 0x2b, 0xb4, 0x27, 0x15, 0x53, 0xb1, 0x6c, 0x57, 0x35, 0xd2, 0xda, 0x1e, 0xa9, 0x65, 0x76,
++	0x33, 0x87, 0xee, 0x65, 0x67, 0x9a, 0xe3, 0x7a, 0x7f, 0x18, 0xe8, 0xcd, 0x12, 0xd5, 0x13, 0x2e,
++	0x15, 0xfe, 0x76, 0xa3, 0x4f, 0x64, 0xbb, 0x3e, 0xa5, 0x6a, 0xdd, 0xa5, 0x56, 0x9e, 0x75, 0x7f,
++	0x6e, 0x59, 0xe9, 0xd1, 0xe7, 0xa8, 0xc6, 0x15, 0xf8, 0xe9, 0x0e, 0x54, 0x0f, 0x6f, 0xdf, 0x7b,
++	0x7b, 0xeb, 0x8a, 0xec, 0x46, 0x4e, 0xad, 0x3d, 0x4e, 0xf5, 0x34, 0xc3, 0xf4, 0x7e, 0xab, 0x96,
++	0x56, 0x92, 0x36, 0x11, 0x3f, 0x45, 0x75, 0x9f, 0x07, 0x0f, 0x27, 0x8c, 0x7b, 0x6c, 0xe8, 0xc1,
++	0x4b, 0xa7, 0x9e, 0x5e, 0x19, 0x92, 0x5d, 0x19, 0xf2, 0x38, 0x50, 0x83, 0xe8, 0x5c, 0x45, 0x3c,
++	0x18, 0xd9, 0xad, 0x64, 0xd6, 0xad, 0x9f, 0xae, 0x90, 0x68, 0x81, 0x8b, 0xbf, 0x43, 0xfb, 0x12,
++	0x3c, 0x70, 0x94, 0x88, 0x6e, 0xb6, 0xda, 0x4f, 0xd8, 0x10, 0xbc, 0xf3, 0x5c, 0x6a, 0xd7, 0xd3,
++	0x96, 0xcd, 0x4f, 0x74, 0x81, 0xc4, 0x1e, 0x6a, 0xfa, 0xec, 0xd9, 0x97, 0x01, 0x5b, 0x14, 0x52,
++	0xfd, 0x8f, 0x85, 0xe0, 0x64, 0xd6, 0x6d, 0x9e, 0x16, 0x58, 0x74, 0x8d, 0x8d, 0xbf, 0x46, 0xad,
++	0x50, 0xb8, 0x9f, 0x02, 0xf3, 0xd4, 0xc5, 0xf4, 0x4c, 0x4f, 0xa4, 0xbd, 0x7b, 0xc7, 0x38, 0xbc,
++	0x65, 0xbf, 0x9b, 0x0f, 0xa0, 0x75, 0xb6, 0xe6, 0xff, 0xa7, 0xc4, 0x46, 0x37, 0x28, 0xbd, 0xdf,
++	0x6b, 0xe8, 0xad, 0x6b, 0x57, 0x15, 0x7f, 0x86, 0xb0, 0x18, 0x4a, 0x88, 0x26, 0xe0, 0x7e, 0x92,
++	0x3d, 0x57, 0x5c, 0x04, 0x7a, 0x64, 0x55, 0xbb, 0x93, 0x67, 0xc6, 0x83, 0x8d, 0x08, 0x5a, 0xa2,
++	0xc2, 0x3f, 0xa1, 0x86, 0x9b, 0x65, 0x01, 0xf7, 0x4c, 0xb8, 0xf3, 0x65, 0xb3, 0x6f, 0x78, 0x7d,
++	0x48, 0x7f, 0x15, 0x72, 0x12, 0xa8, 0x68, 0x6a, 0xbf, 0x9e, 0x7f, 0x4a, 0xa3, 0xe0, 0xa3, 0xc5,
++	0x7c, 0x69, 0x31, 0xee, 0x02, 0x29, 0x1f, 0x7a, 0x9e, 0xf8, 0x11, 0x5c, 0x3d, 0xb6, 0xda, 0xb2,
++	0x98, 0xfe, 0x46, 0x04, 0x2d, 0x51, 0xe1, 0x8f, 0x50, 0xd3, 0x89, 0xa3, 0x08, 0x02, 0x95, 0xb7,
++	0x53, 0x8f, 0xa3, 0x66, 0xbf, 0x91, 0x73, 0x9a, 0x8f, 0x0a, 0x5e, 0xba, 0x16, 0x9d, 0xea, 0x5d,
++	0x90, 0x3c, 0x82, 0xf9, 0x38, 0xda, 0xb5, 0xa2, 0xbe, 0x5f, 0xf0, 0xd2, 0xb5, 0x68, 0x7c, 0x8c,
++	0xea, 0xf0, 0x2c, 0x04, 0x67, 0xde, 0xcb, 0x3d, 0xad, 0x3e, 0xc8, 0xd5, 0xf5, 0x93, 0x15, 0x1f,
++	0x2d, 0x44, 0x62, 0x07, 0x21, 0x47, 0x04, 0x2e, 0xcf, 0x1e, 0xfd, 0x57, 0xf4, 0x0c, 0xac, 0xed,
++	0x6e, 0xc6, 0xa3, 0xb9, 0x6e, 0xf9, 0xe4, 0x2e, 0x4c, 0x92, 0xae, 0x60, 0x3b, 0x1e, 0xc2, 0x9b,
++	0x63, 0xc2, 0x2d, 0x54, 0x1d, 0xc3, 0x54, 0xaf, 0xcf, 0x2d, 0x9a, 0xfe, 0xc4, 0x1f, 0xa3, 0xda,
++	0x84, 0x79, 0x31, 0xe4, 0x37, 0xf4, 0x9d, 0xed, 0xbe, 0xe3, 0x0b, 0xee, 0x03, 0xcd, 0x84, 0x0f,
++	0x76, 0x8e, 0x0d, 0xfb, 0xc1, 0xe5, 0x95, 0x59, 0x79, 0x7e, 0x65, 0x56, 0x5e, 0x5c, 0x99, 0x95,
++	0x9f, 0x13, 0xd3, 0xb8, 0x4c, 0x4c, 0xe3, 0x79, 0x62, 0x1a, 0x2f, 0x12, 0xd3, 0xf8, 0x2b, 0x31,
++	0x8d, 0x5f, 0xfe, 0x36, 0x2b, 0xdf, 0x1c, 0x94, 0xfd, 0x3d, 0xf9, 0x37, 0x00, 0x00, 0xff, 0xff,
++	0xaf, 0xcf, 0x5c, 0xc9, 0xce, 0x08, 0x00, 0x00,
+ }
+ 
+ func (m *Eviction) Marshal() (dAtA []byte, err error) {
+@@ -420,6 +422,11 @@ func (m *PodDisruptionBudgetSpec) MarshalToSizedBuffer(dAtA []byte) (int, error)
+ 	_ = i
+ 	var l int
+ 	_ = l
++	i -= len(m.PodHealthyPolicy)
++	copy(dAtA[i:], m.PodHealthyPolicy)
++	i = encodeVarintGenerated(dAtA, i, uint64(len(m.PodHealthyPolicy)))
++	i--
++	dAtA[i] = 0x22
+ 	if m.MaxUnavailable != nil {
+ 		{
+ 			size, err := m.MaxUnavailable.MarshalToSizedBuffer(dAtA[:i])
+@@ -616,6 +623,8 @@ func (m *PodDisruptionBudgetSpec) Size() (n int) {
+ 		l = m.MaxUnavailable.Size()
+ 		n += 1 + l + sovGenerated(uint64(l))
+ 	}
++	l = len(m.PodHealthyPolicy)
++	n += 1 + l + sovGenerated(uint64(l))
+ 	return n
+ }
+ 
+@@ -701,6 +710,7 @@ func (this *PodDisruptionBudgetSpec) String() string {
+ 		`MinAvailable:` + strings.Replace(fmt.Sprintf("%v", this.MinAvailable), "IntOrString", "intstr.IntOrString", 1) + `,`,
+ 		`Selector:` + strings.Replace(fmt.Sprintf("%v", this.Selector), "LabelSelector", "v1.LabelSelector", 1) + `,`,
+ 		`MaxUnavailable:` + strings.Replace(fmt.Sprintf("%v", this.MaxUnavailable), "IntOrString", "intstr.IntOrString", 1) + `,`,
++		`PodHealthyPolicy:` + fmt.Sprintf("%v", this.PodHealthyPolicy) + `,`,
+ 		`}`,
+ 	}, "")
+ 	return s
+@@ -1266,6 +1276,38 @@ func (m *PodDisruptionBudgetSpec) Unmarshal(dAtA []byte) error {
+ 				return err
+ 			}
+ 			iNdEx = postIndex
++		case 4:
++			if wireType != 2 {
++				return fmt.Errorf("proto: wrong wireType = %d for field PodHealthyPolicy", wireType)
++			}
++			var stringLen uint64
++			for shift := uint(0); ; shift += 7 {
++				if shift >= 64 {
++					return ErrIntOverflowGenerated
++				}
++				if iNdEx >= l {
++					return io.ErrUnexpectedEOF
++				}
++				b := dAtA[iNdEx]
++				iNdEx++
++				stringLen |= uint64(b&0x7F) << shift
++				if b < 0x80 {
++					break
++				}
++			}
++			intStringLen := int(stringLen)
++			if intStringLen < 0 {
++				return ErrInvalidLengthGenerated
++			}
++			postIndex := iNdEx + intStringLen
++			if postIndex < 0 {
++				return ErrInvalidLengthGenerated
++			}
++			if postIndex > l {
++				return io.ErrUnexpectedEOF
++			}
++			m.PodHealthyPolicy = PodHealthyPolicy(dAtA[iNdEx:postIndex])
++			iNdEx = postIndex
+ 		default:
+ 			iNdEx = preIndex
+ 			skippy, err := skipGenerated(dAtA[iNdEx:])
+diff --git a/staging/src/k8s.io/api/policy/v1/generated.proto b/staging/src/k8s.io/api/policy/v1/generated.proto
+index 33bc72b86f3e4..253c76bd2a01e 100644
+--- a/staging/src/k8s.io/api/policy/v1/generated.proto
++++ b/staging/src/k8s.io/api/policy/v1/generated.proto
+@@ -92,6 +92,20 @@ message PodDisruptionBudgetSpec {
+   // by specifying 0. This is a mutually exclusive setting with "minAvailable".
+   // +optional
+   optional k8s.io.apimachinery.pkg.util.intstr.IntOrString maxUnavailable = 3;
++
++  // PodHealthyPolicy defines the criteria for when the disruption controller
++  // should consider a pod to be healthy.
++  //
++  // If no policy is specified, the default behavior will be used. It means
++  // only pods that are both Running and Ready will be considered healthy by
++  // the disruption controller and counted when computing "disruptionsAllowed".
++  // Pods in the Running phase can be evicted only if the protected application
++  // by the PDB is not disrupted.
++  //
++  // This field is alpha-level. The disruption controller uses this field when
++  // the feature gate PDBPodHealthyPolicy is enabled (disabled by default).
++  // +optional
++  optional string podHealthyPolicy = 4;
+ }
+ 
+ // PodDisruptionBudgetStatus represents information about the status of a
+diff --git a/staging/src/k8s.io/api/policy/v1/types.go b/staging/src/k8s.io/api/policy/v1/types.go
+index 4a03696f000d2..9d7fd14dc631e 100644
+--- a/staging/src/k8s.io/api/policy/v1/types.go
++++ b/staging/src/k8s.io/api/policy/v1/types.go
+@@ -47,8 +47,44 @@ type PodDisruptionBudgetSpec struct {
+ 	// by specifying 0. This is a mutually exclusive setting with "minAvailable".
+ 	// +optional
+ 	MaxUnavailable *intstr.IntOrString `json:"maxUnavailable,omitempty" protobuf:"bytes,3,opt,name=maxUnavailable"`
++
++	// PodHealthyPolicy defines the criteria for when the disruption controller
++	// should consider a pod to be healthy.
++	//
++	// If no policy is specified, the default behavior will be used. It means
++	// only pods that are both Running and Ready will be considered healthy by
++	// the disruption controller and counted when computing "disruptionsAllowed".
++	// Pods in the Running phase can be evicted only if the protected application
++	// by the PDB is not disrupted.
++	//
++	// This field is alpha-level. The disruption controller uses this field when
++	// the feature gate PDBPodHealthyPolicy is enabled (disabled by default).
++	// +optional
++	PodHealthyPolicy PodHealthyPolicy `json:"podHealthyPolicy,omitempty" protobuf:"bytes,4,opt,name=podHealthyPolicy"`
+ }
+ 
++// PodHealthyPolicy defines the policy when a pod are considered healthy and therefore
++// covered by a PodDisruptionBudget.
++type PodHealthyPolicy string
++
++const (
++	// PodReady policy means that only pods that are both Running and Ready
++	// will be considered healthy by the disruption controller and counted
++	// when computing "disruptionsAllowed".
++	// Any pods that are not Ready are considered to already be disrupted and
++	// can be evicted regardless of whether the criteria in a PDB is met.
++	// This means Running pods of a disrupted application might not have a chance
++	// to become Ready.
++	PodReady PodHealthyPolicy = "PodReady"
++
++	// PodRunning policy means that pods that are in the Running phase
++	// will be considered healthy by the disruption controller and counted
++	// when computing "disruptionsAllowed", regardless of whether they are
++	// Ready or not.
++	// Any pods in the Running phase will be subject to the PDB for eviction.
++	PodRunning PodHealthyPolicy = "PodRunning"
++)
++
+ // PodDisruptionBudgetStatus represents information about the status of a
+ // PodDisruptionBudget. Status may trail the actual state of a system.
+ type PodDisruptionBudgetStatus struct {
+diff --git a/staging/src/k8s.io/api/policy/v1/types_swagger_doc_generated.go b/staging/src/k8s.io/api/policy/v1/types_swagger_doc_generated.go
+index 3208392e8808c..0f39a7a728c4b 100644
+--- a/staging/src/k8s.io/api/policy/v1/types_swagger_doc_generated.go
++++ b/staging/src/k8s.io/api/policy/v1/types_swagger_doc_generated.go
+@@ -59,10 +59,11 @@ func (PodDisruptionBudgetList) SwaggerDoc() map[string]string {
+ }
+ 
+ var map_PodDisruptionBudgetSpec = map[string]string{
+-	"":               "PodDisruptionBudgetSpec is a description of a PodDisruptionBudget.",
+-	"minAvailable":   "An eviction is allowed if at least \"minAvailable\" pods selected by \"selector\" will still be available after the eviction, i.e. even in the absence of the evicted pod.  So for example you can prevent all voluntary evictions by specifying \"100%\".",
+-	"selector":       "Label query over pods whose evictions are managed by the disruption budget. A null selector will match no pods, while an empty ({}) selector will select all pods within the namespace.",
+-	"maxUnavailable": "An eviction is allowed if at most \"maxUnavailable\" pods selected by \"selector\" are unavailable after the eviction, i.e. even in absence of the evicted pod. For example, one can prevent all voluntary evictions by specifying 0. This is a mutually exclusive setting with \"minAvailable\".",
++	"":                 "PodDisruptionBudgetSpec is a description of a PodDisruptionBudget.",
++	"minAvailable":     "An eviction is allowed if at least \"minAvailable\" pods selected by \"selector\" will still be available after the eviction, i.e. even in the absence of the evicted pod.  So for example you can prevent all voluntary evictions by specifying \"100%\".",
++	"selector":         "Label query over pods whose evictions are managed by the disruption budget. A null selector will match no pods, while an empty ({}) selector will select all pods within the namespace.",
++	"maxUnavailable":   "An eviction is allowed if at most \"maxUnavailable\" pods selected by \"selector\" are unavailable after the eviction, i.e. even in absence of the evicted pod. For example, one can prevent all voluntary evictions by specifying 0. This is a mutually exclusive setting with \"minAvailable\".",
++	"podHealthyPolicy": "PodHealthyPolicy defines the criteria for when the disruption controller should consider a pod to be healthy.\n\nIf no policy is specified, the default behavior will be used. It means only pods that are both Running and Ready will be considered healthy by the disruption controller and counted when computing \"disruptionsAllowed\". Pods in the Running phase can be evicted only if the protected application by the PDB is not disrupted.\n\nThis field is alpha-level. The disruption controller uses this field when the feature gate PDBPodHealthyPolicy is enabled (disabled by default).",
+ }
+ 
+ func (PodDisruptionBudgetSpec) SwaggerDoc() map[string]string {
+diff --git a/staging/src/k8s.io/api/policy/v1beta1/generated.pb.go b/staging/src/k8s.io/api/policy/v1beta1/generated.pb.go
+index d19c93b109a87..0ab4e666059e7 100644
+--- a/staging/src/k8s.io/api/policy/v1beta1/generated.pb.go
++++ b/staging/src/k8s.io/api/policy/v1beta1/generated.pb.go
+@@ -609,127 +609,128 @@ func init() {
+ }
+ 
+ var fileDescriptor_014060e454a820dc = []byte{
+-	// 1907 bytes of a gzipped FileDescriptorProto
+-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xbc, 0x59, 0x5b, 0x73, 0xdb, 0xc6,
+-	0xf5, 0x17, 0x4c, 0x5d, 0xa8, 0xd5, 0xc5, 0xe2, 0xea, 0x62, 0x48, 0xf9, 0x87, 0x70, 0x90, 0x99,
+-	0xff, 0xb8, 0x69, 0x0a, 0xc6, 0xb2, 0xe3, 0x7a, 0x9a, 0x5e, 0x22, 0x88, 0x92, 0xad, 0x8c, 0x65,
+-	0xb1, 0x4b, 0x3b, 0xd3, 0x76, 0xdc, 0x4e, 0x97, 0xc0, 0x8a, 0x42, 0x04, 0x02, 0x28, 0x76, 0xc1,
+-	0x88, 0x6f, 0x7d, 0xe8, 0x43, 0x1f, 0xfb, 0x05, 0x32, 0xfd, 0x00, 0x9d, 0x3e, 0xf5, 0x43, 0xd4,
+-	0x99, 0xe9, 0x64, 0xf2, 0x98, 0xe9, 0x03, 0xa7, 0x66, 0xbf, 0x85, 0x9f, 0x3a, 0x58, 0x2e, 0x40,
+-	0x5c, 0x49, 0x3b, 0x33, 0xf6, 0x1b, 0xb1, 0xe7, 0xf7, 0xfb, 0x9d, 0xdd, 0xb3, 0x67, 0xcf, 0x5e,
+-	0x08, 0xf4, 0xcb, 0xfb, 0x54, 0xb3, 0xdc, 0xc6, 0x65, 0xd0, 0x21, 0xbe, 0x43, 0x18, 0xa1, 0x8d,
+-	0x3e, 0x71, 0x4c, 0xd7, 0x6f, 0x08, 0x03, 0xf6, 0xac, 0x86, 0xe7, 0xda, 0x96, 0x31, 0x68, 0xf4,
+-	0x6f, 0x77, 0x08, 0xc3, 0xb7, 0x1b, 0x5d, 0xe2, 0x10, 0x1f, 0x33, 0x62, 0x6a, 0x9e, 0xef, 0x32,
+-	0x17, 0xee, 0x8e, 0xa1, 0x1a, 0xf6, 0x2c, 0x6d, 0x0c, 0xd5, 0x04, 0x74, 0xef, 0x47, 0x5d, 0x8b,
+-	0x5d, 0x04, 0x1d, 0xcd, 0x70, 0x7b, 0x8d, 0xae, 0xdb, 0x75, 0x1b, 0x9c, 0xd1, 0x09, 0xce, 0xf9,
+-	0x17, 0xff, 0xe0, 0xbf, 0xc6, 0x4a, 0x7b, 0x6a, 0xc2, 0xa9, 0xe1, 0xfa, 0xa4, 0xd1, 0xcf, 0x79,
+-	0xdb, 0xbb, 0x3b, 0xc1, 0xf4, 0xb0, 0x71, 0x61, 0x39, 0xc4, 0x1f, 0x34, 0xbc, 0xcb, 0x6e, 0xd8,
+-	0x40, 0x1b, 0x3d, 0xc2, 0x70, 0x11, 0xab, 0x51, 0xc6, 0xf2, 0x03, 0x87, 0x59, 0x3d, 0x92, 0x23,
+-	0xdc, 0x9b, 0x45, 0xa0, 0xc6, 0x05, 0xe9, 0xe1, 0x1c, 0xef, 0x4e, 0x19, 0x2f, 0x60, 0x96, 0xdd,
+-	0xb0, 0x1c, 0x46, 0x99, 0x9f, 0x25, 0xa9, 0x77, 0xc1, 0xc6, 0x81, 0x6d, 0xbb, 0x5f, 0x12, 0xf3,
+-	0xb0, 0x7d, 0xd2, 0xf4, 0xad, 0x3e, 0xf1, 0xe1, 0x4d, 0x30, 0xef, 0xe0, 0x1e, 0x91, 0xa5, 0x9b,
+-	0xd2, 0xad, 0x65, 0x7d, 0xf5, 0xf9, 0x50, 0x99, 0x1b, 0x0d, 0x95, 0xf9, 0xc7, 0xb8, 0x47, 0x10,
+-	0xb7, 0xa8, 0x9f, 0x80, 0x9a, 0x60, 0x1d, 0xdb, 0xe4, 0xea, 0x73, 0xd7, 0x0e, 0x7a, 0x04, 0xfe,
+-	0x3f, 0x58, 0x34, 0xb9, 0x80, 0x20, 0xae, 0x0b, 0xe2, 0xe2, 0x58, 0x16, 0x09, 0xab, 0x4a, 0xc1,
+-	0x75, 0x41, 0x7e, 0xe8, 0x52, 0xd6, 0xc2, 0xec, 0x02, 0xee, 0x03, 0xe0, 0x61, 0x76, 0xd1, 0xf2,
+-	0xc9, 0xb9, 0x75, 0x25, 0xe8, 0x50, 0xd0, 0x41, 0x2b, 0xb6, 0xa0, 0x04, 0x0a, 0x7e, 0x08, 0xaa,
+-	0x3e, 0xc1, 0xe6, 0x99, 0x63, 0x0f, 0xe4, 0x6b, 0x37, 0xa5, 0x5b, 0x55, 0x7d, 0x43, 0x30, 0xaa,
+-	0x48, 0xb4, 0xa3, 0x18, 0xa1, 0xfe, 0x5b, 0x02, 0xd5, 0xa3, 0xbe, 0x65, 0x30, 0xcb, 0x75, 0xe0,
+-	0xef, 0x41, 0x35, 0x9c, 0x2d, 0x13, 0x33, 0xcc, 0x9d, 0xad, 0xec, 0x7f, 0xa4, 0x4d, 0x32, 0x29,
+-	0x0e, 0x9e, 0xe6, 0x5d, 0x76, 0xc3, 0x06, 0xaa, 0x85, 0x68, 0xad, 0x7f, 0x5b, 0x3b, 0xeb, 0x7c,
+-	0x41, 0x0c, 0x76, 0x4a, 0x18, 0x9e, 0x74, 0x6f, 0xd2, 0x86, 0x62, 0x55, 0x68, 0x83, 0x35, 0x93,
+-	0xd8, 0x84, 0x91, 0x33, 0x2f, 0xf4, 0x48, 0x79, 0x0f, 0x57, 0xf6, 0xef, 0xbc, 0x9a, 0x9b, 0x66,
+-	0x92, 0xaa, 0xd7, 0x46, 0x43, 0x65, 0x2d, 0xd5, 0x84, 0xd2, 0xe2, 0xea, 0x57, 0x12, 0xd8, 0x39,
+-	0x6e, 0x3f, 0xf0, 0xdd, 0xc0, 0x6b, 0xb3, 0x70, 0x76, 0xbb, 0x03, 0x61, 0x82, 0x3f, 0x06, 0xf3,
+-	0x7e, 0x60, 0x47, 0x73, 0xf9, 0x7e, 0x34, 0x97, 0x28, 0xb0, 0xc9, 0xcb, 0xa1, 0xb2, 0x99, 0x61,
+-	0x3d, 0x19, 0x78, 0x04, 0x71, 0x02, 0xfc, 0x0c, 0x2c, 0xfa, 0xd8, 0xe9, 0x92, 0xb0, 0xeb, 0x95,
+-	0x5b, 0x2b, 0xfb, 0xaa, 0x56, 0xba, 0xd6, 0xb4, 0x93, 0x26, 0x0a, 0xa1, 0x93, 0x19, 0xe7, 0x9f,
+-	0x14, 0x09, 0x05, 0xf5, 0x14, 0xac, 0xf1, 0xa9, 0x76, 0x7d, 0xc6, 0x2d, 0xf0, 0x5d, 0x50, 0xe9,
+-	0x59, 0x0e, 0xef, 0xd4, 0x82, 0xbe, 0x22, 0x58, 0x95, 0x53, 0xcb, 0x41, 0x61, 0x3b, 0x37, 0xe3,
+-	0x2b, 0x1e, 0xb3, 0xa4, 0x19, 0x5f, 0xa1, 0xb0, 0x5d, 0x7d, 0x00, 0x96, 0x84, 0xc7, 0xa4, 0x50,
+-	0x65, 0xba, 0x50, 0xa5, 0x40, 0xe8, 0x6f, 0xd7, 0xc0, 0x66, 0xcb, 0x35, 0x9b, 0x16, 0xf5, 0x03,
+-	0x1e, 0x2f, 0x3d, 0x30, 0xbb, 0x84, 0xbd, 0x85, 0xfc, 0x78, 0x02, 0xe6, 0xa9, 0x47, 0x0c, 0x91,
+-	0x16, 0xfb, 0x53, 0x62, 0x5b, 0xd0, 0xbf, 0xb6, 0x47, 0x8c, 0xc9, 0xb2, 0x0c, 0xbf, 0x10, 0x57,
+-	0x83, 0xcf, 0xc0, 0x22, 0x65, 0x98, 0x05, 0x54, 0xae, 0x70, 0xdd, 0xbb, 0xaf, 0xa9, 0xcb, 0xb9,
+-	0x93, 0x59, 0x1c, 0x7f, 0x23, 0xa1, 0xa9, 0xfe, 0x4b, 0x02, 0x37, 0x0a, 0x58, 0x8f, 0x2c, 0xca,
+-	0xe0, 0xb3, 0x5c, 0xc4, 0xb4, 0x57, 0x8b, 0x58, 0xc8, 0xe6, 0xf1, 0x8a, 0x17, 0x6f, 0xd4, 0x92,
+-	0x88, 0x56, 0x1b, 0x2c, 0x58, 0x8c, 0xf4, 0xa2, 0x54, 0xd4, 0x5e, 0x6f, 0x58, 0xfa, 0x9a, 0x90,
+-	0x5e, 0x38, 0x09, 0x45, 0xd0, 0x58, 0x4b, 0xfd, 0xe6, 0x5a, 0xe1, 0x70, 0xc2, 0x70, 0xc2, 0x73,
+-	0xb0, 0xda, 0xb3, 0x9c, 0x83, 0x3e, 0xb6, 0x6c, 0xdc, 0x11, 0xab, 0x67, 0x5a, 0x12, 0x84, 0x15,
+-	0x56, 0x1b, 0x57, 0x58, 0xed, 0xc4, 0x61, 0x67, 0x7e, 0x9b, 0xf9, 0x96, 0xd3, 0xd5, 0x37, 0x46,
+-	0x43, 0x65, 0xf5, 0x34, 0xa1, 0x84, 0x52, 0xba, 0xf0, 0xb7, 0xa0, 0x4a, 0x89, 0x4d, 0x0c, 0xe6,
+-	0xfa, 0xaf, 0x57, 0x21, 0x1e, 0xe1, 0x0e, 0xb1, 0xdb, 0x82, 0xaa, 0xaf, 0x86, 0x71, 0x8b, 0xbe,
+-	0x50, 0x2c, 0x09, 0x6d, 0xb0, 0xde, 0xc3, 0x57, 0x4f, 0x1d, 0x1c, 0x0f, 0xa4, 0xf2, 0x3d, 0x07,
+-	0x02, 0x47, 0x43, 0x65, 0xfd, 0x34, 0xa5, 0x85, 0x32, 0xda, 0xea, 0x3f, 0x17, 0xc0, 0x6e, 0x69,
+-	0x56, 0xc1, 0xcf, 0x00, 0x74, 0x3b, 0x94, 0xf8, 0x7d, 0x62, 0x3e, 0x18, 0xef, 0x41, 0x96, 0x1b,
+-	0x2d, 0xdc, 0x3d, 0x31, 0x41, 0xf0, 0x2c, 0x87, 0x40, 0x05, 0x2c, 0xf8, 0x27, 0x09, 0xac, 0x99,
+-	0x63, 0x37, 0xc4, 0x6c, 0xb9, 0x66, 0x94, 0x18, 0x0f, 0xbe, 0x4f, 0xbe, 0x6b, 0xcd, 0xa4, 0xd2,
+-	0x91, 0xc3, 0xfc, 0x81, 0xbe, 0x2d, 0x3a, 0xb4, 0x96, 0xb2, 0xa1, 0xb4, 0xd3, 0x70, 0x48, 0x66,
+-	0x2c, 0x49, 0xc5, 0x9e, 0xc6, 0x43, 0xbc, 0x30, 0x19, 0x52, 0x33, 0x87, 0x40, 0x05, 0x2c, 0xf8,
+-	0x73, 0xb0, 0x6e, 0x04, 0xbe, 0x4f, 0x1c, 0xf6, 0x90, 0x60, 0x9b, 0x5d, 0x0c, 0xe4, 0x79, 0xae,
+-	0xb3, 0x23, 0x74, 0xd6, 0x0f, 0x53, 0x56, 0x94, 0x41, 0x87, 0x7c, 0x93, 0x50, 0xcb, 0x27, 0x66,
+-	0xc4, 0x5f, 0x48, 0xf3, 0x9b, 0x29, 0x2b, 0xca, 0xa0, 0xe1, 0x7d, 0xb0, 0x4a, 0xae, 0x3c, 0x62,
+-	0x44, 0x01, 0x5d, 0xe4, 0xec, 0x2d, 0xc1, 0x5e, 0x3d, 0x4a, 0xd8, 0x50, 0x0a, 0x09, 0x0d, 0x00,
+-	0x0c, 0xd7, 0x31, 0xad, 0xf1, 0x3e, 0xb7, 0xc4, 0x27, 0xa2, 0xf1, 0x6a, 0x59, 0x7c, 0x18, 0xf1,
+-	0x26, 0xd5, 0x32, 0x6e, 0xa2, 0x28, 0x21, 0xbb, 0x67, 0x03, 0x98, 0x9f, 0x26, 0xb8, 0x01, 0x2a,
+-	0x97, 0x64, 0x30, 0xde, 0xdb, 0x50, 0xf8, 0x13, 0x7e, 0x0a, 0x16, 0xfa, 0xd8, 0x0e, 0x88, 0x58,
+-	0x4d, 0x1f, 0xbc, 0x5a, 0x3f, 0x9e, 0x58, 0x3d, 0x82, 0xc6, 0xc4, 0x9f, 0x5c, 0xbb, 0x2f, 0xa9,
+-	0x5f, 0x4b, 0xa0, 0xd6, 0x72, 0xcd, 0x36, 0x31, 0x02, 0xdf, 0x62, 0x83, 0x16, 0xcf, 0xa4, 0xb7,
+-	0xb0, 0x2b, 0xa0, 0xd4, 0xae, 0xf0, 0xd1, 0xf4, 0x6c, 0x4e, 0xf7, 0xae, 0x6c, 0x4f, 0x50, 0x9f,
+-	0x4b, 0x60, 0x3b, 0x87, 0x7e, 0x0b, 0x35, 0xfb, 0x97, 0xe9, 0x9a, 0xfd, 0xe1, 0xeb, 0x0c, 0xa6,
+-	0xa4, 0x62, 0x7f, 0x5d, 0x2b, 0x18, 0x0a, 0xaf, 0xd7, 0xe1, 0xf9, 0xd1, 0xb7, 0xfa, 0x96, 0x4d,
+-	0xba, 0xc4, 0xe4, 0x83, 0xa9, 0x26, 0xce, 0x8f, 0xb1, 0x05, 0x25, 0x50, 0x90, 0x82, 0x1d, 0x93,
+-	0x9c, 0xe3, 0xc0, 0x66, 0x07, 0xa6, 0x79, 0x88, 0x3d, 0xdc, 0xb1, 0x6c, 0x8b, 0x59, 0xe2, 0xc0,
+-	0xb3, 0xac, 0x7f, 0x32, 0x1a, 0x2a, 0x3b, 0xcd, 0x42, 0xc4, 0xcb, 0xa1, 0xf2, 0x6e, 0xfe, 0xbe,
+-	0xa0, 0xc5, 0x90, 0x01, 0x2a, 0x91, 0x86, 0x03, 0x20, 0xfb, 0xe4, 0x0f, 0x41, 0xb8, 0xf2, 0x9a,
+-	0xbe, 0xeb, 0xa5, 0xdc, 0x56, 0xb8, 0xdb, 0x9f, 0x8d, 0x86, 0x8a, 0x8c, 0x4a, 0x30, 0xb3, 0x1d,
+-	0x97, 0xca, 0xc3, 0x2f, 0xc0, 0x26, 0x16, 0x27, 0xfd, 0xa4, 0xd7, 0x79, 0xee, 0xf5, 0xfe, 0x68,
+-	0xa8, 0x6c, 0x1e, 0xe4, 0xcd, 0xb3, 0x1d, 0x16, 0x89, 0xc2, 0x06, 0x58, 0xea, 0xf3, 0x4b, 0x01,
+-	0x95, 0x17, 0xb8, 0xfe, 0xf6, 0x68, 0xa8, 0x2c, 0x8d, 0xef, 0x09, 0xa1, 0xe6, 0xe2, 0x71, 0x9b,
+-	0x1f, 0x35, 0x23, 0x14, 0xfc, 0x18, 0xac, 0x5c, 0xb8, 0x94, 0x3d, 0x26, 0xec, 0x4b, 0xd7, 0xbf,
+-	0xe4, 0xd5, 0xa7, 0xaa, 0x6f, 0x8a, 0x19, 0x5c, 0x79, 0x38, 0x31, 0xa1, 0x24, 0x0e, 0xfe, 0x1a,
+-	0x2c, 0x5f, 0x88, 0x83, 0x65, 0x54, 0x7a, 0x6e, 0x4d, 0x49, 0xb4, 0xd4, 0x21, 0x54, 0xaf, 0x09,
+-	0xf9, 0xe5, 0xa8, 0x99, 0xa2, 0x89, 0x1a, 0xfc, 0x01, 0x58, 0xe2, 0x1f, 0x27, 0x4d, 0xb9, 0xca,
+-	0x7b, 0x73, 0x5d, 0xc0, 0x97, 0x1e, 0x8e, 0x9b, 0x51, 0x64, 0x8f, 0xa0, 0x27, 0xad, 0x43, 0x79,
+-	0x39, 0x0f, 0x3d, 0x69, 0x1d, 0xa2, 0xc8, 0x0e, 0x9f, 0x81, 0x25, 0x4a, 0x1e, 0x59, 0x4e, 0x70,
+-	0x25, 0x03, 0xbe, 0xe4, 0x6e, 0x4f, 0xe9, 0x6e, 0xfb, 0x88, 0x23, 0x33, 0x47, 0xfa, 0x89, 0xba,
+-	0xb0, 0xa3, 0x48, 0x12, 0x9a, 0x60, 0xd9, 0x0f, 0x9c, 0x03, 0xfa, 0x94, 0x12, 0x5f, 0x5e, 0xc9,
+-	0x9d, 0x27, 0xb2, 0xfa, 0x28, 0xc2, 0x66, 0x3d, 0xc4, 0x91, 0x89, 0x11, 0x68, 0x22, 0x0c, 0x4d,
+-	0x00, 0xf8, 0x07, 0xbf, 0x39, 0xc8, 0x3b, 0x33, 0x4f, 0x9a, 0x28, 0x06, 0x67, 0xfd, 0xac, 0x87,
+-	0xcb, 0x73, 0x62, 0x46, 0x09, 0x5d, 0xf8, 0x67, 0x09, 0x40, 0x1a, 0x78, 0x9e, 0x4d, 0x7a, 0xc4,
+-	0x61, 0xd8, 0xe6, 0xad, 0x54, 0x5e, 0xe5, 0xee, 0x7e, 0x3a, 0x2d, 0x6a, 0x39, 0x52, 0xd6, 0x6d,
+-	0xbc, 0x37, 0xe7, 0xa1, 0xa8, 0xc0, 0x67, 0x38, 0x69, 0xe7, 0x62, 0xb4, 0x6b, 0x33, 0x27, 0xad,
+-	0xf8, 0x1e, 0x36, 0x99, 0x34, 0x61, 0x47, 0x91, 0x24, 0xfc, 0x1c, 0xec, 0x44, 0xb7, 0x54, 0xe4,
+-	0xba, 0xec, 0xd8, 0xb2, 0x09, 0x1d, 0x50, 0x46, 0x7a, 0xf2, 0x3a, 0x4f, 0xa6, 0xba, 0x60, 0xee,
+-	0xa0, 0x42, 0x14, 0x2a, 0x61, 0xc3, 0x1e, 0x50, 0xa2, 0x22, 0x14, 0xae, 0xd0, 0xb8, 0x0a, 0x1e,
+-	0x51, 0x03, 0xdb, 0xe3, 0xd3, 0xd7, 0x75, 0xee, 0xe0, 0xfd, 0xd1, 0x50, 0x51, 0x9a, 0xd3, 0xa1,
+-	0x68, 0x96, 0x16, 0xfc, 0x15, 0x90, 0x71, 0x99, 0x9f, 0x0d, 0xee, 0xe7, 0xff, 0xc2, 0xca, 0x56,
+-	0xea, 0xa0, 0x94, 0x0d, 0x3d, 0xb0, 0x81, 0xd3, 0xef, 0x05, 0x54, 0xae, 0xf1, 0xb5, 0xfe, 0xc1,
+-	0x94, 0x79, 0xc8, 0x3c, 0x31, 0xe8, 0xb2, 0x08, 0xe3, 0x46, 0xc6, 0x40, 0x51, 0x4e, 0x1d, 0x5e,
+-	0x01, 0x88, 0xb3, 0xcf, 0x1b, 0x54, 0x86, 0x33, 0x37, 0xb2, 0xdc, 0x9b, 0xc8, 0x24, 0xd5, 0x72,
+-	0x26, 0x8a, 0x0a, 0x7c, 0x40, 0x06, 0x6a, 0x38, 0xf3, 0x1c, 0x43, 0xe5, 0x1b, 0xdc, 0xf1, 0x0f,
+-	0x67, 0x3b, 0x8e, 0x39, 0xfa, 0xae, 0xf0, 0x5b, 0xcb, 0x5a, 0x28, 0xca, 0x3b, 0x80, 0x8f, 0xc0,
+-	0x96, 0x68, 0x7c, 0xea, 0x50, 0x7c, 0x4e, 0xda, 0x03, 0x6a, 0x30, 0x9b, 0xca, 0x9b, 0xbc, 0x76,
+-	0xcb, 0xa3, 0xa1, 0xb2, 0x75, 0x50, 0x60, 0x47, 0x85, 0x2c, 0xf8, 0x29, 0xd8, 0x38, 0x77, 0xfd,
+-	0x8e, 0x65, 0x9a, 0xc4, 0x89, 0x94, 0xb6, 0xb8, 0xd2, 0x56, 0x18, 0xff, 0xe3, 0x8c, 0x0d, 0xe5,
+-	0xd0, 0x90, 0x82, 0x6d, 0xa1, 0xdc, 0xf2, 0x5d, 0xe3, 0xd4, 0x0d, 0x1c, 0x16, 0x6e, 0x17, 0x54,
+-	0xde, 0x8e, 0xb7, 0xc8, 0xed, 0x83, 0x22, 0xc0, 0xcb, 0xa1, 0x72, 0xb3, 0x60, 0xbb, 0x4a, 0x81,
+-	0x50, 0xb1, 0x36, 0xb4, 0xc1, 0xaa, 0x78, 0x60, 0x3b, 0xb4, 0x31, 0xa5, 0xb2, 0xcc, 0x97, 0xfa,
+-	0xbd, 0xe9, 0x85, 0x2d, 0x86, 0x67, 0xd7, 0x3b, 0xbf, 0xf9, 0x25, 0x01, 0x28, 0xa5, 0xae, 0xfe,
+-	0x55, 0x02, 0xbb, 0xa5, 0x85, 0x11, 0xde, 0x4b, 0xbd, 0xda, 0xa8, 0x99, 0x57, 0x1b, 0x98, 0x27,
+-	0xbe, 0x81, 0x47, 0x9b, 0xaf, 0x24, 0x20, 0x97, 0xed, 0x10, 0xf0, 0xe3, 0x54, 0x07, 0xdf, 0xcb,
+-	0x74, 0xb0, 0x96, 0xe3, 0xbd, 0x81, 0xfe, 0x7d, 0x23, 0x81, 0x77, 0xa6, 0xcc, 0x40, 0x5c, 0x90,
+-	0x88, 0x99, 0x44, 0x3d, 0xc6, 0xe1, 0x52, 0x96, 0x78, 0x1e, 0x4d, 0x0a, 0x52, 0x01, 0x06, 0x95,
+-	0xb2, 0xe1, 0x53, 0x70, 0x43, 0x54, 0xc3, 0xac, 0x8d, 0x9f, 0xdc, 0x97, 0xf5, 0x77, 0x46, 0x43,
+-	0xe5, 0x46, 0xb3, 0x18, 0x82, 0xca, 0xb8, 0xea, 0xdf, 0x25, 0xb0, 0x53, 0xbc, 0xe5, 0xc3, 0x3b,
+-	0xa9, 0x70, 0x2b, 0x99, 0x70, 0x5f, 0xcf, 0xb0, 0x44, 0xb0, 0x7f, 0x07, 0xd6, 0xc5, 0xc1, 0x20,
+-	0xfd, 0x08, 0x99, 0x0a, 0x7a, 0xb8, 0x44, 0xc2, 0x33, 0xbd, 0x90, 0x88, 0xd2, 0x97, 0xdf, 0xf7,
+-	0xd3, 0x6d, 0x28, 0xa3, 0xa6, 0xfe, 0x43, 0x02, 0xef, 0xcd, 0xdc, 0x6c, 0xa1, 0x9e, 0xea, 0xba,
+-	0x96, 0xe9, 0x7a, 0xbd, 0x5c, 0xe0, 0xcd, 0xbc, 0x45, 0xea, 0xbf, 0x78, 0xfe, 0xa2, 0x3e, 0xf7,
+-	0xed, 0x8b, 0xfa, 0xdc, 0x77, 0x2f, 0xea, 0x73, 0x7f, 0x1c, 0xd5, 0xa5, 0xe7, 0xa3, 0xba, 0xf4,
+-	0xed, 0xa8, 0x2e, 0x7d, 0x37, 0xaa, 0x4b, 0xff, 0x19, 0xd5, 0xa5, 0xbf, 0xfc, 0xb7, 0x3e, 0xf7,
+-	0x9b, 0xdd, 0xd2, 0xff, 0x20, 0xfe, 0x17, 0x00, 0x00, 0xff, 0xff, 0xec, 0x71, 0xd7, 0x62, 0xb8,
+-	0x18, 0x00, 0x00,
++	// 1933 bytes of a gzipped FileDescriptorProto
++	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xbc, 0x59, 0x4d, 0x6f, 0xdb, 0xc8,
++	0x19, 0x0e, 0x23, 0xcb, 0x96, 0xc7, 0x1f, 0x91, 0xc6, 0x1f, 0xa1, 0xbd, 0x5d, 0x31, 0xcb, 0x05,
++	0x8a, 0x74, 0x9b, 0x52, 0x1b, 0x27, 0x9b, 0x06, 0xdd, 0x7e, 0xac, 0x69, 0xd9, 0x89, 0x17, 0x71,
++	0xac, 0x8e, 0x92, 0xc5, 0xb6, 0x48, 0x8b, 0x8e, 0xc8, 0xb1, 0xcc, 0x35, 0x45, 0xb2, 0x9c, 0xa1,
++	0xd6, 0xba, 0xf5, 0xd0, 0x43, 0x8f, 0xfd, 0x03, 0x8b, 0x5e, 0x0b, 0x14, 0x3d, 0xf5, 0x47, 0x34,
++	0x0b, 0x14, 0xc5, 0x1e, 0x17, 0x3d, 0x08, 0x8d, 0xfa, 0x2f, 0x72, 0x2a, 0x38, 0x1a, 0x52, 0xe2,
++	0x97, 0x94, 0x2c, 0x90, 0xdc, 0xc4, 0x79, 0x9f, 0xe7, 0x79, 0x67, 0xde, 0x77, 0x66, 0xde, 0x99,
++	0x11, 0xd0, 0x2f, 0xee, 0x53, 0xcd, 0x72, 0x1b, 0x17, 0x41, 0x87, 0xf8, 0x0e, 0x61, 0x84, 0x36,
++	0xfa, 0xc4, 0x31, 0x5d, 0xbf, 0x21, 0x0c, 0xd8, 0xb3, 0x1a, 0x9e, 0x6b, 0x5b, 0xc6, 0xa0, 0xd1,
++	0xbf, 0xdd, 0x21, 0x0c, 0xdf, 0x6e, 0x74, 0x89, 0x43, 0x7c, 0xcc, 0x88, 0xa9, 0x79, 0xbe, 0xcb,
++	0x5c, 0xb8, 0x33, 0x86, 0x6a, 0xd8, 0xb3, 0xb4, 0x31, 0x54, 0x13, 0xd0, 0xdd, 0x1f, 0x75, 0x2d,
++	0x76, 0x1e, 0x74, 0x34, 0xc3, 0xed, 0x35, 0xba, 0x6e, 0xd7, 0x6d, 0x70, 0x46, 0x27, 0x38, 0xe3,
++	0x5f, 0xfc, 0x83, 0xff, 0x1a, 0x2b, 0xed, 0xaa, 0x53, 0x4e, 0x0d, 0xd7, 0x27, 0x8d, 0x7e, 0xc6,
++	0xdb, 0xee, 0xdd, 0x09, 0xa6, 0x87, 0x8d, 0x73, 0xcb, 0x21, 0xfe, 0xa0, 0xe1, 0x5d, 0x74, 0xc3,
++	0x06, 0xda, 0xe8, 0x11, 0x86, 0xf3, 0x58, 0x8d, 0x22, 0x96, 0x1f, 0x38, 0xcc, 0xea, 0x91, 0x0c,
++	0xe1, 0xde, 0x3c, 0x02, 0x35, 0xce, 0x49, 0x0f, 0x67, 0x78, 0x77, 0x8a, 0x78, 0x01, 0xb3, 0xec,
++	0x86, 0xe5, 0x30, 0xca, 0xfc, 0x34, 0x49, 0xbd, 0x0b, 0xaa, 0xfb, 0xb6, 0xed, 0x7e, 0x49, 0xcc,
++	0x83, 0xf6, 0x71, 0xd3, 0xb7, 0xfa, 0xc4, 0x87, 0x37, 0xc0, 0x82, 0x83, 0x7b, 0x44, 0x96, 0x6e,
++	0x48, 0x37, 0x97, 0xf5, 0xd5, 0xe7, 0x43, 0xe5, 0xca, 0x68, 0xa8, 0x2c, 0x3c, 0xc6, 0x3d, 0x82,
++	0xb8, 0x45, 0xfd, 0x18, 0xd4, 0x04, 0xeb, 0xc8, 0x26, 0x97, 0x9f, 0xb9, 0x76, 0xd0, 0x23, 0xf0,
++	0xfb, 0x60, 0xd1, 0xe4, 0x02, 0x82, 0xb8, 0x2e, 0x88, 0x8b, 0x63, 0x59, 0x24, 0xac, 0x2a, 0x05,
++	0xd7, 0x04, 0xf9, 0xa1, 0x4b, 0x59, 0x0b, 0xb3, 0x73, 0xb8, 0x07, 0x80, 0x87, 0xd9, 0x79, 0xcb,
++	0x27, 0x67, 0xd6, 0xa5, 0xa0, 0x43, 0x41, 0x07, 0xad, 0xd8, 0x82, 0xa6, 0x50, 0xf0, 0x16, 0xa8,
++	0xf8, 0x04, 0x9b, 0xa7, 0x8e, 0x3d, 0x90, 0xaf, 0xde, 0x90, 0x6e, 0x56, 0xf4, 0xaa, 0x60, 0x54,
++	0x90, 0x68, 0x47, 0x31, 0x42, 0xfd, 0x8f, 0x04, 0x2a, 0x87, 0x7d, 0xcb, 0x60, 0x96, 0xeb, 0xc0,
++	0xdf, 0x81, 0x4a, 0x98, 0x2d, 0x13, 0x33, 0xcc, 0x9d, 0xad, 0xec, 0x7d, 0xa8, 0x4d, 0x66, 0x52,
++	0x1c, 0x3c, 0xcd, 0xbb, 0xe8, 0x86, 0x0d, 0x54, 0x0b, 0xd1, 0x5a, 0xff, 0xb6, 0x76, 0xda, 0xf9,
++	0x82, 0x18, 0xec, 0x84, 0x30, 0x3c, 0xe9, 0xde, 0xa4, 0x0d, 0xc5, 0xaa, 0xd0, 0x06, 0x6b, 0x26,
++	0xb1, 0x09, 0x23, 0xa7, 0x5e, 0xe8, 0x91, 0xf2, 0x1e, 0xae, 0xec, 0xdd, 0x79, 0x35, 0x37, 0xcd,
++	0x69, 0xaa, 0x5e, 0x1b, 0x0d, 0x95, 0xb5, 0x44, 0x13, 0x4a, 0x8a, 0xab, 0x5f, 0x49, 0x60, 0xfb,
++	0xa8, 0xfd, 0xc0, 0x77, 0x03, 0xaf, 0xcd, 0xc2, 0xec, 0x76, 0x07, 0xc2, 0x04, 0x7f, 0x0c, 0x16,
++	0xfc, 0xc0, 0x8e, 0x72, 0xf9, 0x7e, 0x94, 0x4b, 0x14, 0xd8, 0xe4, 0xe5, 0x50, 0xd9, 0x48, 0xb1,
++	0x9e, 0x0c, 0x3c, 0x82, 0x38, 0x01, 0x7e, 0x0a, 0x16, 0x7d, 0xec, 0x74, 0x49, 0xd8, 0xf5, 0xd2,
++	0xcd, 0x95, 0x3d, 0x55, 0x2b, 0x5c, 0x6b, 0xda, 0x71, 0x13, 0x85, 0xd0, 0x49, 0xc6, 0xf9, 0x27,
++	0x45, 0x42, 0x41, 0x3d, 0x01, 0x6b, 0x3c, 0xd5, 0xae, 0xcf, 0xb8, 0x05, 0xbe, 0x0b, 0x4a, 0x3d,
++	0xcb, 0xe1, 0x9d, 0x2a, 0xeb, 0x2b, 0x82, 0x55, 0x3a, 0xb1, 0x1c, 0x14, 0xb6, 0x73, 0x33, 0xbe,
++	0xe4, 0x31, 0x9b, 0x36, 0xe3, 0x4b, 0x14, 0xb6, 0xab, 0x0f, 0xc0, 0x92, 0xf0, 0x38, 0x2d, 0x54,
++	0x9a, 0x2d, 0x54, 0xca, 0x11, 0xfa, 0xdb, 0x55, 0xb0, 0xd1, 0x72, 0xcd, 0xa6, 0x45, 0xfd, 0x80,
++	0xc7, 0x4b, 0x0f, 0xcc, 0x2e, 0x61, 0x6f, 0x61, 0x7e, 0x3c, 0x01, 0x0b, 0xd4, 0x23, 0x86, 0x98,
++	0x16, 0x7b, 0x33, 0x62, 0x9b, 0xd3, 0xbf, 0xb6, 0x47, 0x8c, 0xc9, 0xb2, 0x0c, 0xbf, 0x10, 0x57,
++	0x83, 0xcf, 0xc0, 0x22, 0x65, 0x98, 0x05, 0x54, 0x2e, 0x71, 0xdd, 0xbb, 0xaf, 0xa9, 0xcb, 0xb9,
++	0x93, 0x2c, 0x8e, 0xbf, 0x91, 0xd0, 0x54, 0xff, 0x25, 0x81, 0xeb, 0x39, 0xac, 0x47, 0x16, 0x65,
++	0xf0, 0x59, 0x26, 0x62, 0xda, 0xab, 0x45, 0x2c, 0x64, 0xf3, 0x78, 0xc5, 0x8b, 0x37, 0x6a, 0x99,
++	0x8a, 0x56, 0x1b, 0x94, 0x2d, 0x46, 0x7a, 0xd1, 0x54, 0xd4, 0x5e, 0x6f, 0x58, 0xfa, 0x9a, 0x90,
++	0x2e, 0x1f, 0x87, 0x22, 0x68, 0xac, 0xa5, 0xfe, 0xb5, 0x94, 0x3b, 0x9c, 0x30, 0x9c, 0xf0, 0x0c,
++	0xac, 0xf6, 0x2c, 0x67, 0xbf, 0x8f, 0x2d, 0x1b, 0x77, 0xc4, 0xea, 0x99, 0x35, 0x09, 0xc2, 0x1d,
++	0x56, 0x1b, 0xef, 0xb0, 0xda, 0xb1, 0xc3, 0x4e, 0xfd, 0x36, 0xf3, 0x2d, 0xa7, 0xab, 0x57, 0x47,
++	0x43, 0x65, 0xf5, 0x64, 0x4a, 0x09, 0x25, 0x74, 0xe1, 0x6f, 0x40, 0x85, 0x12, 0x9b, 0x18, 0xcc,
++	0xf5, 0x5f, 0x6f, 0x87, 0x78, 0x84, 0x3b, 0xc4, 0x6e, 0x0b, 0xaa, 0xbe, 0x1a, 0xc6, 0x2d, 0xfa,
++	0x42, 0xb1, 0x24, 0xb4, 0xc1, 0x7a, 0x0f, 0x5f, 0x3e, 0x75, 0x70, 0x3c, 0x90, 0xd2, 0x77, 0x1c,
++	0x08, 0x1c, 0x0d, 0x95, 0xf5, 0x93, 0x84, 0x16, 0x4a, 0x69, 0xc3, 0xcf, 0x41, 0xd5, 0x73, 0xcd,
++	0x87, 0x04, 0xdb, 0xec, 0x7c, 0xd0, 0xe2, 0x69, 0x91, 0x17, 0xf8, 0xb6, 0x73, 0x4b, 0x24, 0xa0,
++	0xda, 0x4a, 0xd9, 0x5f, 0xe6, 0xb4, 0xa1, 0x8c, 0x8a, 0xfa, 0xcf, 0x32, 0xd8, 0x29, 0x9c, 0xaf,
++	0xf0, 0x53, 0x00, 0xdd, 0x0e, 0x25, 0x7e, 0x9f, 0x98, 0x0f, 0xc6, 0xd5, 0xcd, 0x72, 0xa3, 0x2d,
++	0x61, 0x57, 0x78, 0x86, 0xa7, 0x19, 0x04, 0xca, 0x61, 0xc1, 0x3f, 0x4a, 0x60, 0xcd, 0x1c, 0xbb,
++	0x21, 0x66, 0xcb, 0x35, 0xa3, 0x29, 0xf7, 0xe0, 0xbb, 0xac, 0x24, 0xad, 0x39, 0xad, 0x74, 0xe8,
++	0x30, 0x7f, 0xa0, 0x6f, 0x89, 0x0e, 0xad, 0x25, 0x6c, 0x28, 0xe9, 0x34, 0x1c, 0x92, 0x19, 0x4b,
++	0x52, 0x51, 0x2d, 0x79, 0xf2, 0xca, 0x93, 0x21, 0x35, 0x33, 0x08, 0x94, 0xc3, 0x82, 0x3f, 0x07,
++	0xeb, 0x46, 0xe0, 0xfb, 0xc4, 0x61, 0x22, 0xa8, 0x3c, 0x29, 0x65, 0x7d, 0x5b, 0xe8, 0xac, 0x1f,
++	0x24, 0xac, 0x28, 0x85, 0x0e, 0xf9, 0x26, 0xa1, 0x96, 0x4f, 0xa2, 0xa4, 0xc8, 0xe5, 0x24, 0xbf,
++	0x99, 0xb0, 0xa2, 0x14, 0x1a, 0xde, 0x07, 0xab, 0xe4, 0xd2, 0x23, 0x46, 0x14, 0xd0, 0x45, 0xce,
++	0xde, 0x14, 0xec, 0xd5, 0xc3, 0x29, 0x1b, 0x4a, 0x20, 0xa1, 0x01, 0x80, 0xe1, 0x3a, 0xa6, 0x35,
++	0xae, 0xa0, 0x4b, 0x3c, 0x11, 0x8d, 0x57, 0x5b, 0x1f, 0x07, 0x11, 0x6f, 0xb2, 0x0f, 0xc7, 0x4d,
++	0x14, 0x4d, 0xc9, 0xee, 0xda, 0x00, 0x66, 0xd3, 0x04, 0xab, 0xa0, 0x74, 0x41, 0x06, 0xe3, 0xaa,
++	0x89, 0xc2, 0x9f, 0xf0, 0x13, 0x50, 0xee, 0x63, 0x3b, 0x20, 0x62, 0x9d, 0x7e, 0xf0, 0x6a, 0xfd,
++	0x78, 0x62, 0xf5, 0x08, 0x1a, 0x13, 0x7f, 0x72, 0xf5, 0xbe, 0xa4, 0x7e, 0x2d, 0x81, 0x5a, 0xcb,
++	0x35, 0xdb, 0xc4, 0x08, 0x7c, 0x8b, 0x89, 0xf9, 0xfd, 0x16, 0xea, 0x0d, 0x4a, 0xd4, 0x9b, 0x0f,
++	0x67, 0xcf, 0xe6, 0x64, 0xef, 0x8a, 0xaa, 0x8d, 0xfa, 0x5c, 0x02, 0x5b, 0x19, 0xf4, 0x5b, 0xa8,
++	0x06, 0xbf, 0x4c, 0x56, 0x83, 0x5b, 0xaf, 0x33, 0x98, 0x82, 0x5a, 0xf0, 0x75, 0x2d, 0x67, 0x28,
++	0xbc, 0x12, 0x84, 0x27, 0x53, 0xdf, 0xea, 0x5b, 0x36, 0xe9, 0x12, 0x93, 0x0f, 0xa6, 0x32, 0x75,
++	0x32, 0x8d, 0x2d, 0x68, 0x0a, 0x05, 0x29, 0xd8, 0x36, 0xc9, 0x19, 0x0e, 0x6c, 0xb6, 0x6f, 0x9a,
++	0x07, 0xd8, 0xc3, 0x1d, 0xcb, 0xb6, 0x98, 0x25, 0x8e, 0x52, 0xcb, 0xfa, 0xc7, 0xa3, 0xa1, 0xb2,
++	0xdd, 0xcc, 0x45, 0xbc, 0x1c, 0x2a, 0xef, 0x66, 0x6f, 0x22, 0x5a, 0x0c, 0x19, 0xa0, 0x02, 0x69,
++	0x38, 0x00, 0xb2, 0x4f, 0x7e, 0x1f, 0x84, 0x2b, 0xaf, 0xe9, 0xbb, 0x5e, 0xc2, 0x6d, 0x89, 0xbb,
++	0xfd, 0xd9, 0x68, 0xa8, 0xc8, 0xa8, 0x00, 0x33, 0xdf, 0x71, 0xa1, 0x3c, 0xfc, 0x02, 0x6c, 0x60,
++	0x71, 0x87, 0x98, 0xf6, 0xba, 0xc0, 0xbd, 0xde, 0x1f, 0x0d, 0x95, 0x8d, 0xfd, 0xac, 0x79, 0xbe,
++	0xc3, 0x3c, 0x51, 0xd8, 0x00, 0x4b, 0x7d, 0x7e, 0xdd, 0xa0, 0x72, 0x99, 0xeb, 0x6f, 0x8d, 0x86,
++	0xca, 0xd2, 0xf8, 0x06, 0x12, 0x6a, 0x2e, 0x1e, 0xb5, 0xf9, 0x21, 0x36, 0x42, 0xc1, 0x8f, 0xc0,
++	0xca, 0xb9, 0x4b, 0xd9, 0x63, 0xc2, 0xbe, 0x74, 0xfd, 0x0b, 0xbe, 0xfb, 0x54, 0xf4, 0x0d, 0x91,
++	0xc1, 0x95, 0x87, 0x13, 0x13, 0x9a, 0xc6, 0xc1, 0x5f, 0x81, 0xe5, 0x73, 0x71, 0x64, 0x8d, 0xb6,
++	0x9e, 0x9b, 0x33, 0x26, 0x5a, 0xe2, 0x78, 0xab, 0xd7, 0x84, 0xfc, 0x72, 0xd4, 0x4c, 0xd1, 0x44,
++	0x0d, 0xfe, 0x00, 0x2c, 0xf1, 0x8f, 0xe3, 0xa6, 0x5c, 0xe1, 0xbd, 0xb9, 0x26, 0xe0, 0x4b, 0x0f,
++	0xc7, 0xcd, 0x28, 0xb2, 0x47, 0xd0, 0xe3, 0xd6, 0x81, 0xbc, 0x9c, 0x85, 0x1e, 0xb7, 0x0e, 0x50,
++	0x64, 0x87, 0xcf, 0xc0, 0x12, 0x25, 0x8f, 0x2c, 0x27, 0xb8, 0x94, 0x01, 0x5f, 0x72, 0xb7, 0x67,
++	0x74, 0xb7, 0x7d, 0xc8, 0x91, 0xa9, 0xcb, 0xc2, 0x44, 0x5d, 0xd8, 0x51, 0x24, 0x09, 0x4d, 0xb0,
++	0xec, 0x07, 0xce, 0x3e, 0x7d, 0x4a, 0x89, 0x2f, 0xaf, 0x64, 0x4e, 0x2a, 0x69, 0x7d, 0x14, 0x61,
++	0xd3, 0x1e, 0xe2, 0xc8, 0xc4, 0x08, 0x34, 0x11, 0x86, 0x26, 0x00, 0xfc, 0x83, 0xdf, 0x49, 0xe4,
++	0xed, 0xb9, 0x67, 0x58, 0x14, 0x83, 0xd3, 0x7e, 0xd6, 0xc3, 0xe5, 0x39, 0x31, 0xa3, 0x29, 0x5d,
++	0xf8, 0x27, 0x09, 0x40, 0x1a, 0x78, 0x9e, 0x4d, 0x7a, 0xc4, 0x61, 0xd8, 0xe6, 0xad, 0x54, 0x5e,
++	0xe5, 0xee, 0x7e, 0x3a, 0x2b, 0x6a, 0x19, 0x52, 0xda, 0x6d, 0x5c, 0x9b, 0xb3, 0x50, 0x94, 0xe3,
++	0x33, 0x4c, 0xda, 0x99, 0x18, 0xed, 0xda, 0xdc, 0xa4, 0xe5, 0xdf, 0xf0, 0x26, 0x49, 0x13, 0x76,
++	0x14, 0x49, 0xc2, 0xcf, 0xc0, 0x76, 0x74, 0xff, 0x45, 0xae, 0xcb, 0x8e, 0x2c, 0x9b, 0xd0, 0x01,
++	0x65, 0xa4, 0x27, 0xaf, 0xf3, 0xc9, 0x54, 0x17, 0xcc, 0x6d, 0x94, 0x8b, 0x42, 0x05, 0x6c, 0xd8,
++	0x03, 0x4a, 0xb4, 0x09, 0x85, 0x2b, 0x34, 0xde, 0x05, 0x0f, 0xa9, 0x81, 0xed, 0xf1, 0xe9, 0xeb,
++	0x1a, 0x77, 0xf0, 0xfe, 0x68, 0xa8, 0x28, 0xcd, 0xd9, 0x50, 0x34, 0x4f, 0x0b, 0x7e, 0x0e, 0x64,
++	0x5c, 0xe4, 0xa7, 0xca, 0xfd, 0x7c, 0x2f, 0xdc, 0xd9, 0x0a, 0x1d, 0x14, 0xb2, 0xa1, 0x07, 0xaa,
++	0x38, 0xf9, 0x12, 0x41, 0xe5, 0x1a, 0x5f, 0xeb, 0x1f, 0xcc, 0xc8, 0x43, 0xea, 0xf1, 0x42, 0x97,
++	0xa3, 0xd3, 0x6d, 0xca, 0x40, 0x51, 0x46, 0x1d, 0x5e, 0x02, 0x88, 0xd3, 0x0f, 0x27, 0x54, 0x86,
++	0x73, 0x0b, 0x59, 0xe6, 0xb5, 0x65, 0x32, 0xd5, 0x32, 0x26, 0x8a, 0x72, 0x7c, 0x40, 0x06, 0x6a,
++	0x38, 0xf5, 0xd0, 0x43, 0xe5, 0xeb, 0xdc, 0xf1, 0x0f, 0xe7, 0x3b, 0x8e, 0x39, 0xfa, 0x8e, 0xf0,
++	0x5b, 0x4b, 0x5b, 0x28, 0xca, 0x3a, 0x80, 0x8f, 0xc0, 0xa6, 0x68, 0x7c, 0xea, 0x50, 0x7c, 0x46,
++	0xda, 0x03, 0x6a, 0x30, 0x9b, 0xca, 0x1b, 0x7c, 0xef, 0x96, 0x47, 0x43, 0x65, 0x73, 0x3f, 0xc7,
++	0x8e, 0x72, 0x59, 0xf0, 0x13, 0x50, 0x3d, 0x73, 0xfd, 0x8e, 0x65, 0x9a, 0xc4, 0x89, 0x94, 0x36,
++	0xb9, 0xd2, 0x66, 0x18, 0xff, 0xa3, 0x94, 0x0d, 0x65, 0xd0, 0x90, 0x82, 0x2d, 0xa1, 0xdc, 0xf2,
++	0x5d, 0xe3, 0xc4, 0x0d, 0x1c, 0x16, 0x96, 0x0b, 0x2a, 0x6f, 0xc5, 0x25, 0x72, 0x6b, 0x3f, 0x0f,
++	0xf0, 0x72, 0xa8, 0xdc, 0xc8, 0x29, 0x57, 0x09, 0x10, 0xca, 0xd7, 0x86, 0x36, 0x58, 0x15, 0x4f,
++	0x77, 0x07, 0x36, 0xa6, 0x54, 0x96, 0xf9, 0x52, 0xbf, 0x37, 0x7b, 0x63, 0x8b, 0xe1, 0xe9, 0xf5,
++	0xce, 0xef, 0x94, 0xd3, 0x00, 0x94, 0x50, 0x57, 0xff, 0x22, 0x81, 0x9d, 0xc2, 0x8d, 0x11, 0xde,
++	0x4b, 0xbc, 0x07, 0xa9, 0xa9, 0xf7, 0x20, 0x98, 0x25, 0xbe, 0x81, 0xe7, 0xa0, 0xaf, 0x24, 0x20,
++	0x17, 0x55, 0x08, 0xf8, 0x51, 0xa2, 0x83, 0xef, 0xa5, 0x3a, 0x58, 0xcb, 0xf0, 0xde, 0x40, 0xff,
++	0xfe, 0x2d, 0x81, 0x77, 0x66, 0x64, 0x20, 0xde, 0x90, 0x88, 0x39, 0x8d, 0x7a, 0x8c, 0xc3, 0xa5,
++	0x2c, 0xf1, 0x79, 0x34, 0xd9, 0x90, 0x72, 0x30, 0xa8, 0x90, 0x0d, 0x9f, 0x82, 0xeb, 0x62, 0x37,
++	0x4c, 0xdb, 0xf8, 0xc9, 0x7d, 0x59, 0x7f, 0x67, 0x34, 0x54, 0xae, 0x37, 0xf3, 0x21, 0xa8, 0x88,
++	0xab, 0xfe, 0x5d, 0x02, 0xdb, 0xf9, 0x25, 0x1f, 0xde, 0x49, 0x84, 0x5b, 0x49, 0x85, 0xfb, 0x5a,
++	0x8a, 0x25, 0x82, 0xfd, 0x5b, 0xb0, 0x2e, 0x0e, 0x06, 0xc9, 0xe7, 0xcd, 0x44, 0xd0, 0xc3, 0x25,
++	0x12, 0x9e, 0xe9, 0x85, 0x44, 0x34, 0x7d, 0xf9, 0x4b, 0x42, 0xb2, 0x0d, 0xa5, 0xd4, 0xd4, 0x7f,
++	0x48, 0xe0, 0xbd, 0xb9, 0xc5, 0x16, 0xea, 0x89, 0xae, 0x6b, 0xa9, 0xae, 0xd7, 0x8b, 0x05, 0xde,
++	0xcc, 0x2b, 0xa7, 0xfe, 0x8b, 0xe7, 0x2f, 0xea, 0x57, 0xbe, 0x79, 0x51, 0xbf, 0xf2, 0xed, 0x8b,
++	0xfa, 0x95, 0x3f, 0x8c, 0xea, 0xd2, 0xf3, 0x51, 0x5d, 0xfa, 0x66, 0x54, 0x97, 0xbe, 0x1d, 0xd5,
++	0xa5, 0xff, 0x8e, 0xea, 0xd2, 0x9f, 0xff, 0x57, 0xbf, 0xf2, 0xeb, 0x9d, 0xc2, 0x7f, 0x37, 0xfe,
++	0x1f, 0x00, 0x00, 0xff, 0xff, 0x1e, 0x32, 0xd8, 0x95, 0x12, 0x19, 0x00, 0x00,
+ }
+ 
+ func (m *AllowedCSIDriver) Marshal() (dAtA []byte, err error) {
+@@ -1089,6 +1090,11 @@ func (m *PodDisruptionBudgetSpec) MarshalToSizedBuffer(dAtA []byte) (int, error)
+ 	_ = i
+ 	var l int
+ 	_ = l
++	i -= len(m.PodHealthyPolicy)
++	copy(dAtA[i:], m.PodHealthyPolicy)
++	i = encodeVarintGenerated(dAtA, i, uint64(len(m.PodHealthyPolicy)))
++	i--
++	dAtA[i] = 0x22
+ 	if m.MaxUnavailable != nil {
+ 		{
+ 			size, err := m.MaxUnavailable.MarshalToSizedBuffer(dAtA[:i])
+@@ -1937,6 +1943,8 @@ func (m *PodDisruptionBudgetSpec) Size() (n int) {
+ 		l = m.MaxUnavailable.Size()
+ 		n += 1 + l + sovGenerated(uint64(l))
+ 	}
++	l = len(m.PodHealthyPolicy)
++	n += 1 + l + sovGenerated(uint64(l))
+ 	return n
+ }
+ 
+@@ -2308,6 +2316,7 @@ func (this *PodDisruptionBudgetSpec) String() string {
+ 		`MinAvailable:` + strings.Replace(fmt.Sprintf("%v", this.MinAvailable), "IntOrString", "intstr.IntOrString", 1) + `,`,
+ 		`Selector:` + strings.Replace(fmt.Sprintf("%v", this.Selector), "LabelSelector", "v1.LabelSelector", 1) + `,`,
+ 		`MaxUnavailable:` + strings.Replace(fmt.Sprintf("%v", this.MaxUnavailable), "IntOrString", "intstr.IntOrString", 1) + `,`,
++		`PodHealthyPolicy:` + fmt.Sprintf("%v", this.PodHealthyPolicy) + `,`,
+ 		`}`,
+ 	}, "")
+ 	return s
+@@ -3581,6 +3590,38 @@ func (m *PodDisruptionBudgetSpec) Unmarshal(dAtA []byte) error {
+ 				return err
+ 			}
+ 			iNdEx = postIndex
++		case 4:
++			if wireType != 2 {
++				return fmt.Errorf("proto: wrong wireType = %d for field PodHealthyPolicy", wireType)
++			}
++			var stringLen uint64
++			for shift := uint(0); ; shift += 7 {
++				if shift >= 64 {
++					return ErrIntOverflowGenerated
++				}
++				if iNdEx >= l {
++					return io.ErrUnexpectedEOF
++				}
++				b := dAtA[iNdEx]
++				iNdEx++
++				stringLen |= uint64(b&0x7F) << shift
++				if b < 0x80 {
++					break
++				}
++			}
++			intStringLen := int(stringLen)
++			if intStringLen < 0 {
++				return ErrInvalidLengthGenerated
++			}
++			postIndex := iNdEx + intStringLen
++			if postIndex < 0 {
++				return ErrInvalidLengthGenerated
++			}
++			if postIndex > l {
++				return io.ErrUnexpectedEOF
++			}
++			m.PodHealthyPolicy = PodHealthyPolicy(dAtA[iNdEx:postIndex])
++			iNdEx = postIndex
+ 		default:
+ 			iNdEx = preIndex
+ 			skippy, err := skipGenerated(dAtA[iNdEx:])
+diff --git a/staging/src/k8s.io/api/policy/v1beta1/generated.proto b/staging/src/k8s.io/api/policy/v1beta1/generated.proto
+index f54a87e0d8a49..82127c72eb776 100644
+--- a/staging/src/k8s.io/api/policy/v1beta1/generated.proto
++++ b/staging/src/k8s.io/api/policy/v1beta1/generated.proto
+@@ -153,6 +153,20 @@ message PodDisruptionBudgetSpec {
+   // by specifying 0. This is a mutually exclusive setting with "minAvailable".
+   // +optional
+   optional k8s.io.apimachinery.pkg.util.intstr.IntOrString maxUnavailable = 3;
++
++  // PodHealthyPolicy defines the criteria for when the disruption controller
++  // should consider a pod to be healthy.
++  //
++  // If no policy is specified, the default behavior will be used. It means
++  // only pods that are both Running and Ready will be considered healthy by
++  // the disruption controller and counted when computing "disruptionsAllowed".
++  // Pods in the Running phase can be evicted only if the protected application
++  // by the PDB is not disrupted.
++  //
++  // This field is alpha-level. The disruption controller uses this field when
++  // the feature gate PDBPodHealthyPolicy is enabled (disabled by default).
++  // +optional
++  optional string podHealthyPolicy = 4;
+ }
+ 
+ // PodDisruptionBudgetStatus represents information about the status of a
+diff --git a/staging/src/k8s.io/api/policy/v1beta1/types.go b/staging/src/k8s.io/api/policy/v1beta1/types.go
+index 222b4664b4cdf..adf7249c34ea6 100644
+--- a/staging/src/k8s.io/api/policy/v1beta1/types.go
++++ b/staging/src/k8s.io/api/policy/v1beta1/types.go
+@@ -45,8 +45,44 @@ type PodDisruptionBudgetSpec struct {
+ 	// by specifying 0. This is a mutually exclusive setting with "minAvailable".
+ 	// +optional
+ 	MaxUnavailable *intstr.IntOrString `json:"maxUnavailable,omitempty" protobuf:"bytes,3,opt,name=maxUnavailable"`
++
++	// PodHealthyPolicy defines the criteria for when the disruption controller
++	// should consider a pod to be healthy.
++	//
++	// If no policy is specified, the default behavior will be used. It means
++	// only pods that are both Running and Ready will be considered healthy by
++	// the disruption controller and counted when computing "disruptionsAllowed".
++	// Pods in the Running phase can be evicted only if the protected application
++	// by the PDB is not disrupted.
++	//
++	// This field is alpha-level. The disruption controller uses this field when
++	// the feature gate PDBPodHealthyPolicy is enabled (disabled by default).
++	// +optional
++	PodHealthyPolicy PodHealthyPolicy `json:"podHealthyPolicy,omitempty" protobuf:"bytes,4,opt,name=podHealthyPolicy"`
+ }
+ 
++// PodHealthyPolicy defines the policy when a pod are considered healthy and therefore
++// covered by a PodDisruptionBudget.
++type PodHealthyPolicy string
++
++const (
++	// PodReady policy means that only pods that are both Running and Ready
++	// will be considered healthy by the disruption controller and counted
++	// when computing "disruptionsAllowed".
++	// Any pods that are not Ready are considered to already be disrupted and
++	// can be evicted regardless of whether the criteria in a PDB is met.
++	// This means Running pods of a disrupted application might not have a chance
++	// to become Ready.
++	PodReady PodHealthyPolicy = "PodReady"
++
++	// PodRunning policy means that pods that are in the Running phase
++	// will be considered healthy by the disruption controller and counted
++	// when computing "disruptionsAllowed", regardless of whether they are
++	// Ready or not.
++	// Any pods in the Running phase will be subject to the PDB for eviction.
++	PodRunning PodHealthyPolicy = "PodRunning"
++)
++
+ // PodDisruptionBudgetStatus represents information about the status of a
+ // PodDisruptionBudget. Status may trail the actual state of a system.
+ type PodDisruptionBudgetStatus struct {
+diff --git a/staging/src/k8s.io/api/policy/v1beta1/types_swagger_doc_generated.go b/staging/src/k8s.io/api/policy/v1beta1/types_swagger_doc_generated.go
+index 916951d4b8c54..c0332dde914ba 100644
+--- a/staging/src/k8s.io/api/policy/v1beta1/types_swagger_doc_generated.go
++++ b/staging/src/k8s.io/api/policy/v1beta1/types_swagger_doc_generated.go
+@@ -117,10 +117,11 @@ func (PodDisruptionBudgetList) SwaggerDoc() map[string]string {
+ }
+ 
+ var map_PodDisruptionBudgetSpec = map[string]string{
+-	"":               "PodDisruptionBudgetSpec is a description of a PodDisruptionBudget.",
+-	"minAvailable":   "An eviction is allowed if at least \"minAvailable\" pods selected by \"selector\" will still be available after the eviction, i.e. even in the absence of the evicted pod.  So for example you can prevent all voluntary evictions by specifying \"100%\".",
+-	"selector":       "Label query over pods whose evictions are managed by the disruption budget. A null selector selects no pods. An empty selector ({}) also selects no pods, which differs from standard behavior of selecting all pods. In policy/v1, an empty selector will select all pods in the namespace.",
+-	"maxUnavailable": "An eviction is allowed if at most \"maxUnavailable\" pods selected by \"selector\" are unavailable after the eviction, i.e. even in absence of the evicted pod. For example, one can prevent all voluntary evictions by specifying 0. This is a mutually exclusive setting with \"minAvailable\".",
++	"":                 "PodDisruptionBudgetSpec is a description of a PodDisruptionBudget.",
++	"minAvailable":     "An eviction is allowed if at least \"minAvailable\" pods selected by \"selector\" will still be available after the eviction, i.e. even in the absence of the evicted pod.  So for example you can prevent all voluntary evictions by specifying \"100%\".",
++	"selector":         "Label query over pods whose evictions are managed by the disruption budget. A null selector selects no pods. An empty selector ({}) also selects no pods, which differs from standard behavior of selecting all pods. In policy/v1, an empty selector will select all pods in the namespace.",
++	"maxUnavailable":   "An eviction is allowed if at most \"maxUnavailable\" pods selected by \"selector\" are unavailable after the eviction, i.e. even in absence of the evicted pod. For example, one can prevent all voluntary evictions by specifying 0. This is a mutually exclusive setting with \"minAvailable\".",
++	"podHealthyPolicy": "PodHealthyPolicy defines the criteria for when the disruption controller should consider a pod to be healthy.\n\nIf no policy is specified, the default behavior will be used. It means only pods that are both Running and Ready will be considered healthy by the disruption controller and counted when computing \"disruptionsAllowed\". Pods in the Running phase can be evicted only if the protected application by the PDB is not disrupted.\n\nThis field is alpha-level. The disruption controller uses this field when the feature gate PDBPodHealthyPolicy is enabled (disabled by default).",
+ }
+ 
+ func (PodDisruptionBudgetSpec) SwaggerDoc() map[string]string {
+diff --git a/staging/src/k8s.io/api/testdata/HEAD/policy.v1.PodDisruptionBudget.json b/staging/src/k8s.io/api/testdata/HEAD/policy.v1.PodDisruptionBudget.json
+index 8f5e228ddf9ad..b0b019445877c 100644
+--- a/staging/src/k8s.io/api/testdata/HEAD/policy.v1.PodDisruptionBudget.json
++++ b/staging/src/k8s.io/api/testdata/HEAD/policy.v1.PodDisruptionBudget.json
+@@ -59,7 +59,8 @@
+         }
+       ]
+     },
+-    "maxUnavailable": "maxUnavailableValue"
++    "maxUnavailable": "maxUnavailableValue",
++    "podHealthyPolicy": "podHealthyPolicyValue"
+   },
+   "status": {
+     "observedGeneration": 1,
+diff --git a/staging/src/k8s.io/api/testdata/HEAD/policy.v1.PodDisruptionBudget.pb b/staging/src/k8s.io/api/testdata/HEAD/policy.v1.PodDisruptionBudget.pb
+index 1eb4458e377ce..b424f6e1dfb23 100644
+Binary files a/staging/src/k8s.io/api/testdata/HEAD/policy.v1.PodDisruptionBudget.pb and b/staging/src/k8s.io/api/testdata/HEAD/policy.v1.PodDisruptionBudget.pb differ
+diff --git a/staging/src/k8s.io/api/testdata/HEAD/policy.v1.PodDisruptionBudget.yaml b/staging/src/k8s.io/api/testdata/HEAD/policy.v1.PodDisruptionBudget.yaml
+index d7731dd406b43..b6c0c15081b90 100644
+--- a/staging/src/k8s.io/api/testdata/HEAD/policy.v1.PodDisruptionBudget.yaml
++++ b/staging/src/k8s.io/api/testdata/HEAD/policy.v1.PodDisruptionBudget.yaml
+@@ -35,6 +35,7 @@ metadata:
+ spec:
+   maxUnavailable: maxUnavailableValue
+   minAvailable: minAvailableValue
++  podHealthyPolicy: podHealthyPolicyValue
+   selector:
+     matchExpressions:
+     - key: keyValue
+diff --git a/staging/src/k8s.io/api/testdata/HEAD/policy.v1beta1.PodDisruptionBudget.json b/staging/src/k8s.io/api/testdata/HEAD/policy.v1beta1.PodDisruptionBudget.json
+index 9e7021e5d642b..9bb60eb815bb2 100644
+--- a/staging/src/k8s.io/api/testdata/HEAD/policy.v1beta1.PodDisruptionBudget.json
++++ b/staging/src/k8s.io/api/testdata/HEAD/policy.v1beta1.PodDisruptionBudget.json
+@@ -59,7 +59,8 @@
+         }
+       ]
+     },
+-    "maxUnavailable": "maxUnavailableValue"
++    "maxUnavailable": "maxUnavailableValue",
++    "podHealthyPolicy": "podHealthyPolicyValue"
+   },
+   "status": {
+     "observedGeneration": 1,
+diff --git a/staging/src/k8s.io/api/testdata/HEAD/policy.v1beta1.PodDisruptionBudget.pb b/staging/src/k8s.io/api/testdata/HEAD/policy.v1beta1.PodDisruptionBudget.pb
+index 6fdf886f246b3..13d5b4409cfa5 100644
+Binary files a/staging/src/k8s.io/api/testdata/HEAD/policy.v1beta1.PodDisruptionBudget.pb and b/staging/src/k8s.io/api/testdata/HEAD/policy.v1beta1.PodDisruptionBudget.pb differ
+diff --git a/staging/src/k8s.io/api/testdata/HEAD/policy.v1beta1.PodDisruptionBudget.yaml b/staging/src/k8s.io/api/testdata/HEAD/policy.v1beta1.PodDisruptionBudget.yaml
+index 12400e159876d..fbbe59749b203 100644
+--- a/staging/src/k8s.io/api/testdata/HEAD/policy.v1beta1.PodDisruptionBudget.yaml
++++ b/staging/src/k8s.io/api/testdata/HEAD/policy.v1beta1.PodDisruptionBudget.yaml
+@@ -35,6 +35,7 @@ metadata:
+ spec:
+   maxUnavailable: maxUnavailableValue
+   minAvailable: minAvailableValue
++  podHealthyPolicy: podHealthyPolicyValue
+   selector:
+     matchExpressions:
+     - key: keyValue
+diff --git a/staging/src/k8s.io/api/testdata/v1.24.0/policy.v1.PodDisruptionBudget.after_roundtrip.pb b/staging/src/k8s.io/api/testdata/v1.24.0/policy.v1.PodDisruptionBudget.after_roundtrip.pb
+new file mode 100644
+index 0000000000000..5dbf279cbd05c
+Binary files /dev/null and b/staging/src/k8s.io/api/testdata/v1.24.0/policy.v1.PodDisruptionBudget.after_roundtrip.pb differ
+diff --git a/staging/src/k8s.io/api/testdata/v1.24.0/policy.v1beta1.PodDisruptionBudget.after_roundtrip.pb b/staging/src/k8s.io/api/testdata/v1.24.0/policy.v1beta1.PodDisruptionBudget.after_roundtrip.pb
+new file mode 100644
+index 0000000000000..a59a5b46e6aec
+Binary files /dev/null and b/staging/src/k8s.io/api/testdata/v1.24.0/policy.v1beta1.PodDisruptionBudget.after_roundtrip.pb differ
+diff --git a/staging/src/k8s.io/api/testdata/v1.25.0/policy.v1.PodDisruptionBudget.after_roundtrip.pb b/staging/src/k8s.io/api/testdata/v1.25.0/policy.v1.PodDisruptionBudget.after_roundtrip.pb
+new file mode 100644
+index 0000000000000..5dbf279cbd05c
+Binary files /dev/null and b/staging/src/k8s.io/api/testdata/v1.25.0/policy.v1.PodDisruptionBudget.after_roundtrip.pb differ
+diff --git a/staging/src/k8s.io/api/testdata/v1.25.0/policy.v1beta1.PodDisruptionBudget.after_roundtrip.pb b/staging/src/k8s.io/api/testdata/v1.25.0/policy.v1beta1.PodDisruptionBudget.after_roundtrip.pb
+new file mode 100644
+index 0000000000000..a59a5b46e6aec
+Binary files /dev/null and b/staging/src/k8s.io/api/testdata/v1.25.0/policy.v1beta1.PodDisruptionBudget.after_roundtrip.pb differ
+diff --git a/staging/src/k8s.io/client-go/applyconfigurations/internal/internal.go b/staging/src/k8s.io/client-go/applyconfigurations/internal/internal.go
+index 575e49ddbe740..f67af6e2f9c2c 100644
+--- a/staging/src/k8s.io/client-go/applyconfigurations/internal/internal.go
++++ b/staging/src/k8s.io/client-go/applyconfigurations/internal/internal.go
+@@ -10536,6 +10536,9 @@ var schemaYAML = typed.YAMLObject(`types:
+     - name: minAvailable
+       type:
+         namedType: io.k8s.apimachinery.pkg.util.intstr.IntOrString
++    - name: podHealthyPolicy
++      type:
++        scalar: string
+     - name: selector
+       type:
+         namedType: io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector
+@@ -10677,6 +10680,9 @@ var schemaYAML = typed.YAMLObject(`types:
+     - name: minAvailable
+       type:
+         namedType: io.k8s.apimachinery.pkg.util.intstr.IntOrString
++    - name: podHealthyPolicy
++      type:
++        scalar: string
+     - name: selector
+       type:
+         namedType: io.k8s.apimachinery.pkg.apis.meta.v1.LabelSelector
+diff --git a/staging/src/k8s.io/client-go/applyconfigurations/policy/v1/poddisruptionbudgetspec.go b/staging/src/k8s.io/client-go/applyconfigurations/policy/v1/poddisruptionbudgetspec.go
+index e2f49f528cd46..fbefcc786edac 100644
+--- a/staging/src/k8s.io/client-go/applyconfigurations/policy/v1/poddisruptionbudgetspec.go
++++ b/staging/src/k8s.io/client-go/applyconfigurations/policy/v1/poddisruptionbudgetspec.go
+@@ -19,6 +19,7 @@ limitations under the License.
+ package v1
+ 
+ import (
++	policyv1 "k8s.io/api/policy/v1"
+ 	intstr "k8s.io/apimachinery/pkg/util/intstr"
+ 	v1 "k8s.io/client-go/applyconfigurations/meta/v1"
+ )
+@@ -26,9 +27,10 @@ import (
+ // PodDisruptionBudgetSpecApplyConfiguration represents an declarative configuration of the PodDisruptionBudgetSpec type for use
+ // with apply.
+ type PodDisruptionBudgetSpecApplyConfiguration struct {
+-	MinAvailable   *intstr.IntOrString                 `json:"minAvailable,omitempty"`
+-	Selector       *v1.LabelSelectorApplyConfiguration `json:"selector,omitempty"`
+-	MaxUnavailable *intstr.IntOrString                 `json:"maxUnavailable,omitempty"`
++	MinAvailable     *intstr.IntOrString                 `json:"minAvailable,omitempty"`
++	Selector         *v1.LabelSelectorApplyConfiguration `json:"selector,omitempty"`
++	MaxUnavailable   *intstr.IntOrString                 `json:"maxUnavailable,omitempty"`
++	PodHealthyPolicy *policyv1.PodHealthyPolicy          `json:"podHealthyPolicy,omitempty"`
+ }
+ 
+ // PodDisruptionBudgetSpecApplyConfiguration constructs an declarative configuration of the PodDisruptionBudgetSpec type for use with
+@@ -60,3 +62,11 @@ func (b *PodDisruptionBudgetSpecApplyConfiguration) WithMaxUnavailable(value int
+ 	b.MaxUnavailable = &value
+ 	return b
+ }
++
++// WithPodHealthyPolicy sets the PodHealthyPolicy field in the declarative configuration to the given value
++// and returns the receiver, so that objects can be built by chaining "With" function invocations.
++// If called multiple times, the PodHealthyPolicy field is set to the value of the last call.
++func (b *PodDisruptionBudgetSpecApplyConfiguration) WithPodHealthyPolicy(value policyv1.PodHealthyPolicy) *PodDisruptionBudgetSpecApplyConfiguration {
++	b.PodHealthyPolicy = &value
++	return b
++}
+diff --git a/staging/src/k8s.io/client-go/applyconfigurations/policy/v1beta1/poddisruptionbudgetspec.go b/staging/src/k8s.io/client-go/applyconfigurations/policy/v1beta1/poddisruptionbudgetspec.go
+index b5d17d3fe0b39..a5267fe13a247 100644
+--- a/staging/src/k8s.io/client-go/applyconfigurations/policy/v1beta1/poddisruptionbudgetspec.go
++++ b/staging/src/k8s.io/client-go/applyconfigurations/policy/v1beta1/poddisruptionbudgetspec.go
+@@ -19,6 +19,7 @@ limitations under the License.
+ package v1beta1
+ 
+ import (
++	v1beta1 "k8s.io/api/policy/v1beta1"
+ 	intstr "k8s.io/apimachinery/pkg/util/intstr"
+ 	v1 "k8s.io/client-go/applyconfigurations/meta/v1"
+ )
+@@ -26,9 +27,10 @@ import (
+ // PodDisruptionBudgetSpecApplyConfiguration represents an declarative configuration of the PodDisruptionBudgetSpec type for use
+ // with apply.
+ type PodDisruptionBudgetSpecApplyConfiguration struct {
+-	MinAvailable   *intstr.IntOrString                 `json:"minAvailable,omitempty"`
+-	Selector       *v1.LabelSelectorApplyConfiguration `json:"selector,omitempty"`
+-	MaxUnavailable *intstr.IntOrString                 `json:"maxUnavailable,omitempty"`
++	MinAvailable     *intstr.IntOrString                 `json:"minAvailable,omitempty"`
++	Selector         *v1.LabelSelectorApplyConfiguration `json:"selector,omitempty"`
++	MaxUnavailable   *intstr.IntOrString                 `json:"maxUnavailable,omitempty"`
++	PodHealthyPolicy *v1beta1.PodHealthyPolicy           `json:"podHealthyPolicy,omitempty"`
+ }
+ 
+ // PodDisruptionBudgetSpecApplyConfiguration constructs an declarative configuration of the PodDisruptionBudgetSpec type for use with
+@@ -60,3 +62,11 @@ func (b *PodDisruptionBudgetSpecApplyConfiguration) WithMaxUnavailable(value int
+ 	b.MaxUnavailable = &value
+ 	return b
+ }
++
++// WithPodHealthyPolicy sets the PodHealthyPolicy field in the declarative configuration to the given value
++// and returns the receiver, so that objects can be built by chaining "With" function invocations.
++// If called multiple times, the PodHealthyPolicy field is set to the value of the last call.
++func (b *PodDisruptionBudgetSpecApplyConfiguration) WithPodHealthyPolicy(value v1beta1.PodHealthyPolicy) *PodDisruptionBudgetSpecApplyConfiguration {
++	b.PodHealthyPolicy = &value
++	return b
++}
+diff --git a/test/integration/disruption/disruption_test.go b/test/integration/disruption/disruption_test.go
+index 62edf29cdbb40..7e57ea81a6227 100644
+--- a/test/integration/disruption/disruption_test.go
++++ b/test/integration/disruption/disruption_test.go
+@@ -37,6 +37,7 @@ import (
+ 	"k8s.io/apimachinery/pkg/types"
+ 	"k8s.io/apimachinery/pkg/util/intstr"
+ 	"k8s.io/apimachinery/pkg/util/wait"
++	"k8s.io/apiserver/pkg/util/feature"
+ 	cacheddiscovery "k8s.io/client-go/discovery/cached/memory"
+ 	"k8s.io/client-go/dynamic"
+ 	"k8s.io/client-go/informers"
+@@ -45,8 +46,10 @@ import (
+ 	"k8s.io/client-go/restmapper"
+ 	"k8s.io/client-go/scale"
+ 	"k8s.io/client-go/tools/cache"
++	featuregatetesting "k8s.io/component-base/featuregate/testing"
+ 	kubeapiservertesting "k8s.io/kubernetes/cmd/kube-apiserver/app/testing"
+ 	"k8s.io/kubernetes/pkg/controller/disruption"
++	"k8s.io/kubernetes/pkg/features"
+ 	"k8s.io/kubernetes/test/integration/etcd"
+ 	"k8s.io/kubernetes/test/integration/framework"
+ 	"k8s.io/kubernetes/test/integration/util"
+@@ -153,7 +156,7 @@ func TestPDBWithScaleSubresource(t *testing.T) {
+ 		},
+ 	}
+ 	for i := 0; i < replicas; i++ {
+-		createPod(ctx, t, fmt.Sprintf("pod-%d", i), nsName, map[string]string{"app": "test-crd"}, clientSet, ownerRefs)
++		createPod(ctx, t, fmt.Sprintf("pod-%d", i), nsName, map[string]string{"app": "test-crd"}, clientSet, ownerRefs, true)
+ 	}
+ 
+ 	waitToObservePods(t, informers.Core().V1().Pods().Informer(), 4, v1.PodRunning)
+@@ -255,7 +258,7 @@ func TestEmptySelector(t *testing.T) {
+ 
+ 			for j := 0; j < replicas; j++ {
+ 				createPod(ctx, t, fmt.Sprintf("pod-%d", j), nsName, map[string]string{"app": "test-crd"},
+-					clientSet, []metav1.OwnerReference{})
++					clientSet, []metav1.OwnerReference{}, true)
+ 			}
+ 
+ 			waitToObservePods(t, informers.Core().V1().Pods().Informer(), 4, v1.PodRunning)
+@@ -376,7 +379,7 @@ func TestSelectorsForPodsWithoutLabels(t *testing.T) {
+ 			waitPDBStable(ctx, t, clientSet, 0, nsName, pdbName)
+ 
+ 			// Create a pod and wait for it be reach the running phase.
+-			createPod(ctx, t, "pod", nsName, map[string]string{}, clientSet, []metav1.OwnerReference{})
++			createPod(ctx, t, "pod", nsName, map[string]string{}, clientSet, []metav1.OwnerReference{}, true)
+ 			waitToObservePods(t, informers.Core().V1().Pods().Informer(), 1, v1.PodRunning)
+ 
+ 			// Then verify that the added pod are picked up by the disruption controller.
+@@ -394,7 +397,7 @@ func TestSelectorsForPodsWithoutLabels(t *testing.T) {
+ 	}
+ }
+ 
+-func createPod(ctx context.Context, t *testing.T, name, namespace string, labels map[string]string, clientSet clientset.Interface, ownerRefs []metav1.OwnerReference) {
++func createPod(ctx context.Context, t *testing.T, name, namespace string, labels map[string]string, clientSet clientset.Interface, ownerRefs []metav1.OwnerReference, isPodReady bool) {
+ 	pod := &v1.Pod{
+ 		ObjectMeta: metav1.ObjectMeta{
+ 			Name:            name,
+@@ -415,7 +418,7 @@ func createPod(ctx context.Context, t *testing.T, name, namespace string, labels
+ 	if err != nil {
+ 		t.Error(err)
+ 	}
+-	addPodConditionReady(pod)
++	addPodConditionReady(pod, isPodReady)
+ 	if _, err := clientSet.CoreV1().Pods(namespace).UpdateStatus(ctx, pod, metav1.UpdateOptions{}); err != nil {
+ 		t.Error(err)
+ 	}
+@@ -432,13 +435,17 @@ func createNs(ctx context.Context, t *testing.T, name string, clientSet clientse
+ 	}
+ }
+ 
+-func addPodConditionReady(pod *v1.Pod) {
++func addPodConditionReady(pod *v1.Pod, isPodReady bool) {
++	conditionStatus := v1.ConditionFalse
++	if isPodReady {
++		conditionStatus = v1.ConditionTrue
++	}
+ 	pod.Status = v1.PodStatus{
+ 		Phase: v1.PodRunning,
+ 		Conditions: []v1.PodCondition{
+ 			{
+ 				Type:   v1.PodReady,
+-				Status: v1.ConditionTrue,
++				Status: conditionStatus,
+ 			},
+ 		},
+ 	}
+@@ -764,3 +771,102 @@ func TestStalePodDisruption(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestPodHealthyPolicy(t *testing.T) {
++	testcases := []struct {
++		name                   string
++		enablePodHealthyPolicy bool
++		podHealthyPolicy       policyv1.PodHealthyPolicy
++		expectedCurrentHealthy int32
++	}{
++		{
++			name:                   "PodHealthyPolicy disabled: 2 healthy pods",
++			enablePodHealthyPolicy: false,
++			podHealthyPolicy:       "",
++			expectedCurrentHealthy: 2,
++		},
++		{
++			name:                   "PodHealthyPolicy enabled but policy not set in PDB spec: 2 healthy pods",
++			enablePodHealthyPolicy: true,
++			podHealthyPolicy:       "",
++			expectedCurrentHealthy: 2,
++		},
++		{
++			name:                   "PodHealthyPolicy enabled but policy set to Ready: 2 healthy pods",
++			enablePodHealthyPolicy: true,
++			podHealthyPolicy:       policyv1.PodReady,
++			expectedCurrentHealthy: 2,
++		},
++		{
++			name:                   "PodHealthyPolicy enabled but policy set to Running: 3 healthy pods",
++			enablePodHealthyPolicy: true,
++			podHealthyPolicy:       policyv1.PodRunning,
++			expectedCurrentHealthy: 3,
++		},
++	}
++
++	for i, tc := range testcases {
++		t.Run(tc.name, func(t *testing.T) {
++			defer featuregatetesting.SetFeatureGateDuringTest(t, feature.DefaultFeatureGate, features.PDBPodHealthyPolicy, tc.enablePodHealthyPolicy)()
++			s, pdbc, informers, clientSet, _, _ := setup(t)
++			defer s.TearDownFn()
++
++			ctx, cancel := context.WithCancel(context.Background())
++			defer cancel()
++
++			nsName := fmt.Sprintf("pdb-pod-healthy-policy-%d", i)
++			createNs(ctx, t, nsName, clientSet)
++
++			informers.Start(ctx.Done())
++			go pdbc.Run(ctx)
++
++			replicas := 3
++			createPod(ctx, t, "pod-1-ready", nsName, map[string]string{"app": nsName},
++				clientSet, []metav1.OwnerReference{}, true)
++			createPod(ctx, t, "pod-2-ready", nsName, map[string]string{"app": nsName},
++				clientSet, []metav1.OwnerReference{}, true)
++			createPod(ctx, t, "pod-3-running", nsName, map[string]string{"app": nsName},
++				clientSet, []metav1.OwnerReference{}, false)
++			waitToObservePods(t, informers.Core().V1().Pods().Informer(), replicas, v1.PodRunning)
++
++			minAvailable := intstr.FromInt(1)
++			pdbName := "test-pdb"
++			pdb := &policyv1.PodDisruptionBudget{
++				ObjectMeta: metav1.ObjectMeta{
++					Name: pdbName,
++				},
++				Spec: policyv1.PodDisruptionBudgetSpec{
++					MinAvailable:     &minAvailable,
++					PodHealthyPolicy: tc.podHealthyPolicy,
++					Selector: &metav1.LabelSelector{
++						MatchLabels: map[string]string{"app": nsName},
++					},
++				},
++			}
++			_, err := clientSet.PolicyV1().PodDisruptionBudgets(nsName).Create(ctx, pdb, metav1.CreateOptions{})
++			if err != nil {
++				t.Errorf("Error creating PodDisruptionBudget: %v", err)
++			}
++
++			waitPDBStable(ctx, t, clientSet, tc.expectedCurrentHealthy, nsName, pdbName)
++
++			newPdb, err := clientSet.PolicyV1().PodDisruptionBudgets(nsName).Get(ctx, pdbName, metav1.GetOptions{})
++			if err != nil {
++				t.Errorf("Error getting PodDisruptionBudget: %v", err)
++			}
++
++			if expected, found := tc.expectedCurrentHealthy, newPdb.Status.CurrentHealthy; expected != found {
++				t.Errorf("Expected CurrentHealthy %d, but found %d", expected, found)
++			}
++			if expected, found := int32(minAvailable.IntValue()), newPdb.Status.DesiredHealthy; expected != found {
++				t.Errorf("Expected DesiredHealthy %d, but found %d", expected, found)
++			}
++			if expected, found := int32(replicas), newPdb.Status.ExpectedPods; expected != found {
++				t.Errorf("Expected ExpectedPods %d, but found %d", expected, found)
++			}
++			if expected, found := tc.expectedCurrentHealthy-int32(minAvailable.IntValue()), newPdb.Status.DisruptionsAllowed; expected != found {
++				t.Errorf("Expected DisruptionsAllowed %d, but found %d", expected, found)
++			}
++		})
++	}
++}
+diff --git a/test/integration/evictions/evictions_test.go b/test/integration/evictions/evictions_test.go
+index 5392d461ead37..b9b1b9d0b70b1 100644
+--- a/test/integration/evictions/evictions_test.go
++++ b/test/integration/evictions/evictions_test.go
+@@ -104,7 +104,7 @@ func TestConcurrentEvictionRequests(t *testing.T) {
+ 		t.Errorf("Failed to create PodDisruptionBudget: %v", err)
+ 	}
+ 
+-	waitPDBStable(t, clientSet, numOfEvictions, ns.Name, pdb.Name)
++	waitPDBStable(t, clientSet, ns.Name, pdb.Name, numOfEvictions)
+ 
+ 	var numberPodsEvicted uint32
+ 	errCh := make(chan error, 3*numOfEvictions)
+@@ -212,7 +212,7 @@ func TestTerminalPodEviction(t *testing.T) {
+ 		t.Errorf("Failed to create PodDisruptionBudget: %v", err)
+ 	}
+ 
+-	waitPDBStable(t, clientSet, 1, ns.Name, pdb.Name)
++	waitPDBStable(t, clientSet, ns.Name, pdb.Name, 1)
+ 
+ 	pdbList, err := clientSet.PolicyV1().PodDisruptionBudgets(ns.Name).List(context.TODO(), metav1.ListOptions{})
+ 	if err != nil {
+@@ -419,6 +419,114 @@ func TestEvictionWithFinalizers(t *testing.T) {
+ 	}
+ }
+ 
++// TestEvictionWithPDBPodHealthyPolicy tests eviction with a PDB that has a PodHealthyPolicy
++func TestEvictionWithPDBPodHealthyPolicy(t *testing.T) {
++	cases := map[string]struct {
++		enablePodHealthyPolicy bool
++		podHealthyPolicy       policyv1.PodHealthyPolicy
++		isPodReady             bool
++		shouldPDBBecomeHealthy bool
++	}{
++		"PodHealthyPolicy disabled but policy not set": {
++			enablePodHealthyPolicy: false,
++			podHealthyPolicy:       "",
++			isPodReady:             true,
++			shouldPDBBecomeHealthy: true,
++		},
++		"PodHealthyPolicy enabled but policy not set": {
++			enablePodHealthyPolicy: true,
++			podHealthyPolicy:       "",
++			isPodReady:             true,
++			shouldPDBBecomeHealthy: true,
++		},
++		"PodHealthyPolicy enabled but policy set to Ready with ready pod": {
++			enablePodHealthyPolicy: true,
++			podHealthyPolicy:       policyv1.PodReady,
++			isPodReady:             true,
++			shouldPDBBecomeHealthy: true,
++		},
++		"PodHealthyPolicy enabled but policy set to Ready with unready pod": {
++			enablePodHealthyPolicy: true,
++			podHealthyPolicy:       policyv1.PodReady,
++			isPodReady:             false,
++			shouldPDBBecomeHealthy: false,
++		},
++		"PodHealthyPolicy enabled but policy set to Running with ready pod": {
++			enablePodHealthyPolicy: true,
++			podHealthyPolicy:       policyv1.PodRunning,
++			isPodReady:             true,
++			shouldPDBBecomeHealthy: true,
++		},
++		"PodHealthyPolicy enabled but policy set to Running with unready pod": {
++			enablePodHealthyPolicy: true,
++			podHealthyPolicy:       policyv1.PodRunning,
++			isPodReady:             false,
++			shouldPDBBecomeHealthy: true,
++		},
++	}
++	for name, tc := range cases {
++		t.Run(name, func(t *testing.T) {
++			defer featuregatetesting.SetFeatureGateDuringTest(t, feature.DefaultFeatureGate, features.PDBPodHealthyPolicy, tc.enablePodHealthyPolicy)()
++			closeFn, rm, informers, _, clientSet := rmSetup(t)
++			defer closeFn()
++
++			ns := framework.CreateNamespaceOrDie(clientSet, "eviction-with-pdb-pod-healthy-policy", t)
++			defer framework.DeleteNamespaceOrDie(clientSet, ns, t)
++
++			ctx, cancel := context.WithCancel(context.Background())
++			defer cancel()
++			informers.Start(ctx.Done())
++			go rm.Run(ctx)
++
++			pod := newPod("pod")
++			if _, err := clientSet.CoreV1().Pods(ns.Name).Create(context.TODO(), pod, metav1.CreateOptions{}); err != nil {
++				t.Errorf("Failed to create pod: %v", err)
++			}
++
++			pod.Status.Phase = v1.PodRunning
++			if tc.isPodReady {
++				addPodConditionReady(pod)
++			}
++
++			if _, err := clientSet.CoreV1().Pods(ns.Name).UpdateStatus(ctx, pod, metav1.UpdateOptions{}); err != nil {
++				t.Fatal(err)
++			}
++
++			waitToObservePods(t, informers.Core().V1().Pods().Informer(), 1, v1.PodRunning)
++
++			pdb := newPDB()
++			pdb.Spec.PodHealthyPolicy = tc.podHealthyPolicy
++			if _, err := clientSet.PolicyV1().PodDisruptionBudgets(ns.Name).Create(context.TODO(), pdb, metav1.CreateOptions{}); err != nil {
++				t.Errorf("Failed to create PodDisruptionBudget: %v", err)
++			}
++
++			if tc.shouldPDBBecomeHealthy {
++				waitPDBStable(t, clientSet, ns.Name, pdb.Name, 0)
++			} else {
++				waitPDB(t, clientSet, ns.Name, pdb.Name, func(pdb *policyv1.PodDisruptionBudget) bool {
++					return pdb.Status.ExpectedPods == 1
++				})
++			}
++
++			deleteOption := metav1.DeleteOptions{}
++			eviction := newV1Eviction(ns.Name, pod.Name, deleteOption)
++			err := wait.PollImmediate(5*time.Second, 60*time.Second, func() (bool, error) {
++				e := clientSet.PolicyV1().Evictions(ns.Name).Evict(ctx, eviction)
++				if e != nil {
++					return false, e
++				}
++				return true, nil
++			})
++			if err != nil {
++				t.Fatalf("Eviction of pod failed %v", err)
++			}
++
++			waitToObservePods(t, informers.Core().V1().Pods().Informer(), 0, v1.PodRunning)
++			waitPDBStable(t, clientSet, ns.Name, pdb.Name, 0)
++		})
++	}
++}
++
+ func newPod(podName string) *v1.Pod {
+ 	return &v1.Pod{
+ 		ObjectMeta: metav1.ObjectMeta{
+@@ -533,16 +641,19 @@ func waitToObservePods(t *testing.T, podInformer cache.SharedIndexInformer, podN
+ 	}
+ }
+ 
+-func waitPDBStable(t *testing.T, clientSet clientset.Interface, podNum int32, ns, pdbName string) {
++func waitPDBStable(t *testing.T, clientSet clientset.Interface, ns, pdbName string, podNum int32) {
++	waitPDB(t, clientSet, ns, pdbName, func(pdb *policyv1.PodDisruptionBudget) bool {
++		return pdb.Status.CurrentHealthy == podNum
++	})
++}
++
++func waitPDB(t *testing.T, clientSet clientset.Interface, ns, pdbName string, condition func(budget *policyv1.PodDisruptionBudget) bool) {
+ 	if err := wait.PollImmediate(2*time.Second, 60*time.Second, func() (bool, error) {
+ 		pdb, err := clientSet.PolicyV1().PodDisruptionBudgets(ns).Get(context.TODO(), pdbName, metav1.GetOptions{})
+ 		if err != nil {
+ 			return false, err
+ 		}
+-		if pdb.Status.CurrentHealthy != podNum {
+-			return false, nil
+-		}
+-		return true, nil
++		return condition(pdb), nil
+ 	}); err != nil {
+ 		t.Fatal(err)
+ 	}

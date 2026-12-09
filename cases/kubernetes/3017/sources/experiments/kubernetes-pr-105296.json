@@ -1,0 +1,682 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjgyMjUwOTg=",
+    "is_bot": false,
+    "login": "deads2k",
+    "name": "David Eads"
+  },
+  "body": "If the pod isn't ready, then it isn't a part of the application being protected yet.  Since it is not a running part of application, it can be deleted without charging a disruption because the application is already disrupted.  In this situation, we can delete the pod without any further checks and should not charge a PDB a disruption.\r\n\r\n/kind bug\r\n\r\n```release-note\r\nunready pods no longer charge a disruption for eviction\r\n```\r\n\r\n",
+  "closedAt": "2022-04-12T16:01:36Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks43VIAy",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@deads2k: This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2021-09-27T21:11:48Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-928284722",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43VIEd",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I'll likely have to tidy up some tests, but this is an example of how ot resolve https://github.com/kubernetes/kubernetes/pull/102103/files#r712455829",
+      "createdAt": "2021-09-27T21:12:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-928284957",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43VIMb",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/105296#\" title=\"Author self-approved\">deads2k</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[pkg/registry/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/registry/OWNERS)~~ [deads2k]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2021-09-27T21:12:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-928285467",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43VRl-",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@deads2k: The following test **failed**, say `/retest` to rerun all failed tests or `/retest-required` to rerun all mandatory failed tests:\n\nTest name | Commit | Details | Required | Rerun command\n--- | --- | --- | --- | ---\npull-kubernetes-unit | ce6a387fc3ac36a03675295f084c4cc47fe5733b | [link](https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/105296/pull-kubernetes-unit/1442600579032420352) | true | `/test pull-kubernetes-unit`\n\n[Full PR test history](https://prow.k8s.io/pr-history?org=kubernetes&repo=kubernetes&pr=105296). [Your PR dashboard](https://prow.k8s.io/pr?query=is%3Apr%20state%3Aopen%20author%3Adeads2k). Please help us cut down on flakes by [linking to](https://git.k8s.io/community/contributors/devel/sig-testing/flaky-tests.md#filing-issues-for-flaky-tests) an [open issue](https://github.com/kubernetes/kubernetes/issues?q=is:issue+is:open) when you hit one in your PR.\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository. I understand the commands that are listed [here](https://go.k8s.io/bot-commands).\n</details>\n<!-- test report -->",
+      "createdAt": "2021-09-27T21:51:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-928323966",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43VXtI",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "while this matches my expectations around the meaning of eviction, disruption, and readiness, there was a lot of back-and-forth debate on this exact question (\"should not-ready pods always be able to be evicted because they're already considered disrupted by the PDB controller?\") in https://github.com/kubernetes/kubernetes/pull/83906, and I couldn't find a resolution to that discussion...\r\n\r\nhttps://github.com/kubernetes/kubernetes/pull/83906#issuecomment-558898168 made reference to a discussion in sig-apps on 12/2/2019\r\n- [notes](https://docs.google.com/document/d/1LZLBGW2wRDwAfdBNHJjFfk9CFoyZPcIYGWU7R1PQ3ng/edit#bookmark=id.mds4ved78utr)\r\n- [recording](https://www.youtube.com/watch?v=7srFtYtcgaQ&t=39m18s)\r\n\r\n\r\nprior PRs updating logic on this file:\r\n- terminal pods: https://github.com/kubernetes/kubernetes/pull/68892\r\n- already deletionTimestamp pods: https://github.com/kubernetes/kubernetes/pull/91342\r\n- conditional deletion of unhealthy pods (based on healthy counts in the PDB, which doesn't make sense to me) https://github.com/kubernetes/kubernetes/pull/94381\r\n\r\n",
+      "createdAt": "2021-09-27T22:12:08Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-928349000",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43YkYb",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Aspects to consider:\r\n* we already unconditionally allow eviction for pods which we know are not contributing to the PDB's status `currentHealthy` count (not yet scheduled pods), or which are permanently disrupted (terminal pods, pods with a deletionTimestamp set)\r\n* pod readiness is not a terminal state... a pod can go ready, then not-ready, then ready again\r\n* status (specifically the healthy/desired replica counts) on a PDB may be stale for any of these reasons:\r\n   * the controller has not yet observed current pod counts/state\r\n   * the controller has not yet updated PDB status\r\n   * the controller cannot calculate desired replicas (may or may not be indicated with a condition on the PDB status)\r\n* PDBs do not / cannot protect against disruption due to node unavailability (https://kubernetes.io/docs/tasks/run-application/configure-pdb/#specifying-a-poddisruptionbudget explicitly calls this out: \"Note: A disruption budget does not truly guarantee that the specified number/percentage of pods will always be up. For example, a node that hosts a pod from the collection may fail when the collection is at the minimum size specified in the budget, thus bringing the number of available pods from the collection below the specified size. The budget can only protect against voluntary evictions, not all causes of unavailability.\")\r\n\r\nThe eviction endpoint's job is to prevent disrupting a pod that would modify the `currentHealthy` count of a covering disruption budget in a way that violates the budget. If a pod is already disrupted (in terminal state, already has a deletion timestamp, or is not ready) or is not yet contributing to the `currentHealthy` count (is not yet bound to a node, etc) it should always be eligible for eviction.\r\n\r\nI can see scenarios where blocking deletion of a not ready pod might be _desired_ if the pod was only temporarily disrupted (e.g. its node was unreachable but was still running pods, or if the pod transitioned to a \"not ready\" state and would return to \"ready\" in the future), but since there's no concept of \"temporary disruption\" in PDBs, and the disruption has already occurred in the case of a not ready pod, it doesn't seem coherent to block deletion using this mechanism.\r\n\r\nCombined with the fact that there are clear scenarios (like https://github.com/kubernetes/kubernetes/issues/72320) where blocking eviction of not ready pods prevents normal drain+turndown procedures to drop an unhealthy node, this change makes sense to me.",
+      "createdAt": "2021-09-28T13:01:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929187355",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43Ykxb",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I think the logic of PDBs/eviction should be (and currently is) \"If I remove the requested pod, can I be certain the application will still be healthy?  If no, do nothing.\"  Not every pod is part of a service, pods can go 'unready' for any number of reasons.",
+      "createdAt": "2021-09-28T13:03:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929188955",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43Ymac",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> I think the logic of PDBs/eviction should be (and currently is) \"If I remove the requested pod, can I be certain the application will still be healthy? If no, do nothing.\r\n\r\nEviction should prevent disruption of pods contributing to `currentHealthy` in ways that violate the PDB, but a pod that has already gone not ready has already been disrupted.\r\n\r\n> Not every pod is part of a service, pods can go 'unready' for any number of reasons.\r\n\r\nSince the disruption controller uses readiness to determine healthy pods, it's coherent for PDB admission to as well.",
+      "createdAt": "2021-09-28T13:11:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929195676",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43Ymhy",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@deads2k unit test failure looks related (I expect it is exercising the previous logic)",
+      "createdAt": "2021-09-28T13:11:49Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929196146",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43YncN",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Combined with the fact that there are clear scenarios (like #72320) where blocking eviction of not ready pods prevents normal drain+turndown procedures to drop an unhealthy node, this change makes sense to me.\r\n\r\nThese pods would only block eviction if the application was otherwise unhealthy (more disruptions than budget).  If enough healthy pods exist, the crash looping pods will be evicted.\r\n\r\nIt's perfectly plausible that developers have created pod readiness gates or other mechanisms to 'drop ready' under certain conditions in order to pre-disrupt an application and prevent further evictions.  For example, if you have a cluster of storage pods, one goes away, the others go unready in order to replicate data from the failed member.\r\n\r\nSince this API is already GA, we shouldn't change the behavior this dramatically as it may have disastrous affects for some users.",
+      "createdAt": "2021-09-28T13:16:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929199885",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43YoCF",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> It's perfectly plausible that developers have created pod readiness gates or other mechanisms to 'drop ready' under certain conditions in order to pre-disrupt an application and prevent further evictions. For example, if you have a cluster of storage pods, one goes away, the others go unready in order to replicate data from the failed member.\r\n> \r\n> Since this API is already GA, we shouldn't change the behavior this dramatically as it may have disastrous affects for some users.\r\n\r\n\"pre-disruption\" is not a concept present in the PDB API or docs... pods going \"not ready\" apart from eviction fall under \"involuntary disruption\", which is explicitly not guarded against by PDB.",
+      "createdAt": "2021-09-28T13:18:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929202309",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43Yps-",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> It's perfectly plausible that developers have created pod readiness gates or other mechanisms to 'drop ready' under certain conditions in order to pre-disrupt an application and prevent further evictions.\r\n\r\nI'm happy to get broader feedback on this change, but what you're describing is a misuse of PDB in a way that is already not reliable in a distributed system with an async controller. For that exact scenario:\r\n\r\n1. Start with 3 healthy storage pods, PDB with minAvailable=2 has status of currentHealthy=3, desiredHealthy=2\r\n2. 1 storage pod terminates with failure, the other two mark themselves not ready\r\n3. evictions are posted for all three pods and all three are allowed\r\n   * pod 1 is terminal so deletion is allowed\r\n   * pods 2 and 3 are not ready, but PDB currentHealthy >= desiredHealthy because the controller has not yet observed the readiness change, so eviction is allowed and PDB status is not updated",
+      "createdAt": "2021-09-28T13:26:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929209150",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43Yp8S",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This change would also directly conflict with the docs here under 'Single-instance Stateful Application':\r\n\r\n> Concern: do not terminate this application without talking to me. \r\n\r\n> Possible Solution 2: Set PDB with maxUnavailable=0. Have an understanding (outside of Kubernetes) that the cluster operator needs to consult you before termination. When the cluster operator contacts you, prepare for downtime, and then delete the PDB to indicate readiness for disruption. Recreate afterwards.\r\n\r\nhttps://kubernetes.io/docs/tasks/run-application/configure-pdb/#think-about-how-your-application-reacts-to-disruptions\r\n\r\n'Do not terminate without talking to me' is clear.  It doesn't say 'go ahead and terminate if it's unready.'\r\n\r\nThe premise that a pod is 'disrupted' in a way that it's not doing useful work, because it's 'unready,' is false.  Without having an additional PDB locking mechanism (eg, extend PDBs to include a spec field to prevent disruptions like an on/off switch) we can't change this behavior.  And even with that switch, we shouldn't change existing GA API behavior.  It should continue to work as-is.",
+      "createdAt": "2021-09-28T13:28:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929210130",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43YsRI",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> > It's perfectly plausible that developers have created pod readiness gates or other mechanisms to 'drop ready' under certain conditions in order to pre-disrupt an application and prevent further evictions.\r\n> \r\n> I'm happy to get broader feedback on this change, but what you're describing is a misuse of PDB in a way that is already not reliable in a distributed system with an async controller. For that exact scenario:\r\n> \r\n>     1. Start with 3 healthy storage pods, PDB with minAvailable=2 has status of currentHealthy=3, desiredHealthy=2\r\n> \r\n>     2. 1 storage pod terminates with failure, the other two mark themselves not ready\r\n> \r\n>     3. evictions are posted for all three pods and all three are allowed\r\n>        \r\n>        * pod 1 is terminal so deletion is allowed\r\n>        * pods 2 and 3 are not ready, but PDB currentHealthy >= desiredHealthy because the controller has not yet observed the readiness change, so eviction is allowed and PDB status is not updated\r\n\r\nThis would have to be a very tight set of conditions, that pod-1fails at the exact moment that there are 3 eviction requests.  In any case, IMO, this would fall under 'involuntary disruptions' which we can't protect against anyway, and would happen with or without this change.",
+      "createdAt": "2021-09-28T13:39:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929219656",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43YspP",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> This change would also directly conflict with the docs here under 'Single-instance Stateful Application':\r\n> \r\n> > Concern: do not terminate this application without talking to me.\r\n\r\nAll of those examples are under the header \"Decide how many instances can be down at the same time for a short period due to a _voluntary_ disruption.\" (emphasis mine)\r\n\r\nI think the point of disagreement is when the disruption is occurring. I would say it occurs when the pod is marked \"not ready\", since that's what the disruption controller uses to determine the number of disrupted pods.\r\n\r\n> And even with that switch, we shouldn't change existing GA API behavior. It should continue to work as-is.\r\n\r\nNot if the current behavior is inconsistent with how PDBs are described/documented to work and it makes eviction/draining unreliable for turning down nodes (which is its primary use case)\r\n",
+      "createdAt": "2021-09-28T13:41:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929221199",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43Ysw9",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "This likely needs more input from sig-node/sig-apps... I'll copy the mailing lists and add to the next meetings for discussion\r\n\r\n* sig-apps:\r\n   * thread: https://groups.google.com/g/kubernetes-sig-apps/c/_joO4swogKY\r\n   * added to [10/4 meeting agenda](https://docs.google.com/document/d/1LZLBGW2wRDwAfdBNHJjFfk9CFoyZPcIYGWU7R1PQ3ng/edit#heading=h.xcyyb29ppqw3)\r\n* sig-node:\r\n   * thread: https://groups.google.com/g/kubernetes-sig-node/c/IGHDGECSTWw\r\n   * added to [9/28 meeting agenda](https://docs.google.com/document/d/1Ne57gvidMEWXR70OxxnRkYquAoMpt56o75oZtg-OeBg/edit#heading=h.7aiozcnjhj80)",
+      "createdAt": "2021-09-28T13:42:07Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929221693",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43YtmE",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> This would have to be a very tight set of conditions, that pod-1 fails at the exact moment that there are 3 eviction requests.\r\n\r\nIt wouldn't have to be tight timing if the disruption controller is not running.\r\n\r\nMy claim is that:\r\n* the GA behavior of PDB is already not a safe/suitable tool for protecting against the scenario you describe if there are disastrous effects to disruption\r\n* the current treatment of not ready pods makes eviction unreliable for its primary use case of draining nodes",
+      "createdAt": "2021-09-28T13:46:09Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929225092",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43YwCI",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> All of those examples are under the header \"Decide how many instances can be down at the same time for a short period due to a _voluntary_ disruption.\" (emphasis mine)\r\n\r\nYes, and PDBs today adjust that number to 0 if enough pods aren't ready.  So, how many voluntary disruptions can you take if 0/3 pods are ready?  None.\r\n\r\n> Not if the current behavior is inconsistent with how PDBs are described/documented to work and it makes eviction/draining unreliable for turning down nodes (which is its primary use case)\r\n\r\nIt works exactly this way as long as there are enough other healthy pods in the cluster.  What's more, if a node is unreachable, unless your pod has tolerations, it will be marked Deleted and eviction will always succeed.  The only case where drain is blocked today is if an application is disrupted beyond it's budget.  If the cluster is functioning properly, the application will recover and the drain will be unblocked automatically.\r\n\r\nOn the small chance that a pod can't be drained given the above, and the administrator really wants to remove the node, they can just kubectl delete the problem pod (or their controller can do this, etc).",
+      "createdAt": "2021-09-28T13:51:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929235080",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43YysO",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> > This would have to be a very tight set of conditions, that pod-1 fails at the exact moment that there are 3 eviction requests.\r\n> \r\n> It wouldn't have to be tight timing if the disruption controller is not running.\r\n> \r\n> My claim is that:\r\n> \r\n>     * the GA behavior of PDB is already not a safe/suitable tool for protecting against the scenario you describe if there are disastrous effects to disruption\r\n> \r\n>     * the current treatment of not ready pods makes eviction unreliable for its primary use case of draining nodes\r\n\r\nThen the API is broken.  We should build in a safe guard to ensure eviction API only takes a single action between disruption controller updates.  This seems like it would be easy to build into the status.",
+      "createdAt": "2021-09-28T13:56:32Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929245966",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43Y5D-",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "The following is also specified on the PDB doc page:\r\n\r\n> If you set maxUnavailable to 0% or 0, or you set minAvailable to 100% or the number of replicas, you are requiring zero voluntary evictions. When you set zero voluntary evictions for a workload object such as ReplicaSet, then you cannot successfully drain a Node running one of those Pods. If you try to drain a Node where an unevictable Pod is running, the drain never completes. This is permitted as per the semantics of PodDisruptionBudget.\r\n\r\nSpecifically, `you cannot successfully drain a Node running one of those Pods` is the exact thing we want.  Not if it's unready, not if it's in crash loop backoff, you cannot do it.  If users wanted this pod to be successfully evicted, they would specify more than 0 disruptions or no PDB at all.",
+      "createdAt": "2021-09-28T14:14:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929272062",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43ZIFj",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/hold\r\n\r\nThis is a behavior change, and I think this at minimum is KEP territory level change.  I will remove my hold after more discussion happens.",
+      "createdAt": "2021-09-28T15:22:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929333603",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43ZINT",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/kind api-change",
+      "createdAt": "2021-09-28T15:23:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929334099",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43ZL8s",
+      "author": {
+        "login": "DaveWHarvey"
+      },
+      "authorAssociation": "NONE",
+      "body": "When this happened to us circa 1.13, the statefulSet pod was in CrashLoopBackoff, the node was the source of the issue, and Elasticsearch was down.  After the pod was manually deleted, the new pod attached to the PVC, and Elasticsearch recovered. With this change, we would have had a much shorter automatically recovered outage. \r\n If we have to mark the statefulSet in some way to allow not ready pods to be evicted, that would be an acceptable compromise to get rid of what we see as the current illogical behavior, vs. the continual discussions that get nowhere.\r\n\r\nMore detail for that case:  The node had defaulted to a too small root fs, and the pods were crashing due to lack of disk space, and we had deployed the fix to the node configuration, but the dead pods would not evict.",
+      "createdAt": "2021-09-28T15:41:46Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929349420",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43ZM6p",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> When this happened to us circa 1.13, the statefulSet pod was in CrashLoopBackoff, the node was the source of the issue, and Elasticsearch was down. After the pod was manually deleted, the new pod attached to the PVC, and Elasticsearch recovered. With this change, we would have had a much shorter automatically recovered outage. If we have to mark the statefulSet in some way to allow not ready pods to be evicted, that would be an acceptable compromise to get rid of what we see as the current illogical behavior, vs. the continual discussions that get nowhere.\r\n\r\nIf the node was down (or even just unreachable), deleting a pod from a stateful set will not result in a new pod coming online until the deletion is finalized (requires ack from node, but node is down).\r\n\r\nToday (as of 1.16 or so), if you only had a single pod down and otherwise had enough pods to cover your MinAvailable, you would be able to successfully drain the node and then delete the instance, and then delete the node, then a new pod would be scheduled from a statefulset.  If using something like cluster-api, this would happen all automatically.",
+      "createdAt": "2021-09-28T15:46:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929353385",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43ZsQs",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "If your elasticsearch cluster was behind a PDB, we should verify whether it was using that PDB to guarantee \"no unreplicated data is lost when the pod is deleted\" - if it was, then automatically evicting the pod could have resulted in you losing whatever data had been committed to that shard of elasticsearch.",
+      "createdAt": "2021-09-28T17:41:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929481772",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43Zs0-",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "https://github.com/elastic/cloud-on-k8s/blob/f52ca4700f56238c56186f0fc751ada563cf6dda/pkg/controller/elasticsearch/pdb/reconcile.go#L150\r\n\r\nIt looks like the current elastic operator is manually programming the PDB.  If we merged this PR, then even though 0 disruptions were allowed, drain could evict any of the not ready pods, potentially losing data?",
+      "createdAt": "2021-09-28T17:44:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929484094",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43ZuPC",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> https://github.com/elastic/cloud-on-k8s/blob/f52ca4700f56238c56186f0fc751ada563cf6dda/pkg/controller/elasticsearch/pdb/reconcile.go#L150\r\n> \r\n> It looks like the current elastic operator is manually programming the PDB. If we merged this PR, then even though 0 disruptions were allowed, drain could evict any of the not ready pods, potentially losing data?\r\n\r\nTrue.",
+      "createdAt": "2021-09-28T17:52:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929489858",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43Zxe7",
+      "author": {
+        "login": "DaveWHarvey"
+      },
+      "authorAssociation": "NONE",
+      "body": "In the historical case I mentioned, the statefulSet references a PVC/PV on shared storage (EBS) where the data was, and the PDB was being used to avoid downtime, not data loss.  Deleting a not ready pod cannot cause data loss when the data is on a shared PV.    I think we are talking about two dramatically different use cases:   the PV is independent of pod/node and where the PV is on node local storage.      Certainly all the concerns about data loss are valid if the PV disappears on when the node shuts down,  which suggests that the two cases must be handled differently, which requires more information than is currently specified.\r\n\r\n( For whatever reason, there were at least two pods in this state.  )",
+      "createdAt": "2021-09-28T18:11:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929503163",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43aDJS",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Correct, if the data is ONLY on the PV (vs in an empty dir as a WAL before being copied to the PV, or with a scratch dir) then it would be desirable to allow someone to opt in to ignoring not ready nodes.  Another way out of this is to allow the PDB to specify the behavior that it wants (we can introduce a new behavior that way that someone can opt in to).",
+      "createdAt": "2021-09-28T19:53:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-929575506",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks44Qbjo",
+      "author": {
+        "login": "2rs2ts"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@michaelgugino \r\n\r\n>The only case where drain is blocked today is if an application is disrupted beyond it's budget. If the cluster is functioning properly, the application will recover and the drain will be unblocked automatically.\r\n>\r\n>On the small chance that a pod can't be drained given the above, and the administrator really wants to remove the node, they can just kubectl delete the problem pod (or their controller can do this, etc).\r\n\r\nThis is exactly the workaround we have to take at my company all the time. It is slow and cumbersome to do this, either automatically or manually. If a pod is not contributing to the budget, there is absolutely no reason to block its eviction. This exception when the budget is already violated is the cause of much operational grief and slower recovery times.\r\n\r\n>If the node was down (or even just unreachable), deleting a pod from a stateful set will not result in a new pod coming online until the deletion is finalized (requires ack from node, but node is down).\r\n\r\nThere are lots of things that can be going wrong on a node without the node being unreachable. For example, if PLEG timeouts are happening, the node will be ready most of the time, and quite reachable, but nonetheless life can be very rough for any poor pod running on that host. It's reasonable to consider situations where a node is not \"down\" but it is causing the pods running on it to be unhealthy.\r\n\r\nEven putting node issues aside, sometimes colleagues deploy broken code to the staging environment and leave it there, thereby blocking nodes from draining until someone deletes the PDB or the deployment or both :) it is still reasonable to let pods evict in this case.",
+      "createdAt": "2021-10-14T23:15:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-943831272",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks44QfcO",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@2rs2ts \r\n\r\n> This is exactly the workaround we have to take at my company all the time. It is slow and cumbersome to do this, either automatically or manually. If a pod is not contributing to the budget, there is absolutely no reason to block its eviction. This exception when the budget is already violated is the cause of much operational grief and slower recovery times.\r\n\r\nIf you have an automated system and you want to remove unready pods, you can use a custom drain filter + call delete instead of evict in the drain library.  Essentially, just pass a filter that skips any Ready pod, deletes them, then does the normal drain/eviction pass.  Checkout: https://github.com/kubernetes/kubectl/blob/master/pkg/drain/drain.go#L78-L81  Unfortunately, this isn't available via the CLI, so if you're invoking kubectl rather than your own binary, you could utilize jq + xargs, etc.\r\n\r\nI believe there is some opinion in sig-apps to make this new behavior proposed in this patch to be opt-in.  So, you could try the above until the new bits merge.\r\n",
+      "createdAt": "2021-10-14T23:55:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-943847182",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks44S4mb",
+      "author": {
+        "login": "2rs2ts"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "The tip about the drain filter is nice. I'll have to check with the cluster-autoscaler and lifecycle-manager projects to see if they'll support that. As for our scripts that use kubectl, yeah we'll have to cope.\r\n\r\n>I believe there is some opinion in sig-apps to make this new behavior proposed in this patch to be opt-in.\r\n\r\nBeautiful, that's all I can hope for.",
+      "createdAt": "2021-10-15T17:30:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-944474523",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks48V7-X",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues and PRs according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue or PR as fresh with `/remove-lifecycle stale`\n- Mark this issue or PR as rotten with `/lifecycle rotten`\n- Close this issue or PR with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2022-01-13T18:09:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-1012383639",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks49xLZP",
+      "author": {
+        "login": "dims"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "WIP for more than a month. please close. trying to clean up the incoming PR queue.",
+      "createdAt": "2022-02-11T14:59:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-1036301903",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks4_i7UA",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues and PRs according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue or PR as fresh with `/remove-lifecycle rotten`\n- Close this issue or PR with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle rotten\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2022-03-13T15:03:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-1066120448",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5BYZSl",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues and PRs according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Reopen this issue or PR with `/reopen`\n- Mark this issue or PR as fresh with `/remove-lifecycle rotten`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/close\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2022-04-12T16:01:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-1096914085",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5BYZYn",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@k8s-triage-robot: Closed this PR.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-1096914085):\n\n>The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.\n>\n>This bot triages issues and PRs according to the following rules:\n>- After 90d of inactivity, `lifecycle/stale` is applied\n>- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n>- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n>\n>You can:\n>- Reopen this issue or PR with `/reopen`\n>- Mark this issue or PR as fresh with `/remove-lifecycle rotten`\n>- Offer to help out with [Issue Triage][1]\n>\n>Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n>\n>/close\n>\n>[1]: https://www.kubernetes.dev/docs/guide/issue-triage/\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2022-04-12T16:01:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-1096914471",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5QpklT",
+      "author": {
+        "login": "ialidzhikov"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue seems to be fixed with https://github.com/kubernetes/kubernetes/pull/113375.",
+      "createdAt": "2022-12-15T13:34:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/105296#issuecomment-1353075027",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2021-09-27T21:09:34Z",
+      "authors": [
+        {
+          "email": "deads@redhat.com",
+          "id": "MDQ6VXNlcjgyMjUwOTg=",
+          "login": "deads2k",
+          "name": "David Eads"
+        }
+      ],
+      "committedDate": "2021-09-27T21:09:34Z",
+      "messageBody": "If the pod isn't ready, then it isn't a part of the application\nbeing protected yet.  Since it is not a running part of application,\nit can be deleted without charging a disruption because the application\nis already disrupted.  In this situation, we can delete the pod without\nany further checks and should not charge a PDB a disruption.",
+      "messageHeadline": "Always allow an unready pod to be evicted.",
+      "oid": "e7c085c33bca72d0f9f3bffdc82297e0bc4c5526"
+    },
+    {
+      "authoredDate": "2021-09-27T21:21:32Z",
+      "authors": [
+        {
+          "email": "deads@redhat.com",
+          "id": "MDQ6VXNlcjgyMjUwOTg=",
+          "login": "deads2k",
+          "name": "David Eads"
+        }
+      ],
+      "committedDate": "2021-09-27T21:22:10Z",
+      "messageBody": "",
+      "messageHeadline": "simplify",
+      "oid": "ce6a387fc3ac36a03675295f084c4cc47fe5733b"
+    }
+  ],
+  "createdAt": "2021-09-27T21:11:41Z",
+  "files": [
+    {
+      "path": "pkg/registry/core/pod/storage/eviction.go",
+      "additions": 8,
+      "deletions": 26,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": null,
+  "number": 105296,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks4tlWYb",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2021-09-27T21:23:20Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "ce6a387fc3ac36a03675295f084c4cc47fe5733b"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks4tlW3N",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2021-09-27T21:26:01Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "ce6a387fc3ac36a03675295f084c4cc47fe5733b"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks4tlW8P",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2021-09-27T21:26:29Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "ce6a387fc3ac36a03675295f084c4cc47fe5733b"
+      }
+    }
+  ],
+  "state": "CLOSED",
+  "title": "[wip] Always allow an unready pod to be evicted.",
+  "url": "https://github.com/kubernetes/kubernetes/pull/105296"
+}

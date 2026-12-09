@@ -1,0 +1,451 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjM4NzY3Mzk=",
+    "is_bot": false,
+    "login": "jhorwit2",
+    "name": "Josh Horwitz"
+  },
+  "body": "<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!\r\n\r\nIf the matter is security related, please disclose it privately via https://kubernetes.io/security/\r\n-->\r\n\r\n**What happened**:\r\n\r\nWe were unable to drain pods on an unhealthy node that were stuck in pod initializing. The disruption budget has a `minAvailable` of 2. We had two healthy pods and a pod stuck in initializing thus it's unhealthy. A drain on the node with the unhealthy pod stuck in initializing was prevented. \r\n\r\n**What you expected to happen**:\r\n\r\nThe pods should have been evicted because they are in a not Ready state. \r\n\r\n**How to reproduce it (as minimally and precisely as possible)**:\r\n\r\nUsing a PDB with `minAvailable` attempt to drain a node with a pod in a not Ready state. \r\n\r\n**Anything else we need to know?**:\r\n\r\nThe reason this is prevented is because the disruption controller determines the number of allowed disruptions by looking at [`currentHealthy - desiredHealthy`](https://github.com/kubernetes/kubernetes/blob/a07b027261383127494fc6d4e3ca2c544fb4a464/pkg/controller/disruption/disruption.go#L749-L752). When `minAvailable` is used your `desiredHealthy` count becomes that value, which in our case is 2. The `currentHealthy` count is 2 also because the 3rd pod is stuck in an initializing state on the bad node. This leaves the PDB with an allowed disruption of 0 and thus blocks the drain. \r\n\r\nThe eviction logic in the storage only allows pods in a terminal state to bypass the PDB. \r\n\r\nhttps://github.com/kubernetes/kubernetes/blob/master/pkg/registry/core/pod/storage/eviction.go#L124-L133\r\n\r\nIf they're not in a terminal state the eviction will only be allowed to occur if there are allowable disruptions available on the PDB.\r\n\r\nIt seems that the storage logic should allow draining pods that are not ready instead of just allowing terminal pods. \r\n\r\n/sig apps",
+  "closedAt": "2020-10-21T09:24:20Z",
+  "comments": [
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUxMzUwOTU3OA==",
+      "author": {
+        "login": "tedyu"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Are you suggesting that PodPending phase be handled in a similar manner to how PodSucceeded and PodFailed are handled ?",
+      "createdAt": "2019-07-21T00:43:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-513509578",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUxOTU4MDM4MA==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I have run into this too, today.  I agree with the assessment of the situation and the proposed remedy.",
+      "createdAt": "2019-08-08T15:59:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-519580380",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1MDM5NDE5NQ==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Issues go stale after 90d of inactivity.\nMark the issue as fresh with `/remove-lifecycle stale`.\nStale issues rot after an additional 30d of inactivity and eventually close.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-testing, kubernetes/test-infra and/or [fejta](https://github.com/fejta).\n/lifecycle stale",
+      "createdAt": "2019-11-06T16:39:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-550394195",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1MDM5OTg1MQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2019-11-06T16:51:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-550399851",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU4NTA1NTg2OQ==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Issues go stale after 90d of inactivity.\nMark the issue as fresh with `/remove-lifecycle stale`.\nStale issues rot after an additional 30d of inactivity and eventually close.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-testing, kubernetes/test-infra and/or [fejta](https://github.com/fejta).\n/lifecycle stale",
+      "createdAt": "2020-02-12T06:45:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-585055869",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU4NTIzNTIyNg==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2020-02-12T14:37:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-585235226",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYyNzQwMTM2MA==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Issues go stale after 90d of inactivity.\nMark the issue as fresh with `/remove-lifecycle stale`.\nStale issues rot after an additional 30d of inactivity and eventually close.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-testing, kubernetes/test-infra and/or [fejta](https://github.com/fejta).\n/lifecycle stale",
+      "createdAt": "2020-05-12T15:02:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-627401360",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYyNzQwNDU0Mw==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2020-05-12T15:07:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-627404543",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzMjg1MDYzNg==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I'm still interested in this.  I'm hoping the ignore-pending case will merge at some point, and then we can investigate this.\r\n\r\nI think between how we're doing deletion of pending (enforcing deletionOptions that ensure pod has not changed revision) and my other patch that checks current PDB count (not include the broken pod) is stable could work.\r\n\r\nSince 'NotReady' is possibly transitive, we would need to ensure we always verify PDBs before removing a pod in this state.  It might be 'NotReady' because it's replicating data from another pod, etc, and removing it without checking there are enough healthy replicas could cause data loss, IMO.",
+      "createdAt": "2020-05-22T18:43:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-632850636",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzMjkyNzk1MQ==",
+      "author": {
+        "login": "johngmyers"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "If it's not ready because it's replicating data from another pod then the data exists in the pod it is replicating from.\r\n\r\nIf a pod is not ready then it does not contribute to the satisfaction of the PodDisruptionBudget constraint and deleting it will not cause that constraint to be violated.",
+      "createdAt": "2020-05-22T22:09:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-632927951",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzMzE1MDc3NQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "How about this scenario:\r\n\r\nI have 3 pods.  1 pod hit some kind of problem, and the process exits.  The process takes some minutes to warm up, but all data is present.  This pod is 'NotReady' but otherwise working fine.  Simultaneously, another pod on a different node dies because the node crashes, never to return.\r\n\r\nIf we disregard PDBs in this scenario, we risk data loss by terminating the NotReady pod without regard to PDBs.\r\n\r\nI think in this scenario, even if we check PDBs, we still might violate due to a race condition.\r\n\r\nI'm not sure we can safely do this compared to the behavior we have today, at least not for the 'Not Ready' condition or any condition that indicates the pod is in 'Running' phase.  All we can say for certain when a pod is not ready is that it's not service traffic behind a to a service.  It could be do any number of things.\r\n\r\nWe might be able to tackle this on the drain client side with additional filters and options.  For instance, if a Pod is stuck in some non-Ready state, and has a lastTransitionTime > some configurable time, we could force delete that pod.\r\n",
+      "createdAt": "2020-05-23T22:54:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-633150775",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNDE0MTU1NQ==",
+      "author": {
+        "login": "johngmyers"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I would say the proposed fix is worse than the problem. It can take a long time for a database to replicate and a too-short timeout on forced deletion will lead to data loss.\r\n\r\nA replication factor of two is vulnerable to two failures happening within the time it takes to replicate. That is fundamental.\r\n\r\nI do believe you're conflating the ability of a pod to handle requests with ability for a database to handle loss of nodes. For our StatefulSets we have the data pods indicate readiness on ability to handle requests and then have a Deployment of pods that indicate readiness on the ability of the database to tolerate loss of data pods. The PodDisruptionBudget then includes both StatefulSet and Deployment in its selector.",
+      "createdAt": "2020-05-26T16:43:43Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-634141555",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNDIzNDE4MQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "So, I disagree.  Allowing it to be ignored (or force-deleted) client-side with a configurable timeout (say, 24hr last transition) results in the same thing as ignoring PDBs for this purpose:  the pod goes away.  Client-side fix is not worse than the problem, especially considering we can make the use opt-in (not default), and the timeout is configurable.  It's up to the user to decide when or if they wish to use that option.\r\n\r\nUnfortunately, we can't assume anything about an application based on PDBs alone.  While some users might be utilizing pod readiness and PDBs in the manner you describe, probably not all are.\r\n\r\n> For our StatefulSets we have the data pods indicate readiness on ability to handle requests \r\n\r\nIn this scenario, a pod could have valid data that will be utilized for quorum once it rejoins, but is not yet ready.  It's not safe to ignore PDBs here if a pod is not ready, because we don't know if was previously ready, or just finished replicating all data from another (now gone) pod and is about to become ready, or what.  The pod could immediately transition to ready at any time and fix or keep an application from breaking.\r\n\r\nContext, is of course, everything here.  The node in question was unhealthy (I presume unreachable is the more definitive state).  The eviction API doesn't consider what state the node is in.  The client doing the eviction can.\r\n\r\nThe context is also, IMO, automated systems trying to drain an unhealthy node.  We've already made the determination that the node is unhealthy and we want to remove workloads.  Most likely, that node is about to go away.  If it's just an admin running commands from the CLI, it's simple enough to delete a stuck pod and re-run drain.  An automated system can't really do this.\r\n\r\nThe tradeoff here is between never violating PDBs no matter what (current behavior of drain/eviction) or sometimes ignoring them.\r\n\r\n",
+      "createdAt": "2020-05-26T19:37:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-634234181",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNDI0NjI0Mg==",
+      "author": {
+        "login": "praseodym"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@michaelgugino:\r\n> I have 3 pods. 1 pod hit some kind of problem, and the process exits. The process takes some minutes to warm up, but all data is present. This pod is 'NotReady' but otherwise working fine. Simultaneously, another pod on a different node dies because the node crashes, never to return.\r\n> \r\n> If we disregard PDBs in this scenario, we risk data loss by terminating the NotReady pod without regard to PDBs.\r\n\r\nDoes the current drain/eviction procedure code handle this scenario at all? Let's say I have a deployment with `replicas: 3` and a PDB with `minUnavailable: 2`. A node gets drained so one pod gets evicted, then before a new pod is fully started another pod crashes. This leaves just one available pod, violating the PDB.",
+      "createdAt": "2020-05-26T19:56:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-634246242",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNDI3ODg4Mw==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> A node gets drained so one pod gets evicted, then before a new pod is fully started another pod crashes.\r\n\r\nThis would be an involuntary disruption, which PDBs can't defend against.  There are some other issues with PDBs that make this situation more complex as far as preserving the crashed node for any DR purposes, but there is always a window of time where data loss can occur.",
+      "createdAt": "2020-05-26T21:05:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-634278883",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNDQyOTIxNQ==",
+      "author": {
+        "login": "johngmyers"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> The tradeoff here is between never violating PDBs no matter what (current behavior of drain/eviction) or sometimes ignoring them.\r\n\r\nIf, as in the OP, there is a PDB with `minAvailable: 2` with two ready pods and one non-ready pod, how does evicting the non-ready pod cause the PDB to be violated? There are still two available pods.\r\n\r\nIf the pod were healthy it would have been evicted.\r\n",
+      "createdAt": "2020-05-27T05:00:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-634429215",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNDc0NjA5Mw==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> > The tradeoff here is between never violating PDBs no matter what (current behavior of drain/eviction) or sometimes ignoring them.\r\n> \r\n> If, as in the OP, there is a PDB with `minAvailable: 2` with two ready pods and one non-ready pod, how does evicting the non-ready pod cause the PDB to be violated? There are still two available pods.\r\n> \r\n> If the pod were healthy it would have been evicted.\r\n\r\nYeah, as long as we're validating we have the minAvailable, I think we could be okay.  There are opportunities for race conditions, but those would be involuntary disruptions and aren't covered in the code as is anyway.",
+      "createdAt": "2020-05-27T15:35:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-634746093",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNjE0MTUyMg==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/reopen",
+      "createdAt": "2020-05-29T19:15:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-636141522",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNjE0MTYxOQ==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@michaelgugino: You can't reopen an issue/PR unless you authored it or you are a collaborator.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-636141522):\n\n>/reopen\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2020-05-29T19:15:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-636141619",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY0OTA3NTI3NQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@liggitt could you reopen this?  I don't have permissions, there are other issues outstanding related to this bug.",
+      "createdAt": "2020-06-24T21:14:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-649075275",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY0OTA5MjA4MA==",
+      "author": {
+        "login": "johngmyers"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/reopen",
+      "createdAt": "2020-06-24T21:50:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-649092080",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY0OTA5MjE4OA==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@johngmyers: Reopened this issue.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-649092080):\n\n>/reopen\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2020-06-24T21:51:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-649092188",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY0OTA5MzAwMA==",
+      "author": {
+        "login": "johngmyers"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/close\r\nLooks like there was a commit merged fixing this. @michaelgugino please explain what the other issues are or open new issues for them.",
+      "createdAt": "2020-06-24T21:53:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-649093000",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY0OTA5MzA5MA==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@johngmyers: Closing this issue.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-649093000):\n\n>/close\r\n>Looks like there was a commit merged fixing this. @michaelgugino please explain what the other issues are or open new issues for them.\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2020-06-24T21:53:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-649093090",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY0OTExMTQ4NA==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@johngmyers Yeah, that was my PR, it only covered the case of pending pods, not pods in any other state.\r\n\r\nPer all the previous discussions here, I think we should aim to include all not ready pods.  The workflow is a bit different than what we did for just pending pods; for just pods stuck in pending, we know they were never ready, so we don't even have to check PDBs.  For pods that are not ready, we need to confirm that are enough pods that are actually available (according to PDB calculations) to be extra sure we're not going to delete something we shouldn't.  I have started some of the work for that previously here: https://github.com/kubernetes/kubernetes/pull/81175  But that patch was created before the one that merged, so needs a rebase and some re-design.",
+      "createdAt": "2020-06-24T22:44:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-649111484",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY0OTExNTg0NA==",
+      "author": {
+        "login": "johngmyers"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/reopen\r\nfor the general case of pods not in the Ready state.",
+      "createdAt": "2020-06-24T22:56:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-649115844",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY0OTExNTkxMg==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@johngmyers: Reopened this issue.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-649115844):\n\n>/reopen\r\n>for the general case of pods not in the Ready state.\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2020-06-24T22:57:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-649115912",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY5NzAyNTkyNQ==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Issues go stale after 90d of inactivity.\nMark the issue as fresh with `/remove-lifecycle stale`.\nStale issues rot after an additional 30d of inactivity and eventually close.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-testing, kubernetes/test-infra and/or [fejta](https://github.com/fejta).\n/lifecycle stale",
+      "createdAt": "2020-09-22T22:59:32Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-697025925",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY5NzAyODM2OQ==",
+      "author": {
+        "login": "johngmyers"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2020-09-22T23:06:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/80389#issuecomment-697028369",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2019-07-20T15:41:09Z",
+  "number": 80389,
+  "title": "PDBs using minUnavailable prevent draining unready pods ",
+  "url": "https://github.com/kubernetes/kubernetes/issues/80389"
+}

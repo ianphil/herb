@@ -1,0 +1,84 @@
+diff --git a/pkg/registry/core/pod/storage/eviction.go b/pkg/registry/core/pod/storage/eviction.go
+index d1ed12fb59bba..1b8a6cf485c95 100644
+--- a/pkg/registry/core/pod/storage/eviction.go
++++ b/pkg/registry/core/pod/storage/eviction.go
+@@ -22,6 +22,8 @@ import (
+ 	"reflect"
+ 	"time"
+ 
++	"k8s.io/apiserver/pkg/util/dryrun"
++
+ 	policyv1 "k8s.io/api/policy/v1"
+ 	policyv1beta1 "k8s.io/api/policy/v1beta1"
+ 	"k8s.io/apimachinery/pkg/api/errors"
+@@ -31,7 +33,6 @@ import (
+ 	"k8s.io/apimachinery/pkg/runtime/schema"
+ 	"k8s.io/apimachinery/pkg/util/wait"
+ 	"k8s.io/apiserver/pkg/registry/rest"
+-	"k8s.io/apiserver/pkg/util/dryrun"
+ 	policyclient "k8s.io/client-go/kubernetes/typed/policy/v1"
+ 	"k8s.io/client-go/util/retry"
+ 	pdbhelper "k8s.io/component-helpers/apps/poddisruptionbudget"
+@@ -194,10 +195,8 @@ func (r *EvictionREST) Create(ctx context.Context, name string, obj runtime.Obje
+ 		// we cannot ignored the PDB for this pod, so this is the fall through case.
+ 	}
+ 
+-	var rtStatus *metav1.Status
+ 	var pdbName string
+-	updateDeletionOptions := false
+-
++	var rtStatus *metav1.Status
+ 	err = func() error {
+ 		pdbs, err := r.getPodDisruptionBudgets(ctx, pod)
+ 		if err != nil {
+@@ -219,12 +218,6 @@ func (r *EvictionREST) Create(ctx context.Context, name string, obj runtime.Obje
+ 		pdb := &pdbs[0]
+ 		pdbName = pdb.Name
+ 
+-		// If the pod is not ready, it doesn't count towards healthy and we should not decrement
+-		if !podutil.IsPodReady(pod) && pdb.Status.CurrentHealthy >= pdb.Status.DesiredHealthy && pdb.Status.DesiredHealthy > 0 {
+-			updateDeletionOptions = true
+-			return nil
+-		}
+-
+ 		refresh := false
+ 		err = retry.RetryOnConflict(EvictionsRetry, func() error {
+ 			if refresh {
+@@ -261,24 +254,9 @@ func (r *EvictionREST) Create(ctx context.Context, name string, obj runtime.Obje
+ 
+ 	deleteOptions := originalDeleteOptions
+ 
+-	// Set deleteOptions.Preconditions.ResourceVersion to ensure
+-	// the pod hasn't been considered ready since we calculated
+-	if updateDeletionOptions {
+-		// Take a copy so we can compare to client-provied Options later.
+-		deleteOptions = deleteOptions.DeepCopy()
+-		setPreconditionsResourceVersion(deleteOptions, &pod.ResourceVersion)
+-	}
+-
+ 	// Try the delete
+ 	_, _, err = r.store.Delete(ctx, eviction.Name, rest.ValidateAllObjectFunc, deleteOptions)
+ 	if err != nil {
+-		if errors.IsConflict(err) && updateDeletionOptions &&
+-			(originalDeleteOptions.Preconditions == nil || originalDeleteOptions.Preconditions.ResourceVersion == nil) {
+-			// If we encounter a resource conflict error, we updated the deletion options to include them,
+-			// and the original deletion options did not specify ResourceVersion, we send back
+-			// TooManyRequests so clients will retry.
+-			return nil, createTooManyRequestsError(pdbName)
+-		}
+ 		return nil, err
+ 	}
+ 
+@@ -297,7 +275,11 @@ func setPreconditionsResourceVersion(deleteOptions *metav1.DeleteOptions, resour
+ // without checking PDBs.
+ func canIgnorePDB(pod *api.Pod) bool {
+ 	if pod.Status.Phase == api.PodSucceeded || pod.Status.Phase == api.PodFailed ||
+-		pod.Status.Phase == api.PodPending || !pod.ObjectMeta.DeletionTimestamp.IsZero() {
++		pod.Status.Phase == api.PodPending || !pod.ObjectMeta.DeletionTimestamp.IsZero() ||
++		// If the pod isn't ready, then it isn't a part of the application being protected yet.  Since it is not a running part of application,
++		// it can be deleted without charging a disruption because the application is already disrupted.  In this situation,
++		// we can delete the pod without any further checks and should not charge a PDB a disruption.
++		!podutil.IsPodReady(pod) {
+ 		return true
+ 	}
+ 	return false

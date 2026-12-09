@@ -1,0 +1,717 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjYyNTUyMzg=",
+    "is_bot": false,
+    "login": "michaelgugino",
+    "name": "Michael Gugino"
+  },
+  "body": "**What type of PR is this?**\r\n\r\n/kind bug\r\n\r\n\r\n**What this PR does / why we need it**:\r\nCurrently, if you have a PDB with 0 disruptions\r\navailable and you attempt to evict a non-healthy\r\npod, the eviction request will always fail.  This\r\nis because the eviction API does not currently\r\ntake in to account that the pod you are removing\r\nis the unhealthy one.\r\n\r\nThis commit accounts for trying to evict an\r\nunhealthy pod as long as there are enough healthy\r\npods to satisfy the PDB's requirements.  To\r\nprotect against race conditions, a ResourceVersion\r\nconstraint is enforced.  This will ensure that\r\nthe target pod does not go healthy and allow\r\nany race condition to occur which might disrupt\r\ntoo many pods at once.\r\n\r\nThis commit also exports a public function\r\nfrom the disruption controller to ensure we\r\nalways calculate pod health in the same manner\r\nas PDBs.  This will help prevent regressions.\r\n\r\n\r\n**Which issue(s) this PR fixes**:\r\n\r\nFixes #80389\r\n\r\n**Special notes for your reviewer**:\r\n\r\n**Does this PR introduce a user-facing change?**:\r\nyes\r\n\r\n```release-note\r\nUnhealthy pods covered by PDBs can be successfully evicted if enough healthy pods are available.\r\n```\r\n\r\n**Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.**:\r\n\r\n```docs\r\n\r\n```\r\n",
+  "closedAt": "2020-10-21T09:24:21Z",
+  "comments": [
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY4NDAyMTk4MA==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hi @michaelgugino. Thanks for your PR.\n\nI'm waiting for a [kubernetes](https://github.com/orgs/kubernetes/people) member to verify that this patch is reasonable to test. If it is, they should reply with `/ok-to-test` on its own line. Until that is done, I will not automatically test new commits in this PR, but the usual testing commands by org members will still work. Regular contributors should [join the org](https://git.k8s.io/community/community-membership.md#member) to skip this step.\n\nOnce the patch is verified, the new status will be reflected by the `ok-to-test` label.\n\nI understand the commands that are listed [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>\n",
+      "createdAt": "2020-08-31T20:32:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-684021980",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY4NDAyMjE1Ng==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "WIP: Need to invest in some unit tests here.",
+      "createdAt": "2020-08-31T20:32:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-684022156",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY4NDAyMjIyMw==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/sig apps\r\n\r\n/sig scheduling",
+      "createdAt": "2020-08-31T20:32:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-684022223",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY4NjE2NTIxOA==",
+      "author": {
+        "login": "ahg-g"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-sig scheduling",
+      "createdAt": "2020-09-03T00:52:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-686165218",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY4NjY2OTM2Mg==",
+      "author": {
+        "login": "dims"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/ok-to-test",
+      "createdAt": "2020-09-03T18:25:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-686669362",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY4NjY2OTYwMQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@deads2k You helped review the previous eviction patch, would you mind taking a look at this one?",
+      "createdAt": "2020-09-03T18:26:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-686669601",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcwNTY4OTc4Nw==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I think this is an improvement over the existing behavior where all running but non-ready pods would be blocked from eviction no matter the value in the PDB. I'm still a bit concerned that this doesn't fully resolve the discrepancy between what is considered a healthy/ready pod in the disruption controller and the eviction service. A pod that is running but not ready will still not be counted as available by the disruption controller, but is still blocked from eviction.\r\n\r\nThis makes me wonder if the outcome here is the same as if we changed the criteria in both the disruption controller and in the eviction service so that any pod that is in the running phase is considered `available` and therefore eviction of the pod must check for PDBs?",
+      "createdAt": "2020-10-08T16:40:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-705689787",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcwNTg3Mzk0Ng==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mortent \r\n> I'm still a bit concerned that this doesn't fully resolve the discrepancy between what is considered a healthy/ready pod in the disruption controller and the eviction service. \r\n\r\nThat's what this line is intended to address: https://github.com/kubernetes/kubernetes/pull/94381/files#diff-af923020fb5800d949a2b1acd9117903R693\r\n\r\nExporting that function and then calling it from the eviction API ensures we're using the same logic to determine pod as healthy/disrupted.\r\n\r\n> A pod that is running but not ready will still not be counted as available by the disruption controller, but is still blocked from eviction.\r\n\r\nThis is exactly what this patch set is intended to change.  Now, if a pod is not ready, it will be unblocked from eviction as long as there are enough *other* healthy pods.\r\n\r\n> This makes me wonder if the outcome here is the same as if we changed the criteria in both the disruption controller and in the eviction service so that any pod that is in the running phase is considered `available` and therefore eviction of the pod must check for PDBs?\r\n\r\nI'm not sure what you mean by this.  The current criteria is 'healthy' == 'Ready'.  If we made 'healthy' == 'Running' then that would undermine the effectiveness of PDBs.\r\n\r\nFor example, imagine you have data sharded across 3 pods.  pod 'A' goes down, the replacement pod 'A' comes up.  That pod is running, but not 'ready.'  It's not 'ready' because it's replicating the data from the other 2 hosts that are primary on itself.  If we treated pod 'A' as healthy and then evicted pod 'B', then we lose data.",
+      "createdAt": "2020-10-08T23:25:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-705873946",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcwNTg5NzcwOA==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> That's what this line is intended to address: https://github.com/kubernetes/kubernetes/pull/94381/files#diff-af923020fb5800d949a2b1acd9117903R693\r\n> \r\n> Exporting that function and then calling it from the eviction API ensures we're using the same logic to determine pod as healthy/disrupted.\r\n\r\nI think that is fine. What I was thinking about is that a pod that is `running` but not `ready` will not be counted as available by the disruption controller, which would suggest it is not ready/healthy. But the eviction API will not evict a pod in the same state without checking against the PDB. So the pod is in some ways not healthy enough to be counted as available by the disruption controller, but at the same time we check against the very same PDB in order to allow eviction.\r\n\r\nEven with this fix, it seems like situations as the one described in https://github.com/kubernetes/kubernetes/issues/72320 can still happen. In the end, this comes down to the question of when it is safe to evict a pod that is in CrashLoopBackoff, which is discussed at length in https://github.com/kubernetes/kubernetes/issues/80389 and https://github.com/kubernetes/kubernetes/pull/83906.\r\n\r\n> \r\n> I'm not sure what you mean by this. The current criteria is 'healthy' == 'Ready'. If we made 'healthy' == 'Running' then that would undermine the effectiveness of PDBs.\r\n\r\nYeah, you are right. I didn't think this through.\r\n\r\n> \r\n> For example, imagine you have data sharded across 3 pods. pod 'A' goes down, the replacement pod 'A' comes up. That pod is running, but not 'ready.' It's not 'ready' because it's replicating the data from the other 2 hosts that are primary on itself. If we treated pod 'A' as healthy and then evicted pod 'B', then we lose data.\r\n\r\nNot sure I follow this. There is certainly an availability issue, but seems unavoidable as long as containers are crashlooping. Presumably any data that needs to be persisted across pod failures is on a persistent volume and can be mounted into a replacement pod when it comes up.\r\n\r\nAnyway, this PR already has lgtm, so we need an approver to take a look at this.\r\n/assign @janetkuo @soltysh",
+      "createdAt": "2020-10-09T00:29:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-705897708",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcwNTkwMjMzNQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mortent \r\n> Even with this fix, it seems like situations as the one described in #72320 can still happen. In the end, this comes down to the question of when it is safe to evict a pod that is in CrashLoopBackoff, which is discussed at length in #80389 and #83906.\r\n\r\nThis patch would allow you to evict a single pod that is in crash loop backoff if there are enough other healthy pods covered by the PDB.  Blocking eviction when there are not enough healthy pods is pretty much the entire point of the eviction API, so if all pods are in crash loop backoff, I would expect eviction to always fail.  We can't automatically know if the crashloop backoff will happen indefinitely or if it's just a temporary condition (eg, on start, check some web service, if down, exit 1, repeat).\r\n\r\nGenerally speaking, PDBs are a single tool in a large tool set.  Administrators and/or application owners have some responsibility to ensure their nodes aren't crashloop-backoff wastelands if they want to use the eviction API.  This might include monitoring and alerting, or some other controller that is smart enough to do the right thing.  I most cases eviction API refers to someone draining a node, so it's trivial to look at the output of the drain command and just delete the broken pods.\r\n\r\n> Presumably any data that needs to be persisted across pod failures is on a persistent volume and can be mounted into a replacement pod when it comes up.\r\n\r\nI agree with this, unless the pod is something like a ceph OSD, and 'evicting' pod A is part of the process of deleting the node in which it's running on and it's underlying storage.  Anyway, in the general case, we can't assume what a pod is doing, and I think the current guidelines to count healthy==ready make sense.",
+      "createdAt": "2020-10-09T00:48:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-705902335",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcwNTkxOTUwOA==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> This patch would allow you to evict a single pod that is in crash loop backoff if there are enough other healthy pods covered by the PDB. Blocking eviction when there are not enough healthy pods is pretty much the entire point of the eviction API, so if all pods are in crash loop backoff, I would expect eviction to always fail. We can't automatically know if the crashloop backoff will happen indefinitely or if it's just a temporary condition (eg, on start, check some web service, if down, exit 1, repeat).\r\n\r\nThat is fair. But we can use ResourceVersion to make sure we don't evict pods that have become Ready, and controllers will usually replace any evicted pods. If a pod isn't owned by a controller, eviction will be problematic in all situations.\r\n\r\n> Generally speaking, PDBs are a single tool in a large tool set. Administrators and/or application owners have some responsibility to ensure their nodes aren't crashloop-backoff wastelands if they want to use the eviction API. This might include monitoring and alerting, or some other controller that is smart enough to do the right thing. I most cases eviction API refers to someone draining a node, so it's trivial to look at the output of the drain command and just delete the broken pods.\r\n\r\nThis is true for running a small number of clusters. At scale, looking at the output of drain commands and manually delete pods quickly becomes impractical. I think the eviction API is used by cluster autoscalers where there aren't anyone who can manually look at this. It is also an important tool for doing node upgrades, which again will often be performed by automation and usually by a different team/company than the owners of the workloads.\r\nWhenever possible, we should try to avoid situations that require manual intervention. \r\n\r\n\r\n",
+      "createdAt": "2020-10-09T01:48:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-705919508",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcwNjE0ODc1NQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> That is fair. But we can use ResourceVersion to make sure we don't evict pods that have become Ready, and controllers will usually replace any evicted pods. If a pod isn't owned by a controller, eviction will be problematic in all situations.\r\n\r\nMy concern isn't necessarily draining the individual pod, but if there is an automated process that's going to drain several nodes at once, or as I mentioned, serially drain nodes resulting in multiple pods from a set being evicted.  If a pod isn't owned by a controller, the user can still elect to specify a PDB.  They might have some off-cluster component that is watching their pods and ensuring proper amount and deployment, or it might just be a development pod, etc.\r\n\r\n> Whenever possible, we should try to avoid situations that require manual intervention.\r\n\r\nI completely agree.  My primary use case for this is automated systems, especially cluster-api.  Projects/administrators have more tools at their disposal than just running drain with default options.  After a timeout, they could consider using https://github.com/kubernetes/kubernetes/pull/88337 to specify custom pod filters and https://github.com/kubernetes/kubernetes/pull/85571 to force delete instead of eviction.  For example, after running normal drain for some length of time, they write a filter to exclude all pods that aren't in a state they wish to ignore (eg, crashloop backoff), and specify the disable-eviction option.  This will result in just crash-loop backoff pods being removed.\r\n\r\nIn any case, a node being blocked from drain by an automated system is no worse off in this scenario as currently, if there's a healthy pod you want to drain and disrupted pods elsewhere, you won't be able to.  Inevitably, there are going to be situations where administrators have to intervene or use brute-force and potentially disrupt applications.  We can't solve all those scenarios in the eviction API, IMO.",
+      "createdAt": "2020-10-09T12:21:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-706148755",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcxMDcyNDYwOA==",
+      "author": {
+        "login": "janetkuo"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve",
+      "createdAt": "2020-10-17T01:52:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-710724608",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcxMTA2NTYwMQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@smarterclayton the merge bot requires your approval here, PTAL.",
+      "createdAt": "2020-10-17T19:02:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-711065601",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcxMjc5ODk2Mg==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-bazel-test",
+      "createdAt": "2020-10-20T11:59:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-712798962",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcxMzAxNTUxMA==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-node-e2e",
+      "createdAt": "2020-10-20T17:18:55Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-713015510",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcxMzE0NTEyMg==",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n/approve\r\n\r\nThanks, this is the right change (PDB should not block in scenarios where the app is already effectively unhealthy).",
+      "createdAt": "2020-10-20T21:17:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-713145122",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcxMzE0NTQyMg==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-710724608\" title=\"Approved\">janetkuo</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/94381#\" title=\"Author self-approved\">michaelgugino</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-713145122\" title=\"Approved\">smarterclayton</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[pkg/registry/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/registry/OWNERS)~~ [smarterclayton]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2020-10-20T21:18:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-713145422",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcxMzIwOTUyNw==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "createdAt": "2020-10-21T00:06:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-713209527",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcxMzI0Nzk5Ng==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "/retest\nThis bot automatically retries jobs that failed/flaked on approved PRs (send feedback to [fejta](https://github.com/fejta)).\n\nReview the [full test history](https://prow.k8s.io/pr-history/?org=kubernetes&repo=kubernetes&pr=94381) for this PR.\n\nSilence the bot with an `/lgtm cancel` or `/hold` comment for consistent failures.",
+      "createdAt": "2020-10-21T02:14:55Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-713247996",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcxMzMwNDgwMA==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "/retest\nThis bot automatically retries jobs that failed/flaked on approved PRs (send feedback to [fejta](https://github.com/fejta)).\n\nReview the [full test history](https://prow.k8s.io/pr-history/?org=kubernetes&repo=kubernetes&pr=94381) for this PR.\n\nSilence the bot with an `/lgtm cancel` or `/hold` comment for consistent failures.",
+      "createdAt": "2020-10-21T05:02:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-713304800",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcxMzM4MDc3Nw==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "/retest\nThis bot automatically retries jobs that failed/flaked on approved PRs (send feedback to [fejta](https://github.com/fejta)).\n\nReview the [full test history](https://prow.k8s.io/pr-history/?org=kubernetes&repo=kubernetes&pr=94381) for this PR.\n\nSilence the bot with an `/lgtm cancel` or `/hold` comment for consistent failures.",
+      "createdAt": "2020-10-21T07:50:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-713380777",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDcyNjcxMTIyOA==",
+      "author": {
+        "login": "vpnachev"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Is this PR cherry-picked? I think no, but it would be nice see it in v1.17+.",
+      "createdAt": "2020-11-13T11:24:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/94381#issuecomment-726711228",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2020-08-31T20:22:56Z",
+      "authors": [
+        {
+          "email": "mgugino@redhat.com",
+          "id": "MDQ6VXNlcjYyNTUyMzg=",
+          "login": "michaelgugino",
+          "name": "Michael Gugino"
+        }
+      ],
+      "committedDate": "2020-10-20T16:59:23Z",
+      "messageBody": "Currently, if you have a PDB with 0 disruptions\navailable and you attempt to evict a non-healthy\npod, the eviction request will always fail.  This\nis because the eviction API does not currently\ntake in to account that the pod you are removing\nis the unhealthy one.\n\nThis commit accounts for trying to evict an\nunhealthy pod as long as there are enough healthy\npods to satisfy the PDB's requirements.  To\nprotect against race conditions, a ResourceVersion\nconstraint is enforced.  This will ensure that\nthe target pod does not go healthy and allow\nany race condition to occur which might disrupt\ntoo many pods at once.\n\nThis commit also eliminates superfluous class to\nDeepCopy for the deleteOptions struct.",
+      "messageHeadline": "Allow deletion of unhealthy pods if enough healthy",
+      "oid": "717be0cd44e18e49796f559546da8bb8bfd04ed2"
+    }
+  ],
+  "createdAt": "2020-08-31T20:32:00Z",
+  "files": [
+    {
+      "path": "pkg/registry/core/pod/storage/BUILD",
+      "additions": 1,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/core/pod/storage/eviction.go",
+      "additions": 55,
+      "deletions": 16,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/core/pod/storage/eviction_test.go",
+      "additions": 109,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2020-10-21T09:24:20Z",
+  "number": 94381,
+  "reviews": [
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NDc4OTQwOTQ1",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-08-31T20:44:03Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NDg0ODExMTE0",
+      "author": {
+        "login": "JoelSpeed"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Looks good, just one question for clarification of the intention of the change here, otherwise I have nothing to add",
+      "submittedAt": "2020-09-09T14:51:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NDg1MzU3Nzc2",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-09-09T19:56:01Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NDg2MjY3NTcz",
+      "author": {
+        "login": "elmiko"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "this makes sense and looks good to me, i just have a question about one of the clauses",
+      "submittedAt": "2020-09-10T20:15:15Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NDg2OTAwODQ4",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-09-11T15:19:25Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NDg2OTA1NTU4",
+      "author": {
+        "login": "elmiko"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-09-11T15:25:14Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NDg2OTA1ODI5",
+      "author": {
+        "login": "elmiko"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "submittedAt": "2020-09-11T15:25:33Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NTEwODY0NTIy",
+      "author": {
+        "login": "janetkuo"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2020-10-17T01:52:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NTEyMDUzNjk4",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-10-19T18:36:59Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NTEyMDU4NzQ5",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-10-19T18:43:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NTEyMDYwMTY5",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-10-19T18:45:48Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NTEyMDYxMzIy",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-10-19T18:47:24Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NTEyMDYyODAz",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-10-19T18:49:22Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NTEyMDcyNDA5",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-10-19T19:01:08Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NTEyMDkxODQ1",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-10-19T19:28:42Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NTEyMDk5MTY1",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-10-19T19:38:42Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NTEyODU4MDQ5",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-10-20T15:24:32Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NTEyODU4NjMz",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-10-20T15:25:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NTEyODYwOTk5",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-10-20T15:27:20Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NTEyODYyOTUw",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-10-20T15:29:08Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NTEyODczODY3",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-10-20T15:39:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Allow deletion of unhealthy pods if enough healthy",
+  "url": "https://github.com/kubernetes/kubernetes/pull/94381"
+}

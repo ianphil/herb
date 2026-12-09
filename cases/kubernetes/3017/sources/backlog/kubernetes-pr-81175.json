@@ -1,0 +1,672 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjYyNTUyMzg=",
+    "is_bot": false,
+    "login": "michaelgugino",
+    "name": "Michael Gugino"
+  },
+  "body": "Currently, if you have a PDB set, it is possible for\r\na pod stuck in pending state to be prevented from\r\ndeletion even though there are in fact enough healthy\r\nreplicas.\r\n\r\nThis commit allows pods in Pending state to be removed\r\nas long as there are enough healthy pods according to\r\nthe PDB.\r\n\r\nThis commit also adds associated unit tests.\r\n\r\n\r\n<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. Follow the instructions for writing a release note: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n6. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n**What type of PR is this?**\r\n> Uncomment only one ` /kind <>` line, hit enter to put that in a new line, and remove leading whitespaces from that line:\r\n>\r\n> /kind api-change\r\n\r\n/kind bug\r\n> /kind cleanup\r\n> /kind design\r\n> /kind documentation\r\n> /kind failing-test\r\n> /kind feature\r\n> /kind flake\r\n\r\n**What this PR does / why we need it**:\r\nCurrently, if you have a PDB set, it is possible for\r\na pod stuck in pending state to be prevented from\r\ndeletion even though there are in fact enough healthy\r\nreplicas.\r\n**Which issue(s) this PR fixes**:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\n\r\nFixes: https://github.com/kubernetes/kubernetes/issues/80389\r\n\r\n**Special notes for your reviewer**:\r\nHere's where 'healthy' pods are counted: https://github.com/kubernetes/kubernetes/blob/master/pkg/controller/disruption/disruption.go#L675\r\n\r\n**Does this PR introduce a user-facing change?**:\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n-->\r\n```release-note\r\nWhen evicting, Pods in Pending state to be removed as long as there are enough healthy pods according PDBs.\r\n```\r\n\r\n**Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.**:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\nPlease use the following format for linking documentation or pass the\r\nsection below:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\n\r\n```\r\n",
+  "closedAt": "2020-09-03T18:40:15Z",
+  "comments": [
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUxOTYyNTMyNQ==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hi @michaelgugino. Thanks for your PR.\n\nI'm waiting for a [kubernetes](https://github.com/orgs/kubernetes/people) member to verify that this patch is reasonable to test. If it is, they should reply with `/ok-to-test` on its own line. Until that is done, I will not automatically test new commits in this PR, but the usual testing commands by org members will still work. Regular contributors should [join the org](https://git.k8s.io/community/community-membership.md#member) to skip this step.\n\nOnce the patch is verified, the new status will be reflected by the `ok-to-test` label.\n\nI understand the commands that are listed [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>\n",
+      "createdAt": "2019-08-08T18:00:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-519625325",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUxOTY2MzcwNQ==",
+      "author": {
+        "login": "neolit123"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/cc @tedyu \r\n",
+      "createdAt": "2019-08-08T19:52:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-519663705",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUxOTY2Mzc3MQ==",
+      "author": {
+        "login": "neolit123"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig-apps\r\n/ok-to-test\r\n/priority important-longterm\r\n",
+      "createdAt": "2019-08-08T19:53:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-519663771",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUxOTY2NDAwNw==",
+      "author": {
+        "login": "neolit123"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig apps\r\n",
+      "createdAt": "2019-08-08T19:53:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-519664007",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUxOTY2NDI3MA==",
+      "author": {
+        "login": "neolit123"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig scheduling\r\n",
+      "createdAt": "2019-08-08T19:54:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-519664270",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUyMzExMTk4Ng==",
+      "author": {
+        "login": "praseodym"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Wouldn’t it better to ignore all unready pods in the PDB healthy pods calculation? I ran into this issue for pods that were started but never passed their readiness checks.",
+      "createdAt": "2019-08-20T17:19:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-523111986",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUyMzQ4MDgzNg==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Wouldn’t it better to ignore all unready pods in the PDB healthy pods calculation? I ran into this issue for pods that were started but never passed their readiness checks.\r\n\r\nMy approach is to be as conservative as possible.  This PR doesn't affect the counting of healthy pods, that is done elsewhere.  What this does is allow you to evict a particular pod if there are enough healthy pods elsewhere and the pod you want to evict is 'unready', thus not included in the 'healthy' count.\r\n\r\nThe 'healthy' count only includes 'ready' pods.  Pods can possibly be in a variety of states other than 'ready' and not be included in the healthy count; I'm not sure what all those states are, I think 'unready' is a good starting point.",
+      "createdAt": "2019-08-21T14:25:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-523480836",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUyMzU5NDE0MQ==",
+      "author": {
+        "login": "kow3ns"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @mortent ",
+      "createdAt": "2019-08-21T18:34:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-523594141",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUyMzU5NTc4MA==",
+      "author": {
+        "login": "kow3ns"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve",
+      "createdAt": "2019-08-21T18:38:48Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-523595780",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUyMzYxMTQ5NA==",
+      "author": {
+        "login": "praseodym"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> > Wouldn’t it better to ignore all unready pods in the PDB healthy pods calculation? I ran into this issue for pods that were started but never passed their readiness checks.\r\n> \r\n> My approach is to be as conservative as possible. This PR doesn't affect the counting of healthy pods, that is done elsewhere. What this does is allow you to evict a particular pod if there are enough healthy pods elsewhere and the pod you want to evict is 'unready', thus not included in the 'healthy' count.\r\n> \r\n> The 'healthy' count only includes 'ready' pods. Pods can possibly be in a variety of states other than 'ready' and not be included in the healthy count; I'm not sure what all those states are, I think 'unready' is a good starting point.\r\n\r\nMy original comment was inaccurate, so let me rephrase: wouldn't it be better to allow any unready pod to be evicted when there are enough healthy pods?\r\n\r\nI recently ran into an issue where I had two pods, one ready (healthy) and one unready (unhealthy, due to a node-local issue), with a pod disruption budget of minAvailable=1. Draining the node with the unready pod didn't work because the eviction of the unready pod would allegedly cause the number of available pods to become lower than minAvailable.\r\n\r\nThis means the bug is probably a little wider than just pending pods; all unhealthy pods (so not included in the [set of healthy pods](https://github.com/kubernetes/kubernetes/blob/a07b027261383127494fc6d4e3ca2c544fb4a464/pkg/controller/disruption/disruption.go#L686-L689)) should be allowed for immediate eviction.",
+      "createdAt": "2019-08-21T19:20:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-523611494",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUyMzcxNTI0MQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> > > Wouldn’t it better to ignore all unready pods in the PDB healthy pods calculation? I ran into this issue for pods that were started but never passed their readiness checks.\r\n> > \r\n> > \r\n> > My approach is to be as conservative as possible. This PR doesn't affect the counting of healthy pods, that is done elsewhere. What this does is allow you to evict a particular pod if there are enough healthy pods elsewhere and the pod you want to evict is 'unready', thus not included in the 'healthy' count.\r\n> > The 'healthy' count only includes 'ready' pods. Pods can possibly be in a variety of states other than 'ready' and not be included in the healthy count; I'm not sure what all those states are, I think 'unready' is a good starting point.\r\n> \r\n> My original comment was inaccurate, so let me rephrase: wouldn't it be better to allow any unready pod to be evicted when there are enough healthy pods?\r\n> \r\n> I recently ran into an issue where I had two pods, one ready (healthy) and one unready (unhealthy, due to a node-local issue), with a pod disruption budget of minAvailable=1. Draining the node with the unready pod didn't work because the eviction of the unready pod would allegedly cause the number of available pods to become lower than minAvailable.\r\n> \r\n> This means the bug is probably a little wider than just pending pods; all unhealthy pods (so not included in the [set of healthy pods](https://github.com/kubernetes/kubernetes/blob/a07b027261383127494fc6d4e3ca2c544fb4a464/pkg/controller/disruption/disruption.go#L686-L689)) should be allowed for immediate eviction.\r\n\r\nSo, I'm not saying you're wrong.  My suggestion is to start with pending, get this reviewed, and then iterate from there.  I'm not super familiar with all the different pod states.",
+      "createdAt": "2019-08-22T01:59:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-523715241",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUyNDU0ODk4OQ==",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign",
+      "createdAt": "2019-08-24T13:09:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-524548989",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUyNDU0OTMyMA==",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> This PR doesn't affect the counting of healthy pods, that is done elsewhere. What this does is allow you to evict a particular pod if there are enough healthy pods elsewhere and the pod you want to evict is 'unready', thus not included in the 'healthy' count.\r\n\r\nTechnically there is a race between health calculation and pods changing status where the healthy count could include the pod that is under eviction.  That would only be possible if pod phase could be reset, which it’s not supposed to be (but is currently possible due to another bug we are working on).  Since phase is one way, pending pods should never had previously been factored into running pod counts (can’t be ready and pending) so this should be safe.",
+      "createdAt": "2019-08-24T13:14:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-524549320",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUyNDU0OTQ1Nw==",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I’m shocked this is missing(maybe the logic caused this not to happen!, but eviction should also ignore pods that are already marked deleted and not double decrement.  It would be good to verify that constraint is being held",
+      "createdAt": "2019-08-24T13:16:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-524549457",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUyNDU0OTU2MA==",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "It looks like double decrement is not happening, but we should probably verify that delete of an existing delete isn’t doing unnecessary work.",
+      "createdAt": "2019-08-24T13:17:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-524549560",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUyNTEyNjQ4OA==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> It looks like double decrement is not happening, but we should probably verify that delete of an existing delete isn’t doing unnecessary work.\r\n\r\n@smarterclayton it does appear that this will spam delete() call.  I'll get another patch out for that.",
+      "createdAt": "2019-08-27T03:57:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-525126488",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUzMDg0NDg3Mg==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mortent are there any particular changes you'd like to see?  I'd like to move forward on this if possible, thanks!",
+      "createdAt": "2019-09-12T14:12:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-530844872",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU0OTQ5NDYwOA==",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/close\r\nin favor of https://github.com/kubernetes/kubernetes/pull/83906",
+      "createdAt": "2019-11-04T18:50:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-549494608",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU0OTQ5NDYyMw==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@liggitt: Closed this PR.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-549494608):\n\n>/close\r\n>in favor of https://github.com/kubernetes/kubernetes/pull/83906\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2019-11-04T18:50:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-549494623",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU2MDUwODA0Ng==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/reopen\r\n\r\nThis is being discussed as potentially solving the problem of crashloopbackoff re-opening for now.",
+      "createdAt": "2019-12-02T17:58:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-560508046",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU2MDUwODEyMQ==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@michaelgugino: Reopened this PR.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-560508046):\n\n>/reopen\r\n>\r\n>This is being discussed as potentially solving the problem of crashloopbackoff re-opening for now.\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2019-12-02T17:58:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-560508121",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU2MDUwODYxMw==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **NOT APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-523595780\" title=\"Approved\">kow3ns</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/81175#\" title=\"Author self-approved\">michaelgugino</a>*\nTo complete the [pull request process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process), please assign **smarterclayton**\nYou can assign the PR to them by writing `/assign @smarterclayton` in a comment when ready.\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\n<details open>\nNeeds approval from an approver in each of these files:\n\n- **[pkg/registry/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/registry/OWNERS)**\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[\"smarterclayton\"]} -->",
+      "createdAt": "2019-12-02T18:00:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-560508613",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU2MDUzNDkxOQ==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@michaelgugino: The following tests **failed**, say `/retest` to rerun them all:\n\nTest name | Commit | Details | Rerun command\n--- | --- | --- | ---\npull-kubernetes-bazel-test | 2832a1a6ab614cd5a886e58dea65255ae4fdd71d | [link](https://prow.k8s.io/view/gcs/kubernetes-jenkins/pr-logs/pull/81175/pull-kubernetes-bazel-test/1201561467912982528) | `/test pull-kubernetes-bazel-test`\npull-kubernetes-typecheck | 2832a1a6ab614cd5a886e58dea65255ae4fdd71d | [link](https://prow.k8s.io/view/gcs/kubernetes-jenkins/pr-logs/pull/81175/pull-kubernetes-typecheck/1201561467942342656) | `/test pull-kubernetes-typecheck`\npull-kubernetes-integration | 2832a1a6ab614cd5a886e58dea65255ae4fdd71d | [link](https://prow.k8s.io/view/gcs/kubernetes-jenkins/pr-logs/pull/81175/pull-kubernetes-integration/1201561467912982529) | `/test pull-kubernetes-integration`\npull-kubernetes-e2e-gce | 2832a1a6ab614cd5a886e58dea65255ae4fdd71d | [link](https://prow.k8s.io/view/gcs/kubernetes-jenkins/pr-logs/pull/81175/pull-kubernetes-e2e-gce/1201561467938148353/) | `/test pull-kubernetes-e2e-gce`\npull-kubernetes-verify | 2832a1a6ab614cd5a886e58dea65255ae4fdd71d | [link](https://prow.k8s.io/view/gcs/kubernetes-jenkins/pr-logs/pull/81175/pull-kubernetes-verify/1201561467942342657) | `/test pull-kubernetes-verify`\n\n[Full PR test history](https://prow.k8s.io/pr-history?org=kubernetes&repo=kubernetes&pr=81175). [Your PR dashboard](https://gubernator.k8s.io/pr/michaelgugino). Please help us cut down on flakes by [linking to](https://git.k8s.io/community/contributors/devel/sig-testing/flaky-tests.md#filing-issues-for-flaky-tests) an [open issue](https://github.com/kubernetes/kubernetes/issues?q=is:issue+is:open) when you hit one in your PR.\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository. I understand the commands that are listed [here](https://go.k8s.io/bot-commands).\n</details>\n<!-- test report -->",
+      "createdAt": "2019-12-02T19:04:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-560534919",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU2MDU1ODQxMw==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "So the approach here to check whether a pod can be terminated is identical to how the disruption controller computes the `DisruptionsAllowed`, but it bypasses the decrements performed by the eviction api. Why is this necessary vs checking the `DisruptionsAllowed` field? And if the `DisruptionsAllowed` field is decremented incorrectly, can this be fixed there instead?\r\n\r\nI also think this solution might have a race where if a Pod are evicted, the `CurrentHealthy` field on the PDB might not be updated before the next call to evict.\r\n\r\n",
+      "createdAt": "2019-12-02T20:04:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-560558413",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU2MDU2NDk0Mg==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> So the approach here to check whether a pod can be terminated is identical to how the disruption controller computes the `DisruptionsAllowed`, but it bypasses the decrements performed by the eviction api.\r\n\r\nNot exactly.  DisruptionsAllowed is decremented by 1 per non-ready pod.  The approach is to check that the number of ready pods is greater than or equal to the minimum.\r\n\r\n> Why is this necessary vs checking the `DisruptionsAllowed` field? And if the `DisruptionsAllowed` field is decremented incorrectly, can this be fixed there instead?\r\n\r\nIt's not decremented incorrectly.  DisruptionsAllowed works in most cases as designed.  Here's more discussion of the problem: https://github.com/kubernetes/kubernetes/issues/80389\r\n\r\n> I also think this solution might have a race where if a Pod are evicted, the `CurrentHealthy` field on the PDB might not be updated before the next call to evict.\r\n\r\nI think the window for this would be quite small, and would require two+ simultaneous evictions to two+ pods (1 or more going unready at the exact moment eviction is called and before PDBs can be updated).  I think we could add the resourceVersion precondition to deleting the pod as we're doing in the other patch and that would catch this issue (though it's unclear how that might play with crashloop-backoff as that's probably going to be noisy on the pod object) ",
+      "createdAt": "2019-12-02T20:22:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-560564942",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU3MDEwMzY4NQ==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> > So the approach here to check whether a pod can be terminated is identical to how the disruption controller computes the `DisruptionsAllowed`, but it bypasses the decrements performed by the eviction api.\r\n> \r\n> Not exactly. DisruptionsAllowed is decremented by 1 per non-ready pod. The approach is to check that the number of ready pods is greater than or equal to the minimum.\r\n\r\nDisruptionsAllowed is computed by taking the difference between the number of currently healthy pod and the desired number of healthy pods\r\nhttps://github.com/kubernetes/kubernetes/blob/09cb73a554d3218f0267ba28de8a5fba47fd6335/pkg/controller/disruption/disruption.go#L764\r\nThe desired number of healthy pods is just the expected number of pods minus the maximum number of unavailable pods\r\nhttps://github.com/kubernetes/kubernetes/blob/09cb73a554d3218f0267ba28de8a5fba47fd6335/pkg/controller/disruption/disruption.go#L605\r\nThis is the same computation as the right hand side of the if-statement on line 162 in this PR.\r\n\r\nSo if we are checking whether `CurrentlyHealthy` is larger than the desired number of ready pods, or if we check whether `CurrentlyHealthy` minus the desired number of ready pods is larger than 0, it is the same check as far as I can tell.\r\n\r\nThe main difference with the approach here is that the decremented value of `DisruptionsAllowed` is not used in the computation, which I think makes it possible to terminate more than one pod before the disruption controller has been able to recompute the `CurrentlyHealthy` field in the status.\r\n\r\n> \r\n> > Why is this necessary vs checking the `DisruptionsAllowed` field? And if the `DisruptionsAllowed` field is decremented incorrectly, can this be fixed there instead?\r\n> \r\n> It's not decremented incorrectly. DisruptionsAllowed works in most cases as designed. Here's more discussion of the problem: #80389\r\n> \r\n> > I also think this solution might have a race where if a Pod are evicted, the `CurrentHealthy` field on the PDB might not be updated before the next call to evict.\r\n> \r\n> I think the window for this would be quite small, and would require two+ simultaneous evictions to two+ pods (1 or more going unready at the exact moment eviction is called and before PDBs can be updated). I think we could add the resourceVersion precondition to deleting the pod as we're doing in the other patch and that would catch this issue (though it's unclear how that might play with crashloop-backoff as that's probably going to be noisy on the pod object)\r\n\r\nI think we should move the discussion about eviction of crash-looping pods into an issue rather than in this PR. I will create one or see if there is one already. Eviction of pending pods is something we all agree on, so we should try to get your other PR merged.",
+      "createdAt": "2020-01-02T02:11:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-570103685",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYwNjk5NTkzMw==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Issues go stale after 90d of inactivity.\nMark the issue as fresh with `/remove-lifecycle stale`.\nStale issues rot after an additional 30d of inactivity and eventually close.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-testing, kubernetes/test-infra and/or [fejta](https://github.com/fejta).\n/lifecycle stale",
+      "createdAt": "2020-04-01T02:48:07Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-606995933",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYwNjk5NTk3Mg==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@michaelgugino: PR needs rebase.\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2020-04-01T02:48:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-606995972",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYyMjIzMTM3OQ==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Stale issues rot after 30d of inactivity.\nMark the issue as fresh with `/remove-lifecycle rotten`.\nRotten issues close after an additional 30d of inactivity.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-testing, kubernetes/test-infra and/or [fejta](https://github.com/fejta).\n/lifecycle rotten",
+      "createdAt": "2020-05-01T03:31:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-622231379",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYyMjM4MjcxNg==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-lifecycle rotten.",
+      "createdAt": "2020-05-01T13:13:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-622382716",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYyMjM4MjgwOQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-lifecycle rotten",
+      "createdAt": "2020-05-01T13:13:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-622382809",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY2NjM3NTU2MQ==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Issues go stale after 90d of inactivity.\nMark the issue as fresh with `/remove-lifecycle stale`.\nStale issues rot after an additional 30d of inactivity and eventually close.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-testing, kubernetes/test-infra and/or [fejta](https://github.com/fejta).\n/lifecycle stale",
+      "createdAt": "2020-07-30T13:48:08Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-666375561",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY2NjQwMDkwNQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-lifecycle stale\r\n\r\nI'm planning on working on this very soon.  Next week or so.",
+      "createdAt": "2020-07-30T14:30:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-666400905",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY4NjY4NzM0NA==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Closing in favor of: https://github.com/kubernetes/kubernetes/pull/94381",
+      "createdAt": "2020-09-03T18:40:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/81175#issuecomment-686687344",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2019-08-08T17:53:53Z",
+      "authors": [
+        {
+          "email": "mgugino@redhat.com",
+          "id": "MDQ6VXNlcjYyNTUyMzg=",
+          "login": "michaelgugino",
+          "name": "Michael Gugino"
+        }
+      ],
+      "committedDate": "2019-08-08T22:22:00Z",
+      "messageBody": "Currently, if you have a PDB set, it is possible for\na pod stuck in pending state to be prevented from\ndeletion even though there are in fact enough healthy\nreplicas.\n\nThis commit allows pods in Pending state to be removed\nas long as there are enough healthy pods according to\nthe PDB.\n\nThis commit also adds associated unit tests.\n\nFixes: https://github.com/kubernetes/kubernetes/issues/80389",
+      "messageHeadline": "Allow deletion of pending pods when using PDBS",
+      "oid": "2832a1a6ab614cd5a886e58dea65255ae4fdd71d"
+    }
+  ],
+  "createdAt": "2019-08-08T18:00:16Z",
+  "files": [
+    {
+      "path": "pkg/registry/core/pod/storage/BUILD",
+      "additions": 2,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/core/pod/storage/eviction.go",
+      "additions": 17,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/core/pod/storage/eviction_test.go",
+      "additions": 75,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": null,
+  "number": 81175,
+  "reviews": [
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3Mjc5Mjg5MTIx",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-08-24T13:09:15Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2832a1a6ab614cd5a886e58dea65255ae4fdd71d"
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3Mjc5MzQ3Njkw",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2019-08-25T18:28:08Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2832a1a6ab614cd5a886e58dea65255ae4fdd71d"
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3Mjc5OTM5MzQw",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-08-27T03:33:50Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2832a1a6ab614cd5a886e58dea65255ae4fdd71d"
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3Mjc5OTQyMjg4",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-08-27T03:50:27Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2832a1a6ab614cd5a886e58dea65255ae4fdd71d"
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3Mjc5OTQyODAx",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-08-27T03:53:16Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2832a1a6ab614cd5a886e58dea65255ae4fdd71d"
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MjkyMDgyNDI3",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2019-09-23T22:11:22Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2832a1a6ab614cd5a886e58dea65255ae4fdd71d"
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MjkyMTI1MzIz",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-09-24T00:47:18Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2832a1a6ab614cd5a886e58dea65255ae4fdd71d"
+      }
+    }
+  ],
+  "state": "CLOSED",
+  "title": "WIP: Allow deletion of pending pods when using PDBS",
+  "url": "https://github.com/kubernetes/kubernetes/pull/81175"
+}

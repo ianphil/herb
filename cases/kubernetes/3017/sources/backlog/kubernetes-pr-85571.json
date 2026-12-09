@@ -1,0 +1,282 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjYyNTUyMzg=",
+    "is_bot": false,
+    "login": "michaelgugino",
+    "name": "Michael Gugino"
+  },
+  "body": "\r\n\r\n<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n**What type of PR is this?**\r\n> Uncomment only one ` /kind <>` line, hit enter to put that in a new line, and remove leading whitespace from that line:\r\n>\r\n> /kind api-change\r\n> /kind bug\r\n> /kind cleanup\r\n> /kind design\r\n> /kind documentation\r\n> /kind failing-test\r\n\r\n/kind feature\r\n\r\n> /kind flake\r\n\r\n**What this PR does / why we need it**:\r\nCurrently, if eviction is supported during a drain operation,\r\neviction is always used.\r\n\r\nThis commit allows the user to specify disabling eviction.\r\nThis is particularly useful when you wish to ignore\r\nPodDisruptionBudgets after a normal drain has failed for\r\nsome time.\r\n\r\n\r\n**Which issue(s) this PR fixes**:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\nFixes https://github.com/kubernetes/kubernetes/issues/83307\r\n\r\n**Special notes for your reviewer**:\r\n\r\n**Does this PR introduce a user-facing change?**:\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nkubectl/drain: add disable-eviction option.\r\nForce drain to use delete, even if eviction is supported. This will bypass checking PodDisruptionBudgets, and should be used with caution.\r\n```\r\n\r\n**Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.**:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\n\r\n```\r\n",
+  "closedAt": "2019-12-04T20:11:01Z",
+  "comments": [
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1NzgxMzY5MQ==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hi @michaelgugino. Thanks for your PR.\n\nI'm waiting for a [kubernetes](https://github.com/orgs/kubernetes/people) member to verify that this patch is reasonable to test. If it is, they should reply with `/ok-to-test` on its own line. Until that is done, I will not automatically test new commits in this PR, but the usual testing commands by org members will still work. Regular contributors should [join the org](https://git.k8s.io/community/community-membership.md#member) to skip this step.\n\nOnce the patch is verified, the new status will be reflected by the `ok-to-test` label.\n\nI understand the commands that are listed [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>\n",
+      "createdAt": "2019-11-23T16:49:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/85571#issuecomment-557813691",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU2MDQ4MzE3Nw==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/ok-to-test",
+      "createdAt": "2019-12-02T16:55:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/85571#issuecomment-560483177",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU2MDU3Mjg4Ng==",
+      "author": {
+        "login": "seans3"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/priority important-longterm",
+      "createdAt": "2019-12-02T20:44:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/85571#issuecomment-560572886",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU2MTMxNDM1NQ==",
+      "author": {
+        "login": "seans3"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n/approve",
+      "createdAt": "2019-12-03T19:14:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/85571#issuecomment-561314355",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU2MTMxNTMwOA==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/85571#\" title=\"Author self-approved\">michaelgugino</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/85571#issuecomment-561314355\" title=\"Approved\">seans3</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[staging/src/k8s.io/kubectl/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/staging/src/k8s.io/kubectl/OWNERS)~~ [seans3]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2019-12-03T19:17:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/85571#issuecomment-561315308",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU2MTMxNTUxNw==",
+      "author": {
+        "login": "seans3"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/hold\r\n\r\nHolding until resolution on mortent's comments",
+      "createdAt": "2019-12-03T19:17:40Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/85571#issuecomment-561315517",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU2MTQyNzMyNA==",
+      "author": {
+        "login": "seans3"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @cheftako ",
+      "createdAt": "2019-12-04T01:02:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/85571#issuecomment-561427324",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU2MTc4ODI0MA==",
+      "author": {
+        "login": "seans3"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/hold cancel\r\n",
+      "createdAt": "2019-12-04T18:54:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/85571#issuecomment-561788240",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2019-11-23T16:18:52Z",
+      "authors": [
+        {
+          "email": "mgugino@redhat.com",
+          "id": "MDQ6VXNlcjYyNTUyMzg=",
+          "login": "michaelgugino",
+          "name": "Michael Gugino"
+        }
+      ],
+      "committedDate": "2019-12-03T22:09:50Z",
+      "messageBody": "Currently, if eviction is supported during a drain operation,\neviction is always used.\n\nThis commit allows the user to specify disabling eviction.\nThis is particularly useful when you wish to ignore\nPodDisruptionBudgets after a normal drain has failed for\nsome time.",
+      "messageHeadline": "kubectl/drain: add disable-eviction option",
+      "oid": "6c1d587d5142b95e6c169a198a086332a7e4d8ad"
+    }
+  ],
+  "createdAt": "2019-11-23T16:49:18Z",
+  "files": [
+    {
+      "path": "staging/src/k8s.io/kubectl/pkg/cmd/drain/drain.go",
+      "additions": 1,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/kubectl/pkg/drain/drain.go",
+      "additions": 16,
+      "deletions": 9,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/kubectl/pkg/drain/drain_test.go",
+      "additions": 94,
+      "deletions": 70,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2019-12-04T20:11:01Z",
+  "number": 85571,
+  "reviews": [
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzI1NDQ1ODg4",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I think this looks good. Just a small comment.",
+      "submittedAt": "2019-12-02T18:45:31Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzI1NDUzODQz",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-12-02T18:50:14Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzI2MzE5ODIy",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2019-12-03T17:29:00Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzI2MzgzNTQ3",
+      "author": {
+        "login": "seans3"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This looks good. Again, I appreciate the sharp focus, and the unit tests. I would add more comments, but that is up to you.",
+      "submittedAt": "2019-12-03T19:14:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzI2NDgzOTI5",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-12-03T22:11:55Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "6c1d587d5142b95e6c169a198a086332a7e4d8ad"
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzI2NDg2OTEz",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "submittedAt": "2019-12-03T22:17:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "6c1d587d5142b95e6c169a198a086332a7e4d8ad"
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzI2NDk1ODg1",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-12-03T22:35:25Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "6c1d587d5142b95e6c169a198a086332a7e4d8ad"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "kubectl/drain: add disable-eviction option",
+  "url": "https://github.com/kubernetes/kubernetes/pull/85571"
+}

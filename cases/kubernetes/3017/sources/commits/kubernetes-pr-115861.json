@@ -1,0 +1,276 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjQ3NjE2MDg=",
+    "is_bot": false,
+    "login": "JayKayy",
+    "name": "John Kwiatkoski"
+  },
+  "body": "#### What type of PR is this?\r\n/kind feature\r\n\r\n#### What this PR does / why we need it:\r\n\r\nThis PR adds an event to be emitted to help inform the user of an unsupported PDB configuration. Otherwise a warning is only logged in the kube-controller-manager.\r\n\r\n#### Which issue(s) this PR fixes:\r\n\r\nFixes: https://github.com/kubernetes/kubernetes/issues/115435\r\n\r\n#### Special notes for your reviewer:\r\n\r\n#### Does this PR introduce a user-facing change?\r\n```release-note\r\nWhen an unsupported PodDisruptionBudget configuration is found, an event and log will be emitted to inform users of the misconfiguration.\r\n```\r\n\r\n",
+  "closedAt": "2023-03-03T11:16:58Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5Vifov",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hi @JayKayy. Thanks for your PR.\n\nI'm waiting for a [kubernetes](https://github.com/orgs/kubernetes/people) member to verify that this patch is reasonable to test. If it is, they should reply with `/ok-to-test` on its own line. Until that is done, I will not automatically test new commits in this PR, but the usual testing commands by org members will still work. Regular contributors should [join the org](https://git.k8s.io/community/community-membership.md#member) to skip this step.\n\nOnce the patch is verified, the new status will be reflected by the `ok-to-test` label.\n\nI understand the commands that are listed [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>\n",
+      "createdAt": "2023-02-17T19:00:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115861#issuecomment-1435105839",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Vi8kw",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/triage accepted\r\n/ok-to-test",
+      "createdAt": "2023-02-17T20:21:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115861#issuecomment-1435224368",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Vi-Lo",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "cc @soltysh @ravisantoshgudimetla",
+      "createdAt": "2023-02-17T20:28:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115861#issuecomment-1435230952",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Vjfxm",
+      "author": {
+        "login": "JayKayy"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@atiratree just updated based on your feedback and re-requested review, and it removed the other reviewers :/ my apologies\r\n",
+      "createdAt": "2023-02-17T22:51:48Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115861#issuecomment-1435368550",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WC_sG",
+      "author": {
+        "login": "JayKayy"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "cc @soltysh @ravisantoshgudimetla",
+      "createdAt": "2023-02-24T12:35:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115861#issuecomment-1443625734",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WMSoq",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/priority backlog",
+      "createdAt": "2023-02-27T10:19:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115861#issuecomment-1446062634",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Wn06L",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: e89b0dbf69aaa954deb924133bc2694a46c76c46</details>",
+      "createdAt": "2023-03-03T10:07:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115861#issuecomment-1453280907",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Wn1Cw",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/115861#\" title=\"Author self-approved\">JayKayy</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/115861#pullrequestreview-1323439849\" title=\"Approved\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[pkg/controller/disruption/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/controller/disruption/OWNERS)~~ [soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2023-03-03T10:08:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115861#issuecomment-1453281456",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2023-02-17T18:52:41Z",
+      "authors": [
+        {
+          "email": "jkwiatkoski@protonmail.com",
+          "id": "MDQ6VXNlcjQ3NjE2MDg=",
+          "login": "JayKayy",
+          "name": "John Kwiatkoski"
+        }
+      ],
+      "committedDate": "2023-03-02T01:14:10Z",
+      "messageBody": "",
+      "messageHeadline": "Add a warning event when pdb has found a unmanaged pod",
+      "oid": "1f42ebc013066fe1a11e0b48155837f1dccf95df"
+    }
+  ],
+  "createdAt": "2023-02-17T19:00:39Z",
+  "files": [
+    {
+      "path": "pkg/controller/disruption/disruption.go",
+      "additions": 5,
+      "deletions": 3,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/disruption/disruption_test.go",
+      "additions": 21,
+      "deletions": 3,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2023-03-03T11:16:58Z",
+  "number": 115861,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks5Nu8Lc",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Can you please also add a test that this event is fired in all the relevant scenarios?",
+      "submittedAt": "2023-02-17T20:20:10Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Nu-Tu",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-17T20:27:40Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5OZZSf",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@JayKayy please update the description, you should set the release note field, b/c this particular change does introduce user-facing change. Once you address my comments, please squash commits into one, and ping me on slack for final tag. ",
+      "submittedAt": "2023-02-27T10:18:58Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Ohvta",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-28T12:45:29Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Oh3S3",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-28T12:57:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5O4hbp",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n/approve",
+      "submittedAt": "2023-03-03T10:07:51Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "1f42ebc013066fe1a11e0b48155837f1dccf95df"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5O8Oxu",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-03T18:23:34Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Add a warning event when pdb has found a unmanaged pod",
+  "url": "https://github.com/kubernetes/kubernetes/pull/115861"
+}

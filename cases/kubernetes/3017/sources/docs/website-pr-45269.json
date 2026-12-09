@@ -1,0 +1,105 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjM2NDg4Mzg=",
+    "is_bot": false,
+    "login": "atiratree",
+    "name": "Filip Křepinský"
+  },
+  "body": "add feature blog for UnhealthyPodEvictionPolicy GA promotion\r\n\r\n- https://github.com/kubernetes/kubernetes/pull/123428\r\n- https://github.com/kubernetes/website/pull/45263\r\n- https://github.com/kubernetes/enhancements/issues/3017",
+  "closedAt": "2024-03-06T22:37:28Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAxF--s50urHL",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **NOT APPROVED**\n\nThis pull-request has been approved by:\n**Once this PR has been reviewed and has the lgtm label**, please assign [nate-double-u](https://github.com/nate-double-u) for approval. For more information see [the Kubernetes Code Review Process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process).\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fwebsite).\n\n<details open>\nNeeds approval from an approver in each of these files:\n\n- **[content/en/blog/OWNERS](https://github.com/kubernetes/website/blob/main/content/en/blog/OWNERS)**\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[\"nate-double-u\"]} -->",
+      "createdAt": "2024-02-21T23:53:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/45269#issuecomment-1958392267",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s50usze",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">✅</span> Pull request preview available for checking\nBuilt [without sensitive environment variables](https://docs.netlify.com/configure-builds/environment-variables/#sensitive-variable-policy)\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | ce9e51c5137709ca0f6f9035a2557a69be0efd44 |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-main-staging/deploys/65d68cdc94df6e0008035bd0 |\n|<span aria-hidden=\"true\">😎</span> Deploy Preview | [https://deploy-preview-45269--kubernetes-io-main-staging.netlify.app](https://deploy-preview-45269--kubernetes-io-main-staging.netlify.app) |\n|<span aria-hidden=\"true\">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQ1MjY5LS1rdWJlcm5ldGVzLWlvLW1haW4tc3RhZ2luZy5uZXRsaWZ5LmFwcCJ9.64JBAjZH9NxFYuCq5nd5kYg3ps7FrqhPrxcVdvAS3CY)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n\n_To edit notification comments on pull requests, go to your [Netlify site configuration](https://app.netlify.com/sites/kubernetes-io-main-staging/configuration/deploys#deploy-notifications)._",
+      "createdAt": "2024-02-21T23:55:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/45269#issuecomment-1958399198",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2024-02-21T23:49:50Z",
+      "authors": [
+        {
+          "email": "atiratree@gmail.com",
+          "id": "MDQ6VXNlcjM2NDg4Mzg=",
+          "login": "atiratree",
+          "name": "Filip Křepinský"
+        }
+      ],
+      "committedDate": "2024-02-21T23:49:50Z",
+      "messageBody": "",
+      "messageHeadline": "feature blog for UnhealthyPodEvictionPolicy to GA",
+      "oid": "ce9e51c5137709ca0f6f9035a2557a69be0efd44"
+    }
+  ],
+  "createdAt": "2024-02-21T23:52:57Z",
+  "files": [
+    {
+      "path": "content/en/blog/_posts/2024-03-06-unhealthy-pod-eviction-policy-for-pdb-ga.md",
+      "additions": 8,
+      "deletions": 0,
+      "changeType": "ADDED"
+    }
+  ],
+  "mergedAt": null,
+  "number": 45269,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAxF--s5xO79h",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-02-25T20:02:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "ce9e51c5137709ca0f6f9035a2557a69be0efd44"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5yf6_H",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-03-06T22:37:21Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "ce9e51c5137709ca0f6f9035a2557a69be0efd44"
+      }
+    }
+  ],
+  "state": "CLOSED",
+  "title": "[WIP] [KEP-3017]: feature blog for UnhealthyPodEvictionPolicy for PDBs to GA",
+  "url": "https://github.com/kubernetes/website/pull/45269"
+}

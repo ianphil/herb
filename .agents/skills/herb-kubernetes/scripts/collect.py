@@ -8,7 +8,8 @@
 Usage:
   scripts/collect.py <case-dir> [STEP ...] [--force]
   scripts/collect.py triage <kep-number> ...        # quick candidate table
-  scripts/collect.py refs <kep>                     # PR/issue table from the tracking issue
+  scripts/collect.py refs <kep> [--deep]            # PR/issue table from the tracking issue
+                                                    #   --deep: + KEP README + linked issues' threads
   scripts/collect.py search <case-dir>              # ranked follow-up candidates
   scripts/collect.py meeting-dates <file> <regex>   # suggest case.yaml `meetings` entries
 
@@ -268,11 +269,22 @@ def triage(keps):
 REF = re.compile(r"(?:https://github\.com/)?(kubernetes/(?:kubernetes|enhancements|website|community))(?:/(?:pull|issues)/|#)(\d+)")
 
 
-def refs(kep):
-    """Every kubernetes/* PR or issue linked from the tracking issue body and comments."""
+def refs(kep, deep=False):
+    """Every kubernetes/* PR or issue linked from the tracking issue body and comments.
+    With deep: also from the KEP README and from every linked issue's body and comments (one hop)."""
     d = gh_json("issue", "view", str(kep), "-R", "kubernetes/enhancements", "--json", "body,comments")
     text = d["body"] + "\n".join(c["body"] for c in d["comments"])
     found = set(REF.findall(text))
+    if deep:
+        r = _clone("kubernetes/enhancements")
+        readme = _kep_dir(r, kep) / "README.md"
+        found |= set(REF.findall((r / readme).read_text()))
+        for repo, n in list(found):
+            x = gh_json("api", f"repos/{repo}/issues/{n}")
+            if "pull_request" in x:
+                continue
+            cs = gh_api_paginated(f"repos/{repo}/issues/{n}/comments")
+            found |= set(REF.findall((x.get("body") or "") + "\n".join(c["body"] or "" for c in cs)))
     # bare "#123" in the body refers to kubernetes/enhancements
     found |= {("kubernetes/enhancements", n) for n in re.findall(r"(?m)^\s*-\s*#(\d+)", d["body"])}
     rows = []
@@ -318,25 +330,43 @@ def search(root):
           "Drop: incidental mentions, test/infra churn, other features' work.")
 
 
-DATE_HDR = re.compile(r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?,? (20\d\d)")
+DATE_HDR = re.compile(r"^\W*(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?\b(?:,? (20\d\d))?")
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
 def meeting_dates(path, pattern):
-    """For each line matching pattern, the nearest preceding date header (notes are newest-first or oldest-first;
-    the nearest header above the item is its meeting)."""
+    """For each line matching pattern, the nearest preceding date header.
+
+    Headers are short lines starting with a month name. Headers without a year
+    inherit it from the previous header; the year rolls when the month jumps the
+    wrong way for the document's order (detected from the first two years seen).
+    """
     p = pathlib.Path(path)
     lines = p.read_text().splitlines()
     rx = re.compile(pattern, re.I)
-    last = None
+    years = [int(m[3]) for l in lines if len(l.strip()) < 80 and (m := DATE_HDR.match(l)) and m[3]]
+    newest_first = len(years) < 2 or years[0] >= years[-1]
+    last, year, prev_month = None, None, None
     for i, line in enumerate(lines, 1):
-        m = DATE_HDR.search(line)
-        if m and len(line.strip()) < 80:  # headers are short lines; avoid dates inside prose
-            last = (f"{m[3]}-{MONTHS.index(m[1][:3]) + 1:02d}-{int(m[2]):02d}", i)
-        if rx.search(line) and last:
+        m = DATE_HDR.match(line) if len(line.strip()) < 80 else None
+        if m:
+            month, note = MONTHS.index(m[1][:3]) + 1, ""
+            if m[3]:
+                year = int(m[3])
+            elif year and prev_month:
+                # Roll the year only across a Dec/Jan boundary; notes contain stray out-of-order headers.
+                if newest_first and prev_month <= 2 and month >= 11:
+                    year -= 1
+                elif not newest_first and prev_month >= 11 and month <= 2:
+                    year += 1
+                note = " (year inferred)"
+            if year:
+                prev_month = month
+                last = (f"{year}-{month:02d}-{int(m[2]):02d}", i, note)
+        if rx.search(line) and last and not m:
             title = re.sub(r"\s+", " ", line.strip(" *\t"))[:110].replace('"', "'")
             print(f'  - {{at: "{last[0]}", source: sources/discussions/{p.name}, locator: line {i}, '
-                  f'title: "{title}"}}   # header line {last[1]}')
+                  f'title: "{title}"}}   # header line {last[1]}{last[2]}')
     print("\n# Review each: check the header really is this item's meeting, then paste under `meetings:`.")
 
 
@@ -351,7 +381,7 @@ def main(argv):
     if args[0] == "search":
         return search(case_dir(args[1])) or 0
     if args[0] == "refs":
-        return refs(args[1]) or 0
+        return refs(args[1], "--deep" in argv) or 0
     if args[0] == "meeting-dates":
         return meeting_dates(args[1], args[2]) or 0
     c = Ctx(case_dir(args[0]), "--force" in argv)

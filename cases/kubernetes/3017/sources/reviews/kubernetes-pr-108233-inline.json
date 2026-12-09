@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/836320807",
+    "pull_request_review_id": 922992054,
+    "id": 836320807,
+    "node_id": "PRRC_kwDOAToIks4x2T4n",
+    "diff_hunk": "@@ -42,8 +42,37 @@ type PodDisruptionBudgetSpec struct {\n \t// by specifying 0. This is a mutually exclusive setting with \"minAvailable\".\n \t// +optional\n \tMaxUnavailable *intstr.IntOrString\n+\n+\t// PodHealthyPolicy defines the criteria for when the disruption controller\n+\t// should consider a pod to be healthy.\n+\t// If no policy is specified, the legacy behavior will be used. It means\n+\t// only pods that are Running and Ready will be considered when the disruption\n+\t// controller computes \"disruptionsAllowed\", but all pods in the Running phase\n+\t// will be subject to the PDB on eviction.\n+\t// +optional\n+\tPodHealthyPolicy PodHealthyPolicy",
+    "path": "pkg/apis/policy/types.go",
+    "commit_id": "705331a7476a6a596f3122d9b6e3782ade2bfb8b",
+    "original_commit_id": "705331a7476a6a596f3122d9b6e3782ade2bfb8b",
+    "user": {
+      "login": "soltysh",
+      "id": 576341,
+      "node_id": "MDQ6VXNlcjU3NjM0MQ==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/576341?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/soltysh",
+      "html_url": "https://github.com/soltysh",
+      "followers_url": "https://api.github.com/users/soltysh/followers",
+      "following_url": "https://api.github.com/users/soltysh/following{/other_user}",
+      "gists_url": "https://api.github.com/users/soltysh/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/soltysh/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/soltysh/subscriptions",
+      "organizations_url": "https://api.github.com/users/soltysh/orgs",
+      "repos_url": "https://api.github.com/users/soltysh/repos",
+      "events_url": "https://api.github.com/users/soltysh/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/soltysh/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Add information this is alpha-level field and that feature flag needs to be enabled for it to work: similarly to https://github.com/kubernetes/kubernetes/blob/a83c97941b63e800805378124a5fab08a051e4d4/pkg/apis/batch/types.go#L246-L251",
+    "created_at": "2022-03-28T11:22:08Z",
+    "updated_at": "2022-03-28T11:24:07Z",
+    "html_url": "https://github.com/kubernetes/kubernetes/pull/108233#discussion_r836320807",
+    "pull_request_url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/108233",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/836320807"
+      },
+      "html": {
+        "href": "https://github.com/kubernetes/kubernetes/pull/108233#discussion_r836320807"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/kubernetes/kubernetes/pulls/108233"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/836320807/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": 53,
+    "original_line": 53,
+    "side": "RIGHT",
+    "author_association": "CONTRIBUTOR",
+    "original_position": 12,
+    "position": 12,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  }
+]

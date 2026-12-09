@@ -1,0 +1,851 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjM2NDg4Mzg=",
+    "is_bot": false,
+    "login": "atiratree",
+    "name": "Filip Křepinský"
+  },
+  "body": "enhancement: https://github.com/kubernetes/enhancements/issues/3017\r\n\r\nAPI changes + feature gate: https://github.com/kubernetes/kubernetes/pull/113375\r\n",
+  "closedAt": "2023-01-05T14:55:59Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAxF--s5NUNSo",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">✅</span> Pull request preview available for checking\nBuilt [without sensitive environment variables](https://docs.netlify.com/configure-builds/environment-variables/#sensitive-variable-policy)\n\n|  Name | Link |\n|---------------------------------|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | e27c6086386bcbdc67b52cf7c9909d3c5caf788d |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-main-staging/deploys/63b5db71c7ea4b0009136c8f |\n|<span aria-hidden=\"true\">😎</span> Deploy Preview | [https://deploy-preview-37627--kubernetes-io-main-staging.netlify.app](https://deploy-preview-37627--kubernetes-io-main-staging.netlify.app) |\n|<span aria-hidden=\"true\">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTM3NjI3LS1rdWJlcm5ldGVzLWlvLW1haW4tc3RhZ2luZy5uZXRsaWZ5LmFwcCJ9.sQA5pyFdAGO2PBEGAaXZRlx2gjJdSZmQ-pnJ6MbRUao)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n\n_To edit notification comments on pull requests, go to your [Netlify site settings](https://app.netlify.com/sites/kubernetes-io-main-staging/settings/deploys#deploy-notifications)._",
+      "createdAt": "2022-10-31T14:04:46Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37627#issuecomment-1297142952",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5O5RJj",
+      "author": {
+        "login": "fsmunoz"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hello @atiratree , v1.26 Comms lead here. This feature blog is on a feature tracked for release, the deadline for submitting a draft is the **29th of November**; this should be considered the hard limit since we will need to review/edit/discuss the draft, so if at all possible it's better to submit it earlier to avoid any problems.\r\n\r\nAny doubts, we're here to help!",
+      "createdAt": "2022-11-22T12:54:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "EYES",
+          "users": {
+            "totalCount": 2
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/website/pull/37627#issuecomment-1323635299",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5P87mr",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "You can still blog about the new feature, just not as part of the post-release blog series for v1.26.\r\n\r\nPlease do consider tweaking the article for publication early next year.",
+      "createdAt": "2022-12-07T18:11:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37627#issuecomment-1341372843",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5P-jPX",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@Debanitrkl @fsmunoz @sftim sorry for the constant delays. I have pushed the blog proposal and will try to find people to review this. \r\n\r\nNot sure if it can still make it to the post-release blog series, but I will be happy to see this published even on a later date.",
+      "createdAt": "2022-12-08T00:26:49Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37627#issuecomment-1341797335",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5QBLJR",
+      "author": {
+        "login": "fsmunoz"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Thank you @atiratree , we're looking at it!",
+      "createdAt": "2022-12-08T10:26:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37627#issuecomment-1342485073",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5QPXJj",
+      "author": {
+        "login": "fsmunoz"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@atiratree publication date for this feature blog is **January 6, 2023**, you can update the date in the header. We have the series in good shape so I don't see a problem in adding this one, regardless of the missed deadlines.\r\n\r\nThe publication date is still relatively far away, but we should be able to review and merge it before, assuming that comments and suggestions are quickly reflected - your help in that is greatly appreciated.",
+      "createdAt": "2022-12-12T10:05:07Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37627#issuecomment-1346204259",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5QUClE",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Thank you. I have updated the date",
+      "createdAt": "2022-12-12T22:27:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37627#issuecomment-1347430724",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5Rg7zs",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "We can merge this if needed; I'd prefer some more polish first.",
+      "createdAt": "2022-12-29T21:13:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/website/pull/37627#issuecomment-1367588076",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5Rl3e5",
+      "author": {
+        "login": "fsmunoz"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@atiratree if you could take a look at the added review comments, it would be great. Publication date is 4 days ahead, so there's still time. Otherwise, we can default to merge as-is, but this would be a last option.",
+      "createdAt": "2023-01-02T11:57:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "EYES",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/website/pull/37627#issuecomment-1368881081",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5RnDUC",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@sftim I am trying to address the missing pieces. can you please take a look again?",
+      "createdAt": "2023-01-02T20:34:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37627#issuecomment-1369191682",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5RoKD8",
+      "author": {
+        "login": "tengqm"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@atiratree Please go ahead and revise the text.",
+      "createdAt": "2023-01-03T08:05:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37627#issuecomment-1369481468",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5RqKkk",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@tengqm do you have anything in particular in mind? I believe I have replied to all of the remarks so far.",
+      "createdAt": "2023-01-03T17:02:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37627#issuecomment-1370007844",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5RvW9o",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@sftim @soltysh thanks for the feedback. Can you please do another round?",
+      "createdAt": "2023-01-04T20:10:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37627#issuecomment-1371369320",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5Ry_kQ",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 72d92fd88ac87e9803c0b39f157886feddf08158</details>",
+      "createdAt": "2023-01-05T14:55:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37627#issuecomment-1372322064",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5Ry_pf",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/website/pull/37627#pullrequestreview-1237529407\" title=\"Approved\">sftim</a>*, *<a href=\"https://github.com/kubernetes/website/pull/37627#pullrequestreview-1237117336\" title=\"Approved\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fwebsite).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[content/en/blog/OWNERS](https://github.com/kubernetes/website/blob/main/content/en/blog/OWNERS)~~ [sftim]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2023-01-05T14:55:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37627#issuecomment-1372322399",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5RzxeH",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@soltysh @sftim good idea, I am adressing the nits in https://github.com/kubernetes/website/pull/38784 ",
+      "createdAt": "2023-01-05T17:38:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37627#issuecomment-1372526471",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2022-12-08T00:17:51Z",
+      "authors": [
+        {
+          "email": "atiratree@gmail.com",
+          "id": "MDQ6VXNlcjM2NDg4Mzg=",
+          "login": "atiratree",
+          "name": "Filip Křepinský"
+        }
+      ],
+      "committedDate": "2023-01-04T20:02:43Z",
+      "messageBody": "",
+      "messageHeadline": "Add Eviction policy for unhealthy Pods guarded by PDBs blog post",
+      "oid": "e27c6086386bcbdc67b52cf7c9909d3c5caf788d"
+    }
+  ],
+  "createdAt": "2022-10-31T13:52:07Z",
+  "files": [
+    {
+      "path": "content/en/blog/_posts/2023-01-06-unhealthy-pod-eviction-policy-for-pdb.md",
+      "additions": 106,
+      "deletions": 0,
+      "changeType": "ADDED"
+    }
+  ],
+  "mergedAt": "2023-01-05T14:55:59Z",
+  "number": 37627,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAxF--s5H_cMK",
+      "author": {
+        "login": "Debanitrkl"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Hi @atiratree, v1.26 release comms shadow here, as the deadline is already over and the feature blog PR is not up yet, should be consider it cancelled for this release.\r\n",
+      "submittedAt": "2022-12-07T06:04:30Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "3d47da9c28571742533fcc5e8333a543a87d1097"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5IFFfQ",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-12-08T00:22:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2903c7fff15c030f5d6febedb621ef6a478b5dbb"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5IPYtx",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-12-09T17:33:51Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2903c7fff15c030f5d6febedb621ef6a478b5dbb"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5IWdcR",
+      "author": {
+        "login": "onlydole"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-12-12T15:55:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "432fb0db767b0d0fede227d863d0178e8b7669bc"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5IWd7w",
+      "author": {
+        "login": "onlydole"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-12-12T15:56:58Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "432fb0db767b0d0fede227d863d0178e8b7669bc"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5IWg7U",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-12-12T16:03:55Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "432fb0db767b0d0fede227d863d0178e8b7669bc"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5IbH1w",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hi. Here's some more feedback.",
+      "submittedAt": "2022-12-19T09:28:01Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "47888f61c92281c8a73ebf39c80fdab4f1cc1167"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5I9zdD",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-12-20T09:34:06Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "47888f61c92281c8a73ebf39c80fdab4f1cc1167"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5I-gkN",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-12-20T11:38:48Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "47888f61c92281c8a73ebf39c80fdab4f1cc1167"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5I-gsQ",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-12-20T11:39:00Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "47888f61c92281c8a73ebf39c80fdab4f1cc1167"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JIKQC",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-12-21T23:10:26Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "47888f61c92281c8a73ebf39c80fdab4f1cc1167"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JILT1",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-12-21T23:15:24Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "47888f61c92281c8a73ebf39c80fdab4f1cc1167"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JIMeu",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-12-21T23:18:36Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "47888f61c92281c8a73ebf39c80fdab4f1cc1167"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JIOLT",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-12-21T23:28:22Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "47888f61c92281c8a73ebf39c80fdab4f1cc1167"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JIOkW",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-12-21T23:30:56Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "47888f61c92281c8a73ebf39c80fdab4f1cc1167"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JIPCV",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-12-21T23:33:22Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "47888f61c92281c8a73ebf39c80fdab4f1cc1167"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JIPEu",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-12-21T23:33:44Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "47888f61c92281c8a73ebf39c80fdab4f1cc1167"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JKf9D",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-12-22T10:56:33Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4629fb1dcda1ab70deaed7a30f89228d0d1fbb6d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JKgJd",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-12-22T10:57:14Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4629fb1dcda1ab70deaed7a30f89228d0d1fbb6d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JKiCw",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-12-22T11:04:01Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4629fb1dcda1ab70deaed7a30f89228d0d1fbb6d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JjPGd",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-01-02T20:28:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "47888f61c92281c8a73ebf39c80fdab4f1cc1167"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JjPRU",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-01-02T20:31:18Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "47888f61c92281c8a73ebf39c80fdab4f1cc1167"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JjPap",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-01-02T20:33:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "47888f61c92281c8a73ebf39c80fdab4f1cc1167"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JjPcN",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-01-02T20:34:12Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4629fb1dcda1ab70deaed7a30f89228d0d1fbb6d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5Jmo5D",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-01-03T17:14:23Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4629fb1dcda1ab70deaed7a30f89228d0d1fbb6d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JmpZ8",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-01-03T17:15:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4629fb1dcda1ab70deaed7a30f89228d0d1fbb6d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JmqT8",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-01-03T17:18:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4629fb1dcda1ab70deaed7a30f89228d0d1fbb6d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JmrYO",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-01-03T17:21:12Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4629fb1dcda1ab70deaed7a30f89228d0d1fbb6d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JqUcb",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-01-04T13:07:08Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4629fb1dcda1ab70deaed7a30f89228d0d1fbb6d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5Jsi64",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-01-04T20:03:24Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4629fb1dcda1ab70deaed7a30f89228d0d1fbb6d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JsjtC",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-01-04T20:06:24Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "47888f61c92281c8a73ebf39c80fdab4f1cc1167"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5Jsjze",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-01-04T20:06:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4629fb1dcda1ab70deaed7a30f89228d0d1fbb6d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5Jskjq",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-01-04T20:09:38Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4629fb1dcda1ab70deaed7a30f89228d0d1fbb6d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JvOmY",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "two more nits, but otherwise this looks great to me",
+      "submittedAt": "2023-01-05T10:06:08Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "HOORAY",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "e27c6086386bcbdc67b52cf7c9909d3c5caf788d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5JwzM_",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Let's merge it. @atiratree even after merge, you can open a PR to make minor edits - eg, see https://github.com/kubernetes/website/pull/37627#pullrequestreview-1237117336\r\n\r\n/lgtm\r\n/approve",
+      "submittedAt": "2023-01-05T14:54:54Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        },
+        {
+          "content": "HOORAY",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "e27c6086386bcbdc67b52cf7c9909d3c5caf788d"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Feature blog for KEP-3017: Unhealthy Pod Eviction Policy for PDBs",
+  "url": "https://github.com/kubernetes/website/pull/37627"
+}

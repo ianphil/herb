@@ -1,0 +1,280 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjM2NDg4Mzg=",
+    "is_bot": false,
+    "login": "atiratree",
+    "name": "Filip Křepinský"
+  },
+  "body": "Add documentation for the beta promotion:\r\n- https://github.com/kubernetes/enhancements/issues/3017\r\n- https://github.com/kubernetes/kubernetes/pull/115363",
+  "closedAt": "2023-04-04T09:07:53Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAxF--s5XnUgi",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @soltysh @ravisantoshgudimetla ",
+      "createdAt": "2023-03-15T12:35:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/40017#issuecomment-1469925410",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5XnY3K",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">✅</span> Pull request preview available for checking\nBuilt [without sensitive environment variables](https://docs.netlify.com/configure-builds/environment-variables/#sensitive-variable-policy)\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | db845b2ba31b11f78425b842e83466356ae9beb4 |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-main-staging/deploys/6411baf5a3bdfe00079cb9a6 |\n|<span aria-hidden=\"true\">😎</span> Deploy Preview | [https://deploy-preview-40017--kubernetes-io-main-staging.netlify.app](https://deploy-preview-40017--kubernetes-io-main-staging.netlify.app) |\n|<span aria-hidden=\"true\">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQwMDE3LS1rdWJlcm5ldGVzLWlvLW1haW4tc3RhZ2luZy5uZXRsaWZ5LmFwcCJ9.-HGi8wWiX2-6KzLc7Kk1pOd4nkwGXl5uAqB7-Ef-1ZI)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n\n_To edit notification comments on pull requests, go to your [Netlify site settings](https://app.netlify.com/sites/kubernetes-io-main-staging/settings/deploys#deploy-notifications)._",
+      "createdAt": "2023-03-15T12:46:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/40017#issuecomment-1469943242",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5XoQM4",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retitle Update docs for PodDisruptionBudget unhealthy pod eviction policy promotion to Beta",
+      "createdAt": "2023-03-15T15:03:08Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/40017#issuecomment-1470169912",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5Xyjvr",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "^ @soltysh ",
+      "createdAt": "2023-03-16T22:59:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/40017#issuecomment-1472871403",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5ZDG6S",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">👷</span> Deploy Preview for *kubernetes-io-vnext-staging* processing.\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | 24b259fa36f46086827ee19d226fd82a5d0b3d9c |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-vnext-staging/deploys/642a9c517254e00008998b86 |",
+      "createdAt": "2023-04-03T09:28:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/40017#issuecomment-1493986962",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5ZDH1d",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@sftim is anything missing here, or can we merge this one?",
+      "createdAt": "2023-04-03T09:31:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/40017#issuecomment-1493990749",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5ZGvk8",
+      "author": {
+        "login": "mickeyboxell"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "createdAt": "2023-04-03T20:28:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/40017#issuecomment-1494939964",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5ZGvnG",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 6835d258946e20ec40882ba8d4c8088eb3dbd84d</details>",
+      "createdAt": "2023-04-03T20:28:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/40017#issuecomment-1494940102",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5ZJT8a",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/website/pull/40017#pullrequestreview-1370532014\" title=\"Approved\">sftim</a>*, *<a href=\"https://github.com/kubernetes/website/pull/40017#pullrequestreview-1346335581\" title=\"Approved\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fwebsite).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[content/en/OWNERS](https://github.com/kubernetes/website/blob/dev-1.27/content/en/OWNERS)~~ [sftim]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2023-04-04T09:06:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/40017#issuecomment-1495613210",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2023-03-15T12:20:43Z",
+      "authors": [
+        {
+          "email": "atiratree@gmail.com",
+          "id": "MDQ6VXNlcjM2NDg4Mzg=",
+          "login": "atiratree",
+          "name": "Filip Křepinský"
+        }
+      ],
+      "committedDate": "2023-04-03T09:28:38Z",
+      "messageBody": "",
+      "messageHeadline": "Promote PodDisruptionBudget UnhealthyPodEvictionPolicy to Beta",
+      "oid": "24b259fa36f46086827ee19d226fd82a5d0b3d9c"
+    }
+  ],
+  "createdAt": "2023-03-15T12:32:51Z",
+  "files": [
+    {
+      "path": "content/en/docs/concepts/workloads/pods/disruptions.md",
+      "additions": 5,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/reference/command-line-tools-reference/feature-gates.md",
+      "additions": 2,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/safely-drain-node.md",
+      "additions": 5,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/tasks/run-application/configure-pdb.md",
+      "additions": 2,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2023-04-04T09:07:53Z",
+  "number": 40017,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAxF--s5P-OfT",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Looks reasonable to me. @atiratree who can provide a tech review on this change / confirm that there are no relevant technical changes?",
+      "submittedAt": "2023-03-15T15:04:11Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "8bba0053fb411068deff114e6ca8a81dc953fa5d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5QP3Nd",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "One nit, but lgtm from tech pov",
+      "submittedAt": "2023-03-17T16:59:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "8bba0053fb411068deff114e6ca8a81dc953fa5d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5QQQq5",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-17T17:56:42Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "8bba0053fb411068deff114e6ca8a81dc953fa5d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5QW3e9",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-20T10:00:56Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "8bba0053fb411068deff114e6ca8a81dc953fa5d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5RsKiu",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/approve\r\n\r\nThanks",
+      "submittedAt": "2023-04-04T09:06:24Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "ROCKET",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "24b259fa36f46086827ee19d226fd82a5d0b3d9c"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Update docs for PodDisruptionBudget unhealthy pod eviction policy promotion to Beta",
+  "url": "https://github.com/kubernetes/website/pull/40017"
+}

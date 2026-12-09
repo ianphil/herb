@@ -1,0 +1,219 @@
+[
+  {
+    "url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/717056136",
+    "pull_request_review_id": 764765723,
+    "id": 717056136,
+    "node_id": "PRRC_kwDOAToIks4qvWiI",
+    "diff_hunk": "@@ -297,7 +275,11 @@ func setPreconditionsResourceVersion(deleteOptions *metav1.DeleteOptions, resour\n // without checking PDBs.\n func canIgnorePDB(pod *api.Pod) bool {",
+    "path": "pkg/registry/core/pod/storage/eviction.go",
+    "commit_id": "ce6a387fc3ac36a03675295f084c4cc47fe5733b",
+    "original_commit_id": "ce6a387fc3ac36a03675295f084c4cc47fe5733b",
+    "user": {
+      "login": "deads2k",
+      "id": 8225098,
+      "node_id": "MDQ6VXNlcjgyMjUwOTg=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/8225098?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/deads2k",
+      "html_url": "https://github.com/deads2k",
+      "followers_url": "https://api.github.com/users/deads2k/followers",
+      "following_url": "https://api.github.com/users/deads2k/following{/other_user}",
+      "gists_url": "https://api.github.com/users/deads2k/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/deads2k/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/deads2k/subscriptions",
+      "organizations_url": "https://api.github.com/users/deads2k/orgs",
+      "repos_url": "https://api.github.com/users/deads2k/repos",
+      "events_url": "https://api.github.com/users/deads2k/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/deads2k/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "called from https://github.com/kubernetes/kubernetes/blob/master/pkg/registry/core/pod/storage/eviction.go#L158-L180 which adds the precondition we want.",
+    "created_at": "2021-09-27T21:23:20Z",
+    "updated_at": "2021-09-27T21:23:20Z",
+    "html_url": "https://github.com/kubernetes/kubernetes/pull/105296#discussion_r717056136",
+    "pull_request_url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/105296",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/717056136"
+      },
+      "html": {
+        "href": "https://github.com/kubernetes/kubernetes/pull/105296#discussion_r717056136"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/kubernetes/kubernetes/pulls/105296"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/717056136/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": 276,
+    "original_line": 276,
+    "side": "RIGHT",
+    "author_association": "CONTRIBUTOR",
+    "original_position": 69,
+    "position": 69,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  },
+  {
+    "url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/717057635",
+    "pull_request_review_id": 764767693,
+    "id": 717057635,
+    "node_id": "PRRC_kwDOAToIks4qvW5j",
+    "diff_hunk": "@@ -194,10 +195,8 @@ func (r *EvictionREST) Create(ctx context.Context, name string, obj runtime.Obje\n \t\t// we cannot ignored the PDB for this pod, so this is the fall through case.\n \t}\n ",
+    "path": "pkg/registry/core/pod/storage/eviction.go",
+    "commit_id": "ce6a387fc3ac36a03675295f084c4cc47fe5733b",
+    "original_commit_id": "ce6a387fc3ac36a03675295f084c4cc47fe5733b",
+    "user": {
+      "login": "liggitt",
+      "id": 980082,
+      "node_id": "MDQ6VXNlcjk4MDA4Mg==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/980082?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/liggitt",
+      "html_url": "https://github.com/liggitt",
+      "followers_url": "https://api.github.com/users/liggitt/followers",
+      "following_url": "https://api.github.com/users/liggitt/following{/other_user}",
+      "gists_url": "https://api.github.com/users/liggitt/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/liggitt/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/liggitt/subscriptions",
+      "organizations_url": "https://api.github.com/users/liggitt/orgs",
+      "repos_url": "https://api.github.com/users/liggitt/repos",
+      "events_url": "https://api.github.com/users/liggitt/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/liggitt/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "if it is legitimate to ignore the PDB for not-ready pods, would it be simpler to update `canIgnorePDB` and `shouldEnforceResourceVersion` to return true for not-ready pods and let the above loop handle this?",
+    "created_at": "2021-09-27T21:26:01Z",
+    "updated_at": "2021-09-27T21:26:01Z",
+    "html_url": "https://github.com/kubernetes/kubernetes/pull/105296#discussion_r717057635",
+    "pull_request_url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/105296",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/717057635"
+      },
+      "html": {
+        "href": "https://github.com/kubernetes/kubernetes/pull/105296#discussion_r717057635"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/kubernetes/kubernetes/pulls/105296"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/717057635/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": 197,
+    "original_line": 197,
+    "side": "RIGHT",
+    "author_association": "MEMBER",
+    "original_position": 20,
+    "position": 20,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  },
+  {
+    "url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/717057902",
+    "pull_request_review_id": 764768015,
+    "id": 717057902,
+    "node_id": "PRRC_kwDOAToIks4qvW9u",
+    "diff_hunk": "@@ -194,10 +195,8 @@ func (r *EvictionREST) Create(ctx context.Context, name string, obj runtime.Obje\n \t\t// we cannot ignored the PDB for this pod, so this is the fall through case.\n \t}\n ",
+    "path": "pkg/registry/core/pod/storage/eviction.go",
+    "commit_id": "ce6a387fc3ac36a03675295f084c4cc47fe5733b",
+    "original_commit_id": "ce6a387fc3ac36a03675295f084c4cc47fe5733b",
+    "user": {
+      "login": "deads2k",
+      "id": 8225098,
+      "node_id": "MDQ6VXNlcjgyMjUwOTg=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/8225098?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/deads2k",
+      "html_url": "https://github.com/deads2k",
+      "followers_url": "https://api.github.com/users/deads2k/followers",
+      "following_url": "https://api.github.com/users/deads2k/following{/other_user}",
+      "gists_url": "https://api.github.com/users/deads2k/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/deads2k/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/deads2k/subscriptions",
+      "organizations_url": "https://api.github.com/users/deads2k/orgs",
+      "repos_url": "https://api.github.com/users/deads2k/repos",
+      "events_url": "https://api.github.com/users/deads2k/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/deads2k/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "yeah, that was the update from five minutes ago\r\n",
+    "created_at": "2021-09-27T21:26:29Z",
+    "updated_at": "2021-09-27T21:27:00Z",
+    "html_url": "https://github.com/kubernetes/kubernetes/pull/105296#discussion_r717057902",
+    "pull_request_url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/105296",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/717057902"
+      },
+      "html": {
+        "href": "https://github.com/kubernetes/kubernetes/pull/105296#discussion_r717057902"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/kubernetes/kubernetes/pulls/105296"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/717057902/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": 197,
+    "original_line": 197,
+    "side": "RIGHT",
+    "in_reply_to_id": 717057635,
+    "author_association": "CONTRIBUTOR",
+    "original_position": 20,
+    "position": 20,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  }
+]

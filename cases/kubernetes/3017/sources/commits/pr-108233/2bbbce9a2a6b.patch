@@ -1,0 +1,334 @@
+From 2bbbce9a2a6bcc7aa13bc43d2df58cd65a80d40d Mon Sep 17 00:00:00 2001
+From: Morten Torkildsen <mortent@google.com>
+Date: Fri, 11 Feb 2022 16:22:29 -0800
+Subject: [PATCH] Add PodHealthyPolicy to PDBs
+
+---
+ pkg/api/pod/util.go                           |  5 +++
+ pkg/api/v1/pod/util.go                        |  5 +++
+ pkg/apis/policy/types.go                      | 29 ++++++++++++++++
+ pkg/controller/disruption/disruption.go       | 28 ++++++++++++---
+ pkg/features/kube_features.go                 |  9 +++++
+ pkg/registry/core/pod/storage/eviction.go     | 34 ++++++++++++++++---
+ staging/src/k8s.io/api/policy/v1/types.go     | 29 ++++++++++++++++
+ .../src/k8s.io/api/policy/v1beta1/types.go    | 29 ++++++++++++++++
+ 8 files changed, 160 insertions(+), 8 deletions(-)
+
+diff --git a/pkg/api/pod/util.go b/pkg/api/pod/util.go
+index 6804339754368..0e29938068b1f 100644
+--- a/pkg/api/pod/util.go
++++ b/pkg/api/pod/util.go
+@@ -237,6 +237,11 @@ func visitContainerConfigmapNames(container *api.Container, visitor Visitor) boo
+ 	return true
+ }
+ 
++// IsPodRunning returns true if the phase of the pod is PodRunning; false otherwise.
++func IsPodRunning(pod *api.Pod) bool {
++	return pod.Status.Phase == api.PodRunning
++}
++
+ // IsPodReady returns true if a pod is ready; false otherwise.
+ func IsPodReady(pod *api.Pod) bool {
+ 	return IsPodReadyConditionTrue(pod.Status)
+diff --git a/pkg/api/v1/pod/util.go b/pkg/api/v1/pod/util.go
+index 9560121bbe5f6..765c984ef72f4 100644
+--- a/pkg/api/v1/pod/util.go
++++ b/pkg/api/v1/pod/util.go
+@@ -296,6 +296,11 @@ func IsPodAvailable(pod *v1.Pod, minReadySeconds int32, now metav1.Time) bool {
+ 	return false
+ }
+ 
++// IsPodRunning returns true if the phase of the pod is PodRunning; false otherwise.
++func IsPodRunning(pod *v1.Pod) bool {
++	return pod.Status.Phase == v1.PodRunning
++}
++
+ // IsPodReady returns true if a pod is ready; false otherwise.
+ func IsPodReady(pod *v1.Pod) bool {
+ 	return IsPodReadyConditionTrue(pod.Status)
+diff --git a/pkg/apis/policy/types.go b/pkg/apis/policy/types.go
+index b3884d5e4809b..cde5069d402f3 100644
+--- a/pkg/apis/policy/types.go
++++ b/pkg/apis/policy/types.go
+@@ -42,8 +42,37 @@ type PodDisruptionBudgetSpec struct {
+ 	// by specifying 0. This is a mutually exclusive setting with "minAvailable".
+ 	// +optional
+ 	MaxUnavailable *intstr.IntOrString
++
++	// PodHealthyPolicy defines the criteria for when the disruption controller
++	// should consider a pod to be healthy.
++	// If no policy is specified, the legacy behavior will be used. It means
++	// only pods that are Running and Ready will be considered when the disruption
++	// controller computes "disruptionsAllowed", but all pods in the Running phase
++	// will be subject to the PDB on eviction.
++	// +optional
++	PodHealthyPolicy PodHealthyPolicy
+ }
+ 
++// PodHealthyPolicy defines the policy when a pod are considered healthy and therefore
++// covered by a PodDisruptionBudget.
++type PodHealthyPolicy string
++
++const (
++	// PodReady policy means that only pods that are both Running and Ready
++	// will be considered healthy by the disruption controller. Any pods that
++	// are not Ready are considered to already be disrupted and therefore will
++	// not be counted when computing "disruptionsAllowed" and can be evicted
++	// regardless of whether the criteria in a PDB is met.
++	PodReady PodHealthyPolicy = "PodReady"
++
++	// PodRunning policy means that pods that are in the Running phase
++	// is considered healthy by the disruption controller, regardless of
++	// whether they are Ready or not. Any pods that are in the Running
++	// phase will be counted when computing "disruptionsAllowed" and
++	// will be subject to the PDB for eviction.
++	PodRunning PodHealthyPolicy = "PodRunning"
++)
++
+ // PodDisruptionBudgetStatus represents information about the status of a
+ // PodDisruptionBudget. Status may trail the actual state of a system.
+ type PodDisruptionBudgetStatus struct {
+diff --git a/pkg/controller/disruption/disruption.go b/pkg/controller/disruption/disruption.go
+index 3c8fcbab7706a..5cf7082ba2616 100644
+--- a/pkg/controller/disruption/disruption.go
++++ b/pkg/controller/disruption/disruption.go
+@@ -19,6 +19,9 @@ package disruption
+ import (
+ 	"context"
+ 	"fmt"
++	utilfeature "k8s.io/apiserver/pkg/util/feature"
++	podutil "k8s.io/kubernetes/pkg/api/v1/pod"
++	kubefeatures "k8s.io/kubernetes/pkg/features"
+ 	"strings"
+ 	"time"
+ 
+@@ -51,7 +54,6 @@ import (
+ 	"k8s.io/client-go/util/workqueue"
+ 	pdbhelper "k8s.io/component-helpers/apps/poddisruptionbudget"
+ 	"k8s.io/klog/v2"
+-	podutil "k8s.io/kubernetes/pkg/api/v1/pod"
+ 	"k8s.io/kubernetes/pkg/controller"
+ )
+ 
+@@ -608,7 +610,7 @@ func (dc *DisruptionController) trySync(ctx context.Context, pdb *policy.PodDisr
+ 
+ 	currentTime := time.Now()
+ 	disruptedPods, recheckTime := dc.buildDisruptedPodMap(pods, pdb, currentTime)
+-	currentHealthy := countHealthyPods(pods, disruptedPods, currentTime)
++	currentHealthy := countHealthyPods(pods, pdb, disruptedPods, currentTime)
+ 	err = dc.updatePdbStatus(ctx, pdb, currentHealthy, desiredHealthy, expectedCount, disruptedPods)
+ 
+ 	if err == nil && recheckTime != nil {
+@@ -726,7 +728,9 @@ func (dc *DisruptionController) getExpectedScale(ctx context.Context, pdb *polic
+ 	return
+ }
+ 
+-func countHealthyPods(pods []*v1.Pod, disruptedPods map[string]metav1.Time, currentTime time.Time) (currentHealthy int32) {
++func countHealthyPods(pods []*v1.Pod, pdb *policy.PodDisruptionBudget, disruptedPods map[string]metav1.Time, currentTime time.Time) (currentHealthy int32) {
++	podHealthy := podHealthyFunc(pdb)
++
+ 	for _, pod := range pods {
+ 		// Pod is being deleted.
+ 		if pod.DeletionTimestamp != nil {
+@@ -736,7 +740,8 @@ func countHealthyPods(pods []*v1.Pod, disruptedPods map[string]metav1.Time, curr
+ 		if disruptionTime, found := disruptedPods[pod.Name]; found && disruptionTime.Time.Add(DeletionTimeout).After(currentTime) {
+ 			continue
+ 		}
+-		if podutil.IsPodReady(pod) {
++
++		if podHealthy(pod) {
+ 			currentHealthy++
+ 		}
+ 	}
+@@ -744,6 +749,21 @@ func countHealthyPods(pods []*v1.Pod, disruptedPods map[string]metav1.Time, curr
+ 	return
+ }
+ 
++func podHealthyFunc(pdb *policy.PodDisruptionBudget) func(*v1.Pod) bool {
++	if !utilfeature.DefaultFeatureGate.Enabled(kubefeatures.PDBPodHealthyPolicy) {
++		return podutil.IsPodReady
++	}
++
++	podHealthyPolicy := pdb.Spec.PodHealthyPolicy
++	var podHealthy func(*v1.Pod) bool
++	if podHealthyPolicy == "" || podHealthyPolicy == policy.PodReady {
++		podHealthy = podutil.IsPodReady
++	} else {
++		podHealthy = podutil.IsPodRunning
++	}
++	return podHealthy
++}
++
+ // Builds new PodDisruption map, possibly removing items that refer to non-existing, already deleted
+ // or not-deleted at all items. Also returns an information when this check should be repeated.
+ func (dc *DisruptionController) buildDisruptedPodMap(pods []*v1.Pod, pdb *policy.PodDisruptionBudget, currentTime time.Time) (map[string]metav1.Time, *time.Time) {
+diff --git a/pkg/features/kube_features.go b/pkg/features/kube_features.go
+index 76b1abb91737e..e012fa8296325 100644
+--- a/pkg/features/kube_features.go
++++ b/pkg/features/kube_features.go
+@@ -858,6 +858,13 @@ const (
+ 	//
+ 	// Allow pods to failover to a different node in case of non graceful node shutdown
+ 	NodeOutOfServiceVolumeDetach featuregate.Feature = "NodeOutOfServiceVolumeDetach"
++
++	// owner: @mortent
++	// kep: http://kep.k8s.io/3018
++	// alpha: v1.24
++	//
++	// Enables PodHealthyPolicy for PodDisruptionBudgets
++	PDBPodHealthyPolicy featuregate.Feature = "PDBPodHealthyPolicy"
+ )
+ 
+ func init() {
+@@ -982,6 +989,8 @@ var defaultKubernetesFeatureGates = map[featuregate.Feature]featuregate.FeatureS
+ 	MinDomainsInPodTopologySpread:                  {Default: false, PreRelease: featuregate.Alpha},
+ 	ServiceIPStaticSubrange:                        {Default: false, PreRelease: featuregate.Alpha},
+ 	NodeOutOfServiceVolumeDetach:                   {Default: false, PreRelease: featuregate.Alpha},
++	PDBPodHealthyPolicy:                            {Default: false, PreRelease: featuregate.Alpha},
++
+ 	// inherited features from generic apiserver, relisted here to get a conflict if it is changed
+ 	// unintentionally on either side:
+ 	genericfeatures.AdvancedAuditing:                    {Default: true, PreRelease: featuregate.GA},
+diff --git a/pkg/registry/core/pod/storage/eviction.go b/pkg/registry/core/pod/storage/eviction.go
+index 39f2e041673bd..2e3620de8130f 100644
+--- a/pkg/registry/core/pod/storage/eviction.go
++++ b/pkg/registry/core/pod/storage/eviction.go
+@@ -19,6 +19,8 @@ package storage
+ import (
+ 	"context"
+ 	"fmt"
++	utilfeature "k8s.io/apiserver/pkg/util/feature"
++	kubefeatures "k8s.io/kubernetes/pkg/features"
+ 	"reflect"
+ 	"time"
+ 
+@@ -219,10 +221,23 @@ func (r *EvictionREST) Create(ctx context.Context, name string, obj runtime.Obje
+ 		pdb := &pdbs[0]
+ 		pdbName = pdb.Name
+ 
+-		// If the pod is not ready, it doesn't count towards healthy and we should not decrement
+-		if !podutil.IsPodReady(pod) && pdb.Status.CurrentHealthy >= pdb.Status.DesiredHealthy && pdb.Status.DesiredHealthy > 0 {
+-			updateDeletionOptions = true
+-			return nil
++		// If the pod healthy policy is not enabled, or no pod healthy policy is specified,
++		// just continue to use the original behavior.
++		if !utilfeature.DefaultFeatureGate.Enabled(kubefeatures.PDBPodHealthyPolicy) || pdb.Spec.PodHealthyPolicy == "" {
++			// If the pod is not ready, it doesn't count towards healthy and we should not decrement
++			if !podutil.IsPodReady(pod) && pdb.Status.CurrentHealthy >= pdb.Status.DesiredHealthy && pdb.Status.DesiredHealthy > 0 {
++				updateDeletionOptions = true
++				return nil
++			}
++		} else {
++			// If the user has specified a pod healthy policy, check if the pod is healthy according to the
++			// provided policy. If it is not, it can be deleted without consulting the pdb. But make sure
++			// the pod status hasn't changed status.
++			podHealthy := podHealthyFunc(pdb)
++			if !podHealthy(pod) {
++				updateDeletionOptions = true
++				return nil
++			}
+ 		}
+ 
+ 		refresh := false
+@@ -293,6 +308,17 @@ func setPreconditionsResourceVersion(deleteOptions *metav1.DeleteOptions, resour
+ 	deleteOptions.Preconditions.ResourceVersion = resourceVersion
+ }
+ 
++func podHealthyFunc(pdb *policyv1.PodDisruptionBudget) func(*api.Pod) bool {
++	podHealthyPolicy := pdb.Spec.PodHealthyPolicy
++	var podHealthy func(*api.Pod) bool
++	if podHealthyPolicy == "" || podHealthyPolicy == policyv1.PodReady {
++		podHealthy = podutil.IsPodReady
++	} else {
++		podHealthy = podutil.IsPodRunning
++	}
++	return podHealthy
++}
++
+ // canIgnorePDB returns true for pod conditions that allow the pod to be deleted
+ // without checking PDBs.
+ func canIgnorePDB(pod *api.Pod) bool {
+diff --git a/staging/src/k8s.io/api/policy/v1/types.go b/staging/src/k8s.io/api/policy/v1/types.go
+index 4a03696f000d2..77cbcc9593fd7 100644
+--- a/staging/src/k8s.io/api/policy/v1/types.go
++++ b/staging/src/k8s.io/api/policy/v1/types.go
+@@ -47,8 +47,37 @@ type PodDisruptionBudgetSpec struct {
+ 	// by specifying 0. This is a mutually exclusive setting with "minAvailable".
+ 	// +optional
+ 	MaxUnavailable *intstr.IntOrString `json:"maxUnavailable,omitempty" protobuf:"bytes,3,opt,name=maxUnavailable"`
++
++	// PodHealthyPolicy defines the criteria for when the disruption controller
++	// should consider a pod to be healthy.
++	// If no policy is specified, the legacy behavior will be used. It means
++	// only pods that are Running and Ready will be considered when the disruption
++	// controller computes "disruptionsAllowed", but all pods in the Running phase
++	// will be subject to the PDB on eviction.
++	// +optional
++	PodHealthyPolicy PodHealthyPolicy `json:"podHealthyPolicy,omitempty" protobuf:"bytes,4,opt,name=podHealthyPolicy"`
+ }
+ 
++// PodHealthyPolicy defines the policy when a pod are considered healthy and therefore
++// covered by a PodDisruptionBudget.
++type PodHealthyPolicy string
++
++const (
++	// PodReady policy means that only pods that are both Running and Ready
++	// will be considered healthy by the disruption controller. Any pods that
++	// are not Ready are considered to already be disrupted and therefore will
++	// not be counted when computing "disruptionsAllowed" and can be evicted
++	// regardless of whether the criteria in a PDB is met.
++	PodReady PodHealthyPolicy = "PodReady"
++
++	// PodRunning policy means that pods that are in the Running phase
++	// is considered healthy by the disruption controller, regardless of
++	// whether they are Ready or not. Any pods that are in the Running
++	// phase will be counted when computing "disruptionsAllowed" and
++	// will be subject to the PDB for eviction.
++	PodRunning PodHealthyPolicy = "PodRunning"
++)
++
+ // PodDisruptionBudgetStatus represents information about the status of a
+ // PodDisruptionBudget. Status may trail the actual state of a system.
+ type PodDisruptionBudgetStatus struct {
+diff --git a/staging/src/k8s.io/api/policy/v1beta1/types.go b/staging/src/k8s.io/api/policy/v1beta1/types.go
+index 486f93461afb8..fef78fe4d15ec 100644
+--- a/staging/src/k8s.io/api/policy/v1beta1/types.go
++++ b/staging/src/k8s.io/api/policy/v1beta1/types.go
+@@ -45,8 +45,37 @@ type PodDisruptionBudgetSpec struct {
+ 	// by specifying 0. This is a mutually exclusive setting with "minAvailable".
+ 	// +optional
+ 	MaxUnavailable *intstr.IntOrString `json:"maxUnavailable,omitempty" protobuf:"bytes,3,opt,name=maxUnavailable"`
++
++	// PodHealthyPolicy defines the criteria for when the disruption controller
++	// should consider a pod to be healthy.
++	// If no policy is specified, the legacy behavior will be used. It means
++	// only pods that are Running and Ready will be considered when the disruption
++	// controller computes "disruptionsAllowed", but all pods in the Running phase
++	// will be subject to the PDB on eviction.
++	// +optional
++	PodHealthyPolicy PodHealthyPolicy `json:"podHealthyPolicy,omitempty" protobuf:"bytes,4,opt,name=podHealthyPolicy"`
+ }
+ 
++// PodHealthyPolicy defines the policy when a pod are considered healthy and therefore
++// covered by a PodDisruptionBudget.
++type PodHealthyPolicy string
++
++const (
++	// PodReady policy means that only pods that are both Running and Ready
++	// will be considered healthy by the disruption controller. Any pods that
++	// are not Ready are considered to already be disrupted and therefore will
++	// not be counted when computing "disruptionsAllowed" and can be evicted
++	// regardless of whether the criteria in a PDB is met.
++	PodReady PodHealthyPolicy = "PodReady"
++
++	// PodRunning policy means that pods that are in the Running phase
++	// is considered healthy by the disruption controller, regardless of
++	// whether they are Ready or not. Any pods that are in the Running
++	// phase will be counted when computing "disruptionsAllowed" and
++	// will be subject to the PDB for eviction.
++	PodRunning PodHealthyPolicy = "PodRunning"
++)
++
+ // PodDisruptionBudgetStatus represents information about the status of a
+ // PodDisruptionBudget. Status may trail the actual state of a system.
+ type PodDisruptionBudgetStatus struct {

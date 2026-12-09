@@ -1,0 +1,34 @@
+case_id: kubernetes/3017
+title: Unhealthy Pod Eviction Policy for PodDisruptionBudgets (originally PodHealthyPolicy)
+kep: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3017-pod-healthy-policy-for-pdb
+tracking_issue: https://github.com/kubernetes/enhancements/issues/3017
+origin_issue: https://github.com/kubernetes/kubernetes/issues/72320
+sigs: [sig-apps]
+feature_gates: [PDBUnhealthyPodEvictionPolicy]
+status: replay-v1
+boundaries:
+  problem_known: 2018-12-25T05:00:02Z        # T01
+  effort_start: 2021-10-24T22:36:12Z         # T11
+  implementation_start: 2022-02-20T22:32:11Z # T13 (restarted 2022-10-27, T15)
+  alpha: 2022-11-11                          # T20, v1.26
+  beta: 2023-02-16                           # T23, v1.27
+  ga: 2024-06-26                             # T25, v1.31
+  history_cutoff: 2025-01-07                 # feature gate removed (kubernetes#129500)
+repositories:
+  kubernetes/kubernetes:
+    base: 1e02fc056aa1e5f1d032f86fed451a943a3be234
+    alpha_merge: cc704f97784c3359db4690b97201ebfe6b481869   # #113375
+    beta_merge: 894cfdfeb4a09083849f9193f7c36360e61509eb    # #115363
+    ga_merge: fb0195df118234705c811c2fbb87970ba82326b0      # #123428
+  kubernetes/enhancements:
+    kep_first_merged: 335ce7d9   # 2021-10-24 commit, merged 2022-02-03 via enhancements#3018
+files:
+  config: case.yaml
+  moments: moments.yaml
+  baseline: baseline.yaml
+  events: events.jsonl
+  timeline: timeline.jsonl
+  narrative: narrative.md
+  report: case-report.md
+  sources: sources/sources.jsonl
+regenerate: see .agents/skills/herb-kubernetes/SKILL.md (scripts/events.py, timeline.py, validate.py)

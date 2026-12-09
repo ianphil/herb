@@ -1,0 +1,1467 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjYyNTUyMzg=",
+    "is_bot": false,
+    "login": "michaelgugino",
+    "name": "Michael Gugino"
+  },
+  "body": "Currently, if you have a PDB set, it is possible for\r\na pod stuck in pending state to be prevented from\r\ndeletion even though there are in fact enough healthy\r\nreplicas.\r\n\r\nThis commit allows pods in Pending state to be removed.\r\n\r\nThis commit also adds associated unit tests.\r\n\r\nFixes: #80389\r\n\r\n<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. Follow the instructions for writing a release note: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n6. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n**What type of PR is this?**\r\n> Uncomment only one ` /kind <>` line, hit enter to put that in a new line, and remove leading whitespaces from that line:\r\n>\r\n> /kind api-change\r\n\r\n/kind bug\r\n> /kind cleanup\r\n> /kind design\r\n> /kind documentation\r\n> /kind failing-test\r\n> /kind feature\r\n> /kind flake\r\n\r\n**What this PR does / why we need it**:\r\nCurrently, if you have a PDB set, it is possible for\r\na pod stuck in pending state to be prevented from\r\ndeletion even though there are in fact enough healthy\r\nreplicas.\r\n**Which issue(s) this PR fixes**:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\n\r\nFixes: https://github.com/kubernetes/kubernetes/issues/80389\r\n\r\n**Special notes for your reviewer**:\r\nHere's where 'healthy' pods are counted: https://github.com/kubernetes/kubernetes/blob/master/pkg/controller/disruption/disruption.go#L675\r\n\r\n**Does this PR introduce a user-facing change?**:\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n-->\r\n```release-note\r\nWhen evicting, Pods in Pending state are removed without checking PDBs.\r\n```\r\n\r\n**Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.**:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\nPlease use the following format for linking documentation or pass the\r\nsection below:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\n\r\n```",
+  "closedAt": "2020-05-29T18:55:35Z",
+  "comments": [
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU0MTczNDYwMw==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hi @michaelgugino. Thanks for your PR.\n\nI'm waiting for a [kubernetes](https://github.com/orgs/kubernetes/people) member to verify that this patch is reasonable to test. If it is, they should reply with `/ok-to-test` on its own line. Until that is done, I will not automatically test new commits in this PR, but the usual testing commands by org members will still work. Regular contributors should [join the org](https://git.k8s.io/community/community-membership.md#member) to skip this step.\n\nOnce the patch is verified, the new status will be reflected by the `ok-to-test` label.\n\nI understand the commands that are listed [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>\n",
+      "createdAt": "2019-10-14T15:06:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-541734603",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU0MTczNzk4Mw==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/sig-apps",
+      "createdAt": "2019-10-14T15:12:08Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-541737983",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU0MTczODA1OA==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/sig scheduling",
+      "createdAt": "2019-10-14T15:12:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-541738058",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU0MTczODIyOA==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Replaces: https://github.com/kubernetes/kubernetes/pull/81175",
+      "createdAt": "2019-10-14T15:12:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-541738228",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU0MTczODc1Nw==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mortent PTAL",
+      "createdAt": "2019-10-14T15:13:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-541738757",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU0MTc2MTAxNA==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/ok-to-test\r\n/sig apps\r\n/lgtm",
+      "createdAt": "2019-10-14T15:52:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-541761014",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU0MTc5MTM1Mw==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-gce-100-performance",
+      "createdAt": "2019-10-14T16:50:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-541791353",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU0MTgwNDM2Mw==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-kubemark-e2e-gce-big",
+      "createdAt": "2019-10-14T17:16:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-541804363",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU0NjkzOTU1NA==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mortent is there someone who can approve?",
+      "createdAt": "2019-10-28T13:13:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-546939554",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU0NzAxNDY2Mg==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @liggitt",
+      "createdAt": "2019-10-28T15:56:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-547014662",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1MzQ3MjA4MQ==",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "does/should this also address https://github.com/kubernetes/kubernetes/issues/72320? the symptom (cannot evict pod that is not actually contributing to the \"ready pods\" count) sounds very similar",
+      "createdAt": "2019-11-13T16:09:45Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-553472081",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1MzQ3Nzk2Nw==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> does/should this also address #72320? the symptom (cannot evict pod that is not actually contributing to the \"ready pods\" count) sounds very similar\r\n\r\n@liggitt I only accounted for the 'pending' pod phase.  CrashLoopBackoff is not a phase.  For that case, I definitely think we would want to ensure there are enough healthy replicas before removing.  In particular, the pod may have already been 'Ready' and previously counted in the PDB calculations, and there may be a delete operation going on elsewhere of another pod when this one fails.  The CrashLoopBackoff pod might still have good data, and the condition might be temporary (eg, dns failure of some needed resource, application exits 1), and it might be bad to remove it without ensure there are enough healthy replicas.\r\n\r\nThat would probably be best solved with my other patch (modified for crashloopbackoff instead of pending) in conjunction with this patch.",
+      "createdAt": "2019-11-13T16:23:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-553477967",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1NTIyNDM4Ng==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "It seems to me that to avoid situations like the one described in #72320 where the number of pods are higher than the desired number of pods in the PDB and eviction is still blocked for all pods, eviction will need to use the same rules that the disruption controller for deciding whether a pod should be counted against the disruption budget. Currently it is possible that a pod is not counted as available in the disruption controller, but it still decrements the allowed disruptions during evictions.\r\n\r\nIf we consider that all pods can be evicted regardless of PDB if they don't have the Ready condition set to true (i.e it matches the rules for computing healthy pods in the disruption controller), are there any situations where this will not work? Deletion will be conditioned on the resource version obviously. I don't think there should be any issues with this since a pod without the Ready condition is considered as unavailable in this context, so evicting one will never reduce the number of healthy pods. If the pod would eventually get back to the ready state it might have some impact, but a controller will probably spin up a new replacement pod after eviction anyway.",
+      "createdAt": "2019-11-18T21:47:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-555224386",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1NjIxNTcyNA==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> It seems to me that to avoid situations like the one described in #72320 where the number of pods are higher than the desired number of pods in the PDB and eviction is still blocked for all pods, eviction will need to use the same rules that the disruption controller for deciding whether a pod should be counted against the disruption budget. Currently it is possible that a pod is not counted as available in the disruption controller, but it still decrements the allowed disruptions during evictions.\r\n> \r\n> If we consider that all pods can be evicted regardless of PDB if they don't have the Ready condition set to true (i.e it matches the rules for computing healthy pods in the disruption controller), are there any situations where this will not work? Deletion will be conditioned on the resource version obviously. I don't think there should be any issues with this since a pod without the Ready condition is considered as unavailable in this context, so evicting one will never reduce the number of healthy pods. If the pod would eventually get back to the ready state it might have some impact, but a controller will probably spin up a new replacement pod after eviction anyway.\r\n\r\n@mortent \r\n\r\nMy concern with deleting anything that's not counted as ready might be data loss if we don't ensure there are in fact enough healthy replicas.  My other patch addresses that case better:\r\nhttps://github.com/kubernetes/kubernetes/pull/81175\r\n\r\nThe same method to count healthy replicas is used there (We should probably add a public method somewhere in the PDB code and just import that so it's used consistently).  I think that patch would be good in addition to this patch.",
+      "createdAt": "2019-11-20T18:31:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-556215724",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1NjMyODYyNA==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This is currently blocked by: https://github.com/kubernetes/kubernetes/issues/85485",
+      "createdAt": "2019-11-20T20:07:32Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-556328624",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1NjM5NjI5Nw==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "So I think the question here is whether there are situations when removing a pod that is not Ready will negatively impact the actual number of available pods. I could argue that if a pod is not Ready, it has already been disrupted (or not finished starting) and therefore removing it will never reduce the number of actually available pods. If so, the status of the PDB is irrelevant. \r\n\r\nAn argument against terminating pods that are in the Running phase but not Ready, is that the pod might go back to Ready quickly after a container restart. If it is terminated, it will be up to the pods controller to replace it if necessary and it might take more time. ",
+      "createdAt": "2019-11-20T21:06:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-556396297",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1Nzc1ODk4Mg==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> So I think the question here is whether there are situations when removing a pod that is not Ready will negatively impact the actual number of available pods. I could argue that if a pod is not Ready, it has already been disrupted (or not finished starting) and therefore removing it will never reduce the number of actually available pods. If so, the status of the PDB is irrelevant.\r\n\r\n@mortent \r\n\r\nI think if we always ensure we have the minimum healthy replicas, we can do no wrong.  We could possibly add other pod phases or states here, but my preference would be to check we actually have enough replicas.  If we don't have enough replicas, that's probably something that requires intervention.\r\n\r\n\r\n> An argument against terminating pods that are in the Running phase but not Ready, is that the pod might go back to Ready quickly after a container restart. If it is terminated, it will be up to the pods controller to replace it if necessary and it might take more time.\r\n\r\nIn the context of eviction, this is probably okay.  Someone has requested for that pod to go away for one reason or another (eg, drain).  It's certainly expected that the pod will have to be started elsewhere.  As long as we don't violate PDBs, it shouldn't matter what state the particular pod is in.\r\n\r\nIf we're talking about a pod that could potentially flap in and out of readiness, we should probably check PDB health before proceeding.  AFAIK, when a pod is pending, it was never 'ready' so it's not a candidate for flapping from ready.  I'm unsure about other phases.  I want to be as careful as possible when it comes to other phases so we can honor PDBs as much as possible.",
+      "createdAt": "2019-11-23T02:51:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-557758982",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1ODI3MzYxOA==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> > So I think the question here is whether there are situations when removing a pod that is not Ready will negatively impact the actual number of available pods. I could argue that if a pod is not Ready, it has already been disrupted (or not finished starting) and therefore removing it will never reduce the number of actually available pods. If so, the status of the PDB is irrelevant.\r\n> \r\n> @mortent\r\n> \r\n> I think if we always ensure we have the minimum healthy replicas, we can do no wrong. We could possibly add other pod phases or states here, but my preference would be to check we actually have enough replicas. If we don't have enough replicas, that's probably something that requires intervention.\r\n\r\nWe do want to keep the minimum number of healthy replicas, but the issue here is what do we do with unhealthy replicas. Are there any situations where terminating an unhealthy pod would result in things being worse off than if the unhealthy pod were left running? The current situation where we don't terminate unhealthy replicas because of PDBs leads to situations where there are more replicas than needed by the PDB, but none of them can be terminated. This comment seems to be a good example https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-557961164\r\n\r\n> \r\n> > An argument against terminating pods that are in the Running phase but not Ready, is that the pod might go back to Ready quickly after a container restart. If it is terminated, it will be up to the pods controller to replace it if necessary and it might take more time.\r\n> \r\n> In the context of eviction, this is probably okay. Someone has requested for that pod to go away for one reason or another (eg, drain). It's certainly expected that the pod will have to be started elsewhere. As long as we don't violate PDBs, it shouldn't matter what state the particular pod is in.\r\n\r\nGood point. I agree\r\n\r\n> \r\n> If we're talking about a pod that could potentially flap in and out of readiness, we should probably check PDB health before proceeding. AFAIK, when a pod is pending, it was never 'ready' so it's not a candidate for flapping from ready. I'm unsure about other phases. I want to be as careful as possible when it comes to other phases so we can honor PDBs as much as possible.\r\n\r\nI agree that for pending pods it should be fine, as long as we use the conditional delete where we make sure the pod has not transitioned to the Running phase by the time it is deleted. I just think pods that are not Ready, for whatever reason, should also be safe to delete as long as we make sure they have not transitioned to Ready by the time they are deleted.\r\n\r\nThis might be a good discussion for the next sig-apps meeting to get input from a broader group. I'll see if we can get it on the agenda.\r\n",
+      "createdAt": "2019-11-25T18:08:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-558273618",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1ODI4NzY0MA==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mortent \r\n\r\n\r\n> We do want to keep the minimum number of healthy replicas, but the issue here is what do we do with unhealthy replicas. Are there any situations where terminating an unhealthy pod would result in things being worse off than if the unhealthy pod were left running? The current situation where we don't terminate unhealthy replicas because of PDBs leads to situations where there are more replicas than needed by the PDB, but none of them can be terminated. This comment seems to be a good example [#72320 (comment)](https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-557961164)\r\n\r\nSo, I think this is better addressed by something other than PDBs.  You can't wish\r\nto respect PDBs, and also wish to not respect PDBs, those things are mutually exclusive.\r\n\r\nFirstly, I think this is a well-defined problem at this point.  Build monitoring and\r\nalerting around prolonged PDB failures.\r\n\r\nSomething we could do: maybe we can indicate on PDB's the last\r\ntransition time to 'unhealthy' status, and if it's above X configurable time, ignore it.\r\nThis would be done on the drain client-side of the library, rather than the eviction server-side\r\nIMO.\r\n\r\nHere's another alternative:  After X time trying to drain a node, and you're certain\r\nyou *really* want to ignore pdbs, run drain with this patch: https://github.com/kubernetes/kubernetes/pull/85571\r\n\r\n\r\n> I agree that for pending pods it should be fine, as long as we use the conditional delete where we make sure the pod has not transitioned to the Running phase by the time it is deleted. I just think pods that are not Ready, for whatever reason, should also be safe to delete as long as we make sure they have not transitioned to Ready by the time they are deleted.\r\n\r\nI'm concerned about temporary 'un-readiness' that might be resolved.  The application can be alive and doing things and not be 'ready' as readiness probes are configurable.  Say you have two databases rebuilding indexes and they go 'unready' during this process so they're not serving requests, but they're otherwise okay.  Deleting two of them would probably be bad.\r\n\r\n> This might be a good discussion for the next sig-apps meeting to get input from a broader group. I'll see if we can get it on the agenda.\r\n\r\nNext one at Dec 2?  I should be able to make that.",
+      "createdAt": "2019-11-25T18:44:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-558287640",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1ODg4MTMzNA==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/reopen\r\nI think this got closed by mistake when #85516 merged.",
+      "createdAt": "2019-11-27T00:59:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-558881334",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1ODg4MTM0NA==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mortent: Reopened this PR.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-558881334):\n\n>/reopen\r\n>I think this got closed by mistake when #85516 merged.\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2019-11-27T00:59:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-558881344",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1ODg5ODE2OA==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> @mortent\r\n> \r\n> > We do want to keep the minimum number of healthy replicas, but the issue here is what do we do with unhealthy replicas. Are there any situations where terminating an unhealthy pod would result in things being worse off than if the unhealthy pod were left running? The current situation where we don't terminate unhealthy replicas because of PDBs leads to situations where there are more replicas than needed by the PDB, but none of them can be terminated. This comment seems to be a good example [#72320 (comment)](https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-557961164)\r\n> \r\n> So, I think this is better addressed by something other than PDBs. You can't wish\r\n> to respect PDBs, and also wish to not respect PDBs, those things are mutually exclusive.\r\n> \r\n> Firstly, I think this is a well-defined problem at this point. Build monitoring and\r\n> alerting around prolonged PDB failures.\r\n> \r\n> Something we could do: maybe we can indicate on PDB's the last\r\n> transition time to 'unhealthy' status, and if it's above X configurable time, ignore it.\r\n> This would be done on the drain client-side of the library, rather than the eviction server-side\r\n> IMO.\r\n> \r\n> Here's another alternative: After X time trying to drain a node, and you're certain\r\n> you _really_ want to ignore pdbs, run drain with this patch: #85571\r\n> \r\n> > I agree that for pending pods it should be fine, as long as we use the conditional delete where we make sure the pod has not transitioned to the Running phase by the time it is deleted. I just think pods that are not Ready, for whatever reason, should also be safe to delete as long as we make sure they have not transitioned to Ready by the time they are deleted.\r\n> \r\n> I'm concerned about temporary 'un-readiness' that might be resolved. The application can be alive and doing things and not be 'ready' as readiness probes are configurable. Say you have two databases rebuilding indexes and they go 'unready' during this process so they're not serving requests, but they're otherwise okay. Deleting two of them would probably be bad.\r\n> \r\n> > This might be a good discussion for the next sig-apps meeting to get input from a broader group. I'll see if we can get it on the agenda.\r\n> \r\n> Next one at Dec 2? I should be able to make that.\r\n\r\nSo I don't think this a question about respecting PDBs or not. It is a question of when a pod should already be considered disrupted and therefore can be terminated. This seems pretty straight-forward for pending pods. Terminating non-ready pods is a more complex situation, but I think it is worth discussing. It is on the agenda for next sig-apps on Dec 2.",
+      "createdAt": "2019-11-27T02:18:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-558898168",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU2MTE1ODQwNQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mortent @liggitt \r\n\r\nPlease take a look.  I added some tests for the critical section in the delete-retry logic.  I think it's in pretty good shape now, and the mock I created could be used to help test the retry section of the existing code in a follow up.",
+      "createdAt": "2019-12-03T13:06:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-561158405",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU2MTMxMDE1Ng==",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "the various PDB PRs are on my list to work through once 1.17.0 work wraps up, later this week or first thing next week.",
+      "createdAt": "2019-12-03T19:04:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-561310156",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU2NDY0MTIwMw==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@liggitt any updates?",
+      "createdAt": "2019-12-11T17:08:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-564641203",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU3MDEwMzc4NA==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@liggitt Can you take a look at this one when you have a chance.",
+      "createdAt": "2020-01-02T02:12:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-570103784",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU3NDc0MTAzMg==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@liggitt ping.  Any chance you'll get to this one soon?",
+      "createdAt": "2020-01-15T16:31:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-574741032",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU4Mjk2NDg5NQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2020-02-06T15:40:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-582964895",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU4MzE2Nzk4OQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2020-02-06T23:51:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-583167989",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU4NDQxOTU2MA==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-gce",
+      "createdAt": "2020-02-11T00:05:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-584419560",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU4NDQzNzczOQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2020-02-11T01:14:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-584437739",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU4NzIxNTk4Mg==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-gce",
+      "createdAt": "2020-02-18T00:40:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-587215982",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU4NzIzMzQ2NQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-gce\r\n\r\n",
+      "createdAt": "2020-02-18T01:38:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-587233465",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU4NzU2ODExNA==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@liggitt PTAL.  I have squashed the commits, added the tests/features you requested.  The tests are little hacky, but they work and aren't too bad if you take the time to digest what they're doing.",
+      "createdAt": "2020-02-18T17:05:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-587568114",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYyODg3Mjk5MQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2020-05-14T20:35:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-628872991",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYyODg5NzM1Mg==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2020-05-14T21:31:08Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-628897352",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYyODk2ODQ1Mg==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2020-05-15T01:16:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-628968452",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYyODk5NTE2MQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Looks like pull-kubernetes-e2e-kind is flaking more often than not.  Opened https://github.com/kubernetes/kubernetes/issues/91128",
+      "createdAt": "2020-05-15T02:48:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-628995161",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzMDI0NDY3MA==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind",
+      "createdAt": "2020-05-18T15:05:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-630244670",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzMDM0MDQxMA==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@liggitt @mortent I think this is ready for some labels if you have the time.",
+      "createdAt": "2020-05-18T17:51:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-630340410",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNTQ4MTQ3MA==",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "a couple nits and one substantive comment on retry behavior when the original delete options specify a resource version, then lgtm",
+      "createdAt": "2020-05-28T17:13:46Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-635481470",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNTU0MzI2Mw==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@liggitt PTAL, I think if you don't have any objections to how I handled the errors, I think it's ready.",
+      "createdAt": "2020-05-28T19:14:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-635543263",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNTU4NDY1OA==",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm\r\n/approve",
+      "createdAt": "2020-05-28T20:19:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-635584658",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNTU4NDk0Ng==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-635584658\" title=\"Approved\">liggitt</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/83906#\" title=\"Author self-approved\">michaelgugino</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[pkg/registry/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/registry/OWNERS)~~ [liggitt]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2020-05-28T20:19:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-635584946",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNTYxODExMQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind",
+      "createdAt": "2020-05-28T21:28:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-635618111",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNTY1NzI3Ng==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind",
+      "createdAt": "2020-05-28T23:02:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-635657276",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNTY4MTk4Ng==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind",
+      "createdAt": "2020-05-29T00:09:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-635681986",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNTcxNTQ4Mw==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-conformance-kind-ga-only-parallel",
+      "createdAt": "2020-05-29T02:10:46Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-635715483",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNTc3NDYyMg==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "/retest\nThis bot automatically retries jobs that failed/flaked on approved PRs (send feedback to [fejta](https://github.com/fejta)).\n\nReview the [full test history](https://prow.k8s.io/pr-history/?org=kubernetes&repo=kubernetes&pr=83906) for this PR.\n\nSilence the bot with an `/lgtm cancel` or `/hold` comment for consistent failures.",
+      "createdAt": "2020-05-29T05:52:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-635774622",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNTkwNjI3NQ==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "/retest\nThis bot automatically retries jobs that failed/flaked on approved PRs (send feedback to [fejta](https://github.com/fejta)).\n\nReview the [full test history](https://prow.k8s.io/pr-history/?org=kubernetes&repo=kubernetes&pr=83906) for this PR.\n\nSilence the bot with an `/lgtm cancel` or `/hold` comment for consistent failures.",
+      "createdAt": "2020-05-29T10:46:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-635906275",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNTk0MjcxNg==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind",
+      "createdAt": "2020-05-29T12:21:32Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-635942716",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNTk4MTMxNQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind",
+      "createdAt": "2020-05-29T13:46:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-635981315",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNjAyNjE0Mw==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind",
+      "createdAt": "2020-05-29T15:08:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-636026143",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNjA2NDU5OQ==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind",
+      "createdAt": "2020-05-29T16:26:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/83906#issuecomment-636064599",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2019-10-14T15:04:39Z",
+      "authors": [
+        {
+          "email": "mgugino@redhat.com",
+          "id": "MDQ6VXNlcjYyNTUyMzg=",
+          "login": "michaelgugino",
+          "name": "Michael Gugino"
+        }
+      ],
+      "committedDate": "2020-05-12T16:44:05Z",
+      "messageBody": "Currently, if you have a PDB set, it is possible for\na pod stuck in pending state to be prevented from\ndeletion even though there are in fact enough healthy\nreplicas.\n\nThis commit allows pods in Pending state to be removed.\n\nThis commit also adds associated unit tests.\n\nrelated-bug: #80389",
+      "messageHeadline": "Allow deletion of pending pods when using PDBS",
+      "oid": "9f80e7a6f8eacca91ce53dd3bd6997bc29f73c16"
+    },
+    {
+      "authoredDate": "2020-05-12T18:27:52Z",
+      "authors": [
+        {
+          "email": "deads@redhat.com",
+          "id": "MDQ6VXNlcjgyMjUwOTg=",
+          "login": "deads2k",
+          "name": "David Eads"
+        }
+      ],
+      "committedDate": "2020-05-14T19:25:59Z",
+      "messageBody": "",
+      "messageHeadline": "reduce complexity in pdb refactor",
+      "oid": "4522141f0a4e5490ca0af4f46bd517425bebe34d"
+    },
+    {
+      "authoredDate": "2020-05-28T18:13:00Z",
+      "authors": [
+        {
+          "email": "mgugino@redhat.com",
+          "id": "MDQ6VXNlcjYyNTUyMzg=",
+          "login": "michaelgugino",
+          "name": "Michael Gugino"
+        }
+      ],
+      "committedDate": "2020-05-28T20:14:45Z",
+      "messageBody": "This commit also updates tests and comments.",
+      "messageHeadline": "Quit retrying early with user supplied resourceVersion",
+      "oid": "047b0cee719465de05fd0563f5236bd94c002788"
+    }
+  ],
+  "createdAt": "2019-10-14T15:06:14Z",
+  "files": [
+    {
+      "path": "pkg/registry/core/pod/storage/BUILD",
+      "additions": 3,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/core/pod/storage/eviction.go",
+      "additions": 82,
+      "deletions": 18,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/core/pod/storage/eviction_test.go",
+      "additions": 265,
+      "deletions": 8,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2020-05-29T18:55:35Z",
+  "number": 83906,
+  "reviews": [
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzA3OTczNDE4",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2019-10-28T16:17:36Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzA3OTkwMTQy",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-10-28T16:41:49Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzA3OTkzNDM4",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2019-10-28T16:46:38Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzA3OTk0MTU1",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2019-10-28T16:47:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzA3OTk4NDc0",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-10-28T16:53:44Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzA4MDA0MjAz",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2019-10-28T17:01:51Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzIwMTgzNzMw",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-11-20T18:32:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzIwMzM1MDgy",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2019-11-20T21:42:08Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzIxMjM5MzE2",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-11-21T22:47:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzIzMzg1OTQ4",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-11-27T01:42:38Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzIzMzk5NTY3",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2019-11-27T02:39:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "a9fe5d6e627a62c1ffb5aab8ddb710218682bd36"
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzI0OTg1ODg1",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-12-02T01:51:43Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "a9fe5d6e627a62c1ffb5aab8ddb710218682bd36"
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzI1Mzc1ODgy",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-12-02T16:42:12Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "79df3f265eb2cb943b171caf924d49964d3710f1"
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzI1NDY3MTc4",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "submittedAt": "2019-12-02T19:13:51Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "79df3f265eb2cb943b171caf924d49964d3710f1"
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzI1ODUyNjYx",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-12-03T01:44:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzI2Mzc1MjMz",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Looks good to me.",
+      "submittedAt": "2019-12-03T19:00:50Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzI2NDg3Mzg1",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2019-12-03T22:18:29Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzQzMzYxNzQz",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2020-01-15T16:42:55Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzQzMzY0NDM4",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2020-01-15T16:46:37Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzQzMzY2MTg2",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2020-01-15T16:48:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzU0MTI4MjIz",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-02-06T00:10:27Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3MzU0MTI5NDAx",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-02-06T00:14:14Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3Mzk4MjMzNzky",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-04-22T14:12:44Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3Mzk4MjM1ODM2",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-04-22T14:14:48Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3Mzk4MjQyOTM5",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2020-04-22T14:21:59Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3Mzk4MjQzMzYz",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-04-22T14:22:22Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3Mzk4MjQzNjIy",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-04-22T14:22:37Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3Mzk4MjQ1OTAy",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-04-22T14:24:51Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3Mzk4MjUyMDgx",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-04-22T14:30:42Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NDIwMjQ1MDk3",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2020-05-28T15:42:52Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4522141f0a4e5490ca0af4f46bd517425bebe34d"
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NDIwMjgyMjI5",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-05-28T16:21:36Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4522141f0a4e5490ca0af4f46bd517425bebe34d"
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NDIwMzE1MDIw",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-05-28T17:00:27Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4522141f0a4e5490ca0af4f46bd517425bebe34d"
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NDIwMjUxMTM0",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2020-05-28T17:12:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4522141f0a4e5490ca0af4f46bd517425bebe34d"
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NDIwMzcwMzY4",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-05-28T18:14:56Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NDIwMzcyMTI0",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-05-28T18:17:23Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NDIwNDMzODk0",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2020-05-28T19:41:48Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NDIwNDM0NzE1",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2020-05-28T19:42:12Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "MDE3OlB1bGxSZXF1ZXN0UmV2aWV3NDIwNDU4NzU1",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2020-05-28T20:15:30Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "047b0cee719465de05fd0563f5236bd94c002788"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Allow deletion of pending pods when using PDBS",
+  "url": "https://github.com/kubernetes/kubernetes/pull/83906"
+}

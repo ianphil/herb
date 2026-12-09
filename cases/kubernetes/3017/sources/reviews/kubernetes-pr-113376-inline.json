@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/1009418968",
+    "pull_request_review_id": 1161878678,
+    "id": 1009418968,
+    "node_id": "PRRC_kwDOAToIks48KoLY",
+    "diff_hunk": "@@ -28,24 +30,29 @@ import (\n \tmetav1 \"k8s.io/apimachinery/pkg/apis/meta/v1\"\n \t\"k8s.io/apimachinery/pkg/runtime\"\n \t\"k8s.io/apimachinery/pkg/runtime/schema\"\n+\t\"k8s.io/apimachinery/pkg/util/sets\"\n \t\"k8s.io/apimachinery/pkg/watch\"\n \tgenericapirequest \"k8s.io/apiserver/pkg/endpoints/request\"\n \t\"k8s.io/apiserver/pkg/registry/rest\"\n+\tutilfeature \"k8s.io/apiserver/pkg/util/feature\"\n \t\"k8s.io/client-go/kubernetes/fake\"\n+\tfeaturegatetesting \"k8s.io/component-base/featuregate/testing\"\n \tpodapi \"k8s.io/kubernetes/pkg/api/pod\"\n \tapi \"k8s.io/kubernetes/pkg/apis/core\"\n \t\"k8s.io/kubernetes/pkg/apis/policy\"\n+\t\"k8s.io/kubernetes/pkg/features\"\n )\n \n func TestEviction(t *testing.T) {",
+    "path": "pkg/registry/core/pod/storage/eviction_test.go",
+    "commit_id": "a31a829c7bf7406dbfcf5d31a51922113fda044f",
+    "original_commit_id": "4a5b36b0233f1630bf8284333d9c886dc0552a81",
+    "user": {
+      "login": "atiratree",
+      "id": 3648838,
+      "node_id": "MDQ6VXNlcjM2NDg4Mzg=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/3648838?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/atiratree",
+      "html_url": "https://github.com/atiratree",
+      "followers_url": "https://api.github.com/users/atiratree/followers",
+      "following_url": "https://api.github.com/users/atiratree/following{/other_user}",
+      "gists_url": "https://api.github.com/users/atiratree/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/atiratree/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/atiratree/subscriptions",
+      "organizations_url": "https://api.github.com/users/atiratree/orgs",
+      "repos_url": "https://api.github.com/users/atiratree/repos",
+      "events_url": "https://api.github.com/users/atiratree/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/atiratree/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "it is good to inspect `mutatorDeleteFunc`  to understand these tests\r\nhttps://github.com/kubernetes/kubernetes/blob/4d2128b5236ff3c1d621f6ceb6add16205ff3450/pkg/registry/core/pod/storage/eviction_test.go#L615",
+    "created_at": "2022-10-31T13:28:18Z",
+    "updated_at": "2022-10-31T13:28:19Z",
+    "html_url": "https://github.com/kubernetes/kubernetes/pull/113376#discussion_r1009418968",
+    "pull_request_url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/113376",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/1009418968"
+      },
+      "html": {
+        "href": "https://github.com/kubernetes/kubernetes/pull/113376#discussion_r1009418968"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/kubernetes/kubernetes/pulls/113376"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/1009418968/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": 46,
+    "original_line": 46,
+    "side": "RIGHT",
+    "author_association": "MEMBER",
+    "original_position": 26,
+    "position": 26,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  }
+]

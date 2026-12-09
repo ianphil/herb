@@ -3,7 +3,7 @@ name: herb-kubernetes
 description: Reconstruct the engineering history of a Kubernetes enhancement (KEP) into a HERB human replay, a time-indexed record of issues, KEP revisions, design alternatives, PR reviews, commits, decisions, delays, releases, and defects. Use when selecting, collecting, building, or validating a HERB case from kubernetes/enhancements and kubernetes/kubernetes history.
 compatibility: Requires uv, git, gh (authenticated), curl, go, and internet access to GitHub, Google Docs, and raw.githubusercontent.com.
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # HERB: Kubernetes human replay
@@ -35,7 +35,7 @@ kubernetes/kubernetes, kubernetes/enhancements, kubernetes/community, kubernetes
 
 ### 2. Collect the historical record
 
-Copy `assets/case.yaml` and `assets/manifest.yaml` to `$C/`. `scripts/collect.py refs <kep>` tables every PR and issue linked from the tracking issue; sort them into `case.yaml` folders (unmerged PRs usually go to `experiments`). Then run `scripts/collect.py $C`.
+Copy `assets/case.yaml` and `assets/manifest.yaml` to `$C/`. `scripts/collect.py refs <kep> --deep` tables every PR and issue linked from the tracking issue, the KEP README, and linked issues' threads (this is how origin issues and pre-KEP fixes surface); sort them into `case.yaml` folders (unmerged PRs usually go to `experiments`). Then run `scripts/collect.py $C`.
 
 Iterate: read what arrived, find new references, add them to `case.yaml`, re-run (existing files are skipped). `scripts/collect.py search $C` ranks follow-up candidates by feature-gate, field, and KEP mentions; keep defects, requests, and design changes about this feature. Find SIG meeting notes via each SIG's README in kubernetes/community (Google Docs go under `meeting_docs`, archived markdown under `community_files`); `scripts/collect.py meeting-dates <file> <regex>` proposes dated `meetings` entries to check and paste.
 
@@ -59,7 +59,7 @@ Run `scripts/timeline.py $C`; it fails on any unresolved anchor or invalid field
 
 ### 5. Establish the baseline
 
-Choose the rule for the commit representing the code before implementation began (default: last commit before the tracking issue opened), set `baseline` in `case.yaml`, and run `scripts/baseline.py $C --also-before <first-implementation-PR-date>`. It writes the verified facts into `$C/baseline.yaml` and keeps hand-written keys; fill its TODOs: alternative base commits with reasons, checks not run, relevant docs at the time, parallel features, and environmental constraints.
+Choose the rule for the commit representing the code before implementation began (default: last commit before the tracking issue opened), set `baseline` in `case.yaml` (build `pkg/...` packages; `cmd/...` binaries often need codegen at older commits), and run `scripts/baseline.py $C --also-before <first-implementation-PR-date>`. It writes the verified facts into `$C/baseline.yaml` and keeps hand-written keys; fill its TODOs: alternative base commits with reasons, checks not run, relevant docs at the time, parallel features, and environmental constraints.
 
 **Done when** `validate.py` passes `baseline_verified`, or the failure is explained in `case-report.md`.
 

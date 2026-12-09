@@ -1,0 +1,432 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjg0NjM=",
+    "is_bot": false,
+    "login": "mortent",
+    "name": "Morten Torkildsen"
+  },
+  "body": "<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: \r\n   Add PodHealthyPolicy to PodDisruptionBudget\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3017\r\n",
+  "closedAt": "2022-02-03T09:07:46Z",
+  "comments": [
+    {
+      "id": "IC_kwDOA3OuhM480VK5",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @kow3ns \r\n/cc @liggitt @soltysh ",
+      "createdAt": "2022-01-24T17:24:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3018#issuecomment-1020351161",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM49EHny",
+      "author": {
+        "login": "ehashman"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @wojtek-t \r\nfor PRR",
+      "createdAt": "2022-01-28T18:19:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3018#issuecomment-1024489970",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM49UZux",
+      "author": {
+        "login": "wojtek-t"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@mortent - this will require more work for Beta, but it's good enough for Alpha\r\n\r\n/lgtm\r\n/approve PRR\r\n\r\nBased on @soltysh comment above:\r\n/hold cancel",
+      "createdAt": "2022-02-03T09:03:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3018#issuecomment-1028758449",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM49UZz0",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/enhancements/pull/3018#\" title=\"Author self-approved\">mortent</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3018#pullrequestreview-864821214\" title=\"Approved\">soltysh</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3018#issuecomment-1028758449\" title=\"Approved\">wojtek-t</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fenhancements).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[keps/prod-readiness/OWNERS](https://github.com/kubernetes/enhancements/blob/master/keps/prod-readiness/OWNERS)~~ [wojtek-t]\n- ~~[keps/sig-apps/OWNERS](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/OWNERS)~~ [soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2022-02-03T09:03:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3018#issuecomment-1028758772",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2021-10-24T18:50:50Z",
+      "authors": [
+        {
+          "email": "mortent@google.com",
+          "id": "MDQ6VXNlcjg0NjM=",
+          "login": "mortent",
+          "name": "Morten Torkildsen"
+        }
+      ],
+      "committedDate": "2022-02-02T18:34:24Z",
+      "messageBody": "",
+      "messageHeadline": "Pod Healthy Policy for PDBs",
+      "oid": "335ce7d92616a68737ba5e63f07316f89741736f"
+    }
+  ],
+  "createdAt": "2021-10-24T22:49:16Z",
+  "files": [
+    {
+      "path": "keps/prod-readiness/sig-apps/3017.yaml",
+      "additions": 3,
+      "deletions": 0,
+      "changeType": "ADDED"
+    },
+    {
+      "path": "keps/sig-apps/3017-pod-healthy-policy-for-pdb/README.md",
+      "additions": 440,
+      "deletions": 0,
+      "changeType": "ADDED"
+    },
+    {
+      "path": "keps/sig-apps/3017-pod-healthy-policy-for-pdb/kep.yaml",
+      "additions": 42,
+      "deletions": 0,
+      "changeType": "ADDED"
+    }
+  ],
+  "mergedAt": "2022-02-03T09:07:46Z",
+  "number": 3018,
+  "reviews": [
+    {
+      "id": "PRR_kwDOA3OuhM4u94m0",
+      "author": {
+        "login": "wojtek-t"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2021-10-25T11:10:43Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c9eb2fb6c84fae8e54a2e5dd884dd497463aa951"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4v6Mq9",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2021-11-11T18:05:12Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c9eb2fb6c84fae8e54a2e5dd884dd497463aa951"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4ySRAL",
+      "author": {
+        "login": "ravisantoshgudimetla"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Mostly LGTM except some wording\r\n\r\nThank you @mortent ",
+      "submittedAt": "2022-01-04T14:54:38Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c9eb2fb6c84fae8e54a2e5dd884dd497463aa951"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4zSBhs",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-01-23T19:33:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "41821aa5957e27045b612e3bc095e019169690de"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4zSBiJ",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-01-23T19:34:08Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "41821aa5957e27045b612e3bc095e019169690de"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4zSBii",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-01-23T19:34:17Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "41821aa5957e27045b612e3bc095e019169690de"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4zSBjR",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-01-23T19:34:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "41821aa5957e27045b612e3bc095e019169690de"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4zSBkt",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-01-23T19:35:55Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "41821aa5957e27045b612e3bc095e019169690de"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4zSBpw",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-01-23T19:39:31Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "41821aa5957e27045b612e3bc095e019169690de"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4zjB_e",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "A couple of nits, but this looks mostly good.\r\nYou only need to update the document with the new template and add the missing PRR file.\r\n/hold\r\nto make sure this doesn't land before adding that file\r\n/lgtm\r\n/approve",
+      "submittedAt": "2022-01-27T12:54:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "41821aa5957e27045b612e3bc095e019169690de"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4zjGIg",
+      "author": {
+        "login": "wojtek-t"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-01-27T13:03:32Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "41821aa5957e27045b612e3bc095e019169690de"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4z2KCm",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-02-01T21:13:56Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "41821aa5957e27045b612e3bc095e019169690de"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4z31oS",
+      "author": {
+        "login": "wojtek-t"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Couple minor comments, but requires adding PRR file too.",
+      "submittedAt": "2022-02-02T09:31:36Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "41821aa5957e27045b612e3bc095e019169690de"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4z6b5D",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-02-02T18:31:27Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "41821aa5957e27045b612e3bc095e019169690de"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4z6hey",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-02-02T18:52:26Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "335ce7d92616a68737ba5e63f07316f89741736f"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4z6hvo",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-02-02T18:52:56Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "335ce7d92616a68737ba5e63f07316f89741736f"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4z6hzs",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-02-02T18:53:12Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "335ce7d92616a68737ba5e63f07316f89741736f"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4z6irG",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-02-02T18:55:26Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "335ce7d92616a68737ba5e63f07316f89741736f"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4z6iv8",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-02-02T18:55:42Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "335ce7d92616a68737ba5e63f07316f89741736f"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4z6jNm",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-02-02T18:57:06Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "335ce7d92616a68737ba5e63f07316f89741736f"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5U-SPy",
+      "author": {
+        "login": "Wel112"
+      },
+      "authorAssociation": "NONE",
+      "body": " \n Tracking Issue description​，Provide supporting details for a feature in development labels​:kind/feature \n ​pod ​?What would you like to be added? \npls description​ the  issues.Feature requests are unlikely to make progress as issues. Please consider engaging with SIGs on slack and mailing lists, instead.A proposal that works through the design along with the implications of the change can be opened as a enhancementskepses-proposals-keps Why is this needed?",
+      "submittedAt": "2023-05-14T22:43:31Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "335ce7d92616a68737ba5e63f07316f89741736f"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "KEP-3017: Pod Healthy Policy for PDBs",
+  "url": "https://github.com/kubernetes/enhancements/pull/3018"
+}

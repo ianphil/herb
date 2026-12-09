@@ -1,0 +1,431 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjM2NDg4Mzg=",
+    "is_bot": false,
+    "login": "atiratree",
+    "name": "Filip Křepinský"
+  },
+  "body": "add docs for PDBUnhealthyPodEvictionPolicy GA promotion\r\n\r\n- https://github.com/kubernetes/kubernetes/pull/123428\r\n- https://github.com/kubernetes/enhancements/issues/3017",
+  "closedAt": "2024-07-25T12:56:10Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAxF--s50uHfu",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">✅</span> Pull request preview available for checking\nBuilt [without sensitive environment variables](https://docs.netlify.com/configure-builds/environment-variables/#sensitive-variable-policy)\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | f364b4c247567cc30bb2a2ee1ac47124e86a110a |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-main-staging/deploys/669a4cf7d49f2c000848a356 |\n|<span aria-hidden=\"true\">😎</span> Deploy Preview | [https://deploy-preview-45263--kubernetes-io-main-staging.netlify.app](https://deploy-preview-45263--kubernetes-io-main-staging.netlify.app) |\n|<span aria-hidden=\"true\">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQ1MjYzLS1rdWJlcm5ldGVzLWlvLW1haW4tc3RhZ2luZy5uZXRsaWZ5LmFwcCJ9.Sx4AHs6s5pU3t2Kz5UG7AsE35PNBFKTW7XIeYeV08e8)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n\n_To edit notification comments on pull requests, go to your [Netlify site configuration](https://app.netlify.com/sites/kubernetes-io-main-staging/configuration/deploys#deploy-notifications)._",
+      "createdAt": "2024-02-21T23:00:30Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-1958246382",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s53ag81",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This looks like a draft\r\n/approve cancel",
+      "createdAt": "2024-03-18T10:08:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2003439413",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s56FlvG",
+      "author": {
+        "login": "reylejano"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Should this target the `dev-1.30` branch\r\n/assign @drewhagen ",
+      "createdAt": "2024-04-10T19:26:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2048285638",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s56GE3M",
+      "author": {
+        "login": "drewhagen"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "It looks like this document is associated with a [KEP that was removed from the 1.30 milestone](https://github.com/kubernetes/enhancements/issues/3017). \r\n\r\nIt should probably be targeted at `dev-1.31` branch in the next cycle.",
+      "createdAt": "2024-04-10T20:49:52Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2048413132",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s56GFG-",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@drewhagen: The provided milestone is not valid for this repository. Milestones in this repository: [`1.18-ja.1`, `1.18-ja.2`, `1.30`, `dev-1.27-ko.1`]\n\nUse `/milestone clear` to clear the milestone.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/website/pull/45263#issuecomment-2048414107):\n\n>/milestone 1.31\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2024-04-10T20:50:32Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2048414142",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s574Upy",
+      "author": {
+        "login": "drewhagen"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Heads up that `dev-1.31` branch is created now.",
+      "createdAt": "2024-04-26T00:01:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2078362226",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6CJhvJ",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">👷</span> Deploy Preview for *kubernetes-io-vnext-staging* processing.\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | f364b4c247567cc30bb2a2ee1ac47124e86a110a |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-vnext-staging/deploys/669a4cf747b4230008fee07f |",
+      "createdAt": "2024-06-21T22:18:49Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2183535561",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6EJBWa",
+      "author": {
+        "login": "Princesso"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hello @atiratree :wave: please take a look at [Documenting for a release - PR Ready for Review](https://kubernetes.io/docs/contribute/new-content/new-features/#pr-ready-for-review) to get your PR ready for review before Tuesday July 16th 2024 18:00 PST. Thank you!",
+      "createdAt": "2024-07-09T08:36:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2216957338",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6Evek0",
+      "author": {
+        "login": "Princesso"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hi @atiratree, can you move this PR out of Draft, if it is ready for review. Thank you!",
+      "createdAt": "2024-07-13T18:21:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2227038516",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6Eys7z",
+      "author": {
+        "login": "Princesso"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hi @atiratree, a gentle reminder that tomorrow is the deadline for having your Docs PR ready for review. Please take a look at [Documenting for a release - PR Ready for Review](https://kubernetes.io/docs/contribute/new-content/new-features/#pr-ready-for-review) to get your PR ready for review before tomorrow, Tuesday, July 16th, 2024 18:00 PST.",
+      "createdAt": "2024-07-15T07:45:48Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2227883763",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6FI-Ww",
+      "author": {
+        "login": "salaxander"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hi @atiratree, reminder that today is the deadline for having your Docs PR ready for review. Please take a look at [Documenting for a release - PR Ready for Review](https://kubernetes.io/docs/contribute/new-content/new-features/#pr-ready-for-review) to get your PR ready for review today at 18:00 PST.",
+      "createdAt": "2024-07-17T16:29:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2233722288",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6FWUgO",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I am sorry for the delay, the PR is ready for review.",
+      "createdAt": "2024-07-18T18:23:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2237220878",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GGlNO",
+      "author": {
+        "login": "hacktivist123"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hello @atiratree 👋! I'm reaching out from the Docs team. Just checking in as we approach Docs Freeze on Tuesday July 30th 18:00 PDT. This documentation appears to still be under review. To meet the Docs Freeze, this PR must have a technical review as well as lgtm and approve labels applied, without any unaddressed comments or concerns from SIG Docs. The status of this enhancement is marked as at risk for docs freeze. Thank you!",
+      "createdAt": "2024-07-25T09:20:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2249872206",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GGxPC",
+      "author": {
+        "login": "hacktivist123"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/sig apps",
+      "createdAt": "2024-07-25T09:46:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2249921474",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GHvMo",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Thanks, the technical review was done already: https://github.com/kubernetes/website/pull/45263#pullrequestreview-2187934690",
+      "createdAt": "2024-07-25T12:11:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2250175272",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GH2s4",
+      "author": {
+        "login": "tengqm"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Docs looks good. Upstream PR merged.\r\n/approve\r\n",
+      "createdAt": "2024-07-25T12:29:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "HOORAY",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2250206008",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GH22L",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/website/pull/45263#pullrequestreview-1933736433\" title=\"Approved\">celestehorgan</a>*, *<a href=\"https://github.com/kubernetes/website/pull/45263#pullrequestreview-2187934690\" title=\"Approved\">soltysh</a>*, *<a href=\"https://github.com/kubernetes/website/pull/45263#issuecomment-2250206008\" title=\"Approved\">tengqm</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fwebsite).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[content/en/docs/OWNERS](https://github.com/kubernetes/website/blob/dev-1.31/content/en/docs/OWNERS)~~ [tengqm]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2024-07-25T12:29:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2250206603",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GIC2S",
+      "author": {
+        "login": "Princesso"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "createdAt": "2024-07-25T12:55:46Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "HOORAY",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2250255762",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GIC5p",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: d6f0f8c68db3515e3c17ddb05319eb4f120d3092</details>",
+      "createdAt": "2024-07-25T12:55:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/45263#issuecomment-2250255977",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2024-02-21T22:53:04Z",
+      "authors": [
+        {
+          "email": "atiratree@gmail.com",
+          "id": "MDQ6VXNlcjM2NDg4Mzg=",
+          "login": "atiratree",
+          "name": "Filip Křepinský"
+        }
+      ],
+      "committedDate": "2024-07-19T11:24:25Z",
+      "messageBody": "",
+      "messageHeadline": "promote PDBUnhealthyPodEvictionPolicy to GA",
+      "oid": "f364b4c247567cc30bb2a2ee1ac47124e86a110a"
+    }
+  ],
+  "createdAt": "2024-02-21T22:57:32Z",
+  "files": [
+    {
+      "path": "content/en/docs/reference/command-line-tools-reference/feature-gates/pdb-unhealthy-pod-eviction-policy.md",
+      "additions": 4,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/tasks/run-application/configure-pdb.md",
+      "additions": 0,
+      "deletions": 6,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2024-07-25T12:56:10Z",
+  "number": 45263,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAxF--s5zQnnx",
+      "author": {
+        "login": "celestehorgan"
+      },
+      "authorAssociation": "NONE",
+      "body": "",
+      "submittedAt": "2024-03-13T10:30:06Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "2e425fecd470d474bc5ef565b8fa43339522ec46"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6CW8Dp",
+      "author": {
+        "login": "dipesh-rawat"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-07-18T23:17:39Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4900ba0dae3b4483cf4260293d45bc7a8333dbb3"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6CaTvi",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Minor nit from Dipesh, but otherwise this lgtm from sig-apps pov. ",
+      "submittedAt": "2024-07-19T10:48:42Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "4900ba0dae3b4483cf4260293d45bc7a8333dbb3"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6Cag_u",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-07-19T11:25:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4900ba0dae3b4483cf4260293d45bc7a8333dbb3"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "[KEP-3017]: promote PDBUnhealthyPodEvictionPolicy to GA",
+  "url": "https://github.com/kubernetes/website/pull/45263"
+}

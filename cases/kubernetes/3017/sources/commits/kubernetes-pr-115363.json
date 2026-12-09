@@ -1,0 +1,307 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjExNjU3ODI5",
+    "is_bot": false,
+    "login": "ravisantoshgudimetla",
+    "name": "Ravi Gudimetla"
+  },
+  "body": "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n#### What type of PR is this?\r\n\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n#### What this PR does / why we need it:\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\nFixes #\r\n\r\n#### Special notes for your reviewer:\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nThe PodDisruptionBudget `spec.unhealthyPodEvictionPolicy` field has graduated to beta and is enabled by default. On servers with the feature enabled, this field may be set to `AlwaysAllow` to always allow unhealthy pods covered by the PodDisruptionBudget to be evicted.\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\n- [KEP]: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3017-pod-healthy-policy-for-pdb\r\n```\r\n",
+  "closedAt": "2023-02-16T19:45:50Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5T2-FX",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-01-27T18:26:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115363#issuecomment-1406918999",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5T3K3o",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "This PR [may require API review](https://git.k8s.io/community/sig-architecture/api-review-process.md#what-apis-need-to-be-reviewed).\n\nIf so, when the changes are ready, [complete the pre-review checklist and request an API review](https://git.k8s.io/community/sig-architecture/api-review-process.md#mechanics).\n\nStatus of requested reviews is tracked in the [API Review project](https://github.com/orgs/kubernetes/projects/13).",
+      "createdAt": "2023-01-27T19:21:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115363#issuecomment-1406971368",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5T4ePy",
+      "author": {
+        "login": "ravisantoshgudimetla"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-conformance-kind-ga-only-parallel",
+      "createdAt": "2023-01-28T06:54:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115363#issuecomment-1407312882",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5UG0MT",
+      "author": {
+        "login": "cici37"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-sig api-machinery\r\n/sig node\r\nCould you please add more details into PR description such like the KEP link, release notes, etc.? Thank you ",
+      "createdAt": "2023-01-31T21:08:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115363#issuecomment-1411072787",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Ul1dl",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "routing to @cici37 for initial review of the API update",
+      "createdAt": "2023-02-06T14:49:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115363#issuecomment-1419204453",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VcilQ",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "The KEP [beta graduation criteria](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3017-pod-healthy-policy-for-pdb#beta) mentions an e2e and conformance test. Can you update that to refer to an integration test (the functionality is fully contained within the API server, so is exercised by integration tests), and drop the reference to a conformance test (we don't conformance test beta features).\r\n\r\n/lgtm\r\n/approve",
+      "createdAt": "2023-02-16T18:37:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115363#issuecomment-1433545040",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Vcipp",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: b27aefb3a3683f9e205e73353e1ad2cdfa308b70</details>",
+      "createdAt": "2023-02-16T18:37:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115363#issuecomment-1433545321",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Vci22",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/115363#issuecomment-1433545040\" title=\"Approved\">liggitt</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/115363#\" title=\"Author self-approved\">ravisantoshgudimetla</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[api/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/api/OWNERS)~~ [liggitt]\n- ~~[pkg/apis/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/apis/OWNERS)~~ [liggitt]\n- ~~[pkg/features/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/features/OWNERS)~~ [liggitt]\n- ~~[pkg/generated/openapi/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/generated/openapi/OWNERS)~~ [liggitt]\n- ~~[staging/src/k8s.io/api/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/staging/src/k8s.io/api/OWNERS)~~ [liggitt]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2023-02-16T18:38:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115363#issuecomment-1433546166",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VhfuH",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> The KEP [beta graduation criteria](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3017-pod-healthy-policy-for-pdb#beta) mentions an e2e and conformance test. Can you update that to refer to an integration test (the functionality is fully contained within the API server, so is exercised by integration tests), and drop the reference to a conformance test (we don't conformance test beta features).\r\n\r\n@liggitt sorry my confusion wrt this, does this mean we do not need to introduce e2e tests for GA since it is an API server feature only?",
+      "createdAt": "2023-02-17T15:58:43Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115363#issuecomment-1434844039",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VsMi9",
+      "author": {
+        "login": "ravisantoshgudimetla"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> The KEP [beta graduation criteria](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3017-pod-healthy-policy-for-pdb#beta) mentions an e2e and conformance test. Can you update that to refer to an integration test (the functionality is fully contained within the API server, so is exercised by integration tests), and drop the reference to a conformance test (we don't conformance test beta features).\r\n> \r\n> /lgtm /approve\r\n\r\nOpened https://github.com/kubernetes/enhancements/pull/3883",
+      "createdAt": "2023-02-20T23:00:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115363#issuecomment-1437649085",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2023-01-27T18:22:21Z",
+      "authors": [
+        {
+          "email": "ravisantoshgudimetla@gmail.com",
+          "id": "MDQ6VXNlcjExNjU3ODI5",
+          "login": "ravisantoshgudimetla",
+          "name": "ravisantoshgudimetla"
+        }
+      ],
+      "committedDate": "2023-01-27T18:22:21Z",
+      "messageBody": "",
+      "messageHeadline": "Promote pdb health policy to beta",
+      "oid": "167ff49647e6cacc4fe0382aba56c076450c4d1c"
+    },
+    {
+      "authoredDate": "2023-01-27T18:23:25Z",
+      "authors": [
+        {
+          "email": "ravisantoshgudimetla@gmail.com",
+          "id": "MDQ6VXNlcjExNjU3ODI5",
+          "login": "ravisantoshgudimetla",
+          "name": "ravisantoshgudimetla"
+        }
+      ],
+      "committedDate": "2023-01-27T18:23:43Z",
+      "messageBody": "",
+      "messageHeadline": "Generated: PDB health policy",
+      "oid": "3da2acc0def06323cfb977987e4cc2483d941fd9"
+    }
+  ],
+  "createdAt": "2023-01-27T18:26:23Z",
+  "files": [
+    {
+      "path": "api/openapi-spec/swagger.json",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "api/openapi-spec/v3/apis__policy__v1_openapi.json",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/apis/policy/types.go",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/features/kube_features.go",
+      "additions": 2,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/generated/openapi/zz_generated.openapi.go",
+      "additions": 2,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/policy/v1/generated.proto",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/policy/v1/types.go",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/policy/v1/types_swagger_doc_generated.go",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/policy/v1beta1/generated.proto",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/policy/v1beta1/types.go",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/policy/v1beta1/types_swagger_doc_generated.go",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2023-02-16T19:45:50Z",
+  "number": 115363,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks5NtN4D",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-17T15:54:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "3da2acc0def06323cfb977987e4cc2483d941fd9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5N3n15",
+      "author": {
+        "login": "ravisantoshgudimetla"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-02-20T23:24:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "3da2acc0def06323cfb977987e4cc2483d941fd9"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Promote pdb healthy to beta",
+  "url": "https://github.com/kubernetes/kubernetes/pull/115363"
+}

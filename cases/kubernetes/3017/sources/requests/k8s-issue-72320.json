@@ -1,0 +1,1002 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjQwNDYxMA==",
+    "is_bot": false,
+    "login": "tatsuhiro-t",
+    "name": "Tatsuhiro Tsujikawa"
+  },
+  "body": "<!-- Please use this template while reporting a bug and provide as much info as possible. Not doing so may result in your bug not being addressed in a timely manner. Thanks!-->\r\n\r\n\r\n**What happened**:\r\n\r\nMy StatefulSet created 3 Pods.  They got deployed onto the same node and in CrashLoopBackoff state for some reason.  PodDisruptionBudget was set for them with default 25% maxUnavailable.\r\nI created new Node and ran `kubectl drain --force=true` against the old Node where 3 CrashLoopBackoff Pods were running.   kubelet could not evict any of Pods in CrashLoopBackoff state because of PodDisruptionBudget.\r\n\r\n**What you expected to happen**:\r\n\r\nPods in CrashLoopbackBackoff are effectively considered dead, so I expect that kubelet can evict them and scheduler creates new Pod in the another Node.\r\n\r\n**How to reproduce it (as minimally and precisely as possible)**:\r\n\r\n1.  Create 1 worker k8s cluster.\r\n2. Deploy StatefulSet with replicas count 3 and make it CrashLoopBackoff.  Set PodDisruptionBudget for them with 25% maxUnavailable.\r\n3. Create new worker Node.\r\n4. Run `kubectl drain --force=true` against old Node.\r\n\r\n**Anything else we need to know?**:\r\n\r\n**Environment**:\r\n- Kubernetes version (use `kubectl version`): 1.13.1\r\n- Cloud provider or hardware configuration:\r\n- OS (e.g. from /etc/os-release):\r\n- Kernel (e.g. `uname -a`):\r\n- Install tools:\r\n- Others:\r\n\r\n<!-- DO NOT EDIT BELOW THIS LINE -->\r\n/kind bug",
+  "closedAt": "2022-12-19T19:28:11Z",
+  "comments": [
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDQ0OTgwMTc2MA==",
+      "author": {
+        "login": "tatsuhiro-t"
+      },
+      "authorAssociation": "NONE",
+      "body": "/sig node",
+      "createdAt": "2018-12-25T05:01:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-449801760",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDQ1MzM5MjI5MQ==",
+      "author": {
+        "login": "surajssd"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "```yaml\r\necho '\r\napiVersion: apps/v1\r\nkind: StatefulSet\r\nmetadata:\r\n  name: postgresql\r\nspec:\r\n  selector:\r\n    matchLabels:\r\n      app: postgres \r\n  serviceName: \"nginx\"\r\n  replicas: 3 \r\n  template:\r\n    metadata:\r\n      labels:\r\n        app: postgres\r\n    spec:\r\n      terminationGracePeriodSeconds: 10\r\n      containers:\r\n      - name: nginx\r\n        image: debian\r\n        command:\r\n        - sleep\r\n        - \"30\"\r\n        ports:\r\n        - containerPort: 80\r\n          name: postgresql\r\n---\r\napiVersion: policy/v1beta1\r\nkind: PodDisruptionBudget\r\nmetadata:\r\n  name: postgresql\r\nspec:\r\n  maxUnavailable: 25%\r\n  selector:\r\n    matchLabels:\r\n      app: postgres\r\n\r\n' | kubectl apply -f -\r\n```\r\n\r\nCreated above and when pods were in CrashLoop, I added another node and tried to drain the first one:\r\n\r\n\r\n```console\r\n[root@c0 ~]# kubectl drain --force=true --ignore-daemonsets w0\r\nnode/w0 already cordoned\r\nWARNING: Ignoring DaemonSet-managed pods: kube-proxy-n5vw9, weave-net-sr2d8\r\nerror when evicting pod \"postgresql-2\" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.\r\nerror when evicting pod \"postgresql-0\" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.\r\nerror when evicting pod \"postgresql-1\" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.\r\nerror when evicting pod \"postgresql-0\" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.\r\nerror when evicting pod \"postgresql-1\" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.\r\nerror when evicting pod \"postgresql-2\" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.\r\nerror when evicting pod \"postgresql-0\" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.\r\nerror when evicting pod \"postgresql-2\" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.\r\nerror when evicting pod \"postgresql-1\" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.\r\nerror when evicting pod \"postgresql-0\" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.\r\nerror when evicting pod \"postgresql-1\" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.\r\nerror when evicting pod \"postgresql-2\" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.\r\nerror when evicting pod \"postgresql-0\" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.\r\nerror when evicting pod \"postgresql-1\" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.\r\nerror when evicting pod \"postgresql-2\" (will retry after 5s): Cannot evict pod as it would violate the pod's disruption budget.\r\n```\r\n\r\nI can confirm that the eviction was not possible.\r\n",
+      "createdAt": "2019-01-11T06:26:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-453392291",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDQ1MzM5MzgzOA==",
+      "author": {
+        "login": "surajssd"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "One of the pods managed to evict:\r\n\r\n```console\r\n[root@c0 ~]# kubectl get pods,poddisruptionbudget -o wide                                                                                                                                     \r\nNAME               READY   STATUS             RESTARTS   AGE    IP          NODE   NOMINATED NODE   READINESS GATES\r\npod/postgresql-0   0/1     CrashLoopBackOff   7          17m    10.40.0.1   w0     <none>           <none>\r\npod/postgresql-1   0/1     CrashLoopBackOff   5          8m8s   10.38.0.1   w1     <none>           <none>\r\npod/postgresql-2   0/1     CrashLoopBackOff   7          17m    10.40.0.3   w0     <none>           <none>\r\n\r\nNAME                                    MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE\r\npoddisruptionbudget.policy/postgresql   N/A             25%               0                     20m\r\n```",
+      "createdAt": "2019-01-11T06:35:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-453393838",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDQ1MzQzNzk4OA==",
+      "author": {
+        "login": "tatsuhiro-t"
+      },
+      "authorAssociation": "NONE",
+      "body": "I've got the same result.  One of the pod could be evicted but overall there were pods which could not be evicted.  I guess that STATUS gets Running in a short period of time and eviction logic grants a eviction.",
+      "createdAt": "2019-01-11T08:58:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-453437988",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDQ1MzczMTE1MQ==",
+      "author": {
+        "login": "krmayankk"
+      },
+      "authorAssociation": "NONE",
+      "body": "/assign ",
+      "createdAt": "2019-01-12T08:47:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-453731151",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDQ4MjQ5NjAyMQ==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Issues go stale after 90d of inactivity.\nMark the issue as fresh with `/remove-lifecycle stale`.\nStale issues rot after an additional 30d of inactivity and eventually close.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-testing, kubernetes/test-infra and/or [fejta](https://github.com/fejta).\n/lifecycle stale",
+      "createdAt": "2019-04-12T08:57:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-482496021",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDQ5MTU4MDU4OA==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Stale issues rot after 30d of inactivity.\nMark the issue as fresh with `/remove-lifecycle rotten`.\nRotten issues close after an additional 30d of inactivity.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-testing, kubernetes/test-infra and/or [fejta](https://github.com/fejta).\n/lifecycle rotten",
+      "createdAt": "2019-05-12T09:42:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-491580588",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDQ5MTcwMzQ2NA==",
+      "author": {
+        "login": "krmayankk"
+      },
+      "authorAssociation": "NONE",
+      "body": "/remove-lifecycle rotten",
+      "createdAt": "2019-05-13T07:14:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-491703464",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDQ5MTcwMzgzOQ==",
+      "author": {
+        "login": "krmayankk"
+      },
+      "authorAssociation": "NONE",
+      "body": "/sig apps\r\nfor comments\r\nwas the pod not evicted because of statefulset or because or pdb ? My guess is ,even if you remove the pdb, this wont get evicted by how statefulset is designed ",
+      "createdAt": "2019-05-13T07:16:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-491703839",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUyMDIwOTQ4Ng==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Issues go stale after 90d of inactivity.\nMark the issue as fresh with `/remove-lifecycle stale`.\nStale issues rot after an additional 30d of inactivity and eventually close.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-testing, kubernetes/test-infra and/or [fejta](https://github.com/fejta).\n/lifecycle stale",
+      "createdAt": "2019-08-11T08:16:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-520209486",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUyMDIzMjg4MA==",
+      "author": {
+        "login": "tedyu"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Looking at EvictionREST#checkAndDecrement, there are two places where the \"Cannot evict pod as it would violate\" would be given:\r\n```\r\n\tif pdb.Status.ObservedGeneration < pdb.Generation {\r\n```\r\n```\r\n\tif pdb.Status.PodDisruptionsAllowed == 0 {\r\n\t\terr := errors.NewTooManyRequests(\"Cannot evict pod as it would violate the pod's disruption budget.\", 0)\r\n```\r\nI think it would be better if the error messages carry slightly different wording.",
+      "createdAt": "2019-08-11T14:31:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-520232880",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUyNDQ5MDk0Nw==",
+      "author": {
+        "login": "2rs2ts"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This is a big problem for us because our developers will often test broken stuff in our development clusters and leave it there and it breaks cluster-autoscaler and our other automation. Pod sets that are \"too far gone\" should not block eviction",
+      "createdAt": "2019-08-23T23:22:27Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 11
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-524490947",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDUzMzkzMTQ5MA==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Stale issues rot after 30d of inactivity.\nMark the issue as fresh with `/remove-lifecycle rotten`.\nRotten issues close after an additional 30d of inactivity.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-testing, kubernetes/test-infra and/or [fejta](https://github.com/fejta).\n/lifecycle rotten",
+      "createdAt": "2019-09-23T00:11:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-533931490",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU0MDIxNjE3MA==",
+      "author": {
+        "login": "2rs2ts"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-lifecycle rotten",
+      "createdAt": "2019-10-09T21:48:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-540216170",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1NTE5MjQ0NA==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "So what happens is that the disruption controller decides `allowedDisruption` based on the ready condition of pods. So while the PDB in the example above initially starts out allowing 1 disruption, whenever the container in one or more of the pods completes, this will be reduced to 0. Note that the phase of the pod remains `Running` even while the container are being restarted.\r\n\r\nThe eviction controller looks at the phase of pods when deciding whether they can be evicted and pods in either the Failed or Complete phases are evicted without considering PDBs. But in the example above, the pod phase remains Running, so eviction of these pods will always be subject to the PDB. In the example the PDB will block eviction unless all the three pods have the Ready condition set to True.\r\n\r\nhttps://github.com/kubernetes/kubernetes/pull/83906 will allow deletion of pods in the pending phase without looking at the PDB, but it will not fix this situation since the pods remain in the Running phase. To allow eviction of pods which are in CrashLoopBackoff, the eviction controller would have to look at pod conditions and possibly the container statuses.",
+      "createdAt": "2019-11-18T20:21:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 2
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-555192444",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1Nzk2MTE2NA==",
+      "author": {
+        "login": "DavidWHarvey"
+      },
+      "authorAssociation": "NONE",
+      "body": "We just hit this, and it made an outage not automatically recover.  Arguably there were other things wrong, but Pods in CrashLoopBackoff or Pending are already disrupted, so no evicting them from a draining node makes no sense. In our case, if any of the nodes with *no working pods* had terminated, the node would have drained, ad a new node would have be created that would have been able to take on the load.\r\n\r\nOur indicent intersected with this weird rule where the cluster autoscaler won't add nodes because too many nodes are draining.   The \"all nodes draining\" was a bug of ours that didn't properly handle a CloudFormation Internal Error that AWS decided to report rather than that they were just throttled.  \r\nSo we had draining nodes with no working Pods but some pods with CrashLoopBackOff.   \r\nIf any of the nodes had drained, the instance would have terminated, and the node would have been replaced with a non-draining one.   The CrashLoopBackOff was due to those pods depending on services that could not restart because they were pending.   We are still trying to determine why we lost some of the service.",
+      "createdAt": "2019-11-25T02:20:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-557961164",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU1ODI4OTM0Nw==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@DavidWHarvey not sure what drain library you're using for your automation, but here's a patch that could potentially help you: https://github.com/kubernetes/kubernetes/pull/85571\r\n\r\nSo, whatever is doing your draining, if you are certain you can ignore PDBs, you could use that option to 'complete' the drain.\r\n",
+      "createdAt": "2019-11-25T18:48:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-558289347",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDU3MDI3MTkxNA==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "This issue was brought up at the sig-apps meeting in early December. There are some discussions related to this in #81175 and #83906. I think the core issue here is that the rules for when a pod is considered ready in the disruption controller and when a pod can be evicted are different.\r\n\r\n/cc @kow3ns @janetkuo @tnozicka ",
+      "createdAt": "2020-01-02T17:06:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-570271914",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYwNzQwNDc1MA==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Issues go stale after 90d of inactivity.\nMark the issue as fresh with `/remove-lifecycle stale`.\nStale issues rot after an additional 30d of inactivity and eventually close.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-testing, kubernetes/test-infra and/or [fejta](https://github.com/fejta).\n/lifecycle stale",
+      "createdAt": "2020-04-01T18:03:08Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-607404750",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYwOTU1ODUwMA==",
+      "author": {
+        "login": "johngmyers"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2020-04-06T04:28:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-609558500",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDYzNTYyNjM2Nw==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I've been thinking more about this recently.  Looks like https://github.com/kubernetes/kubernetes/pull/83906 should be merging soon.\r\n\r\nI think this issue is more or less the same as https://github.com/kubernetes/kubernetes/issues/80389\r\n\r\nIn this case, we're talking about pods in CrashLoopBackOff.  In the other issue, we're talking about pods in various other states.\r\n\r\nWhat I think we're ultimately talking about here is pods with condition \"Ready=False\".  If we couple that with enforcing resourceVersion as we're doing in PR 83906, then we could probably forego the PDB check as long as we confirm there are enough healthy replicas.\r\n\r\nIMO, we always want to check for enough healthy replicas because a pod in CrashLoopBackOff may have valid data, and it may return from that state once some condition is restored.  EG, I write an application that, instead of having a while loop to check connection to some external resource, I exit 1 knowing k8s will restart me.  After a few seconds, I'm back, I check, and then exit again, etc.  Eventually, the remote thing comes back and I'm back in ready mode.\r\n\r\nChecking that resourceVersion hasn't changed, along with verifying there are minimum ready pods elsewhere, ensures that when we mark the pod for deletion, it is not going to be counted in the ready pods, and thus should be safe to delete.\r\n",
+      "createdAt": "2020-05-28T21:48:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-635626367",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY4MTE1NTg5OA==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Issues go stale after 90d of inactivity.\nMark the issue as fresh with `/remove-lifecycle stale`.\nStale issues rot after an additional 30d of inactivity and eventually close.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-testing, kubernetes/test-infra and/or [fejta](https://github.com/fejta).\n/lifecycle stale",
+      "createdAt": "2020-08-26T22:27:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-681155898",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDY4MTE3MDc3OA==",
+      "author": {
+        "login": "johngmyers"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2020-08-26T23:13:55Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-681170778",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDczMzI5NDM1MQ==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Issues go stale after 90d of inactivity.\nMark the issue as fresh with `/remove-lifecycle stale`.\nStale issues rot after an additional 30d of inactivity and eventually close.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-testing, kubernetes/test-infra and/or [fejta](https://github.com/fejta).\n/lifecycle stale",
+      "createdAt": "2020-11-24T23:35:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-733294351",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDczNjkwNDQwMQ==",
+      "author": {
+        "login": "2rs2ts"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2020-12-02T00:20:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-736904401",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDc3OTQxNjQ2NA==",
+      "author": {
+        "login": "skraga"
+      },
+      "authorAssociation": "NONE",
+      "body": "We're facing the same issue. We use Prometheus StatefulSet (2 replicas) with VerticalPodAutoscaler and PDB. When Prometheus got OutOfMemory it stuck in CrashLoopBack forever because it's counting already crashing pod. VPA is not able to evict the pod to increase the resources (infinite loop).",
+      "createdAt": "2021-02-15T19:40:33Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-779416464",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDc3OTUxMjc4Nw==",
+      "author": {
+        "login": "mortent"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@skraga The question about whether it is safe to evict crashlooping pods when they are covered by a PDB is discussed in some detail in https://github.com/kubernetes/kubernetes/pull/94381. The current stance on this is that it would not be safe to evict them and therefore this is a situation that will require manual intervention.",
+      "createdAt": "2021-02-16T00:40:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-779512787",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDc3OTgyMjY5NQ==",
+      "author": {
+        "login": "pasimoes"
+      },
+      "authorAssociation": "NONE",
+      "body": "I am facing the same issue trying to drain a worker node to upgrade the cluster. The drain command is in a loop trying to evict the calico-kube-controllers pod and could not because of PDB. And, calico-kube-controllers is in CrashLoopBackOff.",
+      "createdAt": "2021-02-16T13:03:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-779822695",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDc3OTg1MDM0MQ==",
+      "author": {
+        "login": "skraga"
+      },
+      "authorAssociation": "NONE",
+      "body": "@mortent I think it might be better to have it configurable with defaults to the safe option. VPA helps a lot with setting proper resources and in this case, we're forced to stop using PDB.",
+      "createdAt": "2021-02-16T13:52:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-779850341",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDc3OTg1OTk0NA==",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "The current state of the world (as of kube 1.20 I believe) is that if one or more pods are disrupted AND you have enough healthy replicas according to the PDB (eg, 1 pod in crashloop, 2 healthy, PDB configured to allow 1 disruption), you can successfully drain a node with the crashing pod.\r\n\r\nIf you have not enough healthy pods, the entire point of PDB is to prevent pods from being drained.  The best course of action is to ensure you have other alerting or means to prevent always-crashing pods from running on the cluster.",
+      "createdAt": "2021-02-16T14:09:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-779859944",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDc3OTk3NjczOA==",
+      "author": {
+        "login": "DaveWHarvey"
+      },
+      "authorAssociation": "NONE",
+      "body": "This behavior is better.   \r\nThere are two CrashLoopBackoff cases that are still interesting:\r\n\r\n- When deleting the pod and allowing the controller to recreate will resolve the problem.   This is orthogonal to eviction. \r\n- Where the node itself if the cause of the pod not working.\r\nAllow the controller define behavior on crashLoopBackoff, e.g., allow it to recreate the pod rather than the pod continually restarting, would be a better general solution.    \r\n",
+      "createdAt": "2021-02-16T17:03:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-779976738",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDc4MDIxNTQ1MA==",
+      "author": {
+        "login": "2rs2ts"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@pasimoes I believe `calico-kube-controllers` has to be run with a single replica, so you should not use a PDB for it. So I think in your case you can bypass this issue.",
+      "createdAt": "2021-02-17T00:50:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-780215450",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDg1NTU2Njk5NQ==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Issues go stale after 90d of inactivity.\nMark the issue as fresh with `/remove-lifecycle stale`.\nStale issues rot after an additional 30d of inactivity and eventually close.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n/lifecycle stale",
+      "createdAt": "2021-06-07T04:30:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-855566995",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDg1NzkyNTc1NA==",
+      "author": {
+        "login": "2rs2ts"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2021-06-09T18:05:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-857925754",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDg2Nzg1OTEzMQ==",
+      "author": {
+        "login": "ehashman"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I think the crux of the issue is this:\r\n\r\n> Pods in CrashLoopbackBackoff are effectively considered dead,\r\n\r\nThey are not. They are considered Running, and that's how the Kubelet will account for them.\r\n\r\n>  Arguably there were other things wrong, but Pods in CrashLoopBackoff or Pending are already disrupted, so no evicting them from a draining node makes no sense.\r\n\r\nThe kubelet has no reliable way to know why they are disrupted. A Pending pod is waiting to start; it might have just been scheduled. A CrashLoopBackoff pod could have restarted for any number of reasons: failing liveness probe, disruption on the host outside of Kubernetes' control such as the OOMKiller, an application level failure, etc.\r\n\r\nPerhaps this is a user expectation mismatch and we need to update documentation? There might be an opportunity to improve the docs or UX around PodDisruptionBudget.\r\n\r\n/kind documentation\r\n/help",
+      "createdAt": "2021-06-24T18:24:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-867859131",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDg2Nzg1OTE0MA==",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@ehashman: \n\tThis request has been marked as needing help from a contributor.\n\nPlease ensure the request meets the requirements listed [here](https://git.k8s.io/community/contributors/guide/help-wanted.md).\n\nIf this request no longer meets these requirements, the label can be removed\nby commenting with the `/remove-help` command.\n\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/72320):\n\n>I think the crux of the issue is this:\r\n>\r\n>> Pods in CrashLoopbackBackoff are effectively considered dead,\r\n>\r\n>They are not. They are considered Running, and that's how the Kubelet will account for them.\r\n>\r\n>>  Arguably there were other things wrong, but Pods in CrashLoopBackoff or Pending are already disrupted, so no evicting them from a draining node makes no sense.\r\n>\r\n>The kubelet has no reliable way to know why they are disrupted. A Pending pod is waiting to start; it might have just been scheduled. A CrashLoopBackoff pod could have restarted for any number of reasons: failing liveness probe, disruption on the host outside of Kubernetes' control such as the OOMKiller, an application level failure, etc.\r\n>\r\n>Perhaps this is a user expectation mismatch and we need to update documentation? There might be an opportunity to improve the docs or UX around PodDisruptionBudget.\r\n>\r\n>/kind documentation\r\n>/help\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2021-06-24T18:24:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-867859140",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDg2Nzk1MjEyMQ==",
+      "author": {
+        "login": "DaveWHarvey"
+      },
+      "authorAssociation": "NONE",
+      "body": "We want to evict a pod that is currently unavailable (involuntarily disrupted), and the PDB is trying to maintain a number of available pods, and actions of the unavailable pods do not affect the purpose of the PDB.   But the wording for the PDB is around not evicting when number of available pods is below some threshold, but it would make more sense if it was worded to not evict if the number of available pods is below/at some threshold if the eviction will decrease the number of available pods.\r\n\r\nThe statement that a pod in CrashLoopBackoff is running just  because kubelet says so seems is not a strong argument.\r\n\r\n\r\n\r\n\r\n\r\n\r\n",
+      "createdAt": "2021-06-24T21:07:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-867952121",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDg2ODg0Nzc0OQ==",
+      "author": {
+        "login": "2rs2ts"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Yeah, why is a `CrashLoopBackOff` state considered in the `Running` phase and not the `Failed` phase? Because it will eventually try to run again to see if the container won't crash? As far as I'm concerned, if the kubelet is not currently attempting to run the containers, and the last thing that happened with the containers was them exiting with a non-0 code or being forcefully terminated, then that should be `Failed`. I think the docs would back me up here: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-phase\r\n\r\nIf `Failed` is not the right phase, I think a new phase would be needed, because `Running` is certainly not the right phase when the container is not \"in the process of starting or restarting\" because it's in a backoff period.",
+      "createdAt": "2021-06-25T21:40:22Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-868847749",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDg2ODg1NDUxNw==",
+      "author": {
+        "login": "johngmyers"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "The main issue is whether the pod has state local to the node that would adversely affect the application were it to be lost. If so, evicting a `CrashLoopBackOff` pod outside of the budget could be undesirable. Otherwise, evicting it is desirable.\r\n\r\nThe clusters that are earlier in our deployment pipeline are much more prone to having Deployments which are in constant CrashLoopBackOff. Doing rolling updates of nodes in those clusters takes a lot of work manually terminating those busted pods.\r\n\r\nI'm thinking an additional field in the PDB might be warranted.\r\n\r\nThere probably is also a need to add to `drain.Helper` a timeout after which eviction turns from voluntary to involuntary.",
+      "createdAt": "2021-06-25T22:00:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-868854517",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDg2ODkwMDY4NA==",
+      "author": {
+        "login": "DaveWHarvey"
+      },
+      "authorAssociation": "NONE",
+      "body": "So the concern is that we have say 2 pods that store state in the root filesystem or on a local SSD, and it replicates it between nodes, one pod is dead, and the other is in Crash Loop Backoff?  If the evict the latter, we will go to zero copies of the state.   If we leave it stuck, then there is opportunity for manual intervention?   \r\nI think I agree there would need to be a new setting to enable the eviction.",
+      "createdAt": "2021-06-26T01:05:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-868900684",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDg2OTk5NzQ1NA==",
+      "author": {
+        "login": "2rs2ts"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@DaveWHarvey I would suggest using PersistentVolumes for that use case, not just because of this issue, but also because of any number of things that could cause trouble (such as sudden host failure.) That is a tangential matter for this issue, though.",
+      "createdAt": "2021-06-28T20:05:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-869997454",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks41R291",
+      "author": {
+        "login": "ehashman"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-priority awaiting-more-evidence\r\n\r\n> Yeah, why is a `CrashLoopBackOff` state considered in the `Running` phase and not the `Failed` phase? Because it will eventually try to run again to see if the container won't crash?\r\n\r\nCorrect. A `Failed` pod is considered terminated and will never restart.\r\n\r\n> As far as I'm concerned, if the kubelet is not currently attempting to run the containers, and the last thing that happened with the containers was them exiting with a non-0 code or being forcefully terminated, then that should be `Failed`. I think the docs would back me up here: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#pod-phase\r\n\r\nI don't think this is accurate. If a pod is in `CrashLoopBackOff` the kubelet is still attempting to run containers, it's just rate limiting the process. Since the docs are misleading, I suggested we fix them.\r\n\r\n> If `Failed` is not the right phase, I think a new phase would be needed, because `Running` is certainly not the right phase when the container is not \"in the process of starting or restarting\" because it's in a backoff period.\r\n\r\nI don't think there is currently any appetite to add a new pod phase.",
+      "createdAt": "2021-08-05T23:01:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-893874037",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks41SCVb",
+      "author": {
+        "login": "2rs2ts"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I'm all for updating the docs regardless of whatever other solution comes out of this issue!\r\n\r\nTo add on to that: from my perspective, if `kubectl get` is capable of telling me that a pod is in a `CrashLoopBackOff` state, then kubelet is also capable of seeing that information and acting upon it. If that doesn't manifest as a pod phase, so be it; that Pod in a `CrashLoopBackOff` state isn't contributing to the available replicas, no matter what we call it. It's also neither making sure that whatever local state it wrote to its host is preserved, nor is it helping preserve quorum in whatever distributed data store scheme it might be involved in.\r\n\r\nI think if a user has the kind of HA requirements that lead them to use a PDB in the first place, and they rely on local state, then they should take advantage of things like PersistentVolumes, which in our case of the crash looping Pod would not only preserve their data, but also, if kubelet would treat that Pod as equivalent to Failed and let that Pod be evicted, could make their application auto-heal from host degradation.\r\n\r\nMaking it more cumbersome to evict problematic hosts for the sake of protecting precarious setups reliant on node local storage seems a bit strange to me. We could encourage users to choose more highly available designs *and* make it easier to get rid of degraded hosts automatically, improving everyone's 9 counts.",
+      "createdAt": "2021-08-06T00:47:35Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-893920603",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks41SC70",
+      "author": {
+        "login": "DaveWHarvey"
+      },
+      "authorAssociation": "NONE",
+      "body": "statefulSets and deployments control the number of pods in existence.  As with Jobs, we could set the pod's restartPolicy:Never, and  that should cause the pod to terminate if it crashes, and the statefulSet should recreate it.    But unlike Jobs, statefulSets have no mechanism for controlling behavior on pod failures, and therefore it would try to create the pod forever as fast as possible.   Perhaps the right path is to enhance statefulSets/deployments to throttle pod restarts, and some of the learnings from Jobs about keeping the pod around on failure so that it can be debugged.\r\n\r\nrestartPolicy:Never allows me to say there is no interesting state on the node when the pod is down.\r\n",
+      "createdAt": "2021-08-06T00:55:51Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-893923060",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks41TKl1",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Making it more cumbersome to evict problematic hosts for the sake of protecting precarious setups reliant on node local storage seems a bit strange to me. We could encourage users to choose more highly available designs _and_ make it easier to get rid of degraded hosts automatically, improving everyone's 9 counts.\r\n\r\nAs of kube-1.20 (or perhaps earlier, I don't recall) you can successfully evict a crashed pod (or any other not-ready pod) as long as you have not exceeded your disruption budget.  If you have a disruption budget of 1, and 1 pod is in crash loop backoff, you can successfully evict that pod.\r\n\r\n> We could encourage users to choose more highly available designs and make it easier to get rid of degraded hosts automatically\r\n\r\nIf you're using drain as a library in an automated controller, there's an ability to add custom pod filters to ignore pods you don't care about.  Additionally, you can also opt to use 'delete' instead of 'evict' via drain after some amount of time.  You could write a controller that deletes crash loop backoff pods after X time on your cluster. (These options are dangerous IMO).\r\n\r\nOne use case to consider: canary pods.  In OpenShift, we use pods as canaries to protect etcd quorum (which runs as static pods).  If evict were to ignore pods in CrashLoopBackoff, and we encountered some problem with our canary pods, that would allow an automated process to disrupt too many control plane hosts.  There are probably other use cases of canary pods as well.",
+      "createdAt": "2021-08-06T12:10:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-894216565",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks41UWsg",
+      "author": {
+        "login": "2rs2ts"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": ">Additionally, you can also opt to use 'delete' instead of 'evict' via drain after some amount of time.\r\n\r\nYeah, that's what we're forced to do now when we run manual operations, but it's just annoying and a waste of time. Why wait all that time if we already know that Pod's dead?\r\n\r\n>One use case to consider: canary pods. In OpenShift, we use pods as canaries to protect etcd quorum (which runs as static pods).\r\n\r\nI'm not sure I understand how this is set up, especially since I don't use static pods, but as I understand it, static pods aren't managed with a replication controller or anything of the sort, so I'm not quite sure where the crashlooping pod is going to go anyway. And, it's not contributing to the etcd quorum anyway, so why would it be bad to evict it?\r\n\r\nThe way I use canary pods is to treat them as surplus for my actual replication needs, i.e. I don't select them with my PDB. They exist to tell me if the code I am rolling out is stable or not, that's it. So my perspective is very limited to that; I hope you'll be patient with me not quite grokking this use case.",
+      "createdAt": "2021-08-06T21:29:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-894528288",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks41UXst",
+      "author": {
+        "login": "michaelgugino"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> I'm not sure I understand how this is set up, especially since I don't use static pods, but as I understand it, static pods aren't managed with a replication controller or anything of the sort\r\n\r\nStatic pods can't be drained.  We use canary pods (normal pods) that a pod-affinity scheduled to the static pods.  This in effect keeps too many static pods from being stopped (eg, a node gets automatically removed).",
+      "createdAt": "2021-08-06T21:39:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-894532397",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks42RVXm",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/triage accepted",
+      "createdAt": "2021-09-01T17:48:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-910513638",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks43Yg6M",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "https://github.com/kubernetes/kubernetes/pull/105296 is proposed to always allow evicting not ready pods, which (I think) would address this issue",
+      "createdAt": "2021-09-28T12:42:55Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 3
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-929173132",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks47sr1y",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues and PRs according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue or PR as fresh with `/remove-lifecycle stale`\n- Mark this issue or PR as rotten with `/lifecycle rotten`\n- Close this issue or PR with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2021-12-27T13:26:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-1001569650",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks47vo1N",
+      "author": {
+        "login": "2rs2ts"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2021-12-29T00:51:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-1002343757",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Ac4Fm",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues and PRs according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue or PR as fresh with `/remove-lifecycle stale`\n- Mark this issue or PR as rotten with `/lifecycle rotten`\n- Close this issue or PR with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2022-03-29T01:38:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-1081311590",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5A6u64",
+      "author": {
+        "login": "vaibhav2107"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2022-04-05T18:11:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-1089138360",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5F-zhR",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues and PRs according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue or PR as fresh with `/remove-lifecycle stale`\n- Mark this issue or PR as rotten with `/lifecycle rotten`\n- Close this issue or PR with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2022-07-04T18:59:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-1174091857",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5GECNl",
+      "author": {
+        "login": "vaibhav2107"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2022-07-05T20:20:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-1175462757",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Ldfxz",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues and PRs according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue or PR as fresh with `/remove-lifecycle stale`\n- Mark this issue or PR as rotten with `/lifecycle rotten`\n- Close this issue or PR with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2022-10-03T20:42:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-1266023539",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5LdpgX",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-lifecycle stale\r\n\r\nI am removing the stale lifecycle as this is still the issue. However as mentioned in the linked closed PR the consensus needs to be found thru the KEP process.",
+      "createdAt": "2022-10-03T21:19:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-1266063383",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Qzyhy",
+      "author": {
+        "login": "2rs2ts"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I believe that since #113375 is merged, this issue might be resolved. What do y'all think?",
+      "createdAt": "2022-12-16T22:57:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-1355753586",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Q87s7",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Yes, https://github.com/kubernetes/kubernetes/pull/113375 enables resolving this as an alpha feature, by setting `spec.unhealthyPodEvictionPolicy` to `AlwaysAllow` in the PDB\r\n\r\nhttps://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3017-pod-healthy-policy-for-pdb / https://github.com/kubernetes/enhancements/issues/3017 is where to track the progress of that feature to beta → GA",
+      "createdAt": "2022-12-19T19:27:51Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "HOORAY",
+          "users": {
+            "totalCount": 2
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-1358150459",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Q87v_",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/close\r\nin favor of https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3017-pod-healthy-policy-for-pdb",
+      "createdAt": "2022-12-19T19:28:07Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-1358150655",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Q87xL",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@liggitt: Closing this issue.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-1358150655):\n\n>/close\r\n>in favor of https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3017-pod-healthy-policy-for-pdb\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2022-12-19T19:28:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-1358150731",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5RGBFd",
+      "author": {
+        "login": "tatsuhiro-t"
+      },
+      "authorAssociation": "NONE",
+      "body": "Thank you for fixing this long standing issue.",
+      "createdAt": "2022-12-21T00:08:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/72320#issuecomment-1360531805",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2018-12-25T05:00:02Z",
+  "number": 72320,
+  "title": "CrashLoopBackoff Pod cannot be evicted because of PodDisruptionBudget",
+  "url": "https://github.com/kubernetes/kubernetes/issues/72320"
+}

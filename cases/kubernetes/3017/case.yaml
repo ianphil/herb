@@ -1,0 +1,61 @@
+# HERB case configuration: KEP-3017 Unhealthy Pod Eviction Policy for PDBs (originally PodHealthyPolicy).
+kep: 3017
+sigs: [sig-apps]
+
+issues:
+  requests:  [kubernetes/kubernetes#72320]
+  tracking:  [kubernetes/enhancements#3017]
+  backlog:   [kubernetes/kubernetes#80389]
+  followups: [kubernetes/kubernetes#125800]
+prs:
+  proposals:   [kubernetes/enhancements#3018, kubernetes/enhancements#3546, kubernetes/enhancements#3584,
+                kubernetes/enhancements#3677, kubernetes/enhancements#3777, kubernetes/enhancements#3883,
+                kubernetes/enhancements#4469, kubernetes/enhancements#4669]
+  experiments: [kubernetes/kubernetes#105296, kubernetes/kubernetes#108233, kubernetes/kubernetes#113376,
+                kubernetes/website#32567]
+  commits:     [kubernetes/kubernetes#113375, kubernetes/kubernetes#115363, kubernetes/kubernetes#115861,
+                kubernetes/kubernetes#115914, kubernetes/kubernetes#123428]
+  backlog:     [kubernetes/kubernetes#81175, kubernetes/kubernetes#83906, kubernetes/kubernetes#85571,
+                kubernetes/kubernetes#94381]
+  followups:   [kubernetes/kubernetes#125832, kubernetes/kubernetes#129500]
+  docs:        [kubernetes/website#37627, kubernetes/website#37768, kubernetes/website#40017,
+                kubernetes/website#45263, kubernetes/website#45269]
+inline_reviews: [kubernetes/kubernetes#83906, kubernetes/kubernetes#94381, kubernetes/enhancements#3018, kubernetes/enhancements#3677, kubernetes/kubernetes#105296,
+                 kubernetes/kubernetes#108233, kubernetes/kubernetes#113375, kubernetes/kubernetes#113376,
+                 kubernetes/kubernetes#115363, kubernetes/kubernetes#123428]
+pr_timelines: [kubernetes/kubernetes#108233, kubernetes/kubernetes#113375]
+patches: [kubernetes/kubernetes#105296, kubernetes/kubernetes#108233, kubernetes/kubernetes#113375,
+          kubernetes/kubernetes#113376, kubernetes/kubernetes#115363, kubernetes/kubernetes#123428]
+kep_draft_prs: [3018]
+
+search_keys: [PDBUnhealthyPodEvictionPolicy, unhealthyPodEvictionPolicy, PodHealthyPolicy]
+changelog_versions: ["1.26", "1.27", "1.28", "1.31"]
+changelog_keys: [PDBUnhealthyPodEvictionPolicy, unhealthyPodEvictionPolicy, UnhealthyPodEvictionPolicy, PodHealthyPolicy,
+                 "113375", "115363", "115861", "123428"]
+
+test_snapshots:
+  alpha:
+    pr: kubernetes/kubernetes#113375
+    files: [pkg/registry/core/pod/storage/eviction_test.go, test/integration/evictions/evictions_test.go]
+  ga:
+    pr: kubernetes/kubernetes#123428
+    files: [pkg/registry/core/pod/storage/eviction_test.go, test/integration/evictions/evictions_test.go]
+
+meeting_docs:
+  sig-apps-meeting-notes: 1LZLBGW2wRDwAfdBNHJjFfk9CFoyZPcIYGWU7R1PQ3ng
+community_files: []
+meetings:
+  - {at: "2020-01-13", source: sources/discussions/sig-apps-meeting-notes.txt, locator: line 1451, title: "SIG Apps (PDB issues): CrashLoopBackoff Pod cannot be evicted because of PDB; Allow deletion of pending pods"}
+  - {at: "2021-10-04", source: sources/discussions/sig-apps-meeting-notes.txt, locator: line 942, title: "SIG Apps [liggitt]: treatment of 'not ready' pods by eviction / PDB (#72320, #105296); mismatched expectations between PDB consumers"}
+  - {at: "2021-11-01", source: sources/discussions/sig-apps-meeting-notes.txt, locator: line 932, title: "SIG Apps [mortent]: KEP for PodHealthyPolicy for PDBs (enhancements#3018)"}
+  - {at: "2022-09-19", source: sources/discussions/sig-apps-meeting-notes.txt, locator: line 791, title: "SIG Apps [Ravi.G/Filip]: PodHealth policy for PDB (enhancements#3017)"}
+  - {at: "2024-01-22", source: sources/discussions/sig-apps-meeting-notes.txt, locator: line 567, title: "SIG Apps: PodHealthyPolicy for PodDisruptionBudget graduate to GA"}
+
+covered_by:
+  "sources/docs/changelog-*": released_to_users moments and linked PRs
+
+baseline:
+  repo: kubernetes/kubernetes
+  before: "2021-10-24T22:36:12Z"
+  build: [./pkg/registry/core/pod/storage/, ./pkg/controller/disruption/, ./pkg/apis/policy/...]   # cmd/kube-apiserver needs generated openapi (codegen) at this base
+  test: [./pkg/registry/core/pod/storage/]

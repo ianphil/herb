@@ -1,0 +1,74 @@
+[
+  {
+    "url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/1648972503",
+    "pull_request_review_id": 2132672974,
+    "id": 1648972503,
+    "node_id": "PRRC_kwDOAToIks5iSVLX",
+    "diff_hunk": "@@ -1086,7 +1087,7 @@ var defaultKubernetesFeatureGates = map[featuregate.Feature]featuregate.FeatureS\n \n \tNodeSwap: {Default: true, PreRelease: featuregate.Beta},\n \n-\tPDBUnhealthyPodEvictionPolicy: {Default: true, PreRelease: featuregate.Beta},\n+\tPDBUnhealthyPodEvictionPolicy: {Default: true, PreRelease: featuregate.GA, LockToDefault: true}, // remove in 1.32",
+    "path": "pkg/features/kube_features.go",
+    "commit_id": "b779fb8387b7a63611075e32fd54627a937e31ca",
+    "original_commit_id": "ba28bb80f1d2b706a73410a7cf84f8ef8a93447c",
+    "user": {
+      "login": "soltysh",
+      "id": 576341,
+      "node_id": "MDQ6VXNlcjU3NjM0MQ==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/576341?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/soltysh",
+      "html_url": "https://github.com/soltysh",
+      "followers_url": "https://api.github.com/users/soltysh/followers",
+      "following_url": "https://api.github.com/users/soltysh/following{/other_user}",
+      "gists_url": "https://api.github.com/users/soltysh/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/soltysh/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/soltysh/subscriptions",
+      "organizations_url": "https://api.github.com/users/soltysh/orgs",
+      "repos_url": "https://api.github.com/users/soltysh/repos",
+      "events_url": "https://api.github.com/users/soltysh/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/soltysh/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Nit, remove is usually n+2, so in your case that should be 1.33",
+    "created_at": "2024-06-21T13:32:34Z",
+    "updated_at": "2024-06-21T13:34:47Z",
+    "html_url": "https://github.com/kubernetes/kubernetes/pull/123428#discussion_r1648972503",
+    "pull_request_url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/123428",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/1648972503"
+      },
+      "html": {
+        "href": "https://github.com/kubernetes/kubernetes/pull/123428#discussion_r1648972503"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/kubernetes/kubernetes/pulls/123428"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/kubernetes/kubernetes/pulls/comments/1648972503/reactions",
+      "total_count": 1,
+      "+1": 1,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": null,
+    "original_line": 1090,
+    "side": "RIGHT",
+    "author_association": "CONTRIBUTOR",
+    "original_position": 13,
+    "position": 1,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  }
+]

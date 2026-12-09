@@ -1,0 +1,476 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjM2NDg4Mzg=",
+    "is_bot": false,
+    "login": "atiratree",
+    "name": "Filip Křepinský"
+  },
+  "body": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: Promote unhealthyPodEvictionPolicy for PDBs to Beta\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3017\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments:",
+  "closedAt": "2023-02-08T11:35:00Z",
+  "comments": [
+    {
+      "id": "IC_kwDOA3OuhM5TkIZf",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @ravisantoshgudimetla \r\n/assign @soltysh \r\n/assign @liggitt ",
+      "createdAt": "2023-01-24T13:49:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3777#issuecomment-1401980511",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UmRla",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Thanks for reviews everyone. I have tried to resolve all the feedback. Can you please take a look again @logicalhan @wojtek-t @soltysh @liggitt  ",
+      "createdAt": "2023-02-06T15:59:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3777#issuecomment-1419319642",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UyOQP",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/enhancements/pull/3777#\" title=\"Author self-approved\">atiratree</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3777#pullrequestreview-1288983774\" title=\"LGTM\">soltysh</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3777#pullrequestreview-1288813267\" title=\"Approved\">wojtek-t</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fenhancements).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[keps/prod-readiness/OWNERS](https://github.com/kubernetes/enhancements/blob/master/keps/prod-readiness/OWNERS)~~ [wojtek-t]\n- ~~[keps/sig-apps/OWNERS](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/OWNERS)~~ [soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2023-02-08T11:33:48Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3777#issuecomment-1422451727",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UyVX3",
+      "author": {
+        "login": "wojtek-t"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "For posterity - this LGTM - thanks!",
+      "createdAt": "2023-02-08T11:59:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "HOORAY",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/pull/3777#issuecomment-1422480887",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2023-02-06T15:47:56Z",
+      "authors": [
+        {
+          "email": "atiratree@gmail.com",
+          "id": "MDQ6VXNlcjM2NDg4Mzg=",
+          "login": "atiratree",
+          "name": "Filip Křepinský"
+        }
+      ],
+      "committedDate": "2023-02-08T11:10:44Z",
+      "messageBody": "",
+      "messageHeadline": "KEP-3017: Promote unhealthyPodEvictionPolicy for PDBs to Beta",
+      "oid": "f2b84af34f98b12c2b1f656b258618fbbd0c1252"
+    }
+  ],
+  "createdAt": "2023-01-24T13:46:33Z",
+  "files": [
+    {
+      "path": "keps/prod-readiness/sig-apps/3017.yaml",
+      "additions": 3,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "keps/sig-apps/3017-pod-healthy-policy-for-pdb/README.md",
+      "additions": 49,
+      "deletions": 62,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "keps/sig-apps/3017-pod-healthy-policy-for-pdb/kep.yaml",
+      "additions": 2,
+      "deletions": 3,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2023-02-08T11:35:00Z",
+  "number": 3777,
+  "reviews": [
+    {
+      "id": "PRR_kwDOA3OuhM5LjSM5",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "overall lgtm",
+      "submittedAt": "2023-01-24T15:25:25Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2cde8402e96be75f4edb0716780b1b13c27e733f"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5Lk7eS",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-01-24T17:47:20Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2cde8402e96be75f4edb0716780b1b13c27e733f"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5MS0BV",
+      "author": {
+        "login": "logicalhan"
+      },
+      "authorAssociation": "NONE",
+      "body": "",
+      "submittedAt": "2023-02-01T22:59:09Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "458d4689ad80b05ad938e97c5c29f354acf3df66"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5MW3S8",
+      "author": {
+        "login": "wojtek-t"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-02T13:36:45Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "458d4689ad80b05ad938e97c5c29f354acf3df66"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5MeBLg",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-02-03T13:12:43Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "458d4689ad80b05ad938e97c5c29f354acf3df66"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5MeDUN",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@atiratree try addressing the comments from Han and Wojtek asap ",
+      "submittedAt": "2023-02-03T13:13:50Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "458d4689ad80b05ad938e97c5c29f354acf3df66"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5MgWY-",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-03T18:51:37Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2cde8402e96be75f4edb0716780b1b13c27e733f"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5MgWg5",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-03T18:52:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "458d4689ad80b05ad938e97c5c29f354acf3df66"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5Mlujs",
+      "author": {
+        "login": "wojtek-t"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-06T10:48:08Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2cde8402e96be75f4edb0716780b1b13c27e733f"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5MnNFU",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-02-06T14:47:34Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2cde8402e96be75f4edb0716780b1b13c27e733f"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5Mnv8Y",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-06T15:50:26Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2cde8402e96be75f4edb0716780b1b13c27e733f"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5Mnwv6",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-06T15:52:09Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "458d4689ad80b05ad938e97c5c29f354acf3df66"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5MoBgf",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-06T16:28:29Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "43b197becf1b3a1bfad47fb32094dcb6aa6c5140"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5MoxBy",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n/approve\r\nfrom sig-apps pov",
+      "submittedAt": "2023-02-06T18:11:39Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "43b197becf1b3a1bfad47fb32094dcb6aa6c5140"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5Ms15c",
+      "author": {
+        "login": "wojtek-t"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Just two more minor comments - other than that LGTM from PRR perspective.",
+      "submittedAt": "2023-02-07T10:30:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "43b197becf1b3a1bfad47fb32094dcb6aa6c5140"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5Mv2c9",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-07T17:37:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "43b197becf1b3a1bfad47fb32094dcb6aa6c5140"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5Mv3Y_",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-07T17:39:26Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "43b197becf1b3a1bfad47fb32094dcb6aa6c5140"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5MwBD8",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-07T17:55:11Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "e63c0c62b3f46cd64f032d8a3858eb6075d1de73"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5MwByK",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-07T17:56:31Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "458d4689ad80b05ad938e97c5c29f354acf3df66"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5M0brT",
+      "author": {
+        "login": "wojtek-t"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@atiratree - I just have one super minor comment.\r\nI'm approving it so that you don't have to wait for me, but please apply before merging.\r\n\r\n/approve PRR\r\n/hold",
+      "submittedAt": "2023-02-08T10:00:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "e63c0c62b3f46cd64f032d8a3858eb6075d1de73"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5M091M",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-08T11:12:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "e63c0c62b3f46cd64f032d8a3858eb6075d1de73"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5M0-dV",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-02-08T11:14:02Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "e63c0c62b3f46cd64f032d8a3858eb6075d1de73"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5M1FTe",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "All the comments from Wojtek got addressed\r\n/hold cancel\r\n/lgtm",
+      "submittedAt": "2023-02-08T11:33:41Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "HOORAY",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "f2b84af34f98b12c2b1f656b258618fbbd0c1252"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "KEP-3017: Promote unhealthyPodEvictionPolicy for PDBs to Beta",
+  "url": "https://github.com/kubernetes/enhancements/pull/3777"
+}

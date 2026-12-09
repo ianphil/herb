@@ -1,0 +1,146 @@
+[
+  {
+    "url": "https://api.github.com/repos/kubernetes/enhancements/pulls/comments/1053074723",
+    "pull_request_review_id": 1224130973,
+    "id": 1053074723,
+    "node_id": "PRRC_kwDOA3OuhM4-xKUj",
+    "diff_hunk": "@@ -109,26 +112,36 @@ doesn't provide any alternatives solutions for this problem.\n \n ### Goals\n \n-- Prevent PDBs from deadlocking eviction due to non-Ready pods.\n+- Prevent PDBs from deadlocking eviction due to non-Healthy (non-Ready) pods.\n - Make sure users who rely on PDBs for data-safety can continue to do so.\n \n ### Non-Goals\n \n - Providing a safe solution for preventing data-loss. Not because this isn't important, but \n it is unclear if PDB is the right tool for this.\n+- Allow customization of healthiness detection for pods guarded by a PodDisruptionBudget.\n \n ## Proposal\n \n-The core issue here is whether a pod that is Running but not Ready is already disrupted, \n-and thus can be evicted without being constrained by a potential Pod Disruption Budget. Currently,\n-the disruption controller only considers Running and Ready pods as healthy, thus that is \n-the basis for computing `allowedDisruptions`. The disruption API on the other hand, does require\n-that `allowedDisruptions` is larger than 0 to evict a pod that is Running but not Ready. \n+The core issue here is whether a pod that is Running but not Healthy (Ready) is considered disrupted,\n+and thus should be evicted without being potentially constrained by a Pod Disruption Budget.\n+\n+Currently, we only allow evicting Running pods in case there are enough pods healthy\n+(`.status.currentHealthy` is at least equal to `.status.DesiredHealthy`).\n+This is to give the application best change to achieve availability and prevent data loss",
+    "path": "keps/sig-apps/3017-pod-healthy-policy-for-pdb/README.md",
+    "commit_id": "ecbac28d82c502dac2b2be99e3db3c6c3a6dc519",
+    "original_commit_id": "ecbac28d82c502dac2b2be99e3db3c6c3a6dc519",
+    "user": {
+      "login": "soltysh",
+      "id": 576341,
+      "node_id": "MDQ6VXNlcjU3NjM0MQ==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/576341?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/soltysh",
+      "html_url": "https://github.com/soltysh",
+      "followers_url": "https://api.github.com/users/soltysh/followers",
+      "following_url": "https://api.github.com/users/soltysh/following{/other_user}",
+      "gists_url": "https://api.github.com/users/soltysh/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/soltysh/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/soltysh/subscriptions",
+      "organizations_url": "https://api.github.com/users/soltysh/orgs",
+      "repos_url": "https://api.github.com/users/soltysh/repos",
+      "events_url": "https://api.github.com/users/soltysh/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/soltysh/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "```suggestion\r\nThis is to give the application best chance to achieve availability and prevent data loss\r\n```",
+    "created_at": "2022-12-20T09:12:14Z",
+    "updated_at": "2022-12-20T09:16:56Z",
+    "html_url": "https://github.com/kubernetes/enhancements/pull/3677#discussion_r1053074723",
+    "pull_request_url": "https://api.github.com/repos/kubernetes/enhancements/pulls/3677",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/kubernetes/enhancements/pulls/comments/1053074723"
+      },
+      "html": {
+        "href": "https://github.com/kubernetes/enhancements/pull/3677#discussion_r1053074723"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/kubernetes/enhancements/pulls/3677"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/kubernetes/enhancements/pulls/comments/1053074723/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": 131,
+    "original_line": 131,
+    "side": "RIGHT",
+    "author_association": "CONTRIBUTOR",
+    "original_position": 77,
+    "position": 77,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  },
+  {
+    "url": "https://api.github.com/repos/kubernetes/enhancements/pulls/comments/1053076705",
+    "pull_request_review_id": 1224130973,
+    "id": 1053076705,
+    "node_id": "PRRC_kwDOA3OuhM4-xKzh",
+    "diff_hunk": "@@ -141,49 +154,51 @@ will be the current behavior.\n type PodDisruptionBudgetSpec struct {\n \t\n \t...\n-\t\n-\t// PodHealthyPolicy defines the criteria for when the disruption controller\n-\t// should consider a pod to be healthy.\n-\t// If no policy is specified, the legacy behavior will be used. It means\n-\t// only pods that are Running and Ready will be considered when the disruption\n-\t// controller computes \"disruptionsAllowed\", but all pods in the Running phase\n-\t// will be subject to the PDB on eviction.\n-\t// +optional\n-\tPodHealthyPolicy PodHealthyPolicy `json:\"podHealthyPolicy,omitempty\" protobuf:\"bytes,4,opt,name=podHealthyPolicy\"`\n+    // UnhealthyPodEvictionPolicy defines the criteria for when unhealthy pods\n+    // should be considered for eviction. Current implementation considers healthy pods,\n+    // as pods that have status.conditions item with type=\"Ready\",status=\"True\".\n+    //\n+    // Valid policies are IfHealthyBudget and AlwaysAllow.\n+    // If no policy is specified, the default behavior will be used,\n+    // which corresponds to the IfHealthyBudget policy.\n+    //\n+    // Additional policies may be added in the future.\n+    // Clients making eviction decisions should disallow eviction of unhealthy pods\n+    // if they encounter an unrecognized policy in this field.\n+    //\n+    // This field is alpha-level. The eviction API uses this field when",
+    "path": "keps/sig-apps/3017-pod-healthy-policy-for-pdb/README.md",
+    "commit_id": "ecbac28d82c502dac2b2be99e3db3c6c3a6dc519",
+    "original_commit_id": "ecbac28d82c502dac2b2be99e3db3c6c3a6dc519",
+    "user": {
+      "login": "soltysh",
+      "id": 576341,
+      "node_id": "MDQ6VXNlcjU3NjM0MQ==",
+      "avatar_url": "https://avatars.githubusercontent.com/u/576341?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/soltysh",
+      "html_url": "https://github.com/soltysh",
+      "followers_url": "https://api.github.com/users/soltysh/followers",
+      "following_url": "https://api.github.com/users/soltysh/following{/other_user}",
+      "gists_url": "https://api.github.com/users/soltysh/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/soltysh/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/soltysh/subscriptions",
+      "organizations_url": "https://api.github.com/users/soltysh/orgs",
+      "repos_url": "https://api.github.com/users/soltysh/repos",
+      "events_url": "https://api.github.com/users/soltysh/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/soltysh/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "body": "Nit: when updating this for beta, I'd just drop this information, it's important to be in the API, but not so in enhancement, and you'll have to remember to update it every time :wink: ",
+    "created_at": "2022-12-20T09:14:18Z",
+    "updated_at": "2022-12-20T09:16:56Z",
+    "html_url": "https://github.com/kubernetes/enhancements/pull/3677#discussion_r1053076705",
+    "pull_request_url": "https://api.github.com/repos/kubernetes/enhancements/pulls/3677",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/kubernetes/enhancements/pulls/comments/1053076705"
+      },
+      "html": {
+        "href": "https://github.com/kubernetes/enhancements/pull/3677#discussion_r1053076705"
+      },
+      "pull_request": {
+        "href": "https://api.github.com/repos/kubernetes/enhancements/pulls/3677"
+      }
+    },
+    "reactions": {
+      "url": "https://api.github.com/repos/kubernetes/enhancements/pulls/comments/1053076705/reactions",
+      "total_count": 0,
+      "+1": 0,
+      "-1": 0,
+      "laugh": 0,
+      "hooray": 0,
+      "confused": 0,
+      "heart": 0,
+      "rocket": 0,
+      "eyes": 0
+    },
+    "start_line": null,
+    "original_start_line": null,
+    "start_side": null,
+    "line": 169,
+    "original_line": 169,
+    "side": "RIGHT",
+    "author_association": "CONTRIBUTOR",
+    "original_position": 123,
+    "position": 123,
+    "subject_type": "line",
+    "is_copilot_code_review": false,
+    "copilot_code_review_severity": null,
+    "copilot_code_review_sources": []
+  }
+]

@@ -1,0 +1,162 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjM2NDg4Mzg=",
+    "is_bot": false,
+    "login": "atiratree",
+    "name": "Filip Křepinský"
+  },
+  "body": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: Graduate UnhealthyPodEvictionPolicy for PDBs to stable\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3017\r\n",
+  "closedAt": "2024-02-05T17:23:49Z",
+  "comments": [
+    {
+      "id": "IC_kwDOA3OuhM5yhPUn",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @soltysh\r\n\r\ncc @ravisantoshgudimetla @mortent @liggitt ",
+      "createdAt": "2024-02-01T13:23:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/4469#issuecomment-1921316135",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5y3rk2",
+      "author": {
+        "login": "wojtek-t"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve PRR\r\n\r\n/hold\r\n@soltysh - please opt-in the issue to the milestone and ensure it's tracked in the tracking board",
+      "createdAt": "2024-02-05T15:00:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/4469#issuecomment-1927199030",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5y3rt-",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/enhancements/pull/4469#\" title=\"Author self-approved\">atiratree</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/4469#pullrequestreview-1862638084\" title=\"Approved\">soltysh</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/4469#issuecomment-1927199030\" title=\"Approved\">wojtek-t</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fenhancements).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[keps/prod-readiness/OWNERS](https://github.com/kubernetes/enhancements/blob/master/keps/prod-readiness/OWNERS)~~ [wojtek-t]\n- ~~[keps/sig-apps/OWNERS](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/OWNERS)~~ [soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2024-02-05T15:00:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/4469#issuecomment-1927199614",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5y4yim",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> @soltysh - please opt-in the issue to the milestone and ensure it's tracked in the tracking board\r\n\r\nIt's already in https://github.com/orgs/kubernetes/projects/175/views/2",
+      "createdAt": "2024-02-05T17:05:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/4469#issuecomment-1927489702",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5y40BN",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/hold cancel",
+      "createdAt": "2024-02-05T17:08:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/4469#issuecomment-1927495757",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2024-02-01T13:12:27Z",
+      "authors": [
+        {
+          "email": "atiratree@gmail.com",
+          "id": "MDQ6VXNlcjM2NDg4Mzg=",
+          "login": "atiratree",
+          "name": "Filip Křepinský"
+        }
+      ],
+      "committedDate": "2024-02-01T13:12:27Z",
+      "messageBody": "",
+      "messageHeadline": "Graduate UnhealthyPodEvictionPolicy for PDBs to stable",
+      "oid": "7254756a80d66063ba1042ae2e9e921163fa8bc7"
+    }
+  ],
+  "createdAt": "2024-02-01T13:17:01Z",
+  "files": [
+    {
+      "path": "keps/prod-readiness/sig-apps/3017.yaml",
+      "additions": 2,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "keps/sig-apps/3017-pod-healthy-policy-for-pdb/README.md",
+      "additions": 16,
+      "deletions": 83,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "keps/sig-apps/3017-pod-healthy-policy-for-pdb/kep.yaml",
+      "additions": 3,
+      "deletions": 3,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2024-02-05T17:23:49Z",
+  "number": 4469,
+  "reviews": [
+    {
+      "id": "PRR_kwDOA3OuhM5up5Mj",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-02-01T13:21:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7254756a80d66063ba1042ae2e9e921163fa8bc7"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5vBZoE",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n/approve\r\nfrom sig-apps pov",
+      "submittedAt": "2024-02-05T12:36:37Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "7254756a80d66063ba1042ae2e9e921163fa8bc7"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "KEP-3017: Graduate UnhealthyPodEvictionPolicy for PDBs to stable",
+  "url": "https://github.com/kubernetes/enhancements/pull/4469"
+}

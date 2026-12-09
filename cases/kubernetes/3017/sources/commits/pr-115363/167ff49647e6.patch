@@ -1,0 +1,72 @@
+From 167ff49647e6cacc4fe0382aba56c076450c4d1c Mon Sep 17 00:00:00 2001
+From: ravisantoshgudimetla <ravisantoshgudimetla@gmail.com>
+Date: Fri, 27 Jan 2023 23:52:21 +0530
+Subject: [PATCH] Promote pdb health policy to beta
+
+---
+ pkg/apis/policy/types.go                       | 2 +-
+ pkg/features/kube_features.go                  | 3 ++-
+ staging/src/k8s.io/api/policy/v1/types.go      | 2 +-
+ staging/src/k8s.io/api/policy/v1beta1/types.go | 2 +-
+ 4 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkg/apis/policy/types.go b/pkg/apis/policy/types.go
+index b83ebd390dfde..0a761819f37d6 100644
+--- a/pkg/apis/policy/types.go
++++ b/pkg/apis/policy/types.go
+@@ -66,7 +66,7 @@ type PodDisruptionBudgetSpec struct {
+ 	// Clients making eviction decisions should disallow eviction of unhealthy pods
+ 	// if they encounter an unrecognized policy in this field.
+ 	//
+-	// This field is alpha-level. The eviction API uses this field when
++	// This field is beta-level. The eviction API uses this field when
+ 	// the feature gate PDBUnhealthyPodEvictionPolicy is enabled (disabled by default).
+ 	// +optional
+ 	UnhealthyPodEvictionPolicy *UnhealthyPodEvictionPolicyType
+diff --git a/pkg/features/kube_features.go b/pkg/features/kube_features.go
+index 938c3aa659593..b66036b376433 100644
+--- a/pkg/features/kube_features.go
++++ b/pkg/features/kube_features.go
+@@ -579,6 +579,7 @@ const (
+ 	// owner: @mortent, @atiratree, @ravig
+ 	// kep: http://kep.k8s.io/3018
+ 	// alpha: v1.26
++	// beta: v1.27
+ 	//
+ 	// Enables PDBUnhealthyPodEvictionPolicy for PodDisruptionBudgets
+ 	PDBUnhealthyPodEvictionPolicy featuregate.Feature = "PDBUnhealthyPodEvictionPolicy"
+@@ -988,7 +989,7 @@ var defaultKubernetesFeatureGates = map[featuregate.Feature]featuregate.FeatureS
+ 
+ 	NodeSwap: {Default: false, PreRelease: featuregate.Alpha},
+ 
+-	PDBUnhealthyPodEvictionPolicy: {Default: false, PreRelease: featuregate.Alpha},
++	PDBUnhealthyPodEvictionPolicy: {Default: true, PreRelease: featuregate.Beta},
+ 
+ 	PodAndContainerStatsFromCRI: {Default: false, PreRelease: featuregate.Alpha},
+ 
+diff --git a/staging/src/k8s.io/api/policy/v1/types.go b/staging/src/k8s.io/api/policy/v1/types.go
+index 6aec30b89b2e1..9e38298ef7fcc 100644
+--- a/staging/src/k8s.io/api/policy/v1/types.go
++++ b/staging/src/k8s.io/api/policy/v1/types.go
+@@ -71,7 +71,7 @@ type PodDisruptionBudgetSpec struct {
+ 	// Clients making eviction decisions should disallow eviction of unhealthy pods
+ 	// if they encounter an unrecognized policy in this field.
+ 	//
+-	// This field is alpha-level. The eviction API uses this field when
++	// This field is beta-level. The eviction API uses this field when
+ 	// the feature gate PDBUnhealthyPodEvictionPolicy is enabled (disabled by default).
+ 	// +optional
+ 	UnhealthyPodEvictionPolicy *UnhealthyPodEvictionPolicyType `json:"unhealthyPodEvictionPolicy,omitempty" protobuf:"bytes,4,opt,name=unhealthyPodEvictionPolicy"`
+diff --git a/staging/src/k8s.io/api/policy/v1beta1/types.go b/staging/src/k8s.io/api/policy/v1beta1/types.go
+index 863b2b8732301..f823c1549c37a 100644
+--- a/staging/src/k8s.io/api/policy/v1beta1/types.go
++++ b/staging/src/k8s.io/api/policy/v1beta1/types.go
+@@ -69,7 +69,7 @@ type PodDisruptionBudgetSpec struct {
+ 	// Clients making eviction decisions should disallow eviction of unhealthy pods
+ 	// if they encounter an unrecognized policy in this field.
+ 	//
+-	// This field is alpha-level. The eviction API uses this field when
++	// This field is beta-level. The eviction API uses this field when
+ 	// the feature gate PDBUnhealthyPodEvictionPolicy is enabled (disabled by default).
+ 	// +optional
+ 	UnhealthyPodEvictionPolicy *UnhealthyPodEvictionPolicyType `json:"unhealthyPodEvictionPolicy,omitempty" protobuf:"bytes,4,opt,name=unhealthyPodEvictionPolicy"`

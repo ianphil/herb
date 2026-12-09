@@ -1,0 +1,429 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjM2NDg4Mzg=",
+    "is_bot": false,
+    "login": "atiratree",
+    "name": "Filip Křepinský"
+  },
+  "body": "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n#### What type of PR is this?\r\n\r\nThis PR implements  the PodHealthyPolicy for PodDisruptionBudgets as described in https://github.com/kubernetes/enhancements/issues/3017. API changes are being introduced in https://github.com/kubernetes/kubernetes/pull/113375\r\n\r\n/kind feature\r\n/sig apps\r\n\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n#### What this PR does / why we need it:\r\n\r\nThis allows users to specify how PodDisruptionBudget and the eviction API should handle pods that are Running but not Ready.\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\nFixes #\r\n\r\n#### Special notes for your reviewer:\r\n\r\n- this is a followup to a closed https://github.com/kubernetes/kubernetes/pull/108233\r\n- worked on in a collaboration with @mortent @ravisantoshgudimetla\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nAdd PodHealthyPolicy for PodDisruptionBudget\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\n- [KEP]: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3017-pod-healthy-policy-for-pdb\r\n```\r\n",
+  "closedAt": "2022-11-10T15:52:07Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5NDwHi",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@atiratree: This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2022-10-27T00:59:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113376#issuecomment-1292829154",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5NDwP8",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "wait for https://github.com/kubernetes/kubernetes/pull/113375\r\n/hold",
+      "createdAt": "2022-10-27T01:00:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113376#issuecomment-1292829692",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5NHeAK",
+      "author": {
+        "login": "leilajal"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-sig api-machinery",
+      "createdAt": "2022-10-27T16:47:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113376#issuecomment-1293803530",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5NT4vs",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **NOT APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/113376#\" title=\"Author self-approved\">atiratree</a>*\n**Once this PR has been reviewed and has the lgtm label**, please assign liggitt for approval by writing `/assign @liggitt` in a comment. For more information see [the Kubernetes Code Review Process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process).\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\n<details open>\nNeeds approval from an approver in each of these files:\n\n- **[api/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/api/OWNERS)**\n- **[pkg/api/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/api/OWNERS)**\n- **[pkg/apis/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/apis/OWNERS)**\n- **[pkg/controller/disruption/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/controller/disruption/OWNERS)**\n- **[pkg/features/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/features/OWNERS)**\n- **[pkg/generated/openapi/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/generated/openapi/OWNERS)**\n- **[pkg/registry/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/registry/OWNERS)**\n- **[staging/src/k8s.io/api/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/staging/src/k8s.io/api/OWNERS)**\n- **[staging/src/k8s.io/client-go/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/staging/src/k8s.io/client-go/OWNERS)**\n- **[test/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/OWNERS)**\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[\"liggitt\"]} -->",
+      "createdAt": "2022-10-31T13:04:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113376#issuecomment-1297058796",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OAqKM",
+      "author": {
+        "login": "leonardpahlke"
+      },
+      "authorAssociation": "NONE",
+      "body": "exception request approved: [email](https://groups.google.com/a/kubernetes.io/g/release-team/c/UYrZPLI4mdU/m/e09U65wmAQAJ)\r\n\r\nYour updated deadline to make any changes to your PR is [18:00 PST Friday 11th November 2022](https://everytimezone.com/s/042f76f9).\r\n\r\n/milestone v1.26",
+      "createdAt": "2022-11-09T13:50:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113376#issuecomment-1308795532",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OHJD4",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "The scope was decreased so now we need only the first PR https://github.com/kubernetes/kubernetes/pull/113375. So closing this one.",
+      "createdAt": "2022-11-10T15:49:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113376#issuecomment-1310494968",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2022-10-26T23:59:18Z",
+      "authors": [
+        {
+          "email": "atiratree@gmail.com",
+          "id": "MDQ6VXNlcjM2NDg4Mzg=",
+          "login": "atiratree",
+          "name": "Filip Křepinský"
+        }
+      ],
+      "committedDate": "2022-11-08T11:16:25Z",
+      "messageBody": "- add PDBPodHealthyPolicy feature gate\n\nCo-authored-by: Morten Torkildsen mortent@google.com\nCo-authored-by: ravisantoshgudimetla ravisantoshgudimetla@gmail.com",
+      "messageHeadline": "api: add PodHealthyPolicy for PDBs and eviction",
+      "oid": "62e0acbe46fb77445999d6cdbeaa5b90eb31ce56"
+    },
+    {
+      "authoredDate": "2022-10-25T22:37:43Z",
+      "authors": [
+        {
+          "email": "atiratree@gmail.com",
+          "id": "MDQ6VXNlcjM2NDg4Mzg=",
+          "login": "atiratree",
+          "name": "Filip Křepinský"
+        }
+      ],
+      "committedDate": "2022-11-08T11:16:25Z",
+      "messageBody": "",
+      "messageHeadline": "generated",
+      "oid": "382e1213de6bfd3b2da76de41da8485ba52113c9"
+    },
+    {
+      "authoredDate": "2022-10-27T00:05:34Z",
+      "authors": [
+        {
+          "email": "atiratree@gmail.com",
+          "id": "MDQ6VXNlcjM2NDg4Mzg=",
+          "login": "atiratree",
+          "name": "Filip Křepinský"
+        }
+      ],
+      "committedDate": "2022-11-08T11:16:40Z",
+      "messageBody": "- add unit and integration tests\n\nCo-authored-by: Morten Torkildsen mortent@google.com\nCo-authored-by: ravisantoshgudimetla ravisantoshgudimetla@gmail.com",
+      "messageHeadline": "add PodHealthyPolicy for PDBs",
+      "oid": "a31a829c7bf7406dbfcf5d31a51922113fda044f"
+    }
+  ],
+  "createdAt": "2022-10-27T00:59:22Z",
+  "files": [
+    {
+      "path": "api/openapi-spec/swagger.json",
+      "additions": 4,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "api/openapi-spec/v3/apis__policy__v1_openapi.json",
+      "additions": 4,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/api/pod/util.go",
+      "additions": 5,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/api/v1/pod/util.go",
+      "additions": 5,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/apis/policy/types.go",
+      "additions": 36,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/apis/policy/v1/zz_generated.conversion.go",
+      "additions": 2,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/apis/policy/v1beta1/zz_generated.conversion.go",
+      "additions": 2,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/apis/policy/validation/validation.go",
+      "additions": 13,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/apis/policy/validation/validation_test.go",
+      "additions": 82,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/disruption/disruption.go",
+      "additions": 21,
+      "deletions": 3,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/disruption/disruption_test.go",
+      "additions": 93,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/features/kube_features.go",
+      "additions": 9,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/generated/openapi/zz_generated.openapi.go",
+      "additions": 14,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/core/pod/storage/eviction.go",
+      "additions": 27,
+      "deletions": 4,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/core/pod/storage/eviction_test.go",
+      "additions": 290,
+      "deletions": 114,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/policy/poddisruptionbudget/strategy.go",
+      "additions": 29,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/policy/poddisruptionbudget/strategy_test.go",
+      "additions": 230,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/policy/v1/generated.pb.go",
+      "additions": 94,
+      "deletions": 52,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/policy/v1/generated.proto",
+      "additions": 14,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/policy/v1/types.go",
+      "additions": 36,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/policy/v1/types_swagger_doc_generated.go",
+      "additions": 5,
+      "deletions": 4,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/policy/v1beta1/generated.pb.go",
+      "additions": 162,
+      "deletions": 121,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/policy/v1beta1/generated.proto",
+      "additions": 14,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/policy/v1beta1/types.go",
+      "additions": 36,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/policy/v1beta1/types_swagger_doc_generated.go",
+      "additions": 5,
+      "deletions": 4,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/testdata/HEAD/policy.v1.PodDisruptionBudget.json",
+      "additions": 2,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/testdata/HEAD/policy.v1.PodDisruptionBudget.pb",
+      "additions": 0,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/testdata/HEAD/policy.v1.PodDisruptionBudget.yaml",
+      "additions": 1,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/testdata/HEAD/policy.v1beta1.PodDisruptionBudget.json",
+      "additions": 2,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/testdata/HEAD/policy.v1beta1.PodDisruptionBudget.pb",
+      "additions": 0,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/testdata/HEAD/policy.v1beta1.PodDisruptionBudget.yaml",
+      "additions": 1,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/testdata/v1.24.0/policy.v1.PodDisruptionBudget.after_roundtrip.pb",
+      "additions": 0,
+      "deletions": 0,
+      "changeType": "ADDED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/testdata/v1.24.0/policy.v1beta1.PodDisruptionBudget.after_roundtrip.pb",
+      "additions": 0,
+      "deletions": 0,
+      "changeType": "ADDED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/testdata/v1.25.0/policy.v1.PodDisruptionBudget.after_roundtrip.pb",
+      "additions": 0,
+      "deletions": 0,
+      "changeType": "ADDED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/testdata/v1.25.0/policy.v1beta1.PodDisruptionBudget.after_roundtrip.pb",
+      "additions": 0,
+      "deletions": 0,
+      "changeType": "ADDED"
+    },
+    {
+      "path": "staging/src/k8s.io/client-go/applyconfigurations/internal/internal.go",
+      "additions": 6,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/client-go/applyconfigurations/policy/v1/poddisruptionbudgetspec.go",
+      "additions": 13,
+      "deletions": 3,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/client-go/applyconfigurations/policy/v1beta1/poddisruptionbudgetspec.go",
+      "additions": 13,
+      "deletions": 3,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/integration/disruption/disruption_test.go",
+      "additions": 113,
+      "deletions": 7,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/integration/evictions/evictions_test.go",
+      "additions": 118,
+      "deletions": 7,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": null,
+  "number": 113376,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks5FQNyW",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-10-31T13:28:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5F5GvY",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Comments from https://github.com/kubernetes/kubernetes/pull/113375 hold",
+      "submittedAt": "2022-11-08T17:54:20Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "a31a829c7bf7406dbfcf5d31a51922113fda044f"
+      }
+    }
+  ],
+  "state": "CLOSED",
+  "title": "impl: add PodHealthyPolicy for PDBs",
+  "url": "https://github.com/kubernetes/kubernetes/pull/113376"
+}

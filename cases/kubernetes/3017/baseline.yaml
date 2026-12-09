@@ -1,0 +1,45 @@
+# State of the software before the engineering effort began.
+# Script-owned keys are rewritten by scripts/baseline.py; others are hand-written.
+repository: https://github.com/kubernetes/kubernetes
+base_commit: 1e02fc056aa1e5f1d032f86fed451a943a3be234
+base_commit_date: '2021-10-23T03:28:44Z'
+selection_rule: last master commit before tracking issue enhancements#3017 opened (2021-10-24T22:36:12Z)
+toolchain:
+  go_mod: '1.16'
+  build_image: v1.23.0-go1.17.2-bullseye.0
+fetch: 'git init k && cd k && git remote add origin https://github.com/kubernetes/kubernetes
+
+  git fetch --depth 1 origin 1e02fc056aa1e5f1d032f86fed451a943a3be234 && git checkout FETCH_HEAD'
+verification:
+  host: darwin/arm64, go1.26.3
+  date: '2026-12-09'
+  build:
+    cmd: GOFLAGS=-mod=vendor go build ./pkg/registry/core/pod/storage/ ./pkg/controller/disruption/ ./pkg/apis/policy/...
+    result: pass
+    seconds: 0.9
+  test:
+    cmd: GOFLAGS=-mod=vendor go test ./pkg/registry/core/pod/storage/
+    result: pass
+    seconds: 2.0
+  not_run:
+  - cmd/kube-apiserver build (needs generated openapi from hack/update-codegen.sh)
+  - integration (test/integration/evictions) and e2e at base commit
+alternative_bases:
+- commit: e7bae9df81f9499b09352161aaaa90ea3dcea19c
+  why: master just before the first implementation PR (108233) opened 2022-02-20, after the alpha KEP merged
+related_state:
+  docs_at_base:
+  - https://v1-22.docs.kubernetes.io/docs/concepts/workloads/pods/disruptions/
+  - https://v1-22.docs.kubernetes.io/docs/tasks/run-application/configure-pdb/
+  code_at_base:
+  - 'pkg/registry/core/pod/storage/eviction.go: canIgnorePDB allows Pending/terminal/deleting pods; a running-but-not-ready
+    pod is evictable only if currentHealthy >= desiredHealthy (from #94381)'
+  - 'pkg/controller/disruption: currentHealthy counts Running+Ready pods'
+  parallel_features:
+  - PDB policy/v1 GA in 1.21 (enhancements#85)
+  - kubectl drain --disable-eviction (#85571, 1.18)
+environment_constraints:
+- PodDisruptionBudget is GA (policy/v1); behaviour changes need an opt-in to stay backward compatible
+- A CrashLoopBackOff pod stays in phase Running; readiness is not terminal
+- Some operators (e.g. Elasticsearch) program PDBs to protect unreplicated data; not-ready pods may still hold state
+- Cluster autoscaler, VPA and node lifecycle tooling drive drains through the Eviction API
