@@ -1,0 +1,13 @@
+# Annotated moments. Hand-authored; resolved by scripts/timeline.py.
+# IDs are stable: never renumber; add new moments with the next free ID.
+# Field reference: references/SCHEMA.md
+moments:
+  - id: T01
+    moment: problem_known
+    class: external
+    design_dependent: false
+    basis: User-reported behavior of existing system
+    summary: ...
+    anchors:
+      - {source: k8s-issue-NNNNN, at: "YYYY-MM-DD", kind: issue_opened}
+missing: []

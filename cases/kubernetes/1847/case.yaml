@@ -1,0 +1,78 @@
+# HERB case configuration: KEP-1847. Inputs for scripts/*.py; hand-authored.
+kep: 1847
+sigs: [sig-apps, sig-storage]
+
+# Fetched by scripts/collect.py into sources/<folder>/. owner/repo#number.
+issues:
+  requests:  [kubernetes/kubernetes#55045]
+  tracking:  [kubernetes/enhancements#1847]
+  backlog:   [kubernetes/enhancements#1698, kubernetes/kubernetes#74374]
+  followups: [kubernetes/kubernetes#107487, kubernetes/kubernetes#113319, kubernetes/kubernetes#114115,
+              kubernetes/kubernetes#122400, kubernetes/kubernetes#126919, kubernetes/kubernetes#127994]
+prs:
+  proposals:   [kubernetes/enhancements#1915, kubernetes/enhancements#2440, kubernetes/enhancements#2715,
+                kubernetes/enhancements#2961, kubernetes/enhancements#3800, kubernetes/enhancements#4375,
+                kubernetes/enhancements#4901]
+  experiments: [kubernetes/kubernetes#75163]
+  commits:     [kubernetes/kubernetes#99378, kubernetes/kubernetes#99728, kubernetes/kubernetes#116501,
+                kubernetes/kubernetes#128247]
+  followups:   [kubernetes/kubernetes#107443, kubernetes/kubernetes#110612, kubernetes/kubernetes#111299,
+                kubernetes/kubernetes#111300, kubernetes/kubernetes#113270, kubernetes/kubernetes#114116,
+                kubernetes/kubernetes#114870, kubernetes/kubernetes#122499, kubernetes/kubernetes#126920,
+                kubernetes/kubernetes#127967, kubernetes/kubernetes#133684]
+  docs:        [kubernetes/website#26683, kubernetes/website#28251, kubernetes/website#30550,
+                kubernetes/website#39819, kubernetes/website#39926, kubernetes/website#48484]
+# PRs that also get inline review comments (reviews/*-inline.json)
+inline_reviews: [kubernetes/enhancements#1915, kubernetes/enhancements#2440, kubernetes/enhancements#4901,
+                 kubernetes/kubernetes#75163, kubernetes/kubernetes#99378, kubernetes/kubernetes#99728,
+                 kubernetes/kubernetes#116501, kubernetes/kubernetes#128247]
+# PRs that also get the issue timeline (force-pushes)
+pr_timelines: [kubernetes/kubernetes#99378, kubernetes/kubernetes#99728]
+# PRs that get per-commit patches (commits/pr-N/) and a squashed diff
+patches: [kubernetes/kubernetes#99378, kubernetes/kubernetes#99728, kubernetes/kubernetes#116501,
+          kubernetes/kubernetes#128247, kubernetes/kubernetes#122499, kubernetes/kubernetes#114116,
+          kubernetes/kubernetes#114870, kubernetes/kubernetes#126920, kubernetes/kubernetes#110612,
+          kubernetes/kubernetes#107443, kubernetes/kubernetes#113270]
+# Unmerged KEP PRs whose commits hold early drafts (proposals/prN-revisions/)
+kep_draft_prs: [1915]
+
+# Search keys for follow-up discovery (collect.py search)
+search_keys: [StatefulSetAutoDeletePVC, persistentVolumeClaimRetentionPolicy]
+changelog_versions: ["1.22", "1.23", "1.25", "1.26", "1.27", "1.31", "1.32"]
+changelog_keys: [StatefulSetAutoDeletePVC, persistentVolumeClaimRetentionPolicy, PersistentVolumeClaimPolicy,
+                 autodelete, "99378", "99728", "116501", "128247", "122499", "114116", "126920", "114870",
+                 "113270", "107487"]
+
+# Test files snapshotted at a PR's merge commit (tests/<label>/)
+test_snapshots:
+  alpha:
+    pr: kubernetes/kubernetes#99728
+    files: [test/e2e/apps/statefulset.go, pkg/controller/statefulset/stateful_set_control_test.go]
+  ga:
+    pr: kubernetes/kubernetes#128247
+    files: [test/e2e/apps/statefulset.go, test/integration/statefulset/statefulset_test.go]
+
+# SIG meeting-notes Google Doc IDs to export (discussions/<name>.txt)
+meeting_docs:
+  sig-apps-meeting-notes: 1LZLBGW2wRDwAfdBNHJjFfk9CFoyZPcIYGWU7R1PQ3ng
+  # sig-storage: 1_hvq3nleqQEYatH9V_Gfep39jMzaFJRSN2ioA0PFq-Q   # not anonymously exportable (M01)
+
+# Dated agenda items (dates hand-resolved from doc nesting) -> events
+meetings:
+  - {at: "2020-01-27", source: sources/discussions/sig-apps-meeting-notes.txt, locator: line 1425, title: "SIG Apps agenda: interest in kubernetes#55045"}
+  - {at: "2020-06-15", source: sources/discussions/sig-apps-meeting-notes.txt, locator: line 1324, title: "SIG Apps agenda: #55045 [Matthew, KK]; also the scale up/down use case"}
+  - {at: "2022-09-19", source: sources/discussions/sig-apps-meeting-notes.txt, locator: line 793, title: "SIG Apps agenda: Auto remove PVCs to beta"}
+  - {at: "2024-03-04", source: sources/discussions/sig-apps-meeting-notes.txt, locator: line 568, title: "SIG Apps agenda: KEP update but stays Beta"}
+
+# covered_by rules for companion files without their own events (glob -> parent)
+covered_by:
+  "sources/docs/changelog-*": release events (T38/T46/T52) and linked PRs
+  "sources/tests/alpha/*": sources/commits/kubernetes-pr-99728.json
+  "sources/tests/ga/*": sources/commits/kubernetes-pr-128247.json
+
+# Baseline (scripts/baseline.py)
+baseline:
+  repo: kubernetes/kubernetes
+  before: "2020-06-06T05:44:27Z"   # tracking issue opened
+  build: [./pkg/controller/statefulset/, ./cmd/kube-controller-manager/]
+  test: [./pkg/controller/statefulset/]

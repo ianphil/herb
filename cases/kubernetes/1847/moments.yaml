@@ -1,0 +1,632 @@
+# Annotated moments for KEP-1847. Hand-authored; resolved by scripts/timeline.py.
+# IDs are stable: never renumber; add new moments with the next free ID.
+moments:
+- id: T01
+  moment: problem_known
+  class: external
+  design_dependent: false
+  basis: User-reported behavior of existing system
+  summary: 'Bug report: PVCs from volumeClaimTemplates are not removed when the StatefulSet is deleted.'
+  anchors:
+  - source: k8s-issue-55045
+    at: 2017-11-03T04
+    actor: liqlin2015
+    kind: issue_opened
+- id: T02
+  moment: constraint_added
+  class: external
+  design_dependent: false
+  basis: Existing storage semantics
+  summary: 'SIG Storage: retention is intentional; PVC lifetime is independent of pods; data may be reused.'
+  anchors:
+  - source: k8s-issue-55045
+    at: 2017-11-06T21
+    actor: msau42
+- id: T03
+  moment: constraint_added
+  class: external
+  design_dependent: false
+  basis: Existing controller behavior and rationale
+  summary: 'SIG Apps: PVCs kept on scale-down so scale-up is fast; scale-down is a distinct scenario from deletion.'
+  anchors:
+  - source: k8s-issue-55045
+    at: 2018-10-25T20
+    actor: enisoc
+- id: T04
+  moment: alternative_proposed
+  class: decision
+  design_dependent: true
+  basis: Mechanism options
+  summary: 'Two ways to opt in: a controller-manager startup flag (cluster-wide) vs a per-StatefulSet identifier
+    or annotation.'
+  anchors:
+  - source: k8s-issue-55045
+    at: 2018-10-29T06
+    actor: warmchang
+  - source: k8s-issue-55045
+    at: 2018-10-29T07
+    actor: zhangxiaoyu-zidif
+- id: T05
+  moment: constraint_added
+  class: external
+  design_dependent: false
+  basis: Project-wide API convention
+  summary: New behavior must be an alpha API field, not annotations.
+  anchors:
+  - source: k8s-issue-55045
+    at: 2018-10-29T21
+    actor: msau42
+- id: T06
+  moment: requirement_added
+  class: external
+  design_dependent: false
+  basis: Operator scenario
+  summary: Automation deletes set and PVs; PVs stay bound to orphaned PVCs. Expect k8s to delete what it created.
+  anchors:
+  - source: k8s-issue-55045
+    at: 2018-11-02T14:54
+    actor: mingfang
+- id: T07
+  moment: alternative_proposed
+  class: decision
+  design_dependent: true
+  basis: Names a mechanism
+  summary: Use owner/controller references so the garbage collector deletes PVCs.
+  anchors:
+  - source: k8s-issue-55045
+    at: 2019-01-17T06
+    actor: k82cn
+  - source: k8s-issue-55045
+    at: 2019-01-17T09
+    actor: k82cn
+- id: T08
+  moment: requirement_added
+  class: external
+  design_dependent: false
+  basis: Existing users' dependency
+  summary: Users rely on PVCs surviving set deletion to reattach data to a future set.
+  anchors:
+  - source: k8s-issue-55045
+    at: 2019-02-24T00
+    actor: skleinjung
+- id: T09
+  moment: requirement_added
+  class: external
+  design_dependent: false
+  basis: Safety requirement
+  summary: Deletion must be an explicit per-workload option, not just a feature gate; default change would lose
+    data.
+  anchors:
+  - source: k8s-issue-55045
+    at: 2019-03-06T17:43
+    actor: msau42
+- id: T10
+  moment: implementation_began
+  class: decision
+  design_dependent: true
+  basis: Prototype of ownerRef mechanism
+  summary: Prototype PR 75163 adds OwnerReference to template PVCs (closed unmerged 2020-09-07).
+  anchors:
+  - source: kubernetes-pr-75163.json
+    at: 2019-03-08T08
+    actor: zhangxiaoyu-zidif
+    kind: pr_opened
+  - source: kubernetes-pr-75163.json
+    at: '2020-09-07'
+    kind: pr_closed
+  note: prototype, not the delivered implementation
+- id: T11
+  moment: requirement_added
+  class: external
+  design_dependent: false
+  basis: Stakeholder needs
+  summary: SIG Storage lead favors opt-in delete on set deletion, doubts scale-down need; users argue cost and stale-data
+    reasons for scale-down deletion.
+  anchors:
+  - source: k8s-issue-55045
+    at: '2019-06-25'
+    actor: saad-ali
+  - source: k8s-issue-55045
+    at: 2019-06-26T14
+    actor: plumdog
+  - source: k8s-issue-55045
+    at: '2019-07-25'
+    actor: pawelprazak
+- id: T12
+  moment: requirement_added
+  class: external
+  design_dependent: false
+  basis: Behavioral requirement
+  summary: PVC should go when the pod should no longer exist, not on restart or rolling upgrade.
+  anchors:
+  - source: k8s-issue-55045
+    at: 2019-07-11T12
+    actor: DaveWHarvey
+- id: T13
+  moment: constraint_added
+  class: external
+  design_dependent: false
+  basis: Process
+  summary: 'SIG Apps: enough controversy to require a KEP.'
+  anchors:
+  - source: k8s-issue-55045
+    at: '2020-01-27'
+    actor: dsu-igeek
+  - source: sig-apps-meeting-notes
+    at: '2020-01-27'
+    kind: meeting_agenda_item
+- id: T14
+  moment: evidence_obtained
+  class: external
+  design_dependent: false
+  basis: Observed workarounds
+  summary: Users work around with preStop hooks deleting own PVC and operators setting controller refs.
+  anchors:
+  - source: k8s-issue-55045
+    at: 2020-04-28T18
+    actor: DavidWHarvey
+  - source: k8s-issue-55045
+    at: 2021-04-22T08
+    actor: mrpre
+- id: T15
+  moment: alternative_proposed
+  class: decision
+  design_dependent: true
+  basis: Mechanism options
+  summary: 'Handle cleanup outside core: an operator that backs up and then removes PVCs.'
+  anchors:
+  - source: k8s-issue-55045
+    at: 2020-04-28T19
+    actor: sheerun
+- id: T16
+  moment: problem_known
+  class: external
+  design_dependent: false
+  basis: Start of engineering effort
+  summary: Tracking issue enhancements#1847 opened; effort begins (with SIG Apps agenda item 2020-06-15).
+  anchors:
+  - source: enhancements-issue-1847
+    at: 2020-06-06T05:44
+    actor: kk-src
+    kind: issue_opened
+  - source: sig-apps-meeting-notes
+    at: '2020-06-15'
+    kind: meeting_agenda_item
+- id: T17
+  moment: decision_made
+  class: decision
+  design_dependent: true
+  basis: Design
+  summary: 'First KEP draft: policy field Retain / RemoveOnPodDeletion / RemoveOnStatefulSetDeletion via ownerRefs.'
+  anchors:
+  - source: enhancements-pr-1915.json
+    at: 2020-07-30T15:55
+    actor: kk-src
+    kind: pr_opened
+- id: T18
+  moment: evidence_obtained
+  class: external
+  design_dependent: false
+  basis: Fact about parallel k8s feature
+  summary: 'Reviewer: generic ephemeral inline volumes (KEP-1698) already give pod-lifetime PVCs.'
+  anchors:
+  - source: enhancements-pr-1915-inline
+    at: '2020-08-03'
+    actor: pohly
+- id: T19
+  moment: decision_revised
+  class: decision
+  design_dependent: true
+  basis: Design
+  summary: Drop delete-on-any-pod-deletion; options become Retain / RemoveOnScaledown / RemoveOnStatefulSetDeletion.
+  anchors:
+  - source: enhancements-pr-1915-inline
+    at: '2020-08-13'
+    actor: mattcary
+  - source: enhancements-pr-1915-inline
+    at: '2020-09-01'
+    actor: mattcary
+- id: T20
+  moment: alternative_proposed
+  class: decision
+  design_dependent: true
+  basis: API shape
+  summary: 'Two independent settings: one for set deletion, one for scale-down (the eventual shipped shape).'
+  anchors:
+  - source: k8s-issue-55045
+    at: '2020-08-21'
+    actor: mkjpryor-stfc
+- id: T21
+  moment: review_finding
+  class: evidence
+  design_dependent: true
+  basis: Arises from pod-ownerRef mechanism
+  summary: Manual pod deletion with pod ownerRef would delete PVC; resolved by setting ref only just before scale-down.
+  anchors:
+  - source: enhancements-pr-1915-inline
+    at: '2020-09-10'
+    actor: kk-src
+  - source: enhancements-pr-1915-inline
+    at: '2020-10-05'
+    actor: mattcary
+- id: T22
+  moment: constraint_added
+  class: external
+  design_dependent: false
+  basis: Existing supported behavior
+  summary: Users may pre-create PVCs with the template naming scheme; this is supported.
+  anchors:
+  - source: enhancements-pr-1915-inline
+    at: '2020-10-05'
+    actor: msau42
+  - source: enhancements-pr-2440-inline
+    at: '2021-02-08'
+    actor: msau42
+- id: T23
+  moment: requirement_added
+  class: external
+  design_dependent: false
+  basis: Review/process requirements
+  summary: Reviewers require durability-risk discussion, volume-type applicability, feature gate, PRR.
+  anchors:
+  - source: enhancements-pr-1915-inline
+    at: '2020-10-06'
+    actor: kow3ns
+  - source: enhancements-pr-1915-inline
+    at: '2020-10-07'
+    actor: msau42
+- id: T24
+  moment: alternative_proposed
+  class: decision
+  design_dependent: true
+  basis: Mechanism options
+  summary: Mark controller-created PVCs with an annotation so pre-created PVCs can be told apart (not adopted).
+  anchors:
+  - source: enhancements-pr-1915-inline
+    at: '2020-10-06'
+    actor: mattcary
+- id: T25
+  moment: decision_made
+  class: decision
+  design_dependent: true
+  basis: Design
+  summary: Alpha field immutable after creation.
+  anchors:
+  - source: enhancements-pr-1915-inline
+    at: '2020-10-07'
+    actor: kk-src
+- id: T26
+  moment: delay
+  class: outcome
+  design_dependent: false
+  basis: Process
+  summary: Missed 1.20 enhancements freeze; KEP not merged.
+  anchors:
+  - source: enhancements-issue-1847
+    at: 2020-10-07T02
+    actor: kikisdeliveryservice
+  delay_cause: review_bandwidth
+- id: T27
+  moment: decision_revised
+  class: decision
+  design_dependent: true
+  basis: Design
+  summary: 'KEP rewritten by new owner (mattcary): DeleteOnScaledown / DeleteOnStatefulSetDeletion.'
+  anchors:
+  - source: enhancements-pr-2440.json
+    at: 2021-02-06T02
+    actor: mattcary
+    kind: pr_opened
+- id: T28
+  moment: requirement_added
+  class: external
+  design_dependent: false
+  basis: User need, mechanism-independent
+  summary: Users need to change the policy after creation (repair/rollback), like PV reclaimPolicy.
+  anchors:
+  - source: enhancements-pr-2440-inline
+    at: '2021-02-08'
+    actor: msau42
+- id: T29
+  moment: decision_revised
+  class: decision
+  design_dependent: true
+  basis: Design
+  summary: Policy mutable; ownerRefs reconciled every sync; controller field marks controller-added refs.
+  anchors:
+  - source: enhancements-pr-2440-inline
+    at: '2021-02-09'
+    actor: mattcary
+  - source: enhancements-pr-2440.json
+    at: '2021-02-09'
+    kind: pr_merged
+  note: '''As discussed offline'': see missing M02'
+- id: T30
+  moment: implementation_began
+  class: decision
+  design_dependent: true
+  basis: Implementation
+  summary: API PR 99378 opened.
+  anchors:
+  - source: kubernetes-pr-99378.json
+    at: 2021-02-23T21
+    actor: mattcary
+    kind: pr_opened
+- id: T31
+  moment: implementation_began
+  class: decision
+  design_dependent: true
+  basis: Implementation
+  summary: Controller PR 99728 opened.
+  anchors:
+  - source: kubernetes-pr-99728.json
+    at: 2021-03-03T21
+    actor: mattcary
+    kind: pr_opened
+- id: T32
+  moment: delay
+  class: outcome
+  design_dependent: false
+  basis: Process
+  summary: Removed from 1.21 at code freeze; PRs not merged.
+  anchors:
+  - source: enhancements-issue-1847
+    at: 2021-03-10T03
+    actor: annajung
+  delay_cause: review_bandwidth
+- id: T33
+  moment: review_finding
+  class: evidence
+  design_dependent: true
+  basis: About the chosen API shape
+  summary: 'API review: single enum should be a struct for extensibility, then split per scenario.'
+  anchors:
+  - source: kubernetes-pr-99378-inline
+    at: '2021-03-12'
+    actor: liggitt
+  - source: kubernetes-pr-99378-inline
+    at: '2021-03-12'
+    actor: alculquicondor
+- id: T34
+  moment: decision_revised
+  class: decision
+  design_dependent: true
+  basis: Design
+  summary: 'API becomes PersistentVolumeClaimPolicy {OnScaleDown, OnSetDeletion}: Retain|Delete.'
+  anchors:
+  - source: 2021-04-27-c5b9e31f
+    at: '2021-04-27'
+    kind: kep_revision
+- id: T35
+  moment: review_finding
+  class: evidence
+  design_dependent: true
+  basis: About naming of human API
+  summary: API approver challenges novel On* naming; leads to WhenScaled/WhenDeleted.
+  anchors:
+  - source: kubernetes-pr-99378-inline
+    at: '2021-05-18'
+    actor: smarterclayton
+- id: T36
+  moment: released_to_users
+  class: outcome
+  design_dependent: true
+  basis: Delivery
+  summary: API PR 99378 merged (field behind gate, no behavior).
+  anchors:
+  - source: kubernetes-pr-99378.json
+    at: '2021-06-30'
+    kind: pr_merged
+- id: T37
+  moment: delay
+  class: outcome
+  design_dependent: false
+  basis: Process
+  summary: 'Removed from 1.22: controller PR 99728 unreviewed for months.'
+  anchors:
+  - source: enhancements-issue-1847
+    at: 2021-07-09T01
+    actor: JamesLaverack
+  - source: enhancements-issue-1847
+    at: 2021-07-12T20
+    actor: mattcary
+  delay_cause: review_bandwidth
+- id: T38
+  moment: released_to_users
+  class: outcome
+  design_dependent: true
+  basis: Delivery
+  summary: Controller PR 99728 merged; alpha in 1.23.
+  anchors:
+  - source: kubernetes-pr-99728.json
+    at: '2021-11-18'
+    kind: pr_merged
+  stage: alpha
+  release: '1.23'
+- id: T39
+  moment: decision_revised
+  class: decision
+  design_dependent: true
+  basis: Naming
+  summary: KEP updated to shipped names persistentVolumeClaimRetentionPolicy / WhenDeleted / WhenScaled.
+  anchors:
+  - source: enhancements-issue-1847
+    at: 2021-12-01T06
+    actor: jonyhy96
+  - source: 2021-12-01-6fefe5b8
+    at: '2021-12-01'
+    kind: kep_revision
+- id: T40
+  moment: feedback_received
+  class: outcome
+  design_dependent: true
+  basis: Defect in controller loop
+  summary: 'Bug: retention policy blocks podManagementPolicy Parallel.'
+  anchors:
+  - source: k8s-issue-107487
+    at: '2022-01-12'
+    kind: issue_opened
+- id: T41
+  moment: decision_made
+  class: decision
+  design_dependent: true
+  basis: Observability design
+  summary: Rely on kube-state-metrics instead of new controller metrics (PR 111299 closed).
+  anchors:
+  - source: 2022-09-21-74555e9f
+    at: '2022-09-21'
+    kind: kep_revision
+  - source: kubernetes-pr-111299
+    at: '2022-07-21'
+    kind: pr_opened
+- id: T42
+  moment: feedback_received
+  class: outcome
+  design_dependent: true
+  basis: Defect
+  summary: 'Bug: kube-controller-manager panic with gate enabled.'
+  anchors:
+  - source: k8s-issue-113319
+    at: '2022-10-25'
+    kind: issue_opened
+- id: T43
+  moment: review_finding
+  class: evidence
+  design_dependent: true
+  basis: Implementation-specific
+  summary: 'Beta held: PVC from informer cache mutated without copy; e2e excluded from presubmit.'
+  anchors:
+  - source: kubernetes-pr-111300
+    at: '2022-11-10'
+    actor: liggitt
+- id: T44
+  moment: delay
+  class: outcome
+  design_dependent: false
+  basis: Code defect found in review
+  summary: Beta slips from 1.26 to 1.27.
+  anchors:
+  - source: kubernetes-pr-111300
+    at: '2022-11-11'
+    kind: comment
+  delay_cause: engineering
+- id: T45
+  moment: constraint_added
+  class: external
+  design_dependent: false
+  basis: Environment fact; relevance depends on mechanism
+  summary: Clusters may run OwnerReferencesPermissionEnforcement admission, which blocks the controller's ownerRef
+    updates.
+  anchors:
+  - source: k8s-issue-114115
+    at: '2022-11-24'
+    kind: issue_opened
+  - source: kubernetes-pr-114116
+    at: '2022-11-24'
+    kind: pr_opened
+- id: T46
+  moment: released_to_users
+  class: outcome
+  design_dependent: true
+  basis: Delivery
+  summary: Beta (on by default) in 1.27.
+  anchors:
+  - source: kubernetes-pr-116501.json
+    at: '2023-03-14'
+    kind: pr_merged
+  stage: beta
+  release: '1.27'
+- id: T47
+  moment: constraint_added
+  class: external
+  design_dependent: false
+  basis: Ecosystem fact
+  summary: Operators (RabbitMQ, Crunchy Postgres, Neo4j) set their own controller refs on StatefulSet PVCs.
+  anchors:
+  - source: k8s-issue-122400
+    at: '2023-12-19'
+    kind: issue_opened
+- id: T48
+  moment: decision_revised
+  class: decision
+  design_dependent: true
+  basis: Design
+  summary: Respect other controllers on PVCs; set controller flag; upgrade old refs. GA delayed.
+  anchors:
+  - source: enhancements-pr-4375
+    at: '2023-12-21'
+    kind: pr_opened
+  - source: kubernetes-pr-122499
+    at: '2023-12-27'
+    kind: pr_opened
+- id: T49
+  moment: delay
+  class: outcome
+  design_dependent: false
+  basis: Design defect
+  summary: GA held at beta for 1.30 while controller-ref fix lands.
+  anchors:
+  - source: sig-apps-meeting-notes
+    at: '2024-03-04'
+    kind: meeting_agenda_item
+  delay_cause: engineering
+- id: T50
+  moment: feedback_received
+  class: outcome
+  design_dependent: true
+  basis: Defect
+  summary: Missing RBAC under OwnerReferencesPermissionEnforcement; fixed and backported.
+  anchors:
+  - source: k8s-issue-126919
+    at: '2024-08-26'
+    kind: issue_opened
+  - source: kubernetes-pr-126920
+    at: '2024-08-26'
+    kind: pr_opened
+- id: T51
+  moment: feedback_received
+  class: external
+  design_dependent: false
+  basis: New user request
+  summary: Request to also delete PVC on pod eviction (closed without action 2025-07-14).
+  anchors:
+  - source: k8s-issue-127994
+    at: '2024-10-11'
+    kind: issue_opened
+- id: T52
+  moment: released_to_users
+  class: outcome
+  design_dependent: true
+  basis: Delivery
+  summary: GA in 1.32.
+  anchors:
+  - source: kubernetes-pr-128247.json
+    at: '2024-11-07'
+    kind: pr_merged
+  stage: ga
+  release: '1.32'
+missing:
+- id: M01
+  missing_kind: discussion
+  summary: SIG Storage meeting notes 2020-2021 (Google Doc 1_hvq3... not exportable); SIG Apps recordings not transcribed.
+  searched: community repo grep, gdoc export, SIG Apps notes grep
+- id: M02
+  missing_kind: decision_revised
+  summary: Offline discussion behind the 2021-02-09 mutability decision.
+  searched: PR 2440 threads, SIG Apps notes Feb 2021
+- id: M03
+  missing_kind: evidence_obtained
+  summary: Customer-workload validation required for beta.
+  searched: KEP revisions, issue 1847, SIG notes
+- id: M04
+  missing_kind: review_finding
+  summary: Intermediate revisions of PR 99378 (29 force-pushes) are lost; only SHAs survive.
+  searched: PR timeline API
+- id: M05
+  missing_kind: evidence_obtained
+  summary: Historical testgrid/CI results; only KEP-reported numbers (2022-06-15 3/646 failures, 2022-09-21 0 failures).
+  searched: GCS ci logs, testgrid
+- id: M06
+  missing_kind: delay
+  summary: Why the 1.25 beta attempt (PR 111300, July 2022) slipped before the Nov 2022 hold.
+  searched: PR 111300 comments

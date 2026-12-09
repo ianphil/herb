@@ -64,6 +64,6 @@ M01–M06 are listed in `timeline.jsonl`:
 5. **Meeting notes are a nested Google Doc.** Dates had to be resolved by hand from indentation. SIG Storage's doc can't be exported anonymously.
 6. **Testgrid and GCS logs** don't keep CI history from 2021–2022.
 7. **The best search key for follow-ups** was the feature-gate name, then author PR history.
-8. **Timeline IDs renumber** when moments are added. The narrative cites `T##`, so regenerate and re-check after any timeline edit. Stable IDs are a future improvement.
+8. ~~Timeline IDs renumber.~~ Fixed in v0.3.0: IDs are now stable in `moments.yaml`.
 9. **Base commit choice.** "Last commit before the tracking issue" is simple, but two alternatives are recorded in baseline.yaml.
-10. **Two throwaway build scripts.** `build_events.py` and `build_timeline.py` were needed even for the "by hand" pass. They are the first candidates for HERB tooling.
+10. ~~Throwaway build scripts.~~ Fixed in v0.3.0: replaced by the skill's `scripts/` (collect, events, timeline, baseline, validate) driven by `case.yaml` and `moments.yaml`. The refactor also fixed commit URLs on enhancements PRs (they pointed at kubernetes/kubernetes) and removed a tarball-checksum false positive in changelog-1.25.

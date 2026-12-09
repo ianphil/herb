@@ -1,0 +1,37 @@
+# HERB case configuration. Copy to cases/kubernetes/<kep>/case.yaml and fill in.
+# References are owner/repo#number. Folders follow references/SCHEMA.md.
+kep: NNNN
+sigs: [sig-xxx]
+
+issues:
+  requests:  []   # original feature request(s), e.g. kubernetes/kubernetes#NNNNN
+  tracking:  []   # kubernetes/enhancements#NNNN
+  backlog:   []   # dependencies, related KEPs
+  followups: []   # post-release defects and requests
+prs:
+  proposals:   []   # KEP PRs in kubernetes/enhancements (merged and unmerged)
+  experiments: []   # prototypes, closed unmerged implementation PRs
+  commits:     []   # implementation and graduation PRs
+  followups:   []   # fix PRs
+  docs:        []   # kubernetes/website PRs
+inline_reviews: []  # PRs to fetch inline review comments for (design + implementation)
+pr_timelines:   []  # PRs to fetch force-push history for
+patches:        []  # PRs to fetch per-commit patches for
+kep_draft_prs:  []  # unmerged KEP PR numbers whose commits hold early drafts
+
+search_keys: []         # feature gate name, API field name
+changelog_versions: []  # e.g. ["1.23", "1.27"]
+changelog_keys: []      # gate, field, PR numbers
+
+test_snapshots: {}      # label: {pr: owner/repo#N, files: [path, ...]}
+
+meeting_docs: {}        # name: google-doc-id
+meetings: []            # {at: "YYYY-MM-DD", source: sources/discussions/<name>.txt, locator: line N, title: ...}
+
+covered_by: {}          # "sources/<glob>": parent file or description
+
+baseline:
+  repo: kubernetes/kubernetes
+  before: "YYYY-MM-DDTHH:MM:SSZ"   # e.g. tracking issue opened
+  build: []                         # go packages
+  test: []

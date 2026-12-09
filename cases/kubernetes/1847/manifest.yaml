@@ -21,10 +21,12 @@ repositories:
   kubernetes/enhancements:
     kep_first_merged: f67deec28b69092c41a4355aef209c9327e9faa6
 files:
+  config: case.yaml
+  moments: moments.yaml
   baseline: baseline.yaml
   events: events.jsonl
   timeline: timeline.jsonl
   narrative: narrative.md
   report: case-report.md
   sources: sources/sources.jsonl
-regenerate: python3 build_events.py && python3 build_timeline.py
+regenerate: see .agents/skills/herb-kubernetes/SKILL.md (scripts/events.py, timeline.py, validate.py)

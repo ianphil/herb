@@ -14,12 +14,11 @@ toolchain:
 fetch: |
   git init k && cd k && git remote add origin https://github.com/kubernetes/kubernetes
   git fetch --depth 1 origin e5d1dc953ce636886a7989378148eade97500a50 && git checkout FETCH_HEAD
-build: GOFLAGS=-mod=vendor go build ./pkg/controller/statefulset/ ./cmd/kube-controller-manager/
-test:  GOFLAGS=-mod=vendor go test ./pkg/controller/statefulset/
 verification:
   host: darwin/arm64, go1.26.3
-  build: pass (12.6s)
-  test: pass (pkg/controller/statefulset)
+  date: "2026-12-09"
+  build: {cmd: "GOFLAGS=-mod=vendor go build ./pkg/controller/statefulset/ ./cmd/kube-controller-manager/", result: pass, seconds: 11.9}
+  test: {cmd: "GOFLAGS=-mod=vendor go test ./pkg/controller/statefulset/", result: pass, seconds: 8.5}
   not_run:
     - hack/update-codegen.sh and make verify (historical toolchain)
     - e2e (kind) at base commit
