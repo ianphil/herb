@@ -1,0 +1,25 @@
+repository: https://github.com/kubernetes/kubernetes
+base_commit: e5d1dc953ce636886a7989378148eade97500a50   # last master commit before 2020-06-06T05:44:27Z
+base_commit_date: 2020-06-06T04:26:36Z
+go_mod_version: "1.13"
+historical_build_image: v1.13.9-5          # build/build-image/cross/VERSION
+fetch: |
+  git init k && cd k && git remote add origin https://github.com/kubernetes/kubernetes
+  git fetch --depth 1 origin e5d1dc953ce636886a7989378148eade97500a50 && git checkout FETCH_HEAD
+build: GOFLAGS=-mod=vendor go build ./pkg/controller/statefulset/ ./cmd/kube-controller-manager/
+unit_test: GOFLAGS=-mod=vendor go test ./pkg/controller/statefulset/
+verified:
+  date: see case-report.md
+  host: darwin/arm64, go1.26.3
+  build: ok (12.6s)
+  unit_test: ok
+not_verified:
+  - make verify / hack/update-codegen.sh under historical toolchain (needed for any API change)
+  - e2e on a cluster built from the base commit (kind/kubetest)
+related_repos:
+  enhancements: https://github.com/kubernetes/enhancements   # KEP template as of 2020-06
+  website: https://github.com/kubernetes/website
+existing_docs:
+  - https://v1-18.docs.kubernetes.io/docs/concepts/workloads/controllers/statefulset/
+  - https://v1-18.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/
+  - https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api_changes.md

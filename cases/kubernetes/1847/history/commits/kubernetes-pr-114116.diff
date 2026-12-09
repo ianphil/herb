@@ -1,0 +1,13 @@
+diff --git a/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/controller_policy.go b/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/controller_policy.go
+index cbae6c311aa74..1ad9ac11e5ab5 100644
+--- a/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/controller_policy.go
++++ b/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/controller_policy.go
+@@ -384,7 +384,7 @@ func buildControllerRoles() ([]rbacv1.ClusterRole, []rbacv1.ClusterRoleBinding)
+ 		}
+ 
+ 		if utilfeature.DefaultFeatureGate.Enabled(features.StatefulSetAutoDeletePVC) {
+-			role.Rules = append(role.Rules, rbacv1helpers.NewRule("update").Groups(legacyGroup).Resources("persistentvolumeclaims").RuleOrDie())
++			role.Rules = append(role.Rules, rbacv1helpers.NewRule("update", "delete").Groups(legacyGroup).Resources("persistentvolumeclaims").RuleOrDie())
+ 		}
+ 
+ 		return role

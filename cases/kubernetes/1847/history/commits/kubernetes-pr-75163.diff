@@ -1,0 +1,113 @@
+diff --git a/pkg/controller/statefulset/stateful_pod_control.go b/pkg/controller/statefulset/stateful_pod_control.go
+index 50433dbdbe46f..118e0d562dc54 100644
+--- a/pkg/controller/statefulset/stateful_pod_control.go
++++ b/pkg/controller/statefulset/stateful_pod_control.go
+@@ -18,13 +18,17 @@ package statefulset
+ 
+ import (
+ 	"fmt"
++	"k8s.io/kubernetes/pkg/features"
++
+ 	"strings"
+ 
+ 	apps "k8s.io/api/apps/v1"
+ 	"k8s.io/api/core/v1"
+ 	apierrors "k8s.io/apimachinery/pkg/api/errors"
++	"k8s.io/apimachinery/pkg/types"
+ 	errorutils "k8s.io/apimachinery/pkg/util/errors"
+ 	utilruntime "k8s.io/apimachinery/pkg/util/runtime"
++	utilfeature "k8s.io/apiserver/pkg/util/feature"
+ 	clientset "k8s.io/client-go/kubernetes"
+ 	appslisters "k8s.io/client-go/listers/apps/v1"
+ 	corelisters "k8s.io/client-go/listers/core/v1"
+@@ -32,6 +36,10 @@ import (
+ 	"k8s.io/client-go/util/retry"
+ )
+ 
++const (
++	AutoCleanupPersistentVolumeClaim = "storage.alpha.kubernetes.io/auto-clean-pvc"
++)
++
+ // StatefulPodControlInterface defines the interface that StatefulSetController uses to create, update, and delete Pods,
+ // and to update the Status of a StatefulSet. It follows the design paradigms used for PodControl, but its
+ // implementation provides for PVC creation, ordered Pod creation, ordered Pod termination, and Pod identity enforcement.
+@@ -77,12 +85,36 @@ func (spc *realStatefulPodControl) CreateStatefulPod(set *apps.StatefulSet, pod
+ 		return err
+ 	}
+ 	// If we created the PVCs attempt to create the Pod
+-	_, err := spc.client.CoreV1().Pods(set.Namespace).Create(pod)
++	newPod, err := spc.client.CoreV1().Pods(set.Namespace).Create(pod)
+ 	// sink already exists errors
+ 	if apierrors.IsAlreadyExists(err) {
+ 		return err
+ 	}
+ 	spc.recordPodEvent("create", set, pod, err)
++
++	// update PVC's ownerReference
++	if utilfeature.DefaultFeatureGate.Enabled(features.AutoCleanupPersistentVolumeClaim) {
++		val, ok := set.Annotations[AutoCleanupPersistentVolumeClaim]
++		if ok && val == "" {
++			var controllerKind = v1.SchemeGroupVersion.WithKind("Pod")
++			ordinal := getOrdinal(pod)
++			templates := set.Spec.VolumeClaimTemplates
++			claimName := fmt.Sprintf("%s-%s-%d", templates[0].Name, set.Name, ordinal)
++			claim, _ := spc.pvcLister.PersistentVolumeClaims(set.Namespace).Get(claimName)
++
++			patch := fmt.Sprintf(
++				`{"metadata":{"ownerReferences":[{"apiVersion":"%s","kind":"%s","name":"%s","uid":"%s","controller":true,"blockOwnerDeletion":true}],"uid":"%s"}}`,
++				controllerKind.GroupVersion().String(), controllerKind.Kind,
++				pod.GetName(), newPod.GetUID(), claim.GetUID())
++			_, err = spc.client.CoreV1().PersistentVolumeClaims(set.Namespace).Patch(
++				claimName,
++				types.MergePatchType,
++				[]byte(patch))
++			if err != nil {
++				spc.recordPodEvent("Update PVC", set, pod, err)
++			}
++		}
++	}
+ 	return err
+ }
+ 
+diff --git a/pkg/features/kube_features.go b/pkg/features/kube_features.go
+index 9f38279160df3..1e25e237ebf9f 100644
+--- a/pkg/features/kube_features.go
++++ b/pkg/features/kube_features.go
+@@ -34,6 +34,12 @@ const (
+ 	// beta: v1.4
+ 	AppArmor utilfeature.Feature = "AppArmor"
+ 
++	// owner: @zhangxiaoyu-zidif
++	// alpha: v1.15
++	//
++	// Enable cleanup PersistentVolumeClaim automatically.
++	AutoCleanupPersistentVolumeClaim utilfeature.Feature = "AutoCleanupPersistentVolumeClaim"
++
+ 	// owner: @mtaufen
+ 	// alpha: v1.4
+ 	// beta: v1.11
+@@ -424,8 +430,9 @@ func init() {
+ // To add a new feature, define a key for it above and add it here. The features will be
+ // available throughout Kubernetes binaries.
+ var defaultKubernetesFeatureGates = map[utilfeature.Feature]utilfeature.FeatureSpec{
+-	AppArmor:             {Default: true, PreRelease: utilfeature.Beta},
+-	DynamicKubeletConfig: {Default: true, PreRelease: utilfeature.Beta},
++	AppArmor:                                    {Default: true, PreRelease: utilfeature.Beta},
++	AutoCleanupPersistentVolumeClaim:            {Default: false, PreRelease: utilfeature.Alpha},
++	DynamicKubeletConfig:                        {Default: true, PreRelease: utilfeature.Beta},
+ 	ExperimentalHostUserNamespaceDefaultingGate: {Default: false, PreRelease: utilfeature.Beta},
+ 	ExperimentalCriticalPodAnnotation:           {Default: false, PreRelease: utilfeature.Alpha},
+ 	DevicePlugins:                               {Default: true, PreRelease: utilfeature.Beta},
+diff --git a/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/controller_policy.go b/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/controller_policy.go
+index c409ae8fd9e84..aa6549a30df73 100644
+--- a/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/controller_policy.go
++++ b/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/controller_policy.go
+@@ -308,7 +308,7 @@ func buildControllerRoles() ([]rbacv1.ClusterRole, []rbacv1.ClusterRoleBinding)
+ 			rbacv1helpers.NewRule("update").Groups(appsGroup).Resources("statefulsets/finalizers").RuleOrDie(),
+ 			rbacv1helpers.NewRule("get", "create", "delete", "update", "patch").Groups(legacyGroup).Resources("pods").RuleOrDie(),
+ 			rbacv1helpers.NewRule("get", "create", "delete", "update", "patch", "list", "watch").Groups(appsGroup).Resources("controllerrevisions").RuleOrDie(),
+-			rbacv1helpers.NewRule("get", "create").Groups(legacyGroup).Resources("persistentvolumeclaims").RuleOrDie(),
++			rbacv1helpers.NewRule("get", "create", "patch").Groups(legacyGroup).Resources("persistentvolumeclaims").RuleOrDie(),
+ 			eventsRule(),
+ 		},
+ 	})
