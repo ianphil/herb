@@ -1,0 +1,4 @@
+2253:- Fixed a regression in default configurations, which enabled `PodDisruptionConditions`
+2256:  container ports). ([#121103](https://github.com/kubernetes/kubernetes/pull/121103), [@mimowo](https://github.com/mimowo))
+3096:- Fixed a regression in default configurations, which enabled PodDisruptionConditions by default, 
+3097:  that prevented the control plane's pod garbage collector from deleting pods that contained duplicated field keys (env. variables with repeated keys or container ports). ([#121103](https://github.com/kubernetes/kubernetes/pull/121103), [@mimowo](https://github.com/mimowo)) [SIG Apps, Auth, Node, Scheduling and Testing]

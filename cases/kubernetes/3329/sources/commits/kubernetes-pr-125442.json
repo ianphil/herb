@@ -1,0 +1,650 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "#### What type of PR is this?\r\n\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n/kind feature\r\n/kind api-change\r\n/sig apps\r\n\r\n#### What this PR does / why we need it:\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\nTracking issue: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n#### Special notes for your reviewer:\r\n\r\nThe related code PRs for the graduation:\r\n- https://github.com/kubernetes/kubernetes/pull/125461\r\n- https://github.com/kubernetes/kubernetes/pull/125442\r\n- https://github.com/kubernetes/kubernetes/pull/125482\r\n\r\nThe PRs are split for ease of reviewing as the changes are independent and may require different expertise / reviewers.\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nGraduate JobPodFailurePolicy to GA and lock\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\nhttps://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures\r\n```\r\n",
+  "closedAt": "2024-07-12T19:50:07Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks6A5U_4",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-sig node\r\n/remove-area kubelet\r\nAfter the split of PodDisruptionConditions to https://github.com/kubernetes/kubernetes/pull/125461",
+      "createdAt": "2024-06-12T09:12:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2162511864",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6A5h37",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-node-e2e-containerd \r\nit is ticketed already: https://github.com/kubernetes/kubernetes/issues/123852",
+      "createdAt": "2024-06-12T09:39:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2162564603",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6A5ldt",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind-ipv6 \r\nTicketed now: https://github.com/kubernetes/kubernetes/issues/125466",
+      "createdAt": "2024-06-12T09:46:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2162579309",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6A6rDC",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-gce-cos-alpha-features\r\nrestest, seems infra issues, there is no build log even",
+      "createdAt": "2024-06-12T12:17:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2162864322",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6A6v7T",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-integration \r\nlooks like https://github.com/kubernetes/kubernetes/issues/125223",
+      "createdAt": "2024-06-12T12:28:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2162884307",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6BCaWr",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/cc @atiratree @alculquicondor\r\n",
+      "createdAt": "2024-06-13T07:51:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2164893099",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6BCrj7",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "This PR [may require API review](https://git.k8s.io/community/sig-architecture/api-review-process.md#what-apis-need-to-be-reviewed).\n\nIf so, when the changes are ready, [complete the pre-review checklist and request an API review](https://git.k8s.io/community/sig-architecture/api-review-process.md#mechanics).\n\nStatus of requested reviews is tracked in the [API Review project](https://github.com/orgs/kubernetes/projects/169).",
+      "createdAt": "2024-06-13T08:19:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2164963579",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6BHYL-",
+      "author": {
+        "login": "fedebongio"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-sig api-machinery\r\n",
+      "createdAt": "2024-06-13T16:41:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2166194942",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6CARuE",
+      "author": {
+        "login": "dejanzele"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "createdAt": "2024-06-20T16:36:46Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2181110660",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6CARwy",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: cbf62fb9cba0980acb4b72da9c4a7c5d084444ae</details>",
+      "createdAt": "2024-06-20T16:36:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2181110834",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6CAUYn",
+      "author": {
+        "login": "seans3"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-sig api-machinery",
+      "createdAt": "2024-06-20T16:43:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2181121575",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6COyB6",
+      "author": {
+        "login": "dejanzele"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "createdAt": "2024-06-23T09:11:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2184913018",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6COyCS",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: a7e6578cb53d9b29ad8588107c2f93fd1528383d</details>",
+      "createdAt": "2024-06-23T09:11:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2184913042",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6CcRBM",
+      "author": {
+        "login": "bart0sh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/triage accepted\r\n",
+      "createdAt": "2024-06-25T09:41:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2188447820",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6CczyS",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/priority important-longterm",
+      "createdAt": "2024-06-25T10:50:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2188590226",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Cdlk0",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "lgtm, also I presume the code gating changes will be done after this PR and https://github.com/kubernetes/kubernetes/pull/125461 are merged, right?",
+      "createdAt": "2024-06-25T12:23:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2188794164",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6C6pd6",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> lgtm, also I presume the code gating changes will be done after this PR and #125461 are merged, right?\r\n\r\nActually, I was thinking we merge the obsolete test removal along with the feature gate update, as the feature gate is a \"test\" that we didn't forget to update a test. This approach was taken in the past for example: https://github.com/kubernetes/kubernetes/pull/123575/, or https://github.com/kubernetes/kubernetes/pull/121302/.",
+      "createdAt": "2024-06-28T08:35:02Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "EYES",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2196412282",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6C6qKN",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/cc @liggitt @deads2k ",
+      "createdAt": "2024-06-28T08:36:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2196415117",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EOdHZ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Rebased after https://github.com/kubernetes/kubernetes/pull/125461 got merged. PTAL.",
+      "createdAt": "2024-07-09T18:29:25Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2218381785",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EgEFB",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n/approve",
+      "createdAt": "2024-07-11T13:51:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2222997825",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EgEId",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 3c9722de011d63c09742d8d66d90193622116ff2</details>",
+      "createdAt": "2024-07-11T13:51:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2222998045",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EgGm3",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/125442#pullrequestreview-2142455317\" title=\"Approved\">alculquicondor</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2222997825\" title=\"Approved\">deads2k</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/125442#\" title=\"Author self-approved\">mimowo</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/125442#pullrequestreview-2138271752\" title=\"Approved\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[api/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/api/OWNERS)~~ [deads2k]\n- ~~[pkg/apis/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/apis/OWNERS)~~ [deads2k]\n- ~~[pkg/controller/job/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/controller/job/OWNERS)~~ [alculquicondor,deads2k,soltysh]\n- ~~[pkg/features/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/features/OWNERS)~~ [deads2k,soltysh]\n- ~~[pkg/generated/openapi/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/generated/openapi/OWNERS)~~ [deads2k]\n- ~~[pkg/registry/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/registry/OWNERS)~~ [deads2k]\n- ~~[staging/src/k8s.io/api/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/staging/src/k8s.io/api/OWNERS)~~ [deads2k]\n- ~~[test/integration/job/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/integration/job/OWNERS)~~ [alculquicondor,deads2k,soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2024-07-11T13:56:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2223008183",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Eg-rQ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[`pull-kubernetes-typecheck`](https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/125442/pull-kubernetes-typecheck/1811412673225560064) and [`pull-kubernetes-verify-lint`](https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/125442/pull-kubernetes-verify-lint/1811412673598853120) complained about the extra field `jobPodFailurePolicy` which was used in a new test cases added in https://github.com/kubernetes/kubernetes/pull/125985. I rebased and removed the field use. Please renew lgtm.",
+      "createdAt": "2024-07-11T15:24:11Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2223237840",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EhA3y",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-integration \r\noverloaded infra",
+      "createdAt": "2024-07-11T15:28:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2223246834",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EhbRZ",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "createdAt": "2024-07-11T16:20:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2223354969",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EhbTg",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 73d3ff88bba7bfdf4845b8ae87f4c1fcd83f4c41</details>",
+      "createdAt": "2024-07-11T16:20:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2223355104",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EitUv",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "One more rebase after https://github.com/kubernetes/kubernetes/pull/126030",
+      "createdAt": "2024-07-11T19:07:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2223691055",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Eqj-c",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2024-07-12T14:45:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2225749916",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Eq1Gj",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "One more rebase after https://github.com/kubernetes/kubernetes/pull/125510. The conflicts were only inside job_controller_test.go, due to new feature gates fields added in that PR.",
+      "createdAt": "2024-07-12T15:22:54Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2225820067",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Eq3xf",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "createdAt": "2024-07-12T15:28:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2225831007",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Eq3zf",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 6a537f775afa392a9c4cc8fc2caee48023dd67b6</details>",
+      "createdAt": "2024-07-12T15:28:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125442#issuecomment-2225831135",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2024-07-12T15:21:32Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-07-12T15:21:32Z",
+      "messageBody": "# Conflicts:\n#\tpkg/controller/job/job_controller_test.go",
+      "messageHeadline": "JobPodFailurePolicy to GA",
+      "oid": "f1233ac5e06eb57d1cc2d534a8c7fc28f4ea9438"
+    }
+  ],
+  "createdAt": "2024-06-11T12:37:59Z",
+  "files": [
+    {
+      "path": "api/openapi-spec/swagger.json",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "api/openapi-spec/v3/apis__batch__v1_openapi.json",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/apis/batch/types.go",
+      "additions": 0,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/job/indexed_job_utils_test.go",
+      "additions": 9,
+      "deletions": 50,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/job/job_controller_test.go",
+      "additions": 5,
+      "deletions": 86,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/features/kube_features.go",
+      "additions": 2,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/generated/openapi/zz_generated.openapi.go",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/batch/job/strategy_test.go",
+      "additions": 5,
+      "deletions": 97,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/batch/v1/generated.proto",
+      "additions": 0,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/batch/v1/types.go",
+      "additions": 0,
+      "deletions": 3,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/batch/v1/types_swagger_doc_generated.go",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/integration/job/job_test.go",
+      "additions": 31,
+      "deletions": 53,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2024-07-12T19:50:07Z",
+  "number": 125442,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks5-96rm",
+      "author": {
+        "login": "dejanzele"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-20T11:23:11Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "e59ee2e16a869c843553a9cc04365292fb45f456"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5--BsZ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-20T11:37:40Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "e59ee2e16a869c843553a9cc04365292fb45f456"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5_c3AI",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n/approve",
+      "submittedAt": "2024-06-25T10:53:28Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "3680ac0e976d7631e689b9e9b4c23e1f5a3a2253"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5_s0YV",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm\r\n/approve",
+      "submittedAt": "2024-06-26T16:49:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "3680ac0e976d7631e689b9e9b4c23e1f5a3a2253"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Graduate JobPodFailurePolicy to stable",
+  "url": "https://github.com/kubernetes/kubernetes/pull/125442"
+}

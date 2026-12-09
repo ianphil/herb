@@ -1,0 +1,739 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n#### What type of PR is this?\r\n\r\n/kind cleanup\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n#### What this PR does / why we need it:\r\n\r\nFollow up to the https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2233408132.\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\nFixes #\r\n\r\n#### Special notes for your reviewer:\r\r\n\r\nThis is what is currently implemented:\r\n* drop the test \"Job should allow to use the pod failure policy to not count the failure towards the backoffLimit\" because it is redundant with \"Job should allow to use a pod failure policy to ignore failure for an evicted pod; matching on the exit code\"\r\n* make the other tests resilient to the random failures, by using backoffLimit = completions, and triggering \"completion\" failures, which are all ignored. If they were not, the Job would fail.\r\n\r\nInitially I tried this: use backoffLimit: 6 in the init phase (until all pods are running or succeeded), and reduce (update) backoffLimit to 0 (or the current number of Failures), then evict the pod with index 0, this way we get a single controlled failure. However. I realized, the Job may fail if the replacement pod for 0-indexed pod fails to schedule after reducing backoffLimit to 0.\n\nAnother idea is to watch that the UID of the evicted pod is not in 'uncountedTerminatedPods.Failed'. but this requires switching to non indexed jobs, and overall seems quite low level.\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nNONE\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\n\r\n```\r\n",
+  "closedAt": "2024-09-17T17:00:19Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks6FI2RD",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2024-07-17T16:10:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2233689155",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6GGsnu",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @atiratree @soltysh ",
+      "createdAt": "2024-07-25T09:35:46Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2249902574",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6GHB4g",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-unit\r\nUnrelated failure",
+      "createdAt": "2024-07-25T10:22:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2249989664",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6GHcN-",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-unit",
+      "createdAt": "2024-07-25T11:26:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2250097534",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6LFVQs",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@atiratree @alculquicondor PTAL, I would like to move forward with this, so that we can promote the tests for Ignore action.",
+      "createdAt": "2024-09-06T07:33:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2333430828",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6LrEr_",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "FYI while doing the changes requested in some comments I also changed two things:\r\n1. I noticed that I should use `backoffLimit = numPods - 1` to achieve the desired behavior, that the Job fails if the failures aren't ignored. Fixed. \r\n2. I use `numPods = 3 `rather than 2 to make the test more stable in case of random failures - the evicted Pods get ignored, so we can now tolerate up to 2 random failures. Looking at historical failures I've never seen more than 1 such a random failure in a single run (see [comment with review of the past failures](https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2233408132)), so we should be safe.",
+      "createdAt": "2024-09-11T11:02:58Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2343324415",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Luygc",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 3a6b0fb0862d81e29033269a7c553ec071a3f7dc</details>",
+      "createdAt": "2024-09-11T17:38:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2344298524",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6LuymU",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/hold\r\nin case @atiratree has anything to add",
+      "createdAt": "2024-09-11T17:38:46Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2344298900",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6LwA4E",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "createdAt": "2024-09-11T20:14:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2344619524",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6LwA6W",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 3b3c14444e9de13461343d5323565b99942e0e62</details>",
+      "createdAt": "2024-09-11T20:14:46Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2344619670",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6MA64G",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> /hold\r\n> in case @atiratree has anything to add\r\n\r\n/hold cancel\r\nSince @atiratree provided review, and the new changes require lgtm anyway.",
+      "createdAt": "2024-09-13T14:07:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2349051398",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6MBbWM",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/pull-kubernetes-unit  \r\nRetest on unrelated failure",
+      "createdAt": "2024-09-13T15:09:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2349184396",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6MBcw7",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-unit\r\nOpened: https://github.com/kubernetes/kubernetes/issues/127349",
+      "createdAt": "2024-09-13T15:12:32Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2349190203",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6MCNQo",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "apart from a possible TODO in https://github.com/kubernetes/kubernetes/pull/126169#discussion_r1759182682\r\n/lgtm\r\n\r\n/hold\r\n\r\nfor @alculquicondor if he wants to double check the recent changes",
+      "createdAt": "2024-09-13T16:47:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2349388840",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6MCNVy",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: f533ba999b8280caa4408510afa4de43f77b9cf8</details>",
+      "createdAt": "2024-09-13T16:47:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2349389170",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6MCSU_",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve",
+      "createdAt": "2024-09-13T16:51:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2349409599",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6MCfAH",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @pohly \r\nFor `test/e2e/framework/OWNERS`",
+      "createdAt": "2024-09-13T17:04:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2349461511",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6MWuut",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> /hold\r\n> for @alculquicondor if he wants to double check the recent changes\r\n\r\nPTAL @alculquicondor ",
+      "createdAt": "2024-09-17T07:36:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2354768813",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6McJBM",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/126169#pullrequestreview-2298098545\" title=\"Approved\">alculquicondor</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2349409599\" title=\"Approved\">atiratree</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/126169#\" title=\"Author self-approved\">mimowo</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/126169#pullrequestreview-2307582788\" title=\"Approved\">pohly</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/126169#pullrequestreview-2310053832\" title=\"Approved\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[test/e2e/apps/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/e2e/apps/OWNERS)~~ [atiratree,pohly,soltysh]\n- ~~[test/e2e/framework/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/e2e/framework/OWNERS)~~ [pohly,soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2024-09-17T15:12:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2356187212",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6McQ6x",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm\r\n/hold cancel",
+      "createdAt": "2024-09-17T15:20:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2356219569",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6McRBm",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: af27be46de612a9f70f723b0b45f674138c0ffc5</details>",
+      "createdAt": "2024-09-17T15:21:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2356220006",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Mc1nH",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-unit\r\nUnrelated flake as this PR only updates e2e tests",
+      "createdAt": "2024-09-17T16:15:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126169#issuecomment-2356369863",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2024-07-24T21:55:14Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-09-13T14:00:34Z",
+      "messageBody": "",
+      "messageHeadline": "Make JobPodFailurePolicy tests for ignore resilient to random failures",
+      "oid": "946d2c99411071128abc6f518e567dfef4f3ceed"
+    },
+    {
+      "authoredDate": "2024-09-11T10:28:37Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-09-13T14:00:34Z",
+      "messageBody": "",
+      "messageHeadline": "Increase parallelism and evict in parallel",
+      "oid": "50992b1415a7a99128b134ab54231f9662fe985c"
+    },
+    {
+      "authoredDate": "2024-09-13T14:00:17Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-09-17T15:16:00Z",
+      "messageBody": "",
+      "messageHeadline": "Code review fixes to the job e2e tests",
+      "oid": "f2d713acc5bed0f1a956f6f7bbe5661c743776ca"
+    }
+  ],
+  "createdAt": "2024-07-17T16:10:37Z",
+  "files": [
+    {
+      "path": "test/e2e/apps/job.go",
+      "additions": 87,
+      "deletions": 142,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e/framework/job/fixtures.go",
+      "additions": 17,
+      "deletions": 12,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2024-09-17T17:00:19Z",
+  "number": 126169,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks6IRWr9",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-09-10T15:54:15Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "917a6547387cd4666ad744f7809f56fd9fc36a0b"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6I3z-L",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-09-11T10:28:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "917a6547387cd4666ad744f7809f56fd9fc36a0b"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6I30qM",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-09-11T10:30:23Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "917a6547387cd4666ad744f7809f56fd9fc36a0b"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6I-jNx",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm\r\n/approve",
+      "submittedAt": "2024-09-11T17:38:28Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "289f89770654e828cc25988af350994ff439efdb"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6I-nOk",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-09-11T17:43:32Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "289f89770654e828cc25988af350994ff439efdb"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6JKwxK",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "just a bunch of comments need updating, the PR lgtm\r\n\r\n> I use numPods = 3 rather than 2 to make the test more stable in case of random failures - the evicted Pods get ignored, so we can now tolerate up to 2 random failures. Looking at historical failures I've never seen more than 1 such a random failure in a single run (see https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2233408132), so we should be safe.\r\n\r\ncool",
+      "submittedAt": "2024-09-12T20:37:41Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7fc9ec3fa79cdadd9993178d05caa77e842a4ca3"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6JR6kb",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-09-13T13:41:42Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7fc9ec3fa79cdadd9993178d05caa77e842a4ca3"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6JSFl2",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-09-13T13:58:39Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7fc9ec3fa79cdadd9993178d05caa77e842a4ca3"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6JSHxc",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-09-13T14:02:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7fc9ec3fa79cdadd9993178d05caa77e842a4ca3"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6JSIBQ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-09-13T14:02:44Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7fc9ec3fa79cdadd9993178d05caa77e842a4ca3"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6JSKK2",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-09-13T14:06:31Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7fc9ec3fa79cdadd9993178d05caa77e842a4ca3"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6JSKPY",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-09-13T14:06:39Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7fc9ec3fa79cdadd9993178d05caa77e842a4ca3"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6JThnA",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-09-13T16:43:13Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7fc9ec3fa79cdadd9993178d05caa77e842a4ca3"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6JTiSU",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-09-13T16:44:21Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7fc9ec3fa79cdadd9993178d05caa77e842a4ca3"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6JTrQf",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-09-13T17:03:39Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7fc9ec3fa79cdadd9993178d05caa77e842a4ca3"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6JiutE",
+      "author": {
+        "login": "pohly"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/approve\r\n\r\nI trust the reviewers of test/e2e/framework/job/fixtures.go - it's not a file that I have personal experience with.\r\n",
+      "submittedAt": "2024-09-16T19:20:43Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "1e580873513c23999e74bf7810e610f92ad5e601"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6JsJ_I",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Minor nit\r\n/approve\r\n/label tide/merge-method-squash",
+      "submittedAt": "2024-09-17T15:11:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "1e580873513c23999e74bf7810e610f92ad5e601"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6JsPlA",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-09-17T15:16:18Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1e580873513c23999e74bf7810e610f92ad5e601"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks7SgahR",
+      "author": {
+        "login": "pohly"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2025-12-02T19:01:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "f2d713acc5bed0f1a956f6f7bbe5661c743776ca"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks7TPfEp",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2025-12-05T10:19:39Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "f2d713acc5bed0f1a956f6f7bbe5661c743776ca"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Make Job PodFailurePolicy e2e tests resilient to random failures to prepare them for conformance",
+  "url": "https://github.com/kubernetes/kubernetes/pull/126169"
+}

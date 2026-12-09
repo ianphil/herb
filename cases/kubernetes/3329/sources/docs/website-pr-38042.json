@@ -1,0 +1,408 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "Tracking issue: [Retriable and non-retriable Pod failures for Jobs](https://github.com/kubernetes/enhancements/issues/3329)\r\n\r\n<!-- ℹ️\r\n\r\n Hello!\r\n\r\n Remember to ADD A DESCRIPTION and delete this note before submitting\r\n your pull request. The description should explain what will change,\r\n and why.\r\n\r\n PLEASE title the FIRST commit appropriately, so that if you squash all\r\n your commits into one, the combined commit message makes sense.\r\n For overall help on editing and submitting pull requests, visit:\r\n  https://kubernetes.io/docs/contribute/suggesting-improvements/\r\n\r\n Use the default base branch, “main”, if you're documenting existing\r\n features in the English localization.\r\n\r\n If you're working on a different localization (not English), see\r\n https://kubernetes.io/docs/contribute/new-content/overview/#choose-which-git-branch-to-use\r\n for advice.\r\n\r\n If you're documenting a feature that will be part of a future release, see\r\n https://kubernetes.io/docs/contribute/new-content/new-features/ for advice.\r\n\r\n-->\r\n",
+  "closedAt": "2022-11-28T14:10:09Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAxF--s5PDIuL",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">👷</span> Deploy Preview for *kubernetes-io-vnext-staging* processing.\n\n\n|  Name | Link |\n|---------------------------------|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | 964a24d7591276e9bea6b0c2f3f3d4b8e67f4625 |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-vnext-staging/deploys/63846b3f80f4fe000858cd2d |",
+      "createdAt": "2022-11-24T10:03:13Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38042#issuecomment-1326222219",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PDJS2",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @soltysh @sftim ",
+      "createdAt": "2022-11-24T10:05:08Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38042#issuecomment-1326224566",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PDJXr",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/sig apps",
+      "createdAt": "2022-11-24T10:05:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38042#issuecomment-1326224875",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PDgFF",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: fd8dc5a72dcce70c6580c835c7cdbcf8a2bf9e5c</details>",
+      "createdAt": "2022-11-24T11:24:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38042#issuecomment-1326317893",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PDkQT",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@soltysh applied suggestions + removed changes that were also present in https://github.com/kubernetes/website/pull/38040 to decouple the PRs.\r\nPlease renew lgtm.",
+      "createdAt": "2022-11-24T11:41:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38042#issuecomment-1326334995",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PDnLy",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 60e29c1c1e3db7e18cbec3c973434ead19f3fc8d</details>",
+      "createdAt": "2022-11-24T11:53:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38042#issuecomment-1326346994",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PFUh0",
+      "author": {
+        "login": "nate-double-u"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/cc @cathchu @krol3 ",
+      "createdAt": "2022-11-24T19:35:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38042#issuecomment-1326794868",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PGlNu",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Suggested a few non-blocking edits for improving clarity. Hope you find them useful!\r\n\r\nThanks, I've applied the suggestions, they will improve readability.",
+      "createdAt": "2022-11-25T07:54:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38042#issuecomment-1327125358",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PG2oS",
+      "author": {
+        "login": "natalisucks"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "createdAt": "2022-11-25T09:18:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/website/pull/38042#issuecomment-1327196690",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PG2qU",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 3303bac68fed51cdfebbbe822c9788439fa744b9</details>",
+      "createdAt": "2022-11-25T09:18:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38042#issuecomment-1327196820",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PJzOy",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/website/pull/38042#pullrequestreview-1194817741\" title=\"Approved\">divya-mohan0209</a>*, *<a href=\"https://github.com/kubernetes/website/pull/38042#pullrequestreview-1193033016\" title=\"LGTM\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fwebsite).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[content/en/OWNERS](https://github.com/kubernetes/website/blob/dev-1.26/content/en/OWNERS)~~ [divya-mohan0209]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2022-11-26T03:12:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38042#issuecomment-1327969202",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PJzP5",
+      "author": {
+        "login": "divya-mohan0209"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@soltysh @alculquicondor @xing-yang  : PTAL & LGTM it from a tech perspective, if everything looks okay to you.",
+      "createdAt": "2022-11-26T03:12:57Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38042#issuecomment-1327969273",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PMhgK",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Small non-blocking nit. However approving it since otherwise it LGTM! /approve\r\n\r\nApplied the suggestion and squashed the commits. ",
+      "createdAt": "2022-11-28T08:04:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38042#issuecomment-1328683018",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5POZcH",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "createdAt": "2022-11-28T14:09:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38042#issuecomment-1329174279",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5POZfd",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 452342dff6e358505a399a93cf2c5cbc4d654492</details>",
+      "createdAt": "2022-11-28T14:09:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38042#issuecomment-1329174493",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2022-11-24T10:00:20Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        },
+        {
+          "email": "divya.mohan0209@gmail.com",
+          "id": "MDQ6VXNlcjIxMjc5MTI1",
+          "login": "divya-mohan0209",
+          "name": "divya-mohan0209"
+        }
+      ],
+      "committedDate": "2022-11-28T08:02:52Z",
+      "messageBody": "…bled\n\nCo-authored-by: divya-mohan0209 <divya.mohan0209@gmail.com>",
+      "messageHeadline": "Extend documentation on PodGC focusing on PodDisruptionConditions ena…",
+      "oid": "964a24d7591276e9bea6b0c2f3f3d4b8e67f4625"
+    }
+  ],
+  "createdAt": "2022-11-24T10:03:06Z",
+  "files": [
+    {
+      "path": "content/en/docs/concepts/workloads/pods/disruptions.md",
+      "additions": 4,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/pod-lifecycle.md",
+      "additions": 12,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2022-11-28T14:10:09Z",
+  "number": 38042,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAxF--s5HG6ZS",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\nfrom tech pov",
+      "submittedAt": "2022-11-24T11:24:36Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "fb24a27ec23bb40169beb189f2a2c933c49b127b"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5HHD04",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "submittedAt": "2022-11-24T11:53:21Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "12c2b44266a245dc37f1afe49eaa8d8beef95f7e"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5HJ23A",
+      "author": {
+        "login": "divya-mohan0209"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Suggested a few non-blocking edits for improving clarity. Hope you find them useful!",
+      "submittedAt": "2022-11-25T02:47:54Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "12c2b44266a245dc37f1afe49eaa8d8beef95f7e"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5HNBH1",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-11-25T15:43:15Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b112f4f6ee5ddd186c18d3c3dd53e9643e5648f2"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5HNHvc",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-11-25T16:14:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b112f4f6ee5ddd186c18d3c3dd53e9643e5648f2"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5HNLxv",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-11-25T16:34:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b112f4f6ee5ddd186c18d3c3dd53e9643e5648f2"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5HN3jN",
+      "author": {
+        "login": "divya-mohan0209"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Small non-blocking nit. However approving it since otherwise it LGTM!\r\n/approve",
+      "submittedAt": "2022-11-26T03:12:11Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "68b047abffac8198e0d22196a6e47ec5282ce13c"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Extend documentation on PodGC focusing on PodDisruptionConditions enabled",
+  "url": "https://github.com/kubernetes/website/pull/38042"
+}

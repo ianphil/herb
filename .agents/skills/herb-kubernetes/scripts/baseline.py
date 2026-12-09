@@ -3,16 +3,20 @@
 # requires-python = ">=3.10"
 # dependencies = ["pyyaml"]
 # ///
-"""Find and verify the baseline commit; write <case-dir>/baseline.verify.yaml.
+"""Find and verify the baseline commit; update <case-dir>/baseline.yaml in place.
 
-Usage: scripts/baseline.py <case-dir> [--commit SHA]
+Usage: scripts/baseline.py <case-dir> [--commit SHA] [--also-before DATE ...]
 
 Reads case.yaml `baseline`: {repo, before, build: [pkgs], test: [pkgs]}.
 Without --commit, picks the last default-branch commit before `before`.
 Shallow-fetches that commit, records go.mod and build-image versions, runs
 `go build` and `go test` on the listed packages (GOFLAGS=-mod=vendor), and
-writes results to baseline.verify.yaml. Merge the facts into baseline.yaml by
-hand. Choosing the base-commit rule and alternatives is a judgment call.
+updates baseline.yaml: script-owned keys (repository, base_commit,
+base_commit_date, selection_rule, toolchain, fetch, verification.build/test/
+host/date) are overwritten; hand-written keys (alternative_bases,
+verification.not_run, related_state, environment_constraints, ...) are kept.
+--also-before DATE prints the last commit before each DATE as a candidate
+alternative base. Choosing the rule and alternatives is a judgment call.
 
 Requires: gh, git, go.
 """
@@ -83,9 +87,25 @@ def main(argv):
                          "build": go("build", b.get("build")), "test": go("test", b.get("test"))},
         "workdir": str(work),
     }
-    out = root / "baseline.verify.yaml"
-    out.write_text(yaml.safe_dump(report, sort_keys=False))
-    print(f"wrote {out.relative_to(root)}")
+    report.pop("workdir")
+    out = root / "baseline.yaml"
+    old = yaml.safe_load(out.read_text()) if out.exists() else {}
+    if old.get("base_commit") not in (None, sha):
+        print(f"note: base_commit changed {old['base_commit'][:12]} -> {sha[:12]}")
+    if old.get("selection_rule") and "--commit" not in args:
+        report["selection_rule"] = old["selection_rule"]  # keep the hand-written wording
+    merged = {**old, **report}
+    merged["verification"] = {**(old.get("verification") or {}), **report["verification"]}
+    for k in ("alternative_bases", "related_state", "environment_constraints"):
+        merged.setdefault(k, "TODO" if k != "alternative_bases" else [])
+    merged["verification"].setdefault("not_run", ["TODO: list checks not run (codegen, integration, e2e)"])
+    out.write_text("# State of the software before the engineering effort began.\n"
+                   "# Script-owned keys are rewritten by scripts/baseline.py; others are hand-written.\n"
+                   + yaml.safe_dump(merged, sort_keys=False, width=120))
+    print(f"updated {out.relative_to(root)} (workdir {work})")
+    for d in (args[i + 1] for i, a in enumerate(args) if a == "--also-before"):
+        alt = gh("api", f"repos/{repo}/commits?until={d}&per_page=1", "-q", '.[0]|.sha+" "+.commit.committer.date')
+        print(f"alternative: last commit before {d}: {alt.strip()}")
     return 0 if all((v or {}).get("result", "pass") == "pass" for v in (report["verification"]["build"], report["verification"]["test"])) else 1
 
 

@@ -1,0 +1,83 @@
+# HERB case configuration: KEP-3329 Retriable and non-retriable Pod failures for Jobs.
+kep: 3329
+sigs: [sig-apps, sig-node, sig-scheduling, sig-api-machinery, wg-batch]
+
+issues:
+  requests:  [kubernetes/kubernetes#17244]
+  tracking:  [kubernetes/enhancements#3329]
+  backlog:   [kubernetes/enhancements#3322, kubernetes/kubernetes#109870, kubernetes/kubernetes#109712,
+              kubernetes/kubernetes#112910, kubernetes/kubernetes#116552]
+  followups: [kubernetes/kubernetes#112517, kubernetes/kubernetes#113578, kubernetes/kubernetes#113852, kubernetes/kubernetes#113855, kubernetes/kubernetes#115688, kubernetes/kubernetes#115844, kubernetes/kubernetes#116858, kubernetes/kubernetes#118310, kubernetes/kubernetes#118741, kubernetes/kubernetes#121678, kubernetes/kubernetes#122235, kubernetes/kubernetes#122972, kubernetes/kubernetes#125677, kubernetes/kubernetes#126040, kubernetes/kubernetes#128302, kubernetes/kubernetes#130881, kubernetes/kubernetes#131512, kubernetes/kubernetes#134091, kubernetes/kubernetes#141316, kubernetes/kubernetes#144544]
+prs:
+  proposals:   [kubernetes/enhancements#3374, kubernetes/enhancements#3438, kubernetes/enhancements#3447,
+                kubernetes/enhancements#3452, kubernetes/enhancements#3463, kubernetes/enhancements#3646,
+                kubernetes/enhancements#3769, kubernetes/enhancements#3757, kubernetes/enhancements#3965,
+                kubernetes/enhancements#4442, kubernetes/enhancements#4661, kubernetes/enhancements#4835]
+  experiments: [kubernetes/kubernetes#112318, kubernetes/kubernetes#113248, kubernetes/kubernetes#113399, kubernetes/kubernetes#115841]
+  commits:     [kubernetes/kubernetes#111070, kubernetes/kubernetes#111084, kubernetes/kubernetes#111091,
+                kubernetes/kubernetes#110959, kubernetes/kubernetes#111113, kubernetes/kubernetes#111475,
+                kubernetes/kubernetes#112360, kubernetes/kubernetes#113324, kubernetes/kubernetes#113304,
+                kubernetes/kubernetes#113360, kubernetes/kubernetes#113812, kubernetes/kubernetes#113580,
+                kubernetes/kubernetes#113856, kubernetes/kubernetes#113860, kubernetes/kubernetes#113927,
+                kubernetes/kubernetes#114770, kubernetes/kubernetes#114914, kubernetes/kubernetes#115056,
+                kubernetes/kubernetes#115331, kubernetes/kubernetes#116554, kubernetes/kubernetes#117586,
+                kubernetes/kubernetes#117015, kubernetes/kubernetes#121103, kubernetes/kubernetes#112977,
+                kubernetes/kubernetes#125533, kubernetes/kubernetes#125442, kubernetes/kubernetes#125461,
+                kubernetes/kubernetes#125482, kubernetes/kubernetes#126046, kubernetes/kubernetes#126644,
+                kubernetes/kubernetes#125994, kubernetes/kubernetes#126102, kubernetes/kubernetes#126169]
+  backlog:     [kubernetes/enhancements#3940, kubernetes/enhancements#3967]
+  followups:   [kubernetes/kubernetes#112518, kubernetes/kubernetes#116805, kubernetes/kubernetes#122261, kubernetes/kubernetes#125510, kubernetes/kubernetes#131525, kubernetes/kubernetes#129498, kubernetes/kubernetes#129501, kubernetes/kubernetes#132148, kubernetes/kubernetes#144696]
+  docs:        [kubernetes/website#35219, kubernetes/website#37242, kubernetes/website#38040,
+                kubernetes/website#38042, kubernetes/website#39809, kubernetes/website#41745,
+                kubernetes/website#46807, kubernetes/website#47378, kubernetes/website#46896]
+inline_reviews: [kubernetes/enhancements#3374, kubernetes/enhancements#3463, kubernetes/enhancements#3757,
+                 kubernetes/enhancements#4661, kubernetes/kubernetes#110959, kubernetes/kubernetes#111113,
+                 kubernetes/kubernetes#112360, kubernetes/kubernetes#113360, kubernetes/kubernetes#115331,
+                 kubernetes/kubernetes#117015, kubernetes/kubernetes#121103, kubernetes/kubernetes#125442]
+pr_timelines: [kubernetes/kubernetes#110959, kubernetes/kubernetes#111113, kubernetes/kubernetes#112360,
+               kubernetes/kubernetes#115331]
+patches: [kubernetes/kubernetes#110959, kubernetes/kubernetes#111113, kubernetes/kubernetes#111475,
+          kubernetes/kubernetes#112360, kubernetes/kubernetes#113360, kubernetes/kubernetes#113856,
+          kubernetes/kubernetes#113860, kubernetes/kubernetes#115331, kubernetes/kubernetes#121103,
+          kubernetes/kubernetes#125442, kubernetes/kubernetes#125461]
+kep_draft_prs: [3374]
+
+search_keys: [JobPodFailurePolicy, PodDisruptionConditions, podFailurePolicy, DisruptionTarget]
+changelog_versions: ["1.25", "1.26", "1.27", "1.28", "1.29", "1.30", "1.31"]
+changelog_keys: [JobPodFailurePolicy, PodDisruptionConditions, podFailurePolicy, PodFailurePolicy, DisruptionTarget,
+                 "110959", "111113", "112360", "113360", "115331", "117015", "121103", "125442", "125461"]
+
+test_snapshots:
+  alpha:
+    pr: kubernetes/kubernetes#111113
+    files: [pkg/controller/job/job_controller_test.go, pkg/controller/job/pod_failure_policy_test.go, test/integration/job/job_test.go]
+  ga:
+    pr: kubernetes/kubernetes#125442
+    files: [pkg/controller/job/pod_failure_policy_test.go, test/e2e/apps/job.go, test/integration/job/job_test.go]
+
+meeting_docs:
+  sig-apps-meeting-notes: 1LZLBGW2wRDwAfdBNHJjFfk9CFoyZPcIYGWU7R1PQ3ng
+  wg-batch-meeting-notes: 1XOeUN-K0aKmJJNq7H07r74n-mGgSFyiEDQ3ecwsGhec
+community_files:   # kubernetes/community paths -> sources/discussions/<basename>
+  - sig-node/archive/meeting-notes-2022.md
+  - sig-node/archive/meeting-notes-2023.md
+meetings:
+  - {at: "2021-07-26", source: sources/discussions/sig-apps-meeting-notes.txt, locator: line 998, title: "SIG Apps: Job requirements for training (kubeflow); exit codes (#17244) to be pursued by alculquicondor"}
+  - {at: "2022-06-09", source: sources/discussions/wg-batch-meeting-notes.txt, locator: line 1090, title: "WG Batch: Retriable and non-retriable Pod failures for Jobs (enhancements#3374)"}
+  - {at: "2022-06-13", source: sources/discussions/sig-apps-meeting-notes.txt, locator: line 842, title: "SIG Apps: Retriable and non-retriable Pod failures for Jobs (enhancements#3374)"}
+  - {at: "2022-09-19", source: sources/discussions/sig-apps-meeting-notes.txt, locator: line 786, title: "SIG Apps: Beta update (enhancements#3463); Pod conditions for kubelet-initiated eviction; how to handle OOM-killed pods"}
+  - {at: "2022-09-20", source: sources/discussions/meeting-notes-2022.md, locator: line 577, title: "SIG Node: Promote KEP-3329 for Beta"}
+  - {at: "2022-09-29", source: sources/discussions/wg-batch-meeting-notes.txt, locator: line 1052, title: "WG Batch: heads-up on KEP-3329 Beta update (enhancements#3463)"}
+  - {at: "2023-01-19", source: sources/discussions/wg-batch-meeting-notes.txt, locator: line 1012, title: "WG Batch: KEP-3329 Beta in 1.26, start discussion on GA criteria"}
+  - {at: "2023-01-31", source: sources/discussions/meeting-notes-2023.md, locator: line 1327, title: "SIG Node: heads-up, Kubelet changes for second Beta with GA criteria (enhancements#3757)"}
+  - {at: "2023-02-07", source: sources/discussions/meeting-notes-2023.md, locator: line 1314, title: "SIG Node: ask for final review/approval of second Beta with GA criteria"}
+  - {at: "2024-05-13", source: sources/discussions/sig-apps-meeting-notes.txt, locator: line 512, title: "SIG Apps: Pod Failure Policy to GA"}
+
+covered_by:
+  "sources/docs/changelog-*": released_to_users moments and linked PRs
+
+baseline:
+  repo: kubernetes/kubernetes
+  before: "2022-06-01T17:36:33Z"
+  build: [./pkg/controller/job/, ./pkg/controller/podgc/, ./cmd/kube-controller-manager/]
+  test: [./pkg/controller/job/]

@@ -1,0 +1,591 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n#### What type of PR is this?\r\n\r\n/kind feature\r\n/kind api-change\r\n\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n#### What this PR does / why we need it:\r\n\r\nIn order to decouple the API changes from the kubelet implementation in the PR (and thus to speed up the acceptance / review process):\r\nhttps://github.com/kubernetes/kubernetes/pull/112360\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\n- Tracking issue: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n#### Special notes for your reviewer:\r\n\r\nThe new Pod condition follows the same naming convention as for the previously added pod condition: DisruptionTarget. \r\nFor now we use the \"Alpha\" prefix in case the feature does not get fully promoted to Beta in this release cycle.\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nNONE\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n ```docs\r\n- [KEP]: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures \r\n```\r\n",
+  "closedAt": "2022-11-08T09:44:10Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5Msjqd",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mimowo: This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2022-10-21T10:14:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113248#issuecomment-1286748829",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5MsnqX",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @liggitt",
+      "createdAt": "2022-10-21T10:28:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113248#issuecomment-1286765207",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5MstZU",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2022-10-21T10:49:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113248#issuecomment-1286788692",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5MsttE",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/unassign @alculquicondor ",
+      "createdAt": "2022-10-21T10:50:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113248#issuecomment-1286789956",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Ms96c",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "This PR [may require API review](https://git.k8s.io/community/sig-architecture/api-review-process.md#what-apis-need-to-be-reviewed).\n\nIf so, when the changes are ready, [complete the pre-review checklist and request an API review](https://git.k8s.io/community/sig-architecture/api-review-process.md#mechanics).\n\nStatus of requested reviews is tracked in the [API Review project](https://github.com/orgs/kubernetes/projects/13).",
+      "createdAt": "2022-10-21T11:52:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113248#issuecomment-1286856348",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5MtEnt",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2022-10-21T12:16:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113248#issuecomment-1286883821",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5M1RLr",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **NOT APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/113248#\" title=\"Author self-approved\">mimowo</a>*\n**Once this PR has been reviewed and has the lgtm label**, please ask for approval from liggitt by writing `/assign @liggitt` in a comment. For more information see [the Kubernetes Code Review Process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process).\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\n<details open>\nNeeds approval from an approver in each of these files:\n\n- **[pkg/apis/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/apis/OWNERS)**\n- **[staging/src/k8s.io/api/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/staging/src/k8s.io/api/OWNERS)**\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[\"liggitt\"]} -->",
+      "createdAt": "2022-10-24T13:25:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113248#issuecomment-1289032427",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5NBlp9",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm\r\n\r\n/assign @liggitt ",
+      "createdAt": "2022-10-26T15:55:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113248#issuecomment-1292262013",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5NGZMQ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@liggitt let me know if there is something else needing attention here. I would like to use the new types in my downstream PR for kubelet changes.",
+      "createdAt": "2022-10-27T13:23:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113248#issuecomment-1293521680",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5N5gNF",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Closing for 1.26 release cycle to avoid confusion. It won't be done for 1.26 as discussed in the KEP (see update PR: https://github.com/kubernetes/enhancements/pull/3646). We may reconsider the decision in the future.",
+      "createdAt": "2022-11-08T09:44:10Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113248#issuecomment-1306919749",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2022-10-10T11:58:40Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2022-10-24T13:25:04Z",
+      "messageBody": "The main motivation is to decouple the API changes from the\nkubelet implementation in the PR:\nhttps://github.com/kubernetes/kubernetes/pull/112360\n\nUse the same naming convention as for the previously added pod\ncondition: AlphaNoCompatGuaranteeDisruptionTarget. Use the \"Alpha\" prefix\nin case the feature does not get fully promoted to Beta in this release\ncycle.",
+      "messageHeadline": "Introduce the new Pod condition into the API types",
+      "oid": "8eccebbd8ea37e8a60540fdaaabe49bd3c64bd09"
+    },
+    {
+      "authoredDate": "2022-10-24T13:17:02Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2022-10-24T13:25:04Z",
+      "messageBody": "",
+      "messageHeadline": "Improve comments",
+      "oid": "7acef199f5f7b87df7d75afb28bf404eff7d08c0"
+    }
+  ],
+  "createdAt": "2022-10-21T10:14:02Z",
+  "files": [
+    {
+      "path": "pkg/apis/core/types.go",
+      "additions": 6,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/api/core/v1/types.go",
+      "additions": 6,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": null,
+  "number": 113248,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks5Em-C5",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-10-21T14:32:49Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Em-SB",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-10-21T14:33:17Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5EnBuv",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-10-21T14:41:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5EnDdH",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-10-21T14:46:22Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5EmNeG",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-10-21T16:18:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Enouu",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-10-21T16:27:22Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5EnpnD",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-10-21T16:30:29Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5EnsFB",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-10-21T16:38:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5EoNAp",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-10-21T18:27:05Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5EoNjR",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-10-21T18:29:09Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Eu68o",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-10-24T13:33:36Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Eu7PT",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-10-24T13:34:20Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5EvFS9",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-10-24T13:58:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5EvFkB",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-10-24T13:59:24Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5EvHRt",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-10-24T14:03:23Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5ExRHG",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-10-24T20:37:21Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5E2hy3",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-10-25T16:37:41Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5E6DiQ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-10-26T08:24:03Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5E8eD6",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-10-26T15:06:30Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7acef199f5f7b87df7d75afb28bf404eff7d08c0"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5E8tBB",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-10-26T15:29:40Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7acef199f5f7b87df7d75afb28bf404eff7d08c0"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5FDdON",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-10-27T15:25:21Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5FDdp6",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-10-27T15:26:23Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5FDrrd",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-10-27T15:58:31Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5FDy5m",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-10-27T16:17:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5FJlzT",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-10-28T14:15:49Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    }
+  ],
+  "state": "CLOSED",
+  "title": "Introduce the ResourceExhausted Pod condition into the API types",
+  "url": "https://github.com/kubernetes/kubernetes/pull/113248"
+}

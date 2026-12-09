@@ -1,0 +1,440 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n#### What type of PR is this?\r\n\r\n/kind documentation\r\n\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n#### What this PR does / why we need it:\r\n\r\nKubernetes relies on the specific value of the CRI API `reason` field equal to `OOMKilled`: https://github.com/kubernetes/kubernetes/blob/6a6a36f5695029f142f165c58b41b2f585e383f9/pkg/kubelet/kuberuntime/helpers.go#L149.\r\n\r\nThe field is set to this value by the currently leading (de-facto standard) implementations:\r\n- Containerd (see: https://github.com/containerd/containerd/blob/23f66ece59654ea431700576b6020baffe1a4e49/pkg/cri/server/events.go#L344 and https://github.com/containerd/containerd/blob/36d0cfd0fddb3f2ca4301533a7e7dcf6853dc92c/pkg/cri/server/helpers.go#L62)\r\n\r\n- CRI-O (see: https://github.com/cri-o/cri-o/blob/edf889bd277ae9a8aa699c354f12baaef3d9b71d/server/container_status.go#L88-L89).\r\n\r\nAlso, the code in this [KEP-3329: Retriable and non-retriable Pod failures for Jobs](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures) is going to rely on the value.\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\nImplements the first part of: #112910\r\n\r\n#### Special notes for your reviewer:\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nDocument the reason field in CRI API to ensure it equals OOMKilled for the containers terminated by OOM killer\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\n\r\n```\r\n",
+  "closedAt": "2023-02-21T21:15:58Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5L_Ho0",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Skipping CI for Draft Pull Request.\nIf you want CI signal for your change, please convert it to an actual PR.\nYou can still manually trigger a test run with `/test all`",
+      "createdAt": "2022-10-11T14:59:07Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1274837556",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5MUxOa",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @bobbypage ",
+      "createdAt": "2022-10-17T08:54:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1280512922",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5MZHR-",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Can we create a followup issue to create a node e2e test to test this behavior?\r\n\r\n/lgtm\r\n",
+      "createdAt": "2022-10-18T00:13:48Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1281651838",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5MZHTG",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @haircommander ",
+      "createdAt": "2022-10-18T00:13:55Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1281651910",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5McCVG",
+      "author": {
+        "login": "haircommander"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n\r\nagree on the test. we could also add one in critest. I think either would work",
+      "createdAt": "2022-10-18T13:48:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1282417990",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Mcsq_",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Ticketed: https://github.com/kubernetes/kubernetes/issues/113143",
+      "createdAt": "2022-10-18T15:35:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1282591423",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5MnzEf",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @dchen1107 ",
+      "createdAt": "2022-10-20T13:00:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1285501215",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Mt_1W",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2022-10-21T15:31:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1287126358",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5NL9P1",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/hold \r\nThe test on CRI-O with cgroup v2 fails - the `reason` field is not set as `OOMKilled` (but `Error` instead): https://github.com/kubernetes/kubernetes/pull/113205\r\nLooked at the kernel logs for the failed build and there is one process OOM killed which seems to be the one used by the tests, as the amount of memory agrees.\r\n\r\nAlso, there is a number of deprecation warnings in kubelet (not sure if relevant): https://storage.googleapis.com/kubernetes-jenkins/pr-logs/pull/113205/pull-kubernetes-node-crio-cgrpv2-e2e-kubetest2/1585953484501422080/artifacts/test-fedora-coreos-36-20221001-3-0-gcp-x86-64/kubelet.log\r\n\r\nNotably, the test passes on CRI-O in this configuration: pull-kubernetes-node-crio-e2e-kubetest2 (apparently using cgroupv1). \r\n\r\nDo you have any idea why this could be the case @dchen1107 @haircommander ? I'm wondering if this suggests a bug in CRI-O.",
+      "createdAt": "2022-10-28T13:08:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1294980085",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5QTveH",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/priority backlog\r\n/triage accepted",
+      "createdAt": "2022-12-12T21:25:32Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1347352455",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5UH4s0",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/cc @giuseppe \r\n\r\nIt looks like on CRIO with cgroupv2, the OOM kill reason is not being set (xref https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1294980085). Not sure clear if this issue in CRI-O or conmon, but with containerd + runc it is working correctly, xref: https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/113205/pull-kubernetes-node-crio-cgrpv2-e2e/1617805702506483712/",
+      "createdAt": "2023-02-01T02:16:49Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1411353396",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5UIzhS",
+      "author": {
+        "login": "giuseppe"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@saschagrunert is this the problem you are addressing in conmon right now?",
+      "createdAt": "2023-02-01T07:41:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1411594322",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5UI3k5",
+      "author": {
+        "login": "saschagrunert"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> @saschagrunert is this the problem you are addressing in conmon right now?\r\n\r\nYes, fixes for conmon and conmon-rs are on the way: https://github.com/containers/conmon/pull/371, https://github.com/containers/conmon-rs/pull/1054\r\n\r\nThe issue is tracked in https://github.com/cri-o/cri-o/issues/6580",
+      "createdAt": "2023-02-01T07:58:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1411610937",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Ve8Qe",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 49c8ac7e4725d2e2b4cdb2edc032eed700c5142a</details>",
+      "createdAt": "2023-02-17T06:51:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1434174494",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VfOO3",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Now the e2e test passes on all tested configurations (containerd, crio on cgrpv1 and cgrpv2): https://github.com/kubernetes/kubernetes/pull/113205#issuecomment-1430888741.",
+      "createdAt": "2023-02-17T07:40:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1434248119",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VwxOc",
+      "author": {
+        "login": "dchen1107"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm\r\n/approve from SIG Node perspective",
+      "createdAt": "2023-02-21T17:26:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1438847900",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VwxYb",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1438847900\" title=\"Approved\">dchen1107</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/112977#\" title=\"Author self-approved\">mimowo</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/112977#pullrequestreview-1302777167\" title=\"LGTM\">SergeyKanzhelev</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[staging/src/k8s.io/cri-api/pkg/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/staging/src/k8s.io/cri-api/pkg/OWNERS)~~ [dchen1107]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2023-02-21T17:26:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1438848539",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VxH26",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/hold cancel",
+      "createdAt": "2023-02-21T18:44:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/112977#issuecomment-1438940602",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2022-10-11T14:54:00Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2023-02-09T16:11:10Z",
+      "messageBody": "",
+      "messageHeadline": "Propose comment to standardize the reason field",
+      "oid": "6a0a111bfb20cb550126fb2519f2519c707c53c0"
+    }
+  ],
+  "createdAt": "2022-10-11T14:59:05Z",
+  "files": [
+    {
+      "path": "staging/src/k8s.io/cri-api/pkg/apis/runtime/v1/api.pb.go",
+      "additions": 1,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "staging/src/k8s.io/cri-api/pkg/apis/runtime/v1/api.proto",
+      "additions": 1,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2023-02-21T21:15:58Z",
+  "number": 112977,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks5EkMoR",
+      "author": {
+        "login": "dchen1107"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-10-21T05:07:54Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Emy7F",
+      "author": {
+        "login": "haircommander"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-10-21T14:04:36Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5EnHpJ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-10-21T14:56:20Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5IYbUW",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-12-12T21:24:40Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5IYbW0",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "submittedAt": "2022-12-12T21:24:48Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5ImCJG",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "submittedAt": "2022-12-14T17:28:11Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Nps1P",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "submittedAt": "2023-02-17T06:51:43Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "6a0a111bfb20cb550126fb2519f2519c707c53c0"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Documentation for the CRI API reason field to standardize the field for containers terminated by OOM killer",
+  "url": "https://github.com/kubernetes/kubernetes/pull/112977"
+}

@@ -1,0 +1,166 @@
+[
+  {
+    "sha": "52cd6755eb9a8d0a16152c554cf953939139a61c",
+    "node_id": "C_kwDOHUYYUtoAKDUyY2Q2NzU1ZWI5YThkMGExNjE1MmM1NTRjZjk1MzkzOTEzOWE2MWM",
+    "commit": {
+      "author": {
+        "name": "Michal Wozniak",
+        "email": "mw219725@gmail.com",
+        "date": "2022-10-10T11:58:40Z"
+      },
+      "committer": {
+        "name": "Michal Wozniak",
+        "email": "mw219725@gmail.com",
+        "date": "2022-11-07T10:23:22Z"
+      },
+      "message": "Add pod disruption conditions for kubelet initiated failures",
+      "tree": {
+        "sha": "e2641b2aed3ae43845e0eb8a907119b3a7498e83",
+        "url": "https://api.github.com/repos/kubernetes/kubernetes/git/trees/e2641b2aed3ae43845e0eb8a907119b3a7498e83"
+      },
+      "url": "https://api.github.com/repos/kubernetes/kubernetes/git/commits/52cd6755eb9a8d0a16152c554cf953939139a61c",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/kubernetes/kubernetes/commits/52cd6755eb9a8d0a16152c554cf953939139a61c",
+    "html_url": "https://github.com/kubernetes/kubernetes/commit/52cd6755eb9a8d0a16152c554cf953939139a61c",
+    "comments_url": "https://api.github.com/repos/kubernetes/kubernetes/commits/52cd6755eb9a8d0a16152c554cf953939139a61c/comments",
+    "author": {
+      "login": "mimowo",
+      "id": 10359181,
+      "node_id": "MDQ6VXNlcjEwMzU5MTgx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/10359181?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/mimowo",
+      "html_url": "https://github.com/mimowo",
+      "followers_url": "https://api.github.com/users/mimowo/followers",
+      "following_url": "https://api.github.com/users/mimowo/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mimowo/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/mimowo/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mimowo/subscriptions",
+      "organizations_url": "https://api.github.com/users/mimowo/orgs",
+      "repos_url": "https://api.github.com/users/mimowo/repos",
+      "events_url": "https://api.github.com/users/mimowo/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/mimowo/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "mimowo",
+      "id": 10359181,
+      "node_id": "MDQ6VXNlcjEwMzU5MTgx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/10359181?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/mimowo",
+      "html_url": "https://github.com/mimowo",
+      "followers_url": "https://api.github.com/users/mimowo/followers",
+      "following_url": "https://api.github.com/users/mimowo/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mimowo/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/mimowo/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mimowo/subscriptions",
+      "organizations_url": "https://api.github.com/users/mimowo/orgs",
+      "repos_url": "https://api.github.com/users/mimowo/repos",
+      "events_url": "https://api.github.com/users/mimowo/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/mimowo/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "c519bc02e83d22c517a3063b24d0ced7934ca927",
+        "url": "https://api.github.com/repos/kubernetes/kubernetes/commits/c519bc02e83d22c517a3063b24d0ced7934ca927",
+        "html_url": "https://github.com/kubernetes/kubernetes/commit/c519bc02e83d22c517a3063b24d0ced7934ca927"
+      }
+    ]
+  },
+  {
+    "sha": "4e732e20d05e32081b94be30050806ecca440f8b",
+    "node_id": "C_kwDOHUYYUtoAKDRlNzMyZTIwZDA1ZTMyMDgxYjk0YmUzMDA1MDgwNmVjY2E0NDBmOGI",
+    "commit": {
+      "author": {
+        "name": "Michal Wozniak",
+        "email": "mw219725@gmail.com",
+        "date": "2022-11-07T10:57:56Z"
+      },
+      "committer": {
+        "name": "Michal Wozniak",
+        "email": "mw219725@gmail.com",
+        "date": "2022-11-07T15:22:29Z"
+      },
+      "message": "Do not revert the pod condition if there might be running containers, skip condition update instead.",
+      "tree": {
+        "sha": "a8364aa004593b874986c019794f5253d7faefe8",
+        "url": "https://api.github.com/repos/kubernetes/kubernetes/git/trees/a8364aa004593b874986c019794f5253d7faefe8"
+      },
+      "url": "https://api.github.com/repos/kubernetes/kubernetes/git/commits/4e732e20d05e32081b94be30050806ecca440f8b",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/kubernetes/kubernetes/commits/4e732e20d05e32081b94be30050806ecca440f8b",
+    "html_url": "https://github.com/kubernetes/kubernetes/commit/4e732e20d05e32081b94be30050806ecca440f8b",
+    "comments_url": "https://api.github.com/repos/kubernetes/kubernetes/commits/4e732e20d05e32081b94be30050806ecca440f8b/comments",
+    "author": {
+      "login": "mimowo",
+      "id": 10359181,
+      "node_id": "MDQ6VXNlcjEwMzU5MTgx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/10359181?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/mimowo",
+      "html_url": "https://github.com/mimowo",
+      "followers_url": "https://api.github.com/users/mimowo/followers",
+      "following_url": "https://api.github.com/users/mimowo/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mimowo/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/mimowo/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mimowo/subscriptions",
+      "organizations_url": "https://api.github.com/users/mimowo/orgs",
+      "repos_url": "https://api.github.com/users/mimowo/repos",
+      "events_url": "https://api.github.com/users/mimowo/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/mimowo/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "mimowo",
+      "id": 10359181,
+      "node_id": "MDQ6VXNlcjEwMzU5MTgx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/10359181?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/mimowo",
+      "html_url": "https://github.com/mimowo",
+      "followers_url": "https://api.github.com/users/mimowo/followers",
+      "following_url": "https://api.github.com/users/mimowo/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mimowo/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/mimowo/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mimowo/subscriptions",
+      "organizations_url": "https://api.github.com/users/mimowo/orgs",
+      "repos_url": "https://api.github.com/users/mimowo/repos",
+      "events_url": "https://api.github.com/users/mimowo/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/mimowo/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "52cd6755eb9a8d0a16152c554cf953939139a61c",
+        "url": "https://api.github.com/repos/kubernetes/kubernetes/commits/52cd6755eb9a8d0a16152c554cf953939139a61c",
+        "html_url": "https://github.com/kubernetes/kubernetes/commit/52cd6755eb9a8d0a16152c554cf953939139a61c"
+      }
+    ]
+  }
+]

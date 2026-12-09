@@ -1,0 +1,253 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjI4MzkwOTYx",
+    "is_bot": false,
+    "login": "carlory",
+    "name": "杨朱 · Kiki"
+  },
+  "body": "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n#### What type of PR is this?\r\n\r\n/kind cleanup\r\n\r\n#### What this PR does / why we need it:\r\n\r\nThe gated code was removed.\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\nFixes #\r\n\r\n#### Special notes for your reviewer:\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nRemoved generally available feature-gate `PodDisruptionConditions`.\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\n\r\n```\r\n",
+  "closedAt": "2025-06-12T16:38:57Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks6ZdOq8",
+      "author": {
+        "login": "carlory"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig apps",
+      "createdAt": "2025-01-07T07:37:48Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/129501#issuecomment-2574576316",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Zxb2q",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Changelog suggestion\r\n```diff\r\n-Removed general available feature-gate `PodDisruptionConditions`.\r\n+Removed generally available feature-gate `PodDisruptionConditions`.\r\n```",
+      "createdAt": "2025-01-09T11:12:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/129501#issuecomment-2579873194",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6j5_R-",
+      "author": {
+        "login": "carlory"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/test pull-kubernetes-e2e-kind-alpha-beta-features\r\n/test pull-kubernetes-e2e-kind-ipv6",
+      "createdAt": "2025-03-25T02:28:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/129501#issuecomment-2749887614",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6ocZNI",
+      "author": {
+        "login": "carlory"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/cc @mimowo @xing-yang @jsafrane @liggitt ",
+      "createdAt": "2025-04-24T02:18:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/129501#issuecomment-2826015560",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6odxYR",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\nThanks!",
+      "createdAt": "2025-04-24T04:49:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/129501#issuecomment-2826376721",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6odxa_",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 4c7e9041ed582588b2f68abd8430d6dfa354e082</details>",
+      "createdAt": "2025-04-24T04:49:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/129501#issuecomment-2826376895",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6rWdvR",
+      "author": {
+        "login": "carlory"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @jsafrane\r\nfor approval.",
+      "createdAt": "2025-05-13T01:50:46Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/129501#issuecomment-2874792913",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6wt65d",
+      "author": {
+        "login": "carlory"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @soltysh @kow3ns \r\nfor approval\r\n",
+      "createdAt": "2025-06-12T02:34:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/129501#issuecomment-2964827741",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6w3VAj",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve",
+      "createdAt": "2025-06-12T15:26:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/129501#issuecomment-2967293987",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6w38Fp",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/triage accepted\r\n/priority important-longterm ",
+      "createdAt": "2025-06-12T16:15:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/129501#issuecomment-2967454057",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6w38MO",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/129501#\" title=\"Author self-approved\">carlory</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/129501#issuecomment-2967293987\" title=\"Approved\">liggitt</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/129501#pullrequestreview-2921845602\" title=\"LGTM\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[pkg/features/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/features/OWNERS)~~ [liggitt,soltysh]\n- ~~[test/compatibility_lifecycle/reference/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/compatibility_lifecycle/reference/OWNERS)~~ [liggitt,soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2025-06-12T16:15:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/129501#issuecomment-2967454478",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2025-01-07T07:32:46Z",
+      "authors": [
+        {
+          "email": "baofa.fan@daocloud.io",
+          "id": "MDQ6VXNlcjI4MzkwOTYx",
+          "login": "carlory",
+          "name": "carlory"
+        }
+      ],
+      "committedDate": "2025-03-24T06:05:12Z",
+      "messageBody": "",
+      "messageHeadline": "Remove general available feature-gate PodDisruptionConditions",
+      "oid": "0ff1e3778f1ff51e82b88f4a1ef7adff6baf24c3"
+    }
+  ],
+  "createdAt": "2025-01-07T07:34:36Z",
+  "files": [
+    {
+      "path": "pkg/features/kube_features.go",
+      "additions": 0,
+      "deletions": 13,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/compatibility_lifecycle/reference/versioned_feature_list.yaml",
+      "additions": 0,
+      "deletions": 14,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2025-06-12T16:38:57Z",
+  "number": 129501,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks6mVi0c",
+      "author": {
+        "login": "hashim21223445"
+      },
+      "authorAssociation": "NONE",
+      "body": "",
+      "submittedAt": "2025-04-24T10:58:22Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "0ff1e3778f1ff51e82b88f4a1ef7adff6baf24c3"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6uJ9Ni",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "submittedAt": "2025-06-12T16:15:11Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "0ff1e3778f1ff51e82b88f4a1ef7adff6baf24c3"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Remove general available feature-gate PodDisruptionConditions",
+  "url": "https://github.com/kubernetes/kubernetes/pull/129501"
+}

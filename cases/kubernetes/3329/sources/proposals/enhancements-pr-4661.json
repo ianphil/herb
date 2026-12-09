@@ -1,0 +1,309 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\nOne-line PR description: Graduate Pod Failure Policy to stable\r\n\r\n<!-- link to the k/enhancements issue -->\r\nIssue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\nOther comments:\r\n* the feature is graduated to Beta since 1.26 and no major changes since 1.27\r\n* the code is distributed among multiple components (kube-controller-manager,  kubelet, scheduler, api-server), and thus maintaining 2 paths in code, including possible skewed versions adds significant complexity\r\n* other OSS projects and features within k8s are already building on top of Pod Failure Policy: \r\n  1. https://github.com/kubernetes/enhancements/issues/4443\r\n* there is one-edge case issue https://github.com/kubernetes/kubernetes/issues/115688, however, this is not an issue with the mechanism itself. Adding a dedicated condition for exceeded ActiveDeadlineSeconds is left for follow-up KEPs.\r\n",
+  "closedAt": "2024-06-11T11:41:46Z",
+  "comments": [
+    {
+      "id": "IC_kwDOA3OuhM5-86Z_",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @alculquicondor @atiratree\r\n",
+      "createdAt": "2024-05-24T16:05:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/4661#issuecomment-2129897087",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5_lQSi",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@mimowo \r\n- Can you please mention the https://github.com/kubernetes/kubernetes/issues/115688 issue in the KEP?\r\n- Can you also update the Test section?\r\n  - unit tests missing coverage \r\n  - integration tests missing links\r\n  - does the e2e section have all the tests? ",
+      "createdAt": "2024-05-30T17:54:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/pull/4661#issuecomment-2140472482",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5_-wEv",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> * Can you please mention the [Pod Failure Policy Edge Case: Job Retries When Pod Finishes Successfully kubernetes#115688](https://github.com/kubernetes/kubernetes/issues/115688) issue in the KEP?\r\n\r\nSure, done in the last commit\r\n\r\n> * Can you also update the Test section?\r\n>   \r\n>   * unit tests missing coverage\r\n\r\nDone, but I noticed there is no unit test for preemption by kube-scheduler. However, I could not find a ready-to-extend unit test that would exercise `prepereCandidate`, and thus the low coverage (30%). I add the graduation point to extend the unit test coverage, with \"if feasible\" note because I'm not sure why the the function isn't covered yet, maybe there are some non-obvious reasons.\r\n\r\n>   * integration tests missing links\r\n\r\nDone, but I noticed there was no integration test for re-enabling the feature gate. Just when disabled or enabled. Tentatively I added this to the graduation requirements for GA.\r\n\r\n>   * does the e2e section have all the tests?\r\n\r\nIt was missing node e2e test for critical pod, which was added later. Updated.",
+      "createdAt": "2024-06-04T10:15:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/4661#issuecomment-2147156271",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5__Gqv",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @johnbelamaric \r\n/label tide/merge-method-squash",
+      "createdAt": "2024-06-04T11:03:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/4661#issuecomment-2147248815",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6AIsMr",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@mimowo thanks for the updates\r\n\r\nWould you mind adding https://storage.googleapis.com/k8s-triage/index.html links to the integration/e2e section?\r\n\r\nI have checked one E2E test, and it has some failures which would be good to address [https://storage.googleapis.com/k8s-triage/index.html?test=when%20we%20need%20to%20admit%[…]DisruptionTarget%20condition%20to%20the%20preempted%20pod](https://storage.googleapis.com/k8s-triage/index.html?test=when%20we%20need%20to%20admit%20a%20critical%20pod%20should%20add%20DisruptionTarget%20condition%20to%20the%20preempted%20pod)\r\n",
+      "createdAt": "2024-06-05T12:44:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/4661#issuecomment-2149761835",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6AI61c",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Would you mind adding https://storage.googleapis.com/k8s-triage/index.html links to the integration/e2e section?\r\n\r\nI don't have an issue with that in general, but in case of the CriticalPod it seems that all failures correspond to the Jobs `ci-cgroupv1-containerd-node-e2e-serial-ec2-eks` and `ci-cgroupv1-containerd-node-arm64-e2e-serial-ec2-eks`. \r\n\r\nLooking at the dashboard for them, they are not stable at all see [here](https://testgrid.k8s.io/sig-node-containerd#ci-cgroupv1-containerd-node-e2e-serial-ec2-eks). \r\n\r\nNote that the test in question is just an extension of the baseline test aiming to verify that the pod is preempted by Kubelet, but the sibling test also fails on the configurations, so the issue is not with the PodDisruptionConditions itself, see [here](https://testgrid.k8s.io/sig-node-containerd#ci-cgroupv1-containerd-node-e2e-serial-ec2-eks&include-filter-by-regex=CriticalPod). ",
+      "createdAt": "2024-06-05T13:02:58Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/pull/4661#issuecomment-2149821788",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6AKDy6",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Not a blocker for this PR/KEP, but it would be good to investigate the failures before we GA it. To see if we can improve the test stability after discounting the CI instability.",
+      "createdAt": "2024-06-05T14:14:54Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/pull/4661#issuecomment-2150120634",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6At1zf",
+      "author": {
+        "login": "johnbelamaric"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve\r\n/lgtm\r\n",
+      "createdAt": "2024-06-10T23:41:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/pull/4661#issuecomment-2159500511",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6At11c",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/enhancements/pull/4661#issuecomment-2159500511\" title=\"LGTM\">johnbelamaric</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/4661#\" title=\"Author self-approved\">mimowo</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/4661#pullrequestreview-2096059820\" title=\"Approved\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fenhancements).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[keps/prod-readiness/OWNERS](https://github.com/kubernetes/enhancements/blob/master/keps/prod-readiness/OWNERS)~~ [johnbelamaric,soltysh]\n- ~~[keps/sig-apps/OWNERS](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/OWNERS)~~ [johnbelamaric,soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2024-06-10T23:41:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/4661#issuecomment-2159500636",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6AxtXz",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/hold cancel",
+      "createdAt": "2024-06-11T11:31:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/pull/4661#issuecomment-2160514547",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2024-05-24T15:55:24Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-06-04T09:56:37Z",
+      "messageBody": "",
+      "messageHeadline": "Graduate Job Pod Failure Policy to stable",
+      "oid": "66f4bb48bc7afaeeeee3653b91a5aa538c814cef"
+    },
+    {
+      "authoredDate": "2024-06-04T09:56:12Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-06-04T10:14:21Z",
+      "messageBody": "",
+      "messageHeadline": "Review remarks",
+      "oid": "cefda3c63a0eaa63c5551ce545e691409b8a4709"
+    }
+  ],
+  "createdAt": "2024-05-24T16:04:55Z",
+  "files": [
+    {
+      "path": "keps/prod-readiness/sig-apps/3329.yaml",
+      "additions": 2,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "keps/sig-apps/3329-retriable-and-non-retriable-failures/README.md",
+      "additions": 25,
+      "deletions": 6,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "keps/sig-apps/3329-retriable-and-non-retriable-failures/kep.yaml",
+      "additions": 4,
+      "deletions": 4,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2024-06-11T11:41:46Z",
+  "number": 4661,
+  "reviews": [
+    {
+      "id": "PRR_kwDOA3OuhM5871Ws",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n/approve\r\nfrom sig-apps pov\r\n/hold\r\nfor PRR review",
+      "submittedAt": "2024-06-04T11:02:41Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "HEART",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "cefda3c63a0eaa63c5551ce545e691409b8a4709"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM59KxCG",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-05T18:28:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cefda3c63a0eaa63c5551ce545e691409b8a4709"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM59fk80",
+      "author": {
+        "login": "BenTheElder"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "LGTM",
+      "submittedAt": "2024-06-07T21:45:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cefda3c63a0eaa63c5551ce545e691409b8a4709"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Graduate Job Pod Failure Policy to stable",
+  "url": "https://github.com/kubernetes/enhancements/pull/4661"
+}

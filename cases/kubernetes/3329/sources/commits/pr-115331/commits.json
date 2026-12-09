@@ -1,0 +1,166 @@
+[
+  {
+    "sha": "58d1dc669f80e00e1abecfa1eea65a29ceaf78bd",
+    "node_id": "C_kwDOHUYYUtoAKDU4ZDFkYzY2OWY4MGUwMGUxYWJlY2ZhMWVlYTY1YTI5Y2VhZjc4YmQ",
+    "commit": {
+      "author": {
+        "name": "Clayton Coleman",
+        "email": "smarterclayton@gmail.com",
+        "date": "2023-03-14T21:00:07Z"
+      },
+      "committer": {
+        "name": "Michal Wozniak",
+        "email": "mw219725@gmail.com",
+        "date": "2023-03-16T20:22:43Z"
+      },
+      "message": "kubelet: Remove status manager channel\n\nThe status manager channel forces all container status to be\nprocessed, even if multiple updates are generated in succession.\nInstead of queueing the updates, just remember which ones changed\nand process them in a batch. This should reduce QPS load from\nthe Kubelet for status, reduce latency of status propagation to\nthe API in general, and is easier to reason about.\n\nThis also prevents status from being lost when the channel is\nfull - all updates sent by SetPodStatus are guaranteed to be\nrecorded. Changing to remove the channel allows us to set a\nmarker flag when the pod worker state machine completes that\navoids the status manager having to call into the pod worker\ndirectly.",
+      "tree": {
+        "sha": "f3432e454e0cfee123f81ef4f9f0af8ec090b61e",
+        "url": "https://api.github.com/repos/kubernetes/kubernetes/git/trees/f3432e454e0cfee123f81ef4f9f0af8ec090b61e"
+      },
+      "url": "https://api.github.com/repos/kubernetes/kubernetes/git/commits/58d1dc669f80e00e1abecfa1eea65a29ceaf78bd",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/kubernetes/kubernetes/commits/58d1dc669f80e00e1abecfa1eea65a29ceaf78bd",
+    "html_url": "https://github.com/kubernetes/kubernetes/commit/58d1dc669f80e00e1abecfa1eea65a29ceaf78bd",
+    "comments_url": "https://api.github.com/repos/kubernetes/kubernetes/commits/58d1dc669f80e00e1abecfa1eea65a29ceaf78bd/comments",
+    "author": {
+      "login": "smarterclayton",
+      "id": 1163175,
+      "node_id": "MDQ6VXNlcjExNjMxNzU=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1163175?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/smarterclayton",
+      "html_url": "https://github.com/smarterclayton",
+      "followers_url": "https://api.github.com/users/smarterclayton/followers",
+      "following_url": "https://api.github.com/users/smarterclayton/following{/other_user}",
+      "gists_url": "https://api.github.com/users/smarterclayton/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/smarterclayton/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/smarterclayton/subscriptions",
+      "organizations_url": "https://api.github.com/users/smarterclayton/orgs",
+      "repos_url": "https://api.github.com/users/smarterclayton/repos",
+      "events_url": "https://api.github.com/users/smarterclayton/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/smarterclayton/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "mimowo",
+      "id": 10359181,
+      "node_id": "MDQ6VXNlcjEwMzU5MTgx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/10359181?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/mimowo",
+      "html_url": "https://github.com/mimowo",
+      "followers_url": "https://api.github.com/users/mimowo/followers",
+      "following_url": "https://api.github.com/users/mimowo/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mimowo/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/mimowo/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mimowo/subscriptions",
+      "organizations_url": "https://api.github.com/users/mimowo/orgs",
+      "repos_url": "https://api.github.com/users/mimowo/repos",
+      "events_url": "https://api.github.com/users/mimowo/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/mimowo/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "a34e37c9963af5944435b736882bfcd1e81f7e09",
+        "url": "https://api.github.com/repos/kubernetes/kubernetes/commits/a34e37c9963af5944435b736882bfcd1e81f7e09",
+        "html_url": "https://github.com/kubernetes/kubernetes/commit/a34e37c9963af5944435b736882bfcd1e81f7e09"
+      }
+    ]
+  },
+  {
+    "sha": "3d68f362c372ea2af5165198c0c60f19ebc60a3f",
+    "node_id": "C_kwDOHUYYUtoAKDNkNjhmMzYyYzM3MmVhMmFmNTE2NTE5OGMwYzYwZjE5ZWJjNjBhM2Y",
+    "commit": {
+      "author": {
+        "name": "Michal Wozniak",
+        "email": "mw219725@gmail.com",
+        "date": "2023-03-16T20:11:26Z"
+      },
+      "committer": {
+        "name": "Michal Wozniak",
+        "email": "mw219725@gmail.com",
+        "date": "2023-03-16T20:25:29Z"
+      },
+      "message": "Give terminal phase correctly to all pods that will not be restarted",
+      "tree": {
+        "sha": "903f4b84d77e7da1537de43f4ae4345f5ae47f5c",
+        "url": "https://api.github.com/repos/kubernetes/kubernetes/git/trees/903f4b84d77e7da1537de43f4ae4345f5ae47f5c"
+      },
+      "url": "https://api.github.com/repos/kubernetes/kubernetes/git/commits/3d68f362c372ea2af5165198c0c60f19ebc60a3f",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/kubernetes/kubernetes/commits/3d68f362c372ea2af5165198c0c60f19ebc60a3f",
+    "html_url": "https://github.com/kubernetes/kubernetes/commit/3d68f362c372ea2af5165198c0c60f19ebc60a3f",
+    "comments_url": "https://api.github.com/repos/kubernetes/kubernetes/commits/3d68f362c372ea2af5165198c0c60f19ebc60a3f/comments",
+    "author": {
+      "login": "mimowo",
+      "id": 10359181,
+      "node_id": "MDQ6VXNlcjEwMzU5MTgx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/10359181?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/mimowo",
+      "html_url": "https://github.com/mimowo",
+      "followers_url": "https://api.github.com/users/mimowo/followers",
+      "following_url": "https://api.github.com/users/mimowo/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mimowo/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/mimowo/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mimowo/subscriptions",
+      "organizations_url": "https://api.github.com/users/mimowo/orgs",
+      "repos_url": "https://api.github.com/users/mimowo/repos",
+      "events_url": "https://api.github.com/users/mimowo/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/mimowo/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "mimowo",
+      "id": 10359181,
+      "node_id": "MDQ6VXNlcjEwMzU5MTgx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/10359181?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/mimowo",
+      "html_url": "https://github.com/mimowo",
+      "followers_url": "https://api.github.com/users/mimowo/followers",
+      "following_url": "https://api.github.com/users/mimowo/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mimowo/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/mimowo/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mimowo/subscriptions",
+      "organizations_url": "https://api.github.com/users/mimowo/orgs",
+      "repos_url": "https://api.github.com/users/mimowo/repos",
+      "events_url": "https://api.github.com/users/mimowo/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/mimowo/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "58d1dc669f80e00e1abecfa1eea65a29ceaf78bd",
+        "url": "https://api.github.com/repos/kubernetes/kubernetes/commits/58d1dc669f80e00e1abecfa1eea65a29ceaf78bd",
+        "html_url": "https://github.com/kubernetes/kubernetes/commit/58d1dc669f80e00e1abecfa1eea65a29ceaf78bd"
+      }
+    ]
+  }
+]

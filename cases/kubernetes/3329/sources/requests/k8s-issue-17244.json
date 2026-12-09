@@ -1,0 +1,479 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjU3NjM0MQ==",
+    "is_bot": false,
+    "login": "soltysh",
+    "name": "Maciej Szulik"
+  },
+  "body": "This came out during my discussion with @erictune later today. Our current implementation of jobs assures we always restart pods to fulfill `JobSpec.Completions`. What if, at a certain point in time, we know the job won't be able to finish successfully ever. We should be able to mark the job for termination without actually removing it from the system, because we want to keep old data.\nThis might be very useful with ScheduledJobs (#11980). \n\n@pmorie @sdminonne wdyt?\n",
+  "closedAt": "2023-02-10T16:33:12Z",
+  "comments": [
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDE1NjU2NDIyOQ==",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Such job would be marked as failed, in that case.\n",
+      "createdAt": "2015-11-13T21:39:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-156564229",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDE1NjYwNDI4MA==",
+      "author": {
+        "login": "bgrant0607"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Borg uses exit code 42. It's pretty confusing to silently do this. At minimum, I'd want the user to be able to specify what exit code to use.\n\nAnother option would be to use the termination message.\n",
+      "createdAt": "2015-11-14T01:24:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-156604280",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDE1NjYwNDMxMA==",
+      "author": {
+        "login": "bgrant0607"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Or to create a new \"upward API\" path just for this purpose.\n",
+      "createdAt": "2015-11-14T01:24:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-156604310",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDE1NjYwNDQ0MA==",
+      "author": {
+        "login": "bgrant0607"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Kubelet would need to not restart OnFailure containers that used whatever mechanism was chosen.\n",
+      "createdAt": "2015-11-14T01:26:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-156604440",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDE1NjYyNzE2NA==",
+      "author": {
+        "login": "pmorie"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@bgrant0607 \n\n> Another option would be to use the termination message.\n> \n> Or to create a new \"upward API\" path just for this purpose.\n\nDid you have any ideas about what upward API would like?  Termination message seems like a natural channel to me, as well as exit code.  Termination message is probably more flexible and can carry any number of signals.\n\nThinking a little bit more about termination message, what if the termination message could contain a json/yaml object like so:\n\n``` yaml\napiVersion: v1alpha1\nkind: UpwardAPIRequest\nspec:\n  terminateExistingJob: true\n```\n",
+      "createdAt": "2015-11-14T04:43:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-156627164",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDE1ODcwNDI4OA==",
+      "author": {
+        "login": "bgrant0607"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Something like that. Maybe not the same file. I want it to be able to pass up a Reason and Message also\n",
+      "createdAt": "2015-11-22T03:23:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-158704288",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDE2MDc2Njk2OA==",
+      "author": {
+        "login": "bgrant0607"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Vaguely related: #1462\n",
+      "createdAt": "2015-11-30T21:27:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-160766968",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDE2MTE1MTc0Nw==",
+      "author": {
+        "login": "erictune"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "We could add a field  `.spec.container[].abortOnExitCode`, which is an integer in the 1-127 range.\nWhen a container that specifies this field exits with this exit code, then the entire pod terminates abnormally regardless of the restart policy.\n\nCommunicating a reason/message upward is orthogonal: you might want to communicate a message any time a container exits, with or without this special exit code.\n",
+      "createdAt": "2015-12-02T01:36:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 2
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-161151747",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDE2MTI0NjEzNQ==",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "That sounds reasonable, but this applies rather to kubelet interpreting return codes from running containers. Which not necessarily will address the original issue here. For your solution to work, you'd have to make sure the job knows what code to return to be terminated on demand and the pod to be terminated abnormally. I'd rather see an option to poke kubelet to terminate a running pod and terminate it with specified code/reason. @erictune does that sounds reasonable? Such option would also be perfect in the deadline PR I've submitted. \n",
+      "createdAt": "2015-12-02T10:07:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-161246135",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDM1MjYyODI2OA==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Issues go stale after 30d of inactivity.\nMark the issue as fresh with `/remove-lifecycle stale`.\nStale issues rot after an additional 30d of inactivity and eventually close.\n\nPrevent issues from auto-closing with an `/lifecycle frozen` comment.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-testing, kubernetes/test-infra and/or `@fejta`.\n/lifecycle stale",
+      "createdAt": "2017-12-19T03:19:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-352628268",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDM1ODUzMTc4MA==",
+      "author": {
+        "login": "fejta-bot"
+      },
+      "authorAssociation": "NONE",
+      "body": "Stale issues rot after 30d of inactivity.\nMark the issue as fresh with `/remove-lifecycle rotten`.\nRotten issues close after an additional 30d of inactivity.\n\nIf this issue is safe to close now please do so with `/close`.\n\nSend feedback to sig-testing, kubernetes/test-infra and/or `@fejta`.\n/lifecycle rotten\n/remove-lifecycle stale",
+      "createdAt": "2018-01-18T04:07:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-358531780",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDM2MDIxMzI4OA==",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-lifecycle rotten\r\n/lifecycle frozen",
+      "createdAt": "2018-01-24T17:37:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-360213288",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "MDEyOklzc3VlQ29tbWVudDg2NzM3MjYxMw==",
+      "author": {
+        "login": "pacoxu"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig apps\r\n/triage accepted\r\n\r\nI get back to this issue during bug scrub of sig-nod. @soltysh  Do we still need to think about(re-consider) this feature?\r\n",
+      "createdAt": "2021-06-24T06:27:22Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-867372613",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks403o9v",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/cc",
+      "createdAt": "2021-07-26T20:22:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-887000943",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks42Lnzk",
+      "author": {
+        "login": "gaocegege"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@pacoxu Hi Paco, I think we still need this feature. I am trying to use jobs to run distributed deep learning training jobs. In such a use case, we need to know if the failure can be fixed by retrying.",
+      "createdAt": "2021-08-31T08:26:08Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-909016292",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks48Dg8u",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@gaocegege, I'm revisiting this feature request again.\r\n\r\nHow do you determine which exit codes are acceptable to retry? Are these \"retryable\" exit-codes coming from the tensorflow framework?\r\n\r\nWe have a customer that would like to abort on any container error, which they consider \"user error\". But if the pod was killed due to Eviction or Shutdown, they would like retries. This is visible in the pod.status.reason. So the request is more about the \"reason\" than exit codes.\r\n\r\nCan you clarify your expectations so we can find a solution that works for both requests?",
+      "createdAt": "2022-01-07T16:39:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "EYES",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-1007554350",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks48Djhi",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@soltysh, what was the usefulness of this below?\r\n\r\n> I'd rather see an option to poke kubelet to terminate a running pod and terminate it with specified code/reason\r\n\r\nNote that in 1.23+, we can issue a pod deletion from the job controller and the failure count won't be lost. So we have options today :)\r\n\r\nI'm thinking that, even if the Pod has a restart policy `OnFailure`, the job controller can still inspect the exit codes and issue a pod deletion and terminate the job.",
+      "createdAt": "2022-01-07T16:52:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-1007564898",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks48jxWN",
+      "author": {
+        "login": "gaocegege"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> How do you determine which exit codes are acceptable to retry? Are these \"retryable\" exit-codes coming from the tensorflow framework?\r\n\r\nhttps://tldp.org/LDP/abs/html/exitcodes.html is referred. Pleased have a look at https://www.kubeflow.org/docs/components/training/tftraining/\r\n\r\n> ExitCode means the restart behavior is dependent on the exit code of the tensorflow container as follows:\r\n> \r\n> Exit code 0 indicates the process completed successfully and will not be restarted.\r\n> \r\n> The following exit codes indicate a permanent error and the container will not be restarted:\r\n> \r\n> 1: general errors\r\n> 2: misuse of shell builtins\r\n> 126: command invoked cannot execute\r\n> 127: command not found\r\n> 128: invalid argument to exit\r\n> 139: container terminated by SIGSEGV (invalid memory reference)\r\n> The following exit codes indicate a retryable error and the container will be restarted:\r\n> \r\n> 130: container terminated by SIGINT (keyboard Control-C)\r\n> 137: container received a SIGKILL\r\n> 143: container received a SIGTERM\r\n> Exit code 138 corresponds to SIGUSR1 and is reserved for user-specified retryable errors.\r\n> \r\n> Other exit codes are undefined and there is no guarantee about the behavior.",
+      "createdAt": "2022-01-19T02:09:15Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-1016010125",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5BYv2l",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor honestly I don't recall that much into the past :wink: I think that the option to react to user-specified codes such that a single run or entire job would be considered a failed seems reasonable. \r\n\r\nAll in all, I'm definitely :+1: if you're interested in working on in the near future. \r\n",
+      "createdAt": "2022-04-12T17:38:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-1097006501",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5CsZrF",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Here is my current thinking about this problem:\r\n\r\nThe requirement is to be able to declare a Job as failed on user errors (unknown command, crashes), but still be able to recreate pods if there is an infrastructure failure (VM preemption, OOM kill, kubelet eviction, kube-scheduler preemption).\r\nWhen the current backoffLimit is reached, the controller terminates a job if such a number of failures is reached, regardless of the reason for the failure (user or infrastructure).\r\nOpen questions:\r\n- Should the definition of infrastructure failure be internal to the job controller or should it be customizable by the API?\r\n- Which information should be used to categorize an error: [.status.containerStatuses.state.terminated.exitCode](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#:~:text=containerStatuses.state.terminated.exitCode) or [.status.reason](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#:~:text=in%20this%20condition.-,reason%20(string),-A%20brief%20CamelCase)?\r\n- How to interpret the Pod [restartPolicy](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#:~:text=restartPolicy%20(string))?\r\n- How to interpret the backoffLimit? There are two possibly alternate interpretations:\r\n  - Don’t count infrastructure failures towards the backoffLimit.\r\n  - Certain failures mark a Job as failed, regardless of the backoff Limit.",
+      "createdAt": "2022-05-05T18:52:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-1118935749",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Csr1I",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/wg batch",
+      "createdAt": "2022-05-05T20:20:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-1119010120",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5CvRWe",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "NONE",
+      "body": "> Here is my current thinking about this problem:\r\n> \r\n> The requirement is to be able to declare a Job as failed on user errors (unknown command, crashes), but still be able to recreate pods if there is an infrastructure failure (VM preemption, OOM kill, kubelet eviction, kube-scheduler preemption). When the current backoffLimit is reached, the controller terminates a job if such a number of failures is reached, regardless of the reason for the failure (user or infrastructure). Open questions:\r\n> \r\n> * Should the definition of infrastructure failure be internal to the job controller or should it be customizable by the API?\r\n> * Which information should be used to categorize an error: [.status.containerStatuses.state.terminated.exitCode](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#:~:text=containerStatuses.state.terminated.exitCode) or [.status.reason](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#:~:text=in%20this%20condition.-,reason%20(string),-A%20brief%20CamelCase)?\r\n> * How to interpret the Pod [restartPolicy](https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#:~:text=restartPolicy%20(string))?\r\n> * How to interpret the backoffLimit? There are two possibly alternate interpretations:\r\n>   \r\n>   * Don’t count infrastructure failures towards the backoffLimit.\r\n>   * Certain failures mark a Job as failed, regardless of the backoff Limit.\r\n\r\nI went digging through the related GitHub issues and I think it would be useful to try to solve multiple use-cases with a single feature. \r\nNot exactly sure where to put it, but you can imagine an array of conditions that are considered \"completions\"\r\n\r\n```\r\nconditions:\r\n        - type: ExitCode\r\n          value: \"0, 1, 100-105\"\r\n        - type: StatusReason\r\n          value: \"OOMKill\"\r\n```\r\n\r\nTo briefly summarize the use-cases that I'm thinking of: \r\n\r\n1. Designate which exit codes count as completions (success or non-retryable failure) for the purposes of a job. My understanding is that different frameworks have adopted wildly different conventions, and it would be great to use this indexed-job feature as a base for all of them.\r\n2. Running all indexes of a job to completion (static work assignments with jobs that are independent from each other) https://github.com/kubernetes/kubernetes/issues/107891\r\nhttps://github.com/kubernetes/kubernetes/issues/109712\r\n3. Freebie: Customize whether a pod should be restarted on infrastructure failure at all, and customize which infrastructure failures are retryable. You can imagine that we might want to retry on a spot termination but not an OOM kill.",
+      "createdAt": "2022-05-06T14:31:37Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-1119688094",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ELy3J",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Maybe the most flexible approach would be something like:\r\n\r\n```yaml\r\nbackoffPolicy:\r\n  onConditions:\r\n        - type: ExitCode\r\n          value: \"0, 1, 100-105\"\r\n          action: Terminate\r\n        - type: StatusReason\r\n          value: \"OOMKill\"\r\n          action: Ignore\r\n```\r\n\r\n`Terminate` would terminate the job regardless of the backoff limit. `Ignore` would ignore the failure from the `status.failed`, thus not count towards backoff limit.\r\n\r\nI'm still unclear what to do with `restartPolicy: OnError`. Context: #109870\r\n\r\nI would like to keep this enhancement independent of #109712, so that we can make progress in 1.25 (note that the enhancements freeze is in 2.5 weeks).",
+      "createdAt": "2022-06-01T17:42:56Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-1143942601",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5EMT0-",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "NONE",
+      "body": "That makes sense, I like the proposed changes to the back off policy.\r\n\r\n\r\nIt’s always been unclear to me the relationship between the job controller and the pod restart policy, and I can’t imagine any use case for having that behavior being controlled by both controllers, so maybe deferring to the job controller would be a good approach.\r\n\r\nMaintaining backwards compatibility through that transition might be challenging though.\r\n\r\n",
+      "createdAt": "2022-06-01T20:02:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-1144077630",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5EMf8B",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "As usual, the devil is in the details. @mimowo and I will upload a proposal soon for kubernetes/enhancements#3329",
+      "createdAt": "2022-06-01T20:57:41Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-1144127233",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5FXa2K",
+      "author": {
+        "login": "0x2b3bfa0"
+      },
+      "authorAssociation": "NONE",
+      "body": "Vaguely related: [`jobs.<job_id>.strategy.fail-fast`](https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstrategyfail-fast) on GitHub Actions.",
+      "createdAt": "2022-06-22T23:36:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-1163767178",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5U_5EB",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hi @mimowo, I've been playing with the PodFailurePolicy and it's great, thanks for all of your hard work.\r\n\r\nI've noticed an edge case when trying out the PodFailurePolicy example from Story 3 of the KEP. When a pod is marked as a DisruptionTarget but then completes successful, it retries anyways. I wasn't able to add some sort of Ignore rule to exclude the 0 case.\r\n\r\nHere's a job that reproduces the issue 99% of the time\r\n\r\n```\r\napiVersion: batch/v1\r\nkind: Job\r\nmetadata:\r\n  name: test-job\r\nspec:\r\n  template:\r\n    spec:\r\n      activeDeadlineSeconds: 60\r\n      containers:\r\n        - name: busybox\r\n          image: busybox\r\n          command: [\"sleep\", \"1m\"]\r\n      restartPolicy: Never\r\n  backoffLimit: 3\r\n  podFailurePolicy:\r\n    rules:\r\n      - action: Count\r\n        onPodConditions:\r\n          - type: DisruptionTarget\r\n      - action: FailJob\r\n        onExitCodes:\r\n          operator: NotIn\r\n          values: [0]\r\n```",
+      "createdAt": "2023-02-10T16:14:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-1426034945",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5U_-KH",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/close\r\nWith the feature already being beta, we can mark this issue as closed.\r\n\r\n@jensentanlo could you create a new issue for what you hit?\r\n\r\nMy suspicion would be that the controller immediately creates a replacement pod when a pod has a deletion timestamp. But, once the pod actually finishes as succeeded, the controller would mark the job as succeeded and delete the extra pod.",
+      "createdAt": "2023-02-10T16:33:08Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 2
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-1426055815",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5U_-Ls",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor: Closing this issue.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-1426055815):\n\n>/close\r\n>With the feature already being beta, we can mark this issue as closed.\r\n>\r\n>@jensentanlo could you create a new issue for what you hit?\r\n>\r\n>My suspicion would be that the controller immediately creates a replacement pod when a pod has a deletion timestamp. But, once the pod actually finishes as succeeded, the controller would mark the job as succeeded and delete the extra pod.\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-02-10T16:33:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-1426055916",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2015-11-13T21:35:18Z",
+  "number": 17244,
+  "title": "RFE: ability to define special exit code to terminate existing job",
+  "url": "https://github.com/kubernetes/kubernetes/issues/17244"
+}

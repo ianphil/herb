@@ -1,0 +1,561 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjQwMzYxODk3",
+    "is_bot": false,
+    "login": "ahg-g",
+    "name": "Abdullah Gharaibeh"
+  },
+  "body": "### What would you like to be added?\n\nA mode of operation for Jobs with `.spec.completionMode=\"Indexed` that allows every index to execute. \r\n\r\nCurrently this is not possible because when a job reaches its `.spec.backoffLimit`, active pods will be deleted; moreover, the job is declared failed and so no new pods are created for the indices that didn't execute yet (happens more often when parallelism < completions).\r\n\r\nI can think of two open issues:\r\n1. How to decide when to stop retrying a failed index. One approach is to consider backofflimit at the index level, this will be challenging to track per index in the job status, but one solution is to have the backofflimit with min semantics: each index is guaranteed to at least `backofflimit` retries, we track that in the job-controller memory for each index, and in status we only track which indexes reached the limit as a bitmap.\r\n2. Job failure status: in the simplest case we could just declare the job failed if at least one index failed, but we could also introduce an API to allow users to tune that (perhaps based on a percentage or a min number of indexes).\r\n\r\nRelated comment to this issue: https://github.com/kubernetes/kubernetes/issues/109131#issuecomment-1088328034\r\n\n\n### Why is this needed?\n\nThere are cases where the indexes represent independent operations, and so it is desired to continue and execute all of them before declaring the job complete.\r\n\r\n",
+  "closedAt": "2024-01-22T14:03:46Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5CTa6s",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@ahg-g: This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2022-04-28T16:03:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1112387244",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5CTa-M",
+      "author": {
+        "login": "ahg-g"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig apps\r\n/wg batch",
+      "createdAt": "2022-04-28T16:03:48Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1112387468",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5CUXNA",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "There is one more consideration:\r\nFor Indexed Jobs we limited the maximum value for `parallelism`. This is important so that the `.status.completedIndexes` doesn't go over a threshold. But the limit only works with the assumption that we always create the small indexes first. So if index `0` fails, we recreate a pod for it before creating a pod for index `parallelism`.\r\nThis assumption is now changing. So for this new mode, we might need to limit the maximum value for `completions`.\r\n\r\nIn that line, I think a way to solve the main problem of this issue is to introduce an `indexCreationPolicy`.\r\n- `SmallestFirst` (current): create the smallest indexes before creating new indexes. \r\n- `NextIndex`: Create the next index that hasn't been tried before. I think we might need to add the `.status.failedIndexes` in order to be able to implement this.\r\n\r\nBut then we also need a policy for what to do when `backoffLimit` is reached. The current behavior is to abort all running pods. We need one for continuing. Not sure if these 2 policies can fit into a single field. Naming becomes very hard at that point.",
+      "createdAt": "2022-04-28T20:39:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1112634176",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5CUXgJ",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I don't think the \"minimum\" interpretation of a backoff limit is ideal. We will certainly have confused users about extra pods being created when there is a control plane upgrade, or kcm simply crashes.",
+      "createdAt": "2022-04-28T20:41:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1112635401",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5CVDJW",
+      "author": {
+        "login": "ahg-g"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> I don't think the \"minimum\" interpretation of a backoff limit is ideal. We will certainly have confused users about extra pods being created when there is a control plane upgrade, or kcm simply crashes.\r\n\r\nIt is not ideal, but I think it is a solution worth considering given the complexity of tracking the exact number of retries per index. Confusion can be addressed by having the semantics clarified in the name, `MinRetries` for example.\r\n \r\nbtw, does the current BackoffLimit guarantee the exact number of retires? also, when `restartPolicy = \"OnFailure\"`, does each kubelet restart count against the BackoffLimit?\r\n\r\n",
+      "createdAt": "2022-04-29T02:06:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1112814166",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5CVEOd",
+      "author": {
+        "login": "ahg-g"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> This assumption is now changing. So for this new mode, we might need to limit the maximum value for completions.\r\n\r\nA 1 million limit, which is ~10x number of workload pods supported now is equivalent to 122KB max of storage? Should be acceptable, no? \r\n\r\n> In that line, I think a way to solve the main problem of this issue is to introduce an indexCreationPolicy.\r\n\r\nNot sure I understand why we need this. Currently we consider an index done and move to the next if it succeeded. If we have BackoffLimit per index, then the policy changes to \"if the index succeeds or it reaches its backofflimit\", the rest should be the same.",
+      "createdAt": "2022-04-29T02:17:16Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1112818589",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5CXFXu",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> It is not ideal, but I think it is a solution worth considering given the complexity of tracking the exact number of retries per index. Confusion can be addressed by having the semantics clarified in the name, MinRetries for example.\r\n\r\nOther than confusion, users might want stronger guarantees, as pods=cost.\r\n\r\n> btw, does the current BackoffLimit guarantee the exact number of retires? also, when restartPolicy = \"OnFailure\", does each kubelet restart count against the BackoffLimit?\r\n\r\nI don't think so, as the retries are stored in the status. However, if there is a new pod, then yes, the entire old pod only counts as one failure.\r\n\r\n> A 1 million limit, which is ~10x number of workload pods supported now is equivalent to 122KB max of storage? Should be acceptable, no?\r\n\r\nWe should probably use the same limit that we set for parallelism (10^5). I don't see why we should be inconsistent.\r\n\r\n> Not sure I understand why we need this. Currently we consider an index done and move to the next if it succeeded. If we have BackoffLimit per index, then the policy changes to \"if the index succeeds or it reaches its backofflimit\", the reset should be the same.\r\n\r\nI was trying to go with the assumption that we can't implement a backoffLimit per index.",
+      "createdAt": "2022-04-29T14:01:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1113347566",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5CsUgH",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "NONE",
+      "body": "Thanks for creating this issue, I missed the notification so apologies for the delay.\r\n\r\nI've been thinking about this since our previous discussion and I remember that you mentioned about specifying which container exit codes are considered as failures/successes. Is there a separate issue somewhere with the discussion of that proposal and why that was rejected/deferred? I think that would cover most if not all of the edge cases.\r\n\r\n\r\n\r\n\r\n",
+      "createdAt": "2022-05-05T18:27:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1118914567",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5CsZxh",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "That's #17244. We are also still thinking about multiple interpretations for it. Your input will be helpful.",
+      "createdAt": "2022-05-05T18:53:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1118936161",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5EGUfr",
+      "author": {
+        "login": "isibeni"
+      },
+      "authorAssociation": "NONE",
+      "body": "I would vote for a backOffLimit per Index.\r\nRegarding on how we need to treat the failure case:\r\nIt might make sense to let the user define some kind of failure policy so the user can decide how the job behaves and in which case we should continue to create pods or should stop completely. We should collect a list of all possible behaviours that we could implement and think about how much sense they make and if we can have one \"failure policy\" for each of them. \r\n\r\n\r\nRegarding the implementation of how to track it on a per index level:\r\n\r\nAt the KubeCON I was talking to @alculquicondor about possible solutions. \r\nIf we finally have a stable solution for job tracking with finalizers we could do the following:\r\nJust add an annotation on each pod that contains the retries for the current index. Based on that the controller can just determine if we already reached the backofflimit for the index or not. \r\nI guess in this case it would be beneficial to also the field `.status.failedIndexes` so that we can actually declare an index as failed when it reached the backOffLimit, remove the finalizer from those pods so that the pod can then be cleaned up",
+      "createdAt": "2022-05-31T18:26:55Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1142507499",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5EGfLs",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "NONE",
+      "body": "> I would vote for a backOffLimit per Index. Regarding on how we need to treat the failure case: It might make sense to let the user define some kind of failure policy so the user can decide how the job behaves and in which case we should continue to create pods or should stop completely. We should collect a list of all possible behaviours that we could implement and think about how much sense they make and if we can have one \"failure policy\" for each of them.\r\n> \r\n> Regarding the implementation of how to track it on a per index level:\r\n> \r\n> At the KubeCON I was talking to @alculquicondor about possible solutions. If we finally have a stable solution for job tracking with finalizers we could do the following: Just add an annotation on each pod that contains the retries for the current index. Based on that the controller can just determine if we already reached the backofflimit for the index or not. I guess in this case it would be beneficial to also the field `.status.failedIndexes` so that we can actually declare an index as failed when it reached the backOffLimit, remove the finalizer from those pods so that the pod can then be cleaned up\r\n\r\nBack off limit per pod would definitely be useful. I was thinking about customizing failure policy and wrote a bit here: https://github.com/kubernetes/kubernetes/issues/17244#issuecomment-1119688094\r\n\r\nWould that cover the failure modes that you’re thinking of?",
+      "createdAt": "2022-05-31T19:19:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1142551276",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5EJHWl",
+      "author": {
+        "login": "isibeni"
+      },
+      "authorAssociation": "NONE",
+      "body": "I was more thinking off what we would need to do when one index reaches it's backOffLimit. We could do the following\r\n* Count this index as failed, but still continue with all the other indexes. So the same behaviour then as if this index would have been completed but we would declare the job overall as failed\r\n* Count the index as failed. Let current pods run to completion and then don't continue to create new pods and declare the job as failed\r\n* Count the index as failed. Let all current indices run to completion (either to success or till they also reached backOffLimit) and then don't continue to create new pods and declare the job as failed\r\n* Count the index as failed. Stop all running workload and declare the job as failed. \r\n* others?\r\n\r\nFor me the first scenario sounds like the one we should have. But I was wondering if there are use cases where a user wants to have the other behaviours. If so we would need to make this configurable ",
+      "createdAt": "2022-06-01T07:53:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1143240101",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5EMR1R",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "NONE",
+      "body": "I agree that the first scenario is preferable as a default and I think that’s what most people expect. The other cases could be covered by the customizable failure codes, as mentioned in the other discussion that I linked.",
+      "createdAt": "2022-06-01T19:52:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1144069457",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5FlgWS",
+      "author": {
+        "login": "ahg-g"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> Just add an annotation on each pod that contains the retries for the current index. Based on that the controller can just determine if we already reached the backofflimit for the index or not.\r\n\r\nI guess you mean to transfer the retry count for each index to the new pod instance of the index each time it is recreated? that sounds like a reasonable option indeed.",
+      "createdAt": "2022-06-27T14:57:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1167459730",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Fliqm",
+      "author": {
+        "login": "ahg-g"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> I was more thinking off what we would need to do when one index reaches it's backOffLimit. We could do the following\r\n> \r\n> * Count this index as failed, but still continue with all the other indexes. So the same behaviour then as if this index would have been completed but we would declare the job overall as failed\r\n> * Count the index as failed. Let current pods run to completion and then don't continue to create new pods and declare the job as failed\r\n> * Count the index as failed. Let all current indices run to completion (either to success or till they also reached backOffLimit) and then don't continue to create new pods and declare the job as failed\r\n> * Count the index as failed. Stop all running workload and declare the job as failed.\r\n> * others?\r\n\r\nUltimately it is about finding a use case that each of those modes can support; The first one is indeed the most common: the use case here is that each index represent a separate \"job\" (processing image frames for example). Not totally sure about the others.\r\n\r\n",
+      "createdAt": "2022-06-27T15:04:55Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1167469222",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5FnESP",
+      "author": {
+        "login": "isibeni"
+      },
+      "authorAssociation": "NONE",
+      "body": "> I guess you mean to transfer the retry count for each index to the new pod instance of the index each time it is recreated? \r\nYes.\r\n\r\nI guess it get's interesting when the user sets the restartPolicy to `OnFailure`. IIRC the job controller currently also checks if the restartCount of the containers are exceeding the backOffLimit. If we also want to do that here the implementation gets tricky ",
+      "createdAt": "2022-06-27T20:43:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1167869071",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5IwglQ",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "NONE",
+      "body": "I was just discussing this with @mimowo on the Slack. An additional use case I was thinking of would be running integration tests; we'd certainly expect \"failures\" but might want several configurations as to how aggressively that we want to terminate the test run, since each test might take a while to run.\r\n\r\nCurrently we've hand-rolled something using many single (non-indexed) jobs but it doesn't seem very ideal.",
+      "createdAt": "2022-08-19T13:22:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1220675920",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5IxHIc",
+      "author": {
+        "login": "ahg-g"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Interesting! just curious, aren't there dedicated frameworks for running tests? any reason why you use a custom setup?",
+      "createdAt": "2022-08-19T15:56:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1220833820",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OnA97",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues and PRs according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue or PR as fresh with `/remove-lifecycle stale`\n- Mark this issue or PR as rotten with `/lifecycle rotten`\n- Close this issue or PR with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2022-11-17T15:58:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1318850427",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OnCl2",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-lifecycle stale\r\n\r\nWe are kind of ready for this in 1.27. Any takers?",
+      "createdAt": "2022-11-17T16:03:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1318857078",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OnOcC",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "NONE",
+      "body": "> Interesting! just curious, aren't there dedicated frameworks for running tests? any reason why you use a custom setup?\r\n\r\nSorry, completely missed this. I agree that there are dedicated frameworks for lots of things, but the idea is that having useful primitives in core Kubernetes would be useful for dedicated frameworks to build on top. I think this is one situation where everyone that is currently building is re-inventing the wheel to solve a common set of problems.",
+      "createdAt": "2022-11-17T16:38:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1318905602",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5SnAko",
+      "author": {
+        "login": "anirudhjayakumar"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hi, I would like to comment on the use cases here.\r\n\r\nIf an index reaching its backofflimit can be surfaced at the Job Status level, then I feel just having scenario 1 (Count this index as failed, but still continue with all the other indexes.) is enough for most cases. The user on looking at the status can decide further action including killing the job right away or waiting for X indexes to complete.  But if this cannot be surfaced at the job status level, then having an option to stop all execution right away will be useful as that will be the only way a user know about it. \r\n\r\nI do understand one could list the pods for a given job to figure this out, but that can be very expensive and load etcd and api-server. ",
+      "createdAt": "2023-01-17T19:44:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1385957672",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Srw4p",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "NONE",
+      "body": "Now that we have the new PodFailurePolicy feature in 1.26 beta, I think that really meshes nicely with this feature.\r\n\r\nBasically we'd have a backoffLimitPerIndex and a new FailIndex action on the pod failure policy. The regular case would be that the index would retry up to the backoff limit and then the index would fail. All of the other indices would run to completion.\r\n\r\nIf you use the FailIndex action, then that index would fail immediately without retrying and the other indices would run to completion.\r\nIf you use the FailJob action, the entire job would fail without retrying and the other indices would get cleaned up.",
+      "createdAt": "2023-01-18T14:55:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1387204137",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5SrxIx",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "NONE",
+      "body": "Now in terms of the details of the API itself, I think that a new field like backoffLimitPerIndex would be good. Some sort of way to say, it’s okay for X number of indices to fail before the job fails would also be a good feature, but I’m not sure whether re-using the backoffLimit field for that would be confusing or not. Are there any other examples from the rest of the Kubernetes API that we could draw from? @mimowo ",
+      "createdAt": "2023-01-18T14:56:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1387205169",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5SsMJu",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@jensentanlo would you like to draft a KEP? Even if it doesn't make it to 1.27, it would be nice to make progress on a design.\r\n\r\n> I think that a new field like backoffLimitPerIndex would be good.\r\n\r\nAnother option would be something like `backoffLimitTarget: Job|Index` within the `podFailurePolicy` object.",
+      "createdAt": "2023-01-18T16:05:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1387315822",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5TRgy-",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "NONE",
+      "body": "> @jensentanlo would you like to draft a KEP? Even if it doesn't make it to 1.27, it would be nice to make progress on a design.\r\n> \r\n> > I think that a new field like backoffLimitPerIndex would be good.\r\n> \r\n> Another option would be something like `backoffLimitTarget: Job|Index` within the `podFailurePolicy` object.\r\n\r\nI should have some time so I will write it up.\r\n\r\nAnd thank you for the feedback, that's a great suggestion.",
+      "createdAt": "2023-01-19T14:53:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1397099710",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5TfsIr",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "NONE",
+      "body": "@alculquicondor I'm currently writing the KEP. What SIG should I put as the sponsoring SIG?",
+      "createdAt": "2023-01-23T18:48:32Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1400816171",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Tfsy_",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Apps",
+      "createdAt": "2023-01-23T18:51:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1400818879",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ajCfc",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle stale`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2023-04-23T19:06:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1519134684",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5aj8_O",
+      "author": {
+        "login": "ahg-g"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2023-04-24T04:40:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1519374286",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5aon2E",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @mimowo ",
+      "createdAt": "2023-04-24T17:59:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1520598404",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5xbJJ1",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle stale`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2024-01-22T02:27:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1902940789",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5xfc7J",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-lifecycle stale\r\n\r\nThis is being tracked in kubernetes/enhancements#3850\r\n\r\n/close",
+      "createdAt": "2024-01-22T14:03:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1904070345",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5xfc_M",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor: Closing this issue.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1904070345):\n\n>/remove-lifecycle stale\r\n>\r\n>This is being tracked in kubernetes/enhancements#3850\r\n>\r\n>/close\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2024-01-22T14:03:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1904070604",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2022-04-28T16:03:28Z",
+  "number": 109712,
+  "title": "An Indexed Job mode that allows every index to execute",
+  "url": "https://github.com/kubernetes/kubernetes/issues/109712"
+}

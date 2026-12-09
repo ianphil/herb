@@ -97,6 +97,7 @@ def main(argv):
     meetings = cfg.get("meetings") or []
     meeting_files = {m["source"] for m in meetings}
     extra_rules = cfg.get("covered_by") or {}
+    snapshots = {label: f"test snapshot at merge of {v['pr']}" for label, v in (cfg.get("test_snapshots") or {}).items()}
 
     def parent(r):
         m = re.search(r"-pr-(\d+)\.diff$|commits/pr-(\d+)/", r)
@@ -107,6 +108,9 @@ def main(argv):
             return r.replace("-kep.yaml", "-README.md")
         if r in meeting_files:
             return "events: meeting_agenda_item"
+        m = re.match(r"sources/tests/([^/]+)/", r)
+        if m and m[1] in snapshots:
+            return snapshots[m[1]]
         for pat, target in extra_rules.items():
             if fnmatch.fnmatch(r, pat):
                 return target

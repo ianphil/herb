@@ -67,9 +67,6 @@ meetings:
 # covered_by rules for companion files without their own events (glob -> parent)
 covered_by:
   "sources/docs/changelog-*": release events (T38/T46/T52) and linked PRs
-  "sources/tests/alpha/*": sources/commits/kubernetes-pr-99728.json
-  "sources/tests/ga/*": sources/commits/kubernetes-pr-128247.json
-
 # Baseline (scripts/baseline.py)
 baseline:
   repo: kubernetes/kubernetes

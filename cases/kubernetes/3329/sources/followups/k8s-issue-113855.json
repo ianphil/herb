@@ -1,0 +1,151 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEyOTkwNjQ=",
+    "is_bot": false,
+    "login": "alculquicondor",
+    "name": "Aldo Culquicondor"
+  },
+  "body": "### What would you like to be added?\r\n\r\nCurrently, the job controller considers a terminating Pod (`.DeletionTimestamp != nil`) as failed, to be able to account for orphan Pods (Pods assigned to nodes that don't exist). This is because orphan Pods are just removed and not transitioned to a Failed state.\r\n\r\nWhen the feature gate `PodDisruptionConditions` is enabled, the pod garbage collector transitions Pods to Failed state.\r\nThen, the Job controller can wait for the Pods to terminate in this case.\r\n\r\nRemaining work: wait for Pods to finish for all Jobs, not just the ones with a podFailurePolicy, for consistency.\r\n\r\n### Why is this needed?\r\n\r\nA terminating Pod could exit with a code that matches a job pod failure policy, which we should respect.",
+  "closedAt": "2023-03-22T14:20:51Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5OMBjn",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor: This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2022-11-11T14:41:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113855#issuecomment-1311774951",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OMCzC",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig apps\r\n/area batch",
+      "createdAt": "2022-11-11T14:46:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113855#issuecomment-1311780034",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OMD1I",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "PodDisruptionConditions is not opt-in, correct (when the feature is enabled, as it is by default in master, the conditions get added)?\r\n\r\nDoes this impact job controller logic for _all_ jobs, or does it only matter for jobs that opted into using `podFailurePolicy`?\r\n\r\nIf the former, I'd revisit whether we can graduate PodDisruptionConditions.\r\n\r\nIf the latter, I think I'd document that as a known issue for `podFailurePolicy` jobs in 1.26, fix it in 1.27, and possibly backport the fix.",
+      "createdAt": "2022-11-11T14:50:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113855#issuecomment-1311784264",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OMFmH",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Correct, it's not opt-in.\r\n\r\nCurrently, `PodDisruptionConditions` is not used by the job controller. The job controller has its own feature gate `JobPodFailurePolicy` that controls whether it uses or ignores podFailurePolicy.\r\n\r\nIf we start waiting for Pods to terminate, we can do it just for the jobs that use `podFailurePolicy`, when both `PodDisruptionConditions` and `JobPodFailurePolicy` are enabled.\r\n\r\nSo yes, I think we could document as known issue.",
+      "createdAt": "2022-11-11T14:57:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113855#issuecomment-1311791495",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OMFri",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/cc @mimowo ",
+      "createdAt": "2022-11-11T14:58:08Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113855#issuecomment-1311791842",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ObmNS",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Remaining work: wait for Pods to finish for all Jobs, not just the ones with a podFailurePolicy, for consistency.\r\n\r\nWe might have to wait until PodDisruptionConditions graduates to GA.\r\n\r\n/lifecycle frozen\r\n/priority backlog",
+      "createdAt": "2022-11-15T21:00:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113855#issuecomment-1315857234",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5UyCmd",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This is planned for GA+1 under this KEP: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures#deprecation.",
+      "createdAt": "2023-02-08T10:53:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113855#issuecomment-1422403997",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YMbRo",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/close \r\nThe remaining work is ticketed under a dedicated issue: https://github.com/kubernetes/kubernetes/issues/116858",
+      "createdAt": "2023-03-22T14:20:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113855#issuecomment-1479652456",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YMbU5",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mimowo: Closing this issue.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/113855#issuecomment-1479652456):\n\n>/close \r\n>The remaining work is ticketed under a dedicated issue: https://github.com/kubernetes/kubernetes/issues/116858\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-03-22T14:20:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113855#issuecomment-1479652665",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2022-11-11T14:40:54Z",
+  "number": 113855,
+  "title": "Job controller should wait for Pods to terminate to match the failure policy",
+  "url": "https://github.com/kubernetes/kubernetes/issues/113855"
+}

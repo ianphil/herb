@@ -1,0 +1,113 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjQ1MzQ2MjE=",
+    "is_bot": false,
+    "login": "rmohr",
+    "name": "Roman Mohr"
+  },
+  "body": "### What happened?\r\n\r\nWe have a pod with the following port mapping:\r\n\r\n```yaml\r\n          - containerPort: 8443\r\n            name: virt-api\r\n            protocol: TCP\r\n          - containerPort: 8443\r\n            name: metrics\r\n            protocol: TCP\r\n```\r\n\r\nWhen a node becomes unavailable, the pod does not get deleted by kubernetes and the deployment never fails over.\r\n\r\nThe  error we get is this:\r\n\r\n```\r\n2023-06-14T22:24:15.730584924Z E0614 22:24:15.730328       1 timed_workers.go:58] NodeLifecycle: timed worker failed with error: \"failed to create manager for existing fields: failed to convert new object (vm-system/virt-api-96cd95f7b-vhgqq; /v1, Kind=Pod) to smd typed: .spec.containers[name=\\\"virt-api\\\"].ports: duplicate entries for key [containerPort=8443,protocol=\\\"TCP\\\"]\"\r\n```\r\n\r\ncaused by [a patch attempt](https://github.com/kubernetes/kubernetes/blob/26f7f8e9804a7435abb25712e70d4b3a566f786b/pkg/controller/nodelifecycle/scheduler/taint_manager.go#L138) prior to deleting the pod.\r\n\r\n### What did you expect to happen?\r\n\r\nI would expect that the managed fields patch does succeed even with such duplicat entries, because:\r\n\r\n1. they are allowed to be added\r\n2. we use here intentionally the same port/proto combination with different names, since that allows us to create orthogonal services. In this case we add to each of our components a `metrics` port description which are backed by one `metrics` service. Prometheus then scrapes all endpoints which register to that service.\r\n\r\n### How can we reproduce it (as minimally and precisely as possible)?\r\n\r\n1. Start a pod with a container with duplicate `containerPort/protocol` entry on k8s `1.26+` where `PodDisruptionConditions` is enabled by default.\r\n2. shut down the node\r\n3. wait for taint manager to delete all pods on that node\r\n4. you can see that the pod is still shown as ready and healthy and that no deletion timestamp is set\r\n5. check the apiserver logs for an error like described above\r\n\r\n### Anything else we need to know?\r\n\r\nThis can also be observed when having duplicate environment variables on containers. The patch fails with the same duplicate key errors. On ENV errors I would however see the issue on our side. There is no use to that. It may however make sense to reject the creation of such pods which have duplicate env variables defined.\r\n\r\nFor the port mapping, it may make sense to also consider the port name when creating keys.\r\n\r\n### Kubernetes version\r\n\r\n<details>\r\n\r\nv1.26.2\r\n\r\n</details>\r\n\r\n\r\n### Cloud provider\r\n\r\n<details>\r\n\r\n</details>\r\n\r\n\r\n### OS version\r\n\r\n<details>\r\n\r\n</details>\r\n\r\n\r\n### Install tools\r\n\r\n<details>\r\n\r\n</details>\r\n\r\n\r\n### Container runtime (CRI) and version (if applicable)\r\n\r\n<details>\r\n\r\n</details>\r\n\r\n\r\n### Related plugins (CNI, CSI, ...) and versions (if applicable)\r\n\r\n<details>\r\n\r\n</details>\r\n",
+  "closedAt": "2023-06-19T13:03:57Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5fLc-r",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-06-19T09:29:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118741#issuecomment-1596837803",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5fMGCT",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/sig apps",
+      "createdAt": "2023-06-19T11:21:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118741#issuecomment-1597005971",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5fMGLu",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mimowo you able to look into this?",
+      "createdAt": "2023-06-19T11:21:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118741#issuecomment-1597006574",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5fMJMw",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "It is the same issue: https://github.com/kubernetes/kubernetes/issues/118261. We need input from api machinery on the way to resolve this.\r\n\r\nFYI @apelisse @alculquicondor ",
+      "createdAt": "2023-06-19T11:30:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118741#issuecomment-1597018928",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5fMqYQ",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/close\r\njust because it's a duplicate of #118261",
+      "createdAt": "2023-06-19T13:03:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118741#issuecomment-1597154832",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5fMqbL",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor: Closing this issue.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/118741#issuecomment-1597154832):\n\n>/close\r\n>just because it's a duplicate of #118261\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-06-19T13:03:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118741#issuecomment-1597155019",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2023-06-19T09:29:22Z",
+  "number": 118741,
+  "title": "Feature gate PodDisruptionConditions sometimes silently breaks delete operations on pods when node becomes unavailable",
+  "url": "https://github.com/kubernetes/kubernetes/issues/118741"
+}

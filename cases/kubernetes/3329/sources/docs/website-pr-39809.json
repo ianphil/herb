@@ -1,0 +1,555 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "Updates the documentation about the fix for Kubelet in 1.27 to transition all deleted pods into a terminal phase: https://github.com/kubernetes/kubernetes/pull/115331.\r\n\r\nIn particular, this solves the known issue for Jobs using pod failure policy in 1.26, that deleted pods could get stuck in the pending phase: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures#proposed-solution-for-the-3rd-scenario.\r\n\r\n<!--\r\n\r\n Hello!\r\n\r\n Remember to ADD A DESCRIPTION and delete this note before submitting\r\n your pull request. The description should explain what will change,\r\n and why.\r\n\r\n PLEASE title the FIRST commit appropriately, so that if you squash all\r\n your commits into one, the combined commit message makes sense.\r\n For overall help on editing and submitting pull requests, visit:\r\n  https://kubernetes.io/docs/contribute/suggesting-improvements/\r\n\r\n Use the default base branch, “main”, if you're documenting existing\r\n features in the English localization.\r\n\r\n If you're working on a different localization (not English), see\r\n https://kubernetes.io/docs/contribute/new-content/overview/#choose-which-git-branch-to-use\r\n for advice.\r\n\r\n If you're documenting a feature that will be part of a future release, see\r\n https://kubernetes.io/docs/contribute/new-content/new-features/ for advice.\r\n\r\n-->\r\n",
+  "closedAt": "2023-03-23T05:28:23Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAxF--s5WyNAW",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">✅</span> Pull request preview available for checking\nBuilt [without sensitive environment variables](https://docs.netlify.com/configure-builds/environment-variables/#sensitive-variable-policy)\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | 3403162721b5067678c3f3d371f482e7f302cb6b |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-main-staging/deploys/64182ebb57bc75000890f7da |\n|<span aria-hidden=\"true\">😎</span> Deploy Preview | [https://deploy-preview-39809--kubernetes-io-main-staging.netlify.app](https://deploy-preview-39809--kubernetes-io-main-staging.netlify.app) |\n|<span aria-hidden=\"true\">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTM5ODA5LS1rdWJlcm5ldGVzLWlvLW1haW4tc3RhZ2luZy5uZXRsaWZ5LmFwcCJ9.RZG8ZfRQjfCmmLT6aoh_dGsu830TVzqvudDF-2qMe8I)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n\n_To edit notification comments on pull requests, go to your [Netlify site settings](https://app.netlify.com/sites/kubernetes-io-main-staging/settings/deploys#deploy-notifications)._",
+      "createdAt": "2023-03-06T11:58:06Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/39809#issuecomment-1456001046",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5X-1nn",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-03-20T11:56:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/39809#issuecomment-1476090343",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5X_Jwj",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/sig node\r\n/sig apps",
+      "createdAt": "2023-03-20T12:46:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/39809#issuecomment-1476172835",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5YAH6b",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "LGTM from sig apps",
+      "createdAt": "2023-03-20T15:19:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/39809#issuecomment-1476427419",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5YDGEP",
+      "author": {
+        "login": "tengqm"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/approve\r\n",
+      "createdAt": "2023-03-21T02:45:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/39809#issuecomment-1477206287",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5YDGFA",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/website/pull/39809#issuecomment-1477206287\" title=\"Approved\">tengqm</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fwebsite).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[content/en/OWNERS](https://github.com/kubernetes/website/blob/dev-1.27/content/en/OWNERS)~~ [tengqm]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2023-03-21T02:46:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/39809#issuecomment-1477206336",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5YD4l7",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @bobbypage @SergeyKanzhelev ",
+      "createdAt": "2023-03-21T08:04:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/39809#issuecomment-1477413243",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5YEh2e",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor I have yet extended the tasks with an example which is only possible since the 1.27 Kubelet changes. PTAL.",
+      "createdAt": "2023-03-21T10:18:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/39809#issuecomment-1477582238",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5YGGAl",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Thank you for reviewing @alculquicondor. I've squashed all the commits. Looking for sig-node review.",
+      "createdAt": "2023-03-21T14:58:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/39809#issuecomment-1477992485",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5YQIFm",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Thank you for the updates, the pod lifecycle updates look great to me!\r\n\r\n/lgtm",
+      "createdAt": "2023-03-23T05:26:41Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/39809#issuecomment-1480622438",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5YQIGb",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: a23d98577274e481a65142a2b250b1dee6ac2d92</details>",
+      "createdAt": "2023-03-23T05:26:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/39809#issuecomment-1480622491",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2023-03-06T11:43:19Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        },
+        {
+          "email": "1299064+alculquicondor@users.noreply.github.com",
+          "id": "MDQ6VXNlcjEyOTkwNjQ=",
+          "login": "alculquicondor",
+          "name": "Aldo Culquicondor"
+        }
+      ],
+      "committedDate": "2023-03-21T14:56:19Z",
+      "messageBody": "Co-authored-by: Aldo Culquicondor <1299064+alculquicondor@users.noreply.github.com>",
+      "messageHeadline": "Update for KEP3329: \"Retriable and non-retriable Pod failures for Jobs\"",
+      "oid": "801b556183b2e8a29c601325f69c66b86af3a7d3"
+    }
+  ],
+  "createdAt": "2023-03-06T11:44:51Z",
+  "files": [
+    {
+      "path": "content/en/docs/concepts/workloads/controllers/job.md",
+      "additions": 11,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/disruptions.md",
+      "additions": 0,
+      "deletions": 5,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/pod-lifecycle.md",
+      "additions": 8,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/tasks/job/pod-failure-policy.md",
+      "additions": 111,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/examples/controllers/job-pod-failure-policy-config-issue.yaml",
+      "additions": 19,
+      "deletions": 0,
+      "changeType": "ADDED"
+    }
+  ],
+  "mergedAt": "2023-03-23T05:28:23Z",
+  "number": 39809,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAxF--s5QYb_F",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-20T13:52:05Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b8009ac2a4fffab3c43e0a89ea22b0dde718ec83"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5QYnAd",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-20T14:05:30Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b8009ac2a4fffab3c43e0a89ea22b0dde718ec83"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5QYtfn",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-20T14:18:17Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b8009ac2a4fffab3c43e0a89ea22b0dde718ec83"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5QYtvE",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-20T14:18:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b8009ac2a4fffab3c43e0a89ea22b0dde718ec83"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5QYuOH",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-20T14:19:43Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b8009ac2a4fffab3c43e0a89ea22b0dde718ec83"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5QY5op",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-20T14:41:05Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b8009ac2a4fffab3c43e0a89ea22b0dde718ec83"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5QY5-Q",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-20T14:41:45Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b8009ac2a4fffab3c43e0a89ea22b0dde718ec83"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5QZFai",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-20T15:02:17Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b8009ac2a4fffab3c43e0a89ea22b0dde718ec83"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5QZLW8",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-20T15:13:43Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b8009ac2a4fffab3c43e0a89ea22b0dde718ec83"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5QZL6l",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-20T15:14:49Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b8009ac2a4fffab3c43e0a89ea22b0dde718ec83"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5QZNWm",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-20T15:17:21Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "52f972b2d3ceb43165b2f844e91c1936ff9ff901"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5QZPbG",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-20T15:19:00Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "52f972b2d3ceb43165b2f844e91c1936ff9ff901"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5QdWos",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-21T08:05:23Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b8009ac2a4fffab3c43e0a89ea22b0dde718ec83"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5Qfc1o",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-21T13:27:40Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "becad175c3da2236fb6f916c1fa5579b3f8ca268"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5Qf1he",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-21T13:52:06Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "becad175c3da2236fb6f916c1fa5579b3f8ca268"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5Qf2wA",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-21T13:53:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "becad175c3da2236fb6f916c1fa5579b3f8ca268"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5Qf22F",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-21T13:54:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "becad175c3da2236fb6f916c1fa5579b3f8ca268"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5Qf3Gi",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-21T13:54:36Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "becad175c3da2236fb6f916c1fa5579b3f8ca268"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5Qf3S6",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-21T13:54:54Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b8009ac2a4fffab3c43e0a89ea22b0dde718ec83"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5Qf7UZ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-21T14:00:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "becad175c3da2236fb6f916c1fa5579b3f8ca268"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5QgZf9",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "LGTM as job approver",
+      "submittedAt": "2023-03-21T14:49:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "a3e66a7e9e195fc1614e1bd18ce3e6771bbc467a"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Update docs for KEP3329: \"Retriable and non-retriable Pod failures for jobs",
+  "url": "https://github.com/kubernetes/website/pull/39809"
+}

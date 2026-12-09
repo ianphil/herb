@@ -1,0 +1,255 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n#### What type of PR is this?\r\n\r\n/kind bug\r\n/kind regression\r\n\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n#### What this PR does / why we need it:\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\nPart of #114882 (in condition)\r\n- Tracking issue: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n#### Special notes for your reviewer:\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nFix a regression in default 1.26 configurations with the PodDisruptionConditions feature enabled where preemptor pod metadata can be included in the message of DisruptionTarget condition\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\n\r\n```\r\n",
+  "closedAt": "2023-01-09T19:15:41Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5R-Sik",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mimowo: This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-01-09T08:54:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/114914#issuecomment-1375283364",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5R-SvT",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @Huang-Wei ",
+      "createdAt": "2023-01-09T08:55:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/114914#issuecomment-1375284179",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5R-VmK",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 82359027eb66235b0bc7f3b9106820a9df3e1a2c</details>",
+      "createdAt": "2023-01-09T09:04:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/114914#issuecomment-1375295882",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5R-n1I",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-01-09T10:07:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/114914#issuecomment-1375370568",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5R_9sg",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve",
+      "createdAt": "2023-01-09T14:39:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/114914#issuecomment-1375722272",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5R_92Z",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/114914#issuecomment-1375722272\" title=\"Approved\">alculquicondor</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/114914#\" title=\"Author self-approved\">mimowo</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[pkg/scheduler/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/OWNERS)~~ [alculquicondor]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2023-01-09T14:39:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/114914#issuecomment-1375722905",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5SBA3M",
+      "author": {
+        "login": "Huang-Wei"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "createdAt": "2023-01-09T17:32:07Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/114914#issuecomment-1375997388",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5SBA5X",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 1930bf61fe8d829a3a40decad40f1d96ad6790ee</details>",
+      "createdAt": "2023-01-09T17:32:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/114914#issuecomment-1375997527",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6MxkV_",
+      "author": {
+        "login": "hLanceNuro"
+      },
+      "authorAssociation": "NONE",
+      "body": "Drive by comment: Is there any way to opt into this behavior? It is useful for us to determine which pod was the preemptor for a given preempted pod.",
+      "createdAt": "2024-09-19T17:37:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/114914#issuecomment-2361804159",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Mxnfs",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "we changed the event to include pod UID https://github.com/mimowo/kubernetes/blob/f0415a65b41e5eecc04425992c612832b27915f9/pkg/scheduler/framework/preemption/preemption.go#L388\r\n\r\nWe can do the same for the condition. Feel free to send a PR.",
+      "createdAt": "2024-09-19T17:44:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/114914#issuecomment-2361817068",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6MxvNd",
+      "author": {
+        "login": "hLanceNuro"
+      },
+      "authorAssociation": "NONE",
+      "body": "> we changed the event to include pod UID https://github.com/mimowo/kubernetes/blob/f0415a65b41e5eecc04425992c612832b27915f9/pkg/scheduler/framework/preemption/preemption.go#L388\r\n> \r\n> We can do the same for the condition. Feel free to send a PR.\r\n\r\nOh that's exactly what we need. Our version of k8s is still logging `Preempted by a pod on node` so we must be on a version cut between this PR and https://github.com/kubernetes/kubernetes/pull/119971.\r\n\r\nThanks for the quick reply :slightly_smiling_face: ",
+      "createdAt": "2024-09-19T18:03:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/114914#issuecomment-2361848669",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2023-01-09T08:52:09Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2023-01-09T11:22:19Z",
+      "messageBody": "… metadata",
+      "messageHeadline": "Adjust DisruptionTarget condition message to do not include preemptor…",
+      "oid": "bdf58ce2eb430f1ed09dcc2a27d88a57fdd9f2f0"
+    }
+  ],
+  "createdAt": "2023-01-09T08:54:17Z",
+  "files": [
+    {
+      "path": "pkg/scheduler/framework/preemption/preemption.go",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2023-01-09T19:15:40Z",
+  "number": 114914,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks5J6uJ-",
+      "author": {
+        "login": "chendave"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "submittedAt": "2023-01-09T09:04:32Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5J6u7A",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-01-09T09:06:43Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5J7MZN",
+      "author": {
+        "login": "denkensk"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-01-09T10:32:30Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Adjust DisruptionTarget condition message to do not include preemptor pod metadata",
+  "url": "https://github.com/kubernetes/kubernetes/pull/114914"
+}

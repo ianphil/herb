@@ -1,0 +1,891 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEyOTkwNjQ=",
+    "is_bot": false,
+    "login": "alculquicondor",
+    "name": "Aldo Culquicondor"
+  },
+  "body": "### What happened?\r\n\r\nWhen a Pod belonging to a Job is deleted, the job controller creates a replacement pod immediately, even if parallelism is set to 1 and backoffLimit is set to 0.\r\n\r\n### What did you expect to happen?\r\n\r\nThis depends on the use case, but some applications fail when there are more than one pod.\r\n\r\nFor example, tensorflow fails with:\r\n\r\n```\r\n /job:worker/task:4: Duplicate task registration with task_name=/job:worker/replica:0/task:4\r\n```\r\n\r\nThis applications will benefit from a delayed Pod creation until the original Pod is marked as Failed/Succeeded.\r\n\r\n### How can we reproduce it (as minimally and precisely as possible)?\r\n\r\n1. Create a Job that takes some time to clean up on SIGTERM. You can use `gcr.io/k8s-staging-perf-tests/sleep` with `-termination-grace-period 1m`\r\n2. Delete the pod.\r\n3. Observe that there are two pods running.\r\n\r\nWhile here we do a manual DELETE, it could come as a result of preemption from kube-scheduler or a Node maintenance event, which could be common.\r\n\r\n### Anything else we need to know?\r\n\r\nIIUC, the existing behavior is similar to that of ReplicaSets and it's the behavior that Jobs had from the beginning.\r\n\r\nA comment from an internal discussion with @erictune:\r\n\r\n> This non-locking behavior was chosen when Job was designed.  At that time, there was no completionMode: Indexed.  Without an index, even if we waited for complete termination, the user would still need to do their own locking/coordination process, or ensure idempotence.  So it would just slow down the Job controller with no benefit.  \r\n\r\nAlso, at that time there was no PodFailurePolicy. If the user sets a rule for FailJob, we might be creating a replacement pod before being able to act on the policy (related to point 3 in https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures#marking-pods-as-failed kubernetes/enhancements#3329).\r\n\r\nSo I propose that we treat this as a bugfix for Jobs (Indexed or NonIndexed) that use the PodFailurePolicy (still in Beta).\r\n\r\nWhile an argument could be made that this is an issue with Indexed Jobs, regardless of whether they are using PodFailurePolicy, it's unclear if there are users depending on fast recreation. We could provide this as an option in the PodFailurePolicy as well.\r\n\r\n### Kubernetes version\r\n\r\nmaster\r\n\r\n### Cloud provider\r\n\r\n<details>\r\nN/A\r\n</details>\r\n\r\n\r\n### OS version\r\n\r\n<details>\r\n\r\n```console\r\n# On Linux:\r\n$ cat /etc/os-release\r\n# paste output here\r\n$ uname -a\r\n# paste output here\r\n\r\n# On Windows:\r\nC:\\> wmic os get Caption, Version, BuildNumber, OSArchitecture\r\n# paste output here\r\n```\r\n\r\n</details>\r\n\r\n\r\n### Install tools\r\n\r\n<details>\r\n\r\n</details>\r\n\r\n\r\n### Container runtime (CRI) and version (if applicable)\r\n\r\n<details>\r\n\r\n</details>\r\n\r\n\r\n### Related plugins (CNI, CSI, ...) and versions (if applicable)\r\n\r\n<details>\r\n\r\n</details>\r\n",
+  "closedAt": "2023-07-21T13:46:11Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5VcZWM",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig apps\r\n/wg batch",
+      "createdAt": "2023-02-16T18:10:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433507212",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VcZbJ",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/area controller/job",
+      "createdAt": "2023-02-16T18:10:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433507529",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VcZbr",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor: The label(s) `area/controller/job` cannot be applied, because the repository doesn't have them.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433507529):\n\n>/area controller/job\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-02-16T18:10:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433507563",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VcZd9",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/area workload/job",
+      "createdAt": "2023-02-16T18:10:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433507709",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VcZep",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor: The label(s) `area/workload/job` cannot be applied, because the repository doesn't have them.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433507709):\n\n>/area workload/job\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-02-16T18:10:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433507753",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VcZl3",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/area workload-api/job",
+      "createdAt": "2023-02-16T18:10:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433508215",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VcZuH",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "cc @soltysh @kow3ns @janetkuo ",
+      "createdAt": "2023-02-16T18:11:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433508743",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VcdJV",
+      "author": {
+        "login": "ahg-g"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "What is the proposed fix? Is it to delay creation until we get the exit code on the deleted pod when using PodFailurePolicy? Do we want to do this in general or only for IndexedJobs (I don't see a reason to restrict it, but worth clarifying)?",
+      "createdAt": "2023-02-16T18:23:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433522773",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VcjV_",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Delay until the original Pod gets a Failed or Succeeded phase, when using PodFailurePolicy. Clarified in the description.\r\n\r\n> Do we want to do this in general or only for IndexedJobs (I don't see a reason to restrict it, but worth clarifying)?\r\n\r\nSee the `Anything else we need to know` section.\r\n",
+      "createdAt": "2023-02-16T18:38:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433548159",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VcmDk",
+      "author": {
+        "login": "ahg-g"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> See the Anything else we need to know section.\r\n\r\nI read that, it is not clear what it is being suggested..",
+      "createdAt": "2023-02-16T18:46:46Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433559268",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Vcm2v",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> So I propose that we treat this as a bugfix when using PodFailurePolicy (still in Beta).\r\n\r\nThat's my current proposal, but we'll have more clarity after the SIG meeting on Monday.\r\n\r\nEDIT: edited the description a little, I hope that clarifies.",
+      "createdAt": "2023-02-16T18:49:34Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433562543",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VcqEF",
+      "author": {
+        "login": "vsoch"
+      },
+      "authorAssociation": "NONE",
+      "body": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433548159\r\n\r\n> Delay until the original Pod gets a Failed or Succeeded phase, when using PodFailurePolicy. Clarified in the description.\r\n\r\nThis would be my expectation, and what I'd want for a pod deletion (only when it's not done explicitly by me, in which case I wouldn't want it to re-create). For IndexedJob primarily where you have an expectation about the role of each index in the pod, it would be problematic to have two of \"the same\" at the same time, even if one is in the process of going away.",
+      "createdAt": "2023-02-16T19:01:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433575685",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Vcwiq",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "We generally don't distinguish between deletions (we don't even keep that information in the API, except for the new FailureTarget policy). Can you clarify why you want an immediate recreation if you issue the delete yourself?",
+      "createdAt": "2023-02-16T19:27:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433602218",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Vc3OX",
+      "author": {
+        "login": "vsoch"
+      },
+      "authorAssociation": "NONE",
+      "body": "> Can you clarify why you want an immediate recreation if you issue the delete yourself?\r\n\r\nSorry now being clear! I would not want an immediate recreation if I delete myself.",
+      "createdAt": "2023-02-16T19:53:07Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1433629591",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Vp2k4",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "The only issue I can think of is that I imagine people would want a similar behavior for deployments or other apps.  \r\n\r\nWe have certain apps that we deploy that we want only one replica up and if one gets terminated and another starts that could cause problems.  \r\n\r\n",
+      "createdAt": "2023-02-20T13:34:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1437034808",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VvVUc",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Summary of the conclusion from the SIG meeting:\r\nPursue adding a field inside the PodFailurePolicy to control whether to wait for Pods to finish before replacing. SIG Apps is supportive of doing this in 1.27. Developers to pursue the approval from release managers and API approvers.",
+      "createdAt": "2023-02-21T13:14:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1438471452",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VvWAG",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> people would want a similar behavior for deployments or other apps.\r\n\r\n@kannon92 that is a good point. That could be a motivation for have a field in the {Job,Deployment,etc}Spec that all controllers can add, instead of the Job's PodFailurePolicy. ",
+      "createdAt": "2023-02-21T13:15:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1438474246",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5V96RM",
+      "author": {
+        "login": "asm582"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "If a pod is deleted then isn't the case that pod is gone immediately if terminationgraceperiod is set to a low value? ",
+      "createdAt": "2023-02-23T19:07:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1442292812",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5V98Uv",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Yes, but it's generally better to give some time for the pod to terminate gracefully.",
+      "createdAt": "2023-02-23T19:14:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1442301231",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WjPYw",
+      "author": {
+        "login": "elihschiff"
+      },
+      "authorAssociation": "NONE",
+      "body": "I am running into similar issues to what Kevin described\r\n> We have certain apps that we deploy that we want only one replica up and if one gets terminated and another starts that could cause problems.\r\n\r\nThe proposed `Pursue adding a field inside the PodFailurePolicy to control whether to wait for Pods to finish before replacing` feature would be very helpful for me as well.",
+      "createdAt": "2023-03-02T15:42:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1452078640",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WjUeM",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> I am running into similar issues to what Kevin described\r\n> \r\n> > We have certain apps that we deploy that we want only one replica up and if one gets terminated and another starts that could cause problems.\r\n> \r\n> The proposed `Pursue adding a field inside the PodFailurePolicy to control whether to wait for Pods to finish before replacing` feature would be very helpful for me as well.\r\n\r\nThank you @elihschiff.\r\n\r\nFor a bit more context, @elihschiff ran into this issue while using a deployment.  1 pod was being terminated as part of a deployment and another one was starting.  ",
+      "createdAt": "2023-03-02T15:55:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 2
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1452099468",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Wjmnt",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I don't have capacity to work on this for 1.27 and TBH, it's probably good to have a KEP just for this. I'll come back to this in the next release, unless anybody else wants to take a stab.",
+      "createdAt": "2023-03-02T16:37:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1452173805",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WkgcL",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@elihschiff was able to fix his problem by switching to Statefulset.  Do you know why statefulset doesn't have this issue? Maybe @soltysh would know.\r\nAnd @alculquicondor are we thinking that a solution should be a general for Apps spec or keep with the PodFailurePolicy?  ",
+      "createdAt": "2023-03-02T19:04:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1452410635",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Wk129",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Statefulset was designed that way from the beginning. The pod names are preserved across recreations, and since you can't have 2 pods with the same name, that's the only option.\r\n\r\n> And @alculquicondor are we thinking that a solution should be a general for Apps spec or keep with the PodFailurePolicy?\r\n\r\nPotentially, but I would prioritize job.",
+      "createdAt": "2023-03-02T20:24:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1452498365",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WzNsd",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> I don't have capacity to work on this for 1.27 and TBH, it's probably good to have a KEP just for this. I'll come back to this in the next release, unless anybody else wants to take a stab.\r\n\r\nI'd be happy to help but I am bit confused by this.  \r\n\r\nIf this requires a KEP I don't think it would be possible to even get this into 1.27.  Can I add a new API field to the retriable KEP?  Or do we need to draft an entirely new one for this?\r\n\r\nPoint 3 seems contingent on https://github.com/kubernetes/kubernetes/pull/115331 so I'm not sure if we can implement this now?",
+      "createdAt": "2023-03-06T14:42:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1456266013",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Wz9QB",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "A new KEP implies having to work on this for 1.28 or later.\r\n\r\n> Point 3 seems contingent on https://github.com/kubernetes/kubernetes/pull/115331 so I'm not sure if we can implement this now?\r\n\r\nThat is a very good point against doing this in 1.27. Old kubelets that don't mark pods as Failed can hold the progress of a Job. But we should be good to have the new feature as beta in 1.29 (because we support n-2 kubelets)",
+      "createdAt": "2023-03-06T16:30:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1456460801",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5X2Lnw",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> That is a very good point against doing this in 1.27. Old kubelets that don't mark pods as Failed can hold the progress of a Job. But we should be good to have the new feature as beta in 1.29 (because we support n-2 kubelets)\r\n\r\n@kannon92 @alculquicondor As PR #115331 lands in 1.27 it unblocks the work in this feature for 1.28. \r\n\r\nStill the question remains where the field is placed:\r\n1. outside of `podFailurePolicy`, new KEP\r\n**Pro**: allows to transfer the semantics to workloads which don't have `podFailurePolicy`\r\n**Pro**: would not delay pod failure policy graduation\r\n**Con**: is coupled to pod failure policy graduation\r\n\r\n2. under `podFailurePolicy`, new KEP\r\n**Pro**: would not delay pod failure policy graduation\r\n**Con**: is coupled to pod failure policy graduation\r\n\r\n3. under `podFailurePolicy`, under the existing KEP\r\n**Pro**: coupling to the feature reflects the status quo\r\n**Pro**: coupling to pod failure policy can give better impact to the feature\r\n**Con**: may delay graduation of pod failure policy\r\n\r\nI guess all options are sensible to me, my slight preference goes to 3. ",
+      "createdAt": "2023-03-17T13:09:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1473821168",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5X2de1",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Let's bring this back to the sig-apps meeting, as the decision might affect other workload APIs",
+      "createdAt": "2023-03-17T14:03:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1473894325",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5X4mBu",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "If you don’t think this is too difficult of an issue, I’d like to take lead on it in 1.28 if possible?\r\n\r\npending discussion on sig apps of course",
+      "createdAt": "2023-03-17T22:11:16Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1474453614",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5X_Tjp",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Implementation wise, it shouldn't be that hard. The hardest part is coming up with a good field name :sweat_smile: \r\n\r\nBut happy to support you if you want to do it.",
+      "createdAt": "2023-03-20T13:13:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1476212969",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YAzX0",
+      "author": {
+        "login": "kow3ns"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "https://github.com/kubernetes/kubernetes/issues/107920",
+      "createdAt": "2023-03-20T16:58:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1476605428",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YA3Sq",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I think it would be good to explore if similar or same functionality should be available to Deployments and if we should brings this in line on API level. It would solve issues described in https://github.com/kubernetes/kubernetes/issues/107920",
+      "createdAt": "2023-03-20T17:08:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1476621482",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YBiUn",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "What sig-apps components should this solution include? Jobs, CronJobs (via Jobs?), Deployments?\r\n\r\nAny others I should look at?\r\n",
+      "createdAt": "2023-03-20T19:12:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1476797735",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YBrd6",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Most of us at the SIG meeting concluded that it only makes sense for Job and that it can go in the `.podFailurePolicy`. But we'll reassess based on the comments in #107920",
+      "createdAt": "2023-03-20T19:45:10Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1476835194",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YIJy5",
+      "author": {
+        "login": "sfc-gh-kowens"
+      },
+      "authorAssociation": "NONE",
+      "body": "To expand on what @alculquicondor says above\r\n\r\n- StatefulSet is meant for stateful workloads and provides controls to ensure that the identity of a Pod is unique. It already provides for PodManagementPolicy and Partitions to control the semantics of updates.\r\n- DaemonSet (by default) attempts to deploy one Pod per Node (for each node that matches the DeamonSets affinity). MaxSurge can be used to override this behavior\r\n- Deployment and ReplicaSet were never designed to implement fencing semantics that ensures that the number of requested replicas is precise. They were designed to eventually converge on the requested number of replicas while attempting to respect the users declared intent for MinAvailable and MaxSurge. However, there is the potential to add additional semantics to the resource. It just isn't clear that we'd want the same API as what we would use for batch workloads.",
+      "createdAt": "2023-03-21T20:22:32Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1478532281",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YSodp",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I see, the use case in Deployment/ReplicaSet is about not exceeding cluster resource limits in the context of rollouts. I agree: this should have a different API.",
+      "createdAt": "2023-03-23T14:16:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1481279337",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YjKCJ",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign",
+      "createdAt": "2023-03-27T18:08:32Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1485611145",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YjOMP",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "So just so I'm clear:\r\n\r\nDeployment/ReplicaSet would need a separate KEP for rollouts.  \r\n\r\nA priority for this ticket will still be adding a field for Jobs under the PodFailurePolicy KEP.  I take that to mean that we can open a PR against the existing PodFailurePolicy KEP.  \r\n\r\n@mimowo or @alculquicondor Would this be considered a new `PodFailurePolicyAction` ie\r\n\r\n```\r\n  podFailurePolicy:\r\n   \r\n    rules:\r\n    - action: FailJobAndWaitUntilTerminated\r\n      onPodConditions:\r\n      - type: DisruptionTarget\r\n```\r\n\r\nName needs some work but is that the idea of this work?  Or do we assume that `FailJob` really means that we should wait until the pod is fully terminated?",
+      "createdAt": "2023-03-27T18:15:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1485628175",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YmfYw",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I don't think the API is at the level of rules or actions. \r\n\r\nI think about a new field directly under `podFailurePolicy`. This could be either \r\n1. a boolean, say `delayPodRecreationUntilTerminal` (with `false` being the default corresponding to the current semantics), or \r\n2. an enum, say `podRecreation` with options such as `WhenTerminalOrDeleted` (this would be the default), or `WhenTerminal` (the new option).\r\n\r\nI prefer option 1 as it is the minimal API to satisfy the current requirement and it is not clear we will ever need an enum.",
+      "createdAt": "2023-03-28T09:05:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1486485040",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Yn47D",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Thank you @mimowo.\r\n\r\nI am trying to get a example setup that uses podFailurePolicy and reproduces this issue. \r\n\r\nIdeally I'd like to get a programmatic way of reproducing this so we could add it as a e2e test.  \r\n\r\nFollowing @alculquicondor suggestion I have this job:\r\n\r\n```\r\napiVersion: batch/v1\r\nkind: Job\r\nmetadata:\r\n  name: job-slow-cleanup\r\nspec:\r\n  completions: 1\r\n  parallelism: 1\r\n  backoffLimit: 0\r\n  template:\r\n    spec:\r\n      restartPolicy: Never\r\n      containers:\r\n      - name: sleep\r\n        image: gcr.io/k8s-staging-perf-tests/sleep\r\n        args: [\"-termination-grace-period\", \"1m\", \"60s\"]\r\n```\r\n\r\nIf I manually delete a pod, I can get one pod in terminating and other running.  But my problem is that I would want to replicate this with podFailurePolicy.",
+      "createdAt": "2023-03-28T13:04:59Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1486851779",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YoAxl",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> But my problem is that I would want to replicate this with podFailurePolicy.\r\n\r\nIIUC you should be able to reproduce it just with empty list of rules:\r\n\r\n```yaml\r\n  ...\r\n  backoffLimit: 0\r\n  podFailurePolicy:\r\n    rules: []\r\n  ...\r\n```",
+      "createdAt": "2023-03-28T13:24:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1486883941",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YoleB",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> > But my problem is that I would want to replicate this with podFailurePolicy.\r\n> \r\n> IIUC you should be able to reproduce it just with empty list of rules:\r\n> \r\n> ```yaml\r\n>   ...\r\n>   backoffLimit: 0\r\n>   podFailurePolicy:\r\n>     rules: []\r\n>   ...\r\n> ```\r\n\r\nMaybe I wasn't clear.  I'd like to get a case where Job controller automatically deletes the pod via a `FailJob` action and we get a second pod come online.\r\n\r\n",
+      "createdAt": "2023-03-28T14:47:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1487034241",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Yo1SV",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> I'd like to get a case where Job controller automatically deletes the pod via a `FailJob` action and we get a second pod come online.\r\n\r\nbut `FailJob` doesn't delete the pod. I think the idea is that you\r\n1. create the job\r\n2. delete the pod\r\n3. observer there are two pods running at the same time for a while\r\n\r\nwhen doing (1.) with the job as in https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1486851779. \r\n\r\nHowever, we expect to never observe two pods running if the job is created:\r\n```yaml\r\napiVersion: batch/v1\r\nkind: Job\r\nmetadata:\r\n  name: job-slow-cleanup\r\nspec:\r\n  completions: 1\r\n  parallelism: 1\r\n  backoffLimit: 0\r\n  podFailurePolicy:\r\n    delayPodRecreationUntilTerminal: true  # or another better named field\r\n    rules: []\r\n  template:\r\n    spec:\r\n      restartPolicy: Never\r\n      containers:\r\n      - name: sleep\r\n        image: gcr.io/k8s-staging-perf-tests/sleep\r\n        args: [\"-termination-grace-period\", \"1m\", \"60s\"]\r\n```\r\n",
+      "createdAt": "2023-03-28T15:22:32Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1487099029",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YpUv1",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "`FailJob` does not delete the pod that failed, but it would delete other pods in the job that are still running. Although, at this point, I don't think it would recreate any pod.",
+      "createdAt": "2023-03-28T16:17:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1487227893",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Y1D53",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Thanks for clearing that up.  I made some good progress on this issue and I'll aim to add this API to the existing retriable jobs KEP and a PR this week.  I realize we are in a code freeze but just wanted to get it up while it is fresh.  ",
+      "createdAt": "2023-03-30T13:27:18Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1490304631",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Y1HoS",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "sgtm\r\n",
+      "createdAt": "2023-03-30T13:37:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1490319890",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Y2F6m",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I have a PR up for the KEP: https://github.com/kubernetes/enhancements/pull/3931 and a PR for the implementation: https://github.com/kubernetes/kubernetes/pull/117015",
+      "createdAt": "2023-03-30T16:16:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1490575014",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Y7iO7",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> I have a PR up for the KEP: [kubernetes/enhancements#3931](https://github.com/kubernetes/enhancements/pull/3931) and a PR for the implementation: #117015\r\n\r\n@kannon92 thank you for working on this. I have left some comments in the initial pass.",
+      "createdAt": "2023-03-31T14:21:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1492001723",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ZFpU4",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Outcome of the sig-apps meeting:\r\n\r\nWe think that it should live above the `PodFailurePolicy`.  A POC implementation shows that we can include terminating pods in our list of active pods.\r\n\r\nWe decided that we should create a new KEP where we add a new field to the JobSpec to include terminating pods as active and we should call out potential extensions points to the deployment API.  \r\n\r\n\r\n",
+      "createdAt": "2023-04-03T16:45:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1494652216",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ZF122",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Not sure if this is beyond the scope, but maybe we could also maintain the number of terminating pods in the `active` field when setting suspend=true.",
+      "createdAt": "2023-04-03T17:23:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1494703542",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ZF2L5",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "We need this tracking in kueue https://github.com/kubernetes-sigs/kueue/issues/510",
+      "createdAt": "2023-04-03T17:24:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1494704889",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ZF7aG",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Not sure if this is beyond the scope, but maybe we could also maintain the number of terminating pods in the `active` field when setting suspend=true.\r\n\r\nI'll include that in the KEP in there is no objection from @mimowo or @soltysh.  \r\n\r\n",
+      "createdAt": "2023-04-03T17:42:32Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1494726278",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ZNG_L",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Not sure if this is beyond the scope, but maybe we could also maintain the number of terminating pods in the `active` field when setting suspend=true.\r\n\r\nReading this, I think this may be a harder problem than I thought.  \r\n\r\nIt looks like there was an explicit design to mark terminating pods as failed:\r\n\r\nhttps://github.com/kubernetes/kubernetes/blob/master/pkg/controller/job/job_controller.go#L992",
+      "createdAt": "2023-04-04T21:09:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1496608715",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ZWw8E",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> It looks like there was an explicit design to mark terminating pods as failed:\r\n> \r\n> https://github.com/kubernetes/kubernetes/blob/master/pkg/controller/job/job_controller.go#L992\r\n\r\nI don't think this was a design, this is rather a workaround for the fact that orphan pods were stuck in non-terminal phase. Ultimately, under the pod failure policy KEP, we want to count as failed only terminal pods (https://github.com/kubernetes/kubernetes/issues/116858). So, this would nicely play with what your KEP needs.\r\n\r\nSo, when `podFailurePolicy` is present (along with its flags) and `TerminatingPodsAsActive=true` there is no problem - terminating pods as counted as active, not as failed.\r\n\r\nThe only question is how do we transition from where we are now. The options I can see:\r\n1. allow for overlap. So when podFailurePolicy is disabled, but terminatingPodsAsFailed=true, a terminating pod would be counted both in `Active` and `Failed`. \r\n2. setting `terminatingPodsAsFailed: true` requires also `JobPodFailurePolicy` and `PodDisruptionConditions` feature gates, and to be functional. When enabled, it triggers the logic as `podFailurePolicy` to wait with counting until pods are terminal.\r\n\r\nMy preference goes for 1 as much simpler, because it does not require cross-KEP dependencies. I think this should be acceptable since Active is best effort field anyway. WDYT @alculquicondor ?\r\n\r\nNote also, that then `TerminatingPodsAsActive:false` (as current default), but pod failure policy enabled, then a terminating pod is not in Active, but is not in Failed either. It shows that keeping the Active and Failed field in sync might be hard.",
+      "createdAt": "2023-04-06T14:17:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1499139844",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ZbNIU",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> > It looks like there was an explicit design to mark terminating pods as failed:\r\n> > https://github.com/kubernetes/kubernetes/blob/master/pkg/controller/job/job_controller.go#L992\r\n> \r\n> I don't think this was a design, this is rather a workaround for the fact that orphan pods were stuck in non-terminal phase. Ultimately, under the pod failure policy KEP, we want to count as failed only terminal pods (#116858). So, this would nicely play with what your KEP needs.\r\n> \r\n> So, when `podFailurePolicy` is present (along with its flags) and `TerminatingPodsAsActive=true` there is no problem - terminating pods as counted as active, not as failed.\r\n> \r\n> The only question is how do we transition from where we are now. The options I can see:\r\n> \r\n> 1. allow for overlap. So when podFailurePolicy is disabled, but terminatingPodsAsFailed=true, a terminating pod would be counted both in `Active` and `Failed`.\r\n> 2. setting `terminatingPodsAsFailed: true` requires also `JobPodFailurePolicy` and `PodDisruptionConditions` feature gates, and to be functional. When enabled, it triggers the logic as `podFailurePolicy` to wait with counting until pods are terminal.\r\n> \r\n> My preference goes for 1 as much simpler, because it does not require cross-KEP dependencies. I think this should be acceptable since Active is best effort field anyway. WDYT @alculquicondor ?\r\n> \r\n> Note also, that then `TerminatingPodsAsActive:false` (as current default), but pod failure policy enabled, then a terminating pod is not in Active, but is not in Failed either. It shows that keeping the Active and Failed field in sync might be hard.\r\n\r\nI think 1 makes sense.  I have some questions on the KEP so I think maybe implementation details should start migrating to the KEP.  \r\n\r\n \r\n\r\n",
+      "createdAt": "2023-04-07T13:46:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1500303892",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5gkPq_",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/triage accepted\r\n",
+      "createdAt": "2023-07-04T11:58:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1620114111",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2023-02-16T18:07:30Z",
+  "number": 115844,
+  "title": "Jobs create replacement Pods as soon as a Pod is marked for deletion",
+  "url": "https://github.com/kubernetes/kubernetes/issues/115844"
+}

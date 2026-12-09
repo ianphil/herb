@@ -133,7 +133,7 @@
 {"file": "sources/proposals/kep-revisions/2024-10-03-b4e4d164-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2024-10-03-b4e4d164-README.md"}
 {"file": "sources/proposals/kep-revisions/2024-10-10-4c3b0f53-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2024-10-10-4c3b0f53-README.md"}
 {"file": "sources/proposals/kep-revisions/2024-12-13-b00f63a5-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2024-12-13-b00f63a5-README.md"}
-{"file": "sources/tests/alpha/pkg_controller_statefulset_stateful_set_control_test.go", "type": "tests", "kind": "artifact", "covered_by": "sources/commits/kubernetes-pr-99728.json"}
-{"file": "sources/tests/alpha/test_e2e_apps_statefulset.go", "type": "tests", "kind": "artifact", "covered_by": "sources/commits/kubernetes-pr-99728.json"}
-{"file": "sources/tests/ga/test_e2e_apps_statefulset.go", "type": "tests", "kind": "artifact", "covered_by": "sources/commits/kubernetes-pr-128247.json"}
-{"file": "sources/tests/ga/test_integration_statefulset_statefulset_test.go", "type": "tests", "kind": "artifact", "covered_by": "sources/commits/kubernetes-pr-128247.json"}
+{"file": "sources/tests/alpha/pkg_controller_statefulset_stateful_set_control_test.go", "type": "tests", "kind": "artifact", "covered_by": "test snapshot at merge of kubernetes/kubernetes#99728"}
+{"file": "sources/tests/alpha/test_e2e_apps_statefulset.go", "type": "tests", "kind": "artifact", "covered_by": "test snapshot at merge of kubernetes/kubernetes#99728"}
+{"file": "sources/tests/ga/test_e2e_apps_statefulset.go", "type": "tests", "kind": "artifact", "covered_by": "test snapshot at merge of kubernetes/kubernetes#128247"}
+{"file": "sources/tests/ga/test_integration_statefulset_statefulset_test.go", "type": "tests", "kind": "artifact", "covered_by": "test snapshot at merge of kubernetes/kubernetes#128247"}

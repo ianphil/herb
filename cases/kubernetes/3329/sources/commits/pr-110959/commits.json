@@ -1,0 +1,84 @@
+[
+  {
+    "sha": "04fcbd721cd3e72eb9375275891e9bc3e28c3341",
+    "node_id": "C_kwDOHUYYUtoAKDA0ZmNiZDcyMWNkM2U3MmViOTM3NTI3NTg5MWU5YmMzZTI4YzMzNDE",
+    "commit": {
+      "author": {
+        "name": "Michal Wozniak",
+        "email": "mw219725@gmail.com",
+        "date": "2022-08-02T05:58:08Z"
+      },
+      "committer": {
+        "name": "Michal Wozniak",
+        "email": "mw219725@gmail.com",
+        "date": "2022-08-02T09:12:16Z"
+      },
+      "message": "Introduction of a pod condition type indicating disruption. Its `reason` field indicates the reason:\n\n- PreemptionByKubeScheduler (Pod preempted by kube-scheduler)\n- DeletionByTaintManager (Pod deleted by taint manager due to NoExecute taint)\n- EvictionByEvictionAPI (Pod evicted by Eviction API)\n- DeletionByPodGC (an orphaned Pod deleted by PodGC)PreemptedByScheduler (Pod preempted by kube-scheduler)",
+      "tree": {
+        "sha": "62320652c2603c247a818aec7875dc4301b8833c",
+        "url": "https://api.github.com/repos/kubernetes/kubernetes/git/trees/62320652c2603c247a818aec7875dc4301b8833c"
+      },
+      "url": "https://api.github.com/repos/kubernetes/kubernetes/git/commits/04fcbd721cd3e72eb9375275891e9bc3e28c3341",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/kubernetes/kubernetes/commits/04fcbd721cd3e72eb9375275891e9bc3e28c3341",
+    "html_url": "https://github.com/kubernetes/kubernetes/commit/04fcbd721cd3e72eb9375275891e9bc3e28c3341",
+    "comments_url": "https://api.github.com/repos/kubernetes/kubernetes/commits/04fcbd721cd3e72eb9375275891e9bc3e28c3341/comments",
+    "author": {
+      "login": "mimowo",
+      "id": 10359181,
+      "node_id": "MDQ6VXNlcjEwMzU5MTgx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/10359181?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/mimowo",
+      "html_url": "https://github.com/mimowo",
+      "followers_url": "https://api.github.com/users/mimowo/followers",
+      "following_url": "https://api.github.com/users/mimowo/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mimowo/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/mimowo/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mimowo/subscriptions",
+      "organizations_url": "https://api.github.com/users/mimowo/orgs",
+      "repos_url": "https://api.github.com/users/mimowo/repos",
+      "events_url": "https://api.github.com/users/mimowo/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/mimowo/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "mimowo",
+      "id": 10359181,
+      "node_id": "MDQ6VXNlcjEwMzU5MTgx",
+      "avatar_url": "https://avatars.githubusercontent.com/u/10359181?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/mimowo",
+      "html_url": "https://github.com/mimowo",
+      "followers_url": "https://api.github.com/users/mimowo/followers",
+      "following_url": "https://api.github.com/users/mimowo/following{/other_user}",
+      "gists_url": "https://api.github.com/users/mimowo/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/mimowo/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/mimowo/subscriptions",
+      "organizations_url": "https://api.github.com/users/mimowo/orgs",
+      "repos_url": "https://api.github.com/users/mimowo/repos",
+      "events_url": "https://api.github.com/users/mimowo/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/mimowo/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "719f3cf8da49d94da73b9ada1760e6f94e9834dd",
+        "url": "https://api.github.com/repos/kubernetes/kubernetes/commits/719f3cf8da49d94da73b9ada1760e6f94e9834dd",
+        "html_url": "https://github.com/kubernetes/kubernetes/commit/719f3cf8da49d94da73b9ada1760e6f94e9834dd"
+      }
+    ]
+  }
+]

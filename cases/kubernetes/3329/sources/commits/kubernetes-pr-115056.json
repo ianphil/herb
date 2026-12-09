@@ -1,0 +1,222 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "/sig apps\r\n\r\n<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n#### What type of PR is this?\r\n\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n#### What this PR does / why we need it:\r\n\r\nAdding DisruptionTarget condition to pods which are already in terminal phase is wrong, because the DisruptionTarget should communicate the reason for pod failure, but the failure happened earlier due to another reason.\r\n\r\nNote that, this only affects orphaned pods (without a node), because only in this case PodGC attempts to\r\nadd the condition.\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\n- Tracking issue: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n#### Special notes for your reviewer:\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nFix a regression in default 1.26 configurations with the PodDisruptionConditions feature enabled DisruptionTarget conditions were incorrectly added by PodGC for pods which are in terminal phase\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\n\r\n```\r\n",
+  "closedAt": "2023-01-16T11:04:50Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5SW8jh",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-01-13T11:48:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115056#issuecomment-1381746913",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5SYUvE",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 829051382055f2a3ea5d327dc8d643675ff34616</details>",
+      "createdAt": "2023-01-13T16:38:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115056#issuecomment-1382108100",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5SYreY",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/priority important-soon\r\n/kind regression\r\n(because before we wouldn't swap a pod from Succeeded to Failed)",
+      "createdAt": "2023-01-13T18:02:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115056#issuecomment-1382201240",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Seta4",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: ce1656dbee112e214f91cd0728643229a4e9d81b</details>",
+      "createdAt": "2023-01-16T09:59:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115056#issuecomment-1383782072",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Setcg",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/triage accepted",
+      "createdAt": "2023-01-16T09:59:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115056#issuecomment-1383782176",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Setev",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/115056#pullrequestreview-1248178334\" title=\"Approved\">alculquicondor</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/115056#\" title=\"Author self-approved\">mimowo</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/115056#pullrequestreview-1249874384\" title=\"Approved\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[pkg/controller/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/controller/OWNERS)~~ [soltysh]\n- ~~[test/integration/podgc/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/integration/podgc/OWNERS)~~ [soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2023-01-16T09:59:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115056#issuecomment-1383782319",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2023-01-13T11:08:52Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2023-01-13T17:28:44Z",
+      "messageBody": "… terminal phase",
+      "messageHeadline": "PodGC should not add DisruptionTarget condition for pods which are in…",
+      "oid": "3833c0c349b53f08b4e063065d848854837b743c"
+    }
+  ],
+  "createdAt": "2023-01-13T11:09:46Z",
+  "files": [
+    {
+      "path": "pkg/controller/podgc/gc_controller.go",
+      "additions": 9,
+      "deletions": 38,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/podgc/gc_controller_test.go",
+      "additions": 3,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/integration/podgc/podgc_test.go",
+      "additions": 30,
+      "deletions": 5,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2023-01-16T11:04:50Z",
+  "number": 115056,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks5KYsuh",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm\r\n/hold\r\nfor nits\r\n/assign @soltysh \r\n\r\nThis will need backport to 1.26, where the feature is beta.",
+      "submittedAt": "2023-01-13T16:38:30Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5KZMGK",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-01-13T17:32:03Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5KZMJg",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-01-13T17:32:10Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5KZbCe",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-01-13T18:01:38Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "3833c0c349b53f08b4e063065d848854837b743c"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Kf5HQ",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n/approve\r\n/hold cancel",
+      "submittedAt": "2023-01-16T09:58:54Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "3833c0c349b53f08b4e063065d848854837b743c"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "PodGC should not add DisruptionTarget condition for pods which are in terminal phase",
+  "url": "https://github.com/kubernetes/kubernetes/pull/115056"
+}

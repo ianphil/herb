@@ -1,0 +1,207 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "Add a note to document changes in https://github.com/kubernetes/kubernetes/pull/113860\r\n\r\nTracking issue: [Retriable and non-retriable Pod failures for Jobs](https://github.com/kubernetes/enhancements/issues/3329)\r\n\r\n<!-- ℹ️\r\n\r\n Hello!\r\n\r\n Remember to ADD A DESCRIPTION and delete this note before submitting\r\n your pull request. The description should explain what will change,\r\n and why.\r\n\r\n PLEASE title the FIRST commit appropriately, so that if you squash all\r\n your commits into one, the combined commit message makes sense.\r\n For overall help on editing and submitting pull requests, visit:\r\n  https://kubernetes.io/docs/contribute/suggesting-improvements/\r\n\r\n Use the default base branch, “main”, if you're documenting existing\r\n features in the English localization.\r\n\r\n If you're working on a different localization (not English), see\r\n https://kubernetes.io/docs/contribute/new-content/overview/#choose-which-git-branch-to-use\r\n for advice.\r\n\r\n If you're documenting a feature that will be part of a future release, see\r\n https://kubernetes.io/docs/contribute/new-content/new-features/ for advice.\r\n\r\n-->\r\n",
+  "closedAt": "2022-11-24T13:00:06Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAxF--s5PCoyo",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">👷</span> Deploy Preview for *kubernetes-io-vnext-staging* processing.\n\n\n|  Name | Link |\n|---------------------------------|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | 33dceca51f8d9cf6215d5d91c163ee266b93320c |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-vnext-staging/deploys/637f580cfbb94c0008549aa0 |",
+      "createdAt": "2022-11-24T08:10:54Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38040#issuecomment-1326091432",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PDDT_",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/sig apps",
+      "createdAt": "2022-11-24T09:44:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38040#issuecomment-1326200063",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PDgcR",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 371fe867aa7886fd88c91b1df42dd64ec74b8893</details>",
+      "createdAt": "2022-11-24T11:25:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38040#issuecomment-1326319377",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PDkXQ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@soltysh applied changes and squashed. Please renew lgtm",
+      "createdAt": "2022-11-24T11:41:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38040#issuecomment-1326335440",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PDnJO",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 7f0ba1672f2f253daa39114c9501b2f9278f93d9</details>",
+      "createdAt": "2022-11-24T11:53:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38040#issuecomment-1326346830",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PD4tB",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Thanks\r\n\r\n/approve",
+      "createdAt": "2022-11-24T12:58:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38040#issuecomment-1326418753",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5PD4vT",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/website/pull/38040#issuecomment-1326418753\" title=\"Approved\">sftim</a>*, *<a href=\"https://github.com/kubernetes/website/pull/38040#pullrequestreview-1193032795\" title=\"LGTM\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fwebsite).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[content/en/OWNERS](https://github.com/kubernetes/website/blob/dev-1.26/content/en/OWNERS)~~ [sftim]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2022-11-24T12:58:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/38040#issuecomment-1326418899",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2022-11-24T08:06:35Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        },
+        {
+          "email": "tim@scalefactory.com",
+          "id": "",
+          "login": "",
+          "name": "Tim Bannister"
+        },
+        {
+          "email": "soltysh@gmail.com",
+          "id": "MDQ6VXNlcjU3NjM0MQ==",
+          "login": "soltysh",
+          "name": "Maciej Szulik"
+        }
+      ],
+      "committedDate": "2022-11-24T11:39:01Z",
+      "messageBody": "Co-authored-by: Tim Bannister <tim@scalefactory.com>\nCo-authored-by: Maciej Szulik <soltysh@gmail.com>",
+      "messageHeadline": "Add a note about job controller considering failed pods",
+      "oid": "0d23d1d96c520ac76a73f61f4ec6a68a2b3321ef"
+    }
+  ],
+  "createdAt": "2022-11-24T08:10:45Z",
+  "files": [
+    {
+      "path": "content/en/docs/concepts/workloads/controllers/job.md",
+      "additions": 13,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2022-11-24T13:00:06Z",
+  "number": 38040,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAxF--s5HGXLG",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM for SIG Docs",
+      "submittedAt": "2022-11-24T09:44:22Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "856875ef433e6f18482a61f19837ec7a40b2ea39"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5HG7J6",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\nfrom tech pov",
+      "submittedAt": "2022-11-24T11:25:51Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "4f7767a373cdc7889960f4083d254915fb24b101"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5HHDxb",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "submittedAt": "2022-11-24T11:53:10Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "0d23d1d96c520ac76a73f61f4ec6a68a2b3321ef"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Document for \"Wait for Pods to finish before considering Failed in Job\"",
+  "url": "https://github.com/kubernetes/website/pull/38040"
+}

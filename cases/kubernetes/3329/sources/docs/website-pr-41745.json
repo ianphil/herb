@@ -1,0 +1,1086 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjM3ODA0MjU=",
+    "is_bot": false,
+    "login": "kannon92",
+    "name": "Kevin Hannon"
+  },
+  "body": "PodReplacementPolicy updates as part of https://github.com/kubernetes/enhancements/issues/3939",
+  "closedAt": "2023-08-05T11:56:30Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAxF--s5foG2E",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "https://github.com/kubernetes/enhancements/issues/3939",
+      "createdAt": "2023-06-23T14:17:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/41745#issuecomment-1604349316",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5fzHmv",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/sig apps",
+      "createdAt": "2023-06-26T11:09:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/41745#issuecomment-1607236015",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5hzAhI",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "https://github.com/kubernetes/kubernetes/pull/119301#discussion_r1265688824 note I should add here.",
+      "createdAt": "2023-07-18T18:46:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/41745#issuecomment-1640761416",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5h1VLH",
+      "author": {
+        "login": "Atharva-Shinde"
+      },
+      "authorAssociation": "NONE",
+      "body": "[exception request received](https://groups.google.com/a/kubernetes.io/g/release-team/c/aP91c__LHLM/m/ui6kP4B9AwAJ).\r\nHolding until it's approval.\r\n/hold\r\n",
+      "createdAt": "2023-07-19T03:46:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/41745#issuecomment-1641370311",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5h44vj",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Exception was approved and release team gave me the goahead to cancel the hold. https://groups.google.com/g/kubernetes-sig-release/c/8m9_MloKhoI\r\n\r\n/hold cancel",
+      "createdAt": "2023-07-19T15:26:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/41745#issuecomment-1642302435",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5h6qLi",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">👷</span> Deploy Preview for *kubernetes-io-vnext-staging* processing.\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | 4afba1c60990420016905a930ba9f7156c1b71a8 |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-vnext-staging/deploys/64c7fa4fe23aaa0008894f40 |",
+      "createdAt": "2023-07-19T21:13:36Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/41745#issuecomment-1642767074",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5h__Ls",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-07-20T15:45:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/41745#issuecomment-1644163820",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5iAA1d",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/cc @mimowo \r\n\r\nI have a draft of the feature but not sure if this is sufficient.  Would love your thoughts!",
+      "createdAt": "2023-07-20T15:49:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/41745#issuecomment-1644170589",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5iQp16",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "The PR description says this is a placeholder - is that right?",
+      "createdAt": "2023-07-24T20:07:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/41745#issuecomment-1648532858",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5iQwvl",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> The PR description says this is a placeholder - is that right?\r\n\r\nThanks for that.  Updated.",
+      "createdAt": "2023-07-24T20:31:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/41745#issuecomment-1648561125",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5ikgdE",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve\r\n",
+      "createdAt": "2023-07-27T14:28:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/41745#issuecomment-1653737284",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5jSwyU",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@sftim and @cortespao I think I addressed all outstanding comments.",
+      "createdAt": "2023-08-04T16:12:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/41745#issuecomment-1665862804",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5jVIb-",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 2363a7914896c279938eb4918fb5c00b2b83d8e4</details>",
+      "createdAt": "2023-08-05T11:54:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/41745#issuecomment-1666483966",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5jVIcg",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/website/pull/41745#issuecomment-1653737284\" title=\"Approved\">alculquicondor</a>*, *<a href=\"https://github.com/kubernetes/website/pull/41745#pullrequestreview-1563879625\" title=\"Approved\">sftim</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fwebsite).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[content/en/OWNERS](https://github.com/kubernetes/website/blob/dev-1.28/content/en/OWNERS)~~ [sftim]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2023-08-05T11:54:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/41745#issuecomment-1666484000",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2023-06-23T13:56:44Z",
+      "authors": [
+        {
+          "email": "kannon1992@gmail.com",
+          "id": "MDQ6VXNlcjM3ODA0MjU=",
+          "login": "kannon92",
+          "name": "Kevin Hannon"
+        }
+      ],
+      "committedDate": "2023-07-26T19:49:28Z",
+      "messageBody": "",
+      "messageHeadline": "add a section on podrecreationpolicy for jobs",
+      "oid": "f1fe316eec07edb08b9e2cf7d9b6c9a0ec11d473"
+    },
+    {
+      "authoredDate": "2023-07-27T14:24:42Z",
+      "authors": [
+        {
+          "email": "kannon1992@gmail.com",
+          "id": "MDQ6VXNlcjM3ODA0MjU=",
+          "login": "kannon92",
+          "name": "Kevin Hannon"
+        }
+      ],
+      "committedDate": "2023-07-27T14:24:42Z",
+      "messageBody": "",
+      "messageHeadline": "add feature toggle for podreplacementpolicy",
+      "oid": "db4ba0632d48a37082d5396541635cfa15baee0a"
+    },
+    {
+      "authoredDate": "2023-07-27T14:34:26Z",
+      "authors": [
+        {
+          "email": "kannon1992@gmail.com",
+          "id": "MDQ6VXNlcjM3ODA0MjU=",
+          "login": "kannon92",
+          "name": "Kevin Hannon"
+        }
+      ],
+      "committedDate": "2023-07-27T14:34:26Z",
+      "messageBody": "",
+      "messageHeadline": "address comments",
+      "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+    },
+    {
+      "authoredDate": "2023-07-31T18:15:34Z",
+      "authors": [
+        {
+          "email": "kannon1992@gmail.com",
+          "id": "MDQ6VXNlcjM3ODA0MjU=",
+          "login": "kannon92",
+          "name": "Kevin Hannon"
+        }
+      ],
+      "committedDate": "2023-07-31T18:15:34Z",
+      "messageBody": "",
+      "messageHeadline": "add suggestions",
+      "oid": "4afba1c60990420016905a930ba9f7156c1b71a8"
+    }
+  ],
+  "createdAt": "2023-06-23T14:16:36Z",
+  "files": [
+    {
+      "path": "content/en/docs/concepts/workloads/controllers/job.md",
+      "additions": 53,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/reference/command-line-tools-reference/feature-gates.md",
+      "additions": 2,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2023-08-05T11:56:30Z",
+  "number": 41745,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAxF--s5cB91J",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I would suggest to rephrase some parts in accordance to the style guide. Also, wondering if the status of the pod failure policy handling is up to date with the most recent API decistions. Finally, would be nice to xreference the features with links.",
+      "submittedAt": "2023-07-24T18:38:33Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "6abec7e245baa96c65f1b38d71479a97777b74a2"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cCZdO",
+      "author": {
+        "login": "janetkuo"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-07-24T19:35:44Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "6abec7e245baa96c65f1b38d71479a97777b74a2"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cCdyQ",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-24T19:47:20Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "6abec7e245baa96c65f1b38d71479a97777b74a2"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cCnQ-",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-24T20:09:00Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "6abec7e245baa96c65f1b38d71479a97777b74a2"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cCxCY",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-24T20:31:30Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "6abec7e245baa96c65f1b38d71479a97777b74a2"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cH35P",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Generally LGTM, some nits, I would like to also have a nore in pod failure policy, as the modifies its behavior, even when PodRecreationPolicy is disabled. This was discussed as a bug to fix in pod failure policy KEP:, section https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures#beta",
+      "submittedAt": "2023-07-25T14:12:31Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "6104248f6d7b6aeda3c357c9bf2bdd762fa092eb"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cIwxy",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-25T15:37:28Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "6abec7e245baa96c65f1b38d71479a97777b74a2"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cIw1r",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-25T15:37:37Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "6abec7e245baa96c65f1b38d71479a97777b74a2"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cIw9i",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-25T15:37:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "6104248f6d7b6aeda3c357c9bf2bdd762fa092eb"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cIxDu",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-25T15:38:05Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "6104248f6d7b6aeda3c357c9bf2bdd762fa092eb"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cIyle",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM",
+      "submittedAt": "2023-07-25T15:41:20Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "f049b42ed69fae3b3dde8aed8535b692936a092b"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cJpUo",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-25T17:47:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "6abec7e245baa96c65f1b38d71479a97777b74a2"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cSGg4",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-07-26T18:03:17Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "e71339a63a945a2ae4286b69991ed0b3d41eab04"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cXSL_",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-27T11:13:30Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "e71339a63a945a2ae4286b69991ed0b3d41eab04"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cXSPS",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-27T11:13:39Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "e71339a63a945a2ae4286b69991ed0b3d41eab04"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cXSSI",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-27T11:13:45Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "e71339a63a945a2ae4286b69991ed0b3d41eab04"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cXSVi",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-27T11:13:54Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "e71339a63a945a2ae4286b69991ed0b3d41eab04"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cXSa_",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-27T11:14:09Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "e71339a63a945a2ae4286b69991ed0b3d41eab04"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cXSdp",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-27T11:14:16Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "e71339a63a945a2ae4286b69991ed0b3d41eab04"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cXSsa",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-27T11:14:58Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "e71339a63a945a2ae4286b69991ed0b3d41eab04"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cYmkt",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "LGTM from technical PoV",
+      "submittedAt": "2023-07-27T14:18:12Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "f1fe316eec07edb08b9e2cf7d9b6c9a0ec11d473"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cY2g0",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-27T14:34:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "f1fe316eec07edb08b9e2cf7d9b6c9a0ec11d473"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cY2n7",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-27T14:34:56Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "f1fe316eec07edb08b9e2cf7d9b6c9a0ec11d473"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cY21J",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-27T14:35:13Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "f1fe316eec07edb08b9e2cf7d9b6c9a0ec11d473"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5crkAF",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I suggest a few tweaks",
+      "submittedAt": "2023-07-31T14:35:43Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cromP",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Try this.",
+      "submittedAt": "2023-07-31T14:42:29Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5csQ51",
+      "author": {
+        "login": "cortespao"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Adding some suggestions\r\nAlso, please, replace _pods_ with _Pods_ when referring to the K8s resources",
+      "submittedAt": "2023-07-31T15:53:42Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5ctugH",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-31T18:16:13Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5ctul7",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-31T18:16:30Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5ctuoi",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-31T18:16:38Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5ctuxp",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-31T18:17:06Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5ctvsq",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-31T18:19:58Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5ctvvm",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-31T18:20:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5ctvz8",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-31T18:20:20Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5ctv58",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-31T18:20:37Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5ctv_t",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-31T18:20:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5ctwSv",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-31T18:21:21Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5ctxFZ",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-31T18:22:11Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cuIWZ",
+      "author": {
+        "login": "cortespao"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-31T19:26:14Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5cuW89",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-07-31T19:43:43Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "cd0de2832aa65ee974eed8ff4eb6af2c1f815bf9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5dNujJ",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Various previous LGTMs including https://github.com/kubernetes/website/pull/41745#pullrequestreview-1549953325\r\n\r\n/lgtm\r\n/approve",
+      "submittedAt": "2023-08-05T11:54:09Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4afba1c60990420016905a930ba9f7156c1b71a8"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5dmMLU",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@kannon92 found a couple of things",
+      "submittedAt": "2023-08-09T18:54:09Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4afba1c60990420016905a930ba9f7156c1b71a8"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5dm6Zj",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-08-09T20:19:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4afba1c60990420016905a930ba9f7156c1b71a8"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5dm6kz",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-08-09T20:19:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4afba1c60990420016905a930ba9f7156c1b71a8"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5dm7cg",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-08-09T20:20:28Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4afba1c60990420016905a930ba9f7156c1b71a8"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5dnjOu",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-08-09T22:09:09Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4afba1c60990420016905a930ba9f7156c1b71a8"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5dnjdJ",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-08-09T22:09:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4afba1c60990420016905a930ba9f7156c1b71a8"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5dqj3g",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-08-10T09:29:58Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4afba1c60990420016905a930ba9f7156c1b71a8"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5dsVL1",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-08-10T13:27:10Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4afba1c60990420016905a930ba9f7156c1b71a8"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5dsVx_",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-08-10T13:28:20Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4afba1c60990420016905a930ba9f7156c1b71a8"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5dseDK",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-08-10T13:43:48Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4afba1c60990420016905a930ba9f7156c1b71a8"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5dsj3w",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-08-10T13:53:37Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4afba1c60990420016905a930ba9f7156c1b71a8"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Add information about PodReplacementPolicy in Job API",
+  "url": "https://github.com/kubernetes/website/pull/41745"
+}

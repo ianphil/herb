@@ -1,0 +1,33 @@
+case_id: kubernetes/NNNN
+title: ...
+kep: https://github.com/kubernetes/enhancements/tree/master/keps/sig-xxx/NNNN-...
+tracking_issue: https://github.com/kubernetes/enhancements/issues/NNNN
+origin_issue: https://github.com/kubernetes/kubernetes/issues/NNNNN
+sigs: [sig-xxx]
+feature_gates: []
+status: replay-v1
+boundaries:            # each cites a timeline ID
+  problem_known:       # T..
+  effort_start:        # T.. tracking issue opened
+  implementation_start:  # T..
+  alpha:               # T.., vX.Y
+  beta:                # T.., vX.Y
+  ga:                  # T.., vX.Y
+  history_cutoff:      # latest collected follow-up
+repositories:
+  kubernetes/kubernetes:
+    base:              # baseline.yaml base_commit
+    alpha_merge:
+    ga_merge:
+  kubernetes/enhancements:
+    kep_first_merged:
+files:
+  config: case.yaml
+  moments: moments.yaml
+  baseline: baseline.yaml
+  events: events.jsonl
+  timeline: timeline.jsonl
+  narrative: narrative.md
+  report: case-report.md
+  sources: sources/sources.jsonl
+regenerate: see .agents/skills/herb-kubernetes/SKILL.md (scripts/events.py, timeline.py, validate.py)

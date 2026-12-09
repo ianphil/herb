@@ -1,0 +1,743 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjE4MzY0MzQx",
+    "is_bot": false,
+    "login": "kerthcet",
+    "name": "Kante Yin"
+  },
+  "body": "### Enhancement Description\r\n\r\n- One-line enhancement description (can be used as a release note): Add a new field maxRestartTimes to podSpec when running into RestartPolicyOnFailure\r\n- Kubernetes Enhancement Proposal:  [WIP](https://github.com/kubernetes/enhancements/pull/3339/)\r\n- Discussion Link: <!-- link to SIG mailing list thread, meeting, or recording where the Enhancement was discussed before KEP creation --> https://github.com/kubernetes/kubernetes/issues/65797\r\n- Primary contact (assignee): @kerthcet\r\n- Responsible SIGs: \r\n  - sig/node\r\n  - sig/apps\r\n- Enhancement target (which target equals to which milestone):\r\n  - Alpha release target (x.y): 1.29\r\n  - Beta release target (x.y): 1.31\r\n  - Stable release target (x.y):\r\n- [ ] Alpha\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/3339\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update PR(s):\r\n\r\n<!-- Uncomment these as you prepare the enhancement for the next stage\r\n- [ ] Beta\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n- [ ] Stable\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n-->\r\n\r\n_Please keep this description up to date. This will help the Enhancement Team to track the evolution of the enhancement efficiently._\r\n",
+  "closedAt": "2026-01-19T18:59:31Z",
+  "comments": [
+    {
+      "id": "IC_kwDOA3OuhM5D-S-h",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig node apps\r\n",
+      "createdAt": "2022-05-29T08:40:17Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1140404129",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5D-TGe",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I think the goal of the KEP is clearly as the title describes, and the KEP is also on the way. Just want to make sure whether this feature will be accepted on top design.\r\n/assign",
+      "createdAt": "2022-05-29T08:44:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1140404638",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5Js7A8",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues and PRs according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue or PR as fresh with `/remove-lifecycle stale`\n- Mark this issue or PR as rotten with `/lifecycle rotten`\n- Close this issue or PR with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2022-09-05T03:43:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1236512828",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5Js83C",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2022-09-05T04:04:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1236520386",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5PpqfP",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues and PRs according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue or PR as fresh with `/remove-lifecycle stale`\n- Mark this issue or PR as rotten with `/lifecycle rotten`\n- Close this issue or PR with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2022-12-04T04:57:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1336321999",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5Rn5uK",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues and PRs according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue or PR as fresh with `/remove-lifecycle rotten`\n- Close this issue or PR with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle rotten\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2023-01-03T05:48:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1369414538",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5RoAcs",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lifecycle rotten",
+      "createdAt": "2023-01-03T06:54:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1369442092",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5T4Um7",
+      "author": {
+        "login": "thockin"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Is this KEP actually being worked on? ",
+      "createdAt": "2023-01-28T03:28:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1407273403",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5T6sNa",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "em..., no time to working on this right now.",
+      "createdAt": "2023-01-30T02:24:04Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1407894362",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UTiyl",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@mimowo I wonder if this scenario support may be rolled into the https://github.com/kubernetes/enhancements/issues/3329? Not the new field, but the condition to be number of failures\r\n",
+      "createdAt": "2023-02-02T21:39:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1414409381",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UVekg",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "But that's for job only, right? Or do you think this is also required for job users?",
+      "createdAt": "2023-02-03T04:31:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1414916384",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UYi-h",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> @mimowo I wonder if this scenario support may be rolled into the #3329? Not the new field, but the condition to be number of failures\r\n\r\nI prefer not to, unless for important reasons. We are in Beta already, and would prefer to limit the potential domino of feature extensions under the KEP (and delegate them to follow-up KEPs), but focus on bugs (as the remaining one being discussed here: https://github.com/kubernetes/enhancements/pull/3757). Also, for now, we decided to only enable `podFailurePolicy` when `restartPolicy=Never`. The reasons were recently discussed under the KEP, but generally it requires first deciding on the `backoffLimit` semantics in that case, which is currently only well defined only for `restartPolicy=Never`.",
+      "createdAt": "2023-02-03T11:08:59Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1415720865",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5Wunh1",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Reopen this issue with `/reopen`\n- Mark this issue as fresh with `/remove-lifecycle rotten`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/close not-planned\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2023-03-05T11:15:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1455061109",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5WuniL",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@k8s-triage-robot: Closing this issue, marking it as \"Not Planned\".\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1455061109):\n\n>The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.\n>\n>This bot triages issues according to the following rules:\n>- After 90d of inactivity, `lifecycle/stale` is applied\n>- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n>- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n>\n>You can:\n>- Reopen this issue with `/reopen`\n>- Mark this issue as fresh with `/remove-lifecycle rotten`\n>- Offer to help out with [Issue Triage][1]\n>\n>Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n>\n>/close not-planned\n>\n>[1]: https://www.kubernetes.dev/docs/guide/issue-triage/\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-03-05T11:15:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1455061131",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5X5Q4b",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/reopen",
+      "createdAt": "2023-03-18T02:50:55Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1474629147",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5X5Q4q",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@kerthcet: Reopened this issue.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1474629147):\n\n>/reopen\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-03-18T02:50:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1474629162",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5aCj7M",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Reopen this issue with `/reopen`\n- Mark this issue as fresh with `/remove-lifecycle rotten`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/close not-planned\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2023-04-17T02:59:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1510620876",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5aCj9v",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@k8s-triage-robot: Closing this issue, marking it as \"Not Planned\".\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1510620876):\n\n>The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.\n>\n>This bot triages issues according to the following rules:\n>- After 90d of inactivity, `lifecycle/stale` is applied\n>- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n>- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n>\n>You can:\n>- Reopen this issue with `/reopen`\n>- Mark this issue as fresh with `/remove-lifecycle rotten`\n>- Offer to help out with [Issue Triage][1]\n>\n>Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n>\n>/close not-planned\n>\n>[1]: https://www.kubernetes.dev/docs/guide/issue-triage/\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-04-17T02:59:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1510621039",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5amnWg",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/reopen",
+      "createdAt": "2023-04-24T12:32:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1520072096",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5amnYT",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@kerthcet: Reopened this issue.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1520072096):\n\n>/reopen\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-04-24T12:32:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1520072211",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5ao43E",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> /reopen\r\n\r\n@kerthcet do you plan to work on this in 1.28?",
+      "createdAt": "2023-04-24T18:56:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1520668100",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5aq58_",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Seems no pressure and no feedbacks on this KEP, but I'm planning to collect more convinced use cases, for 1.28, not quite sure.",
+      "createdAt": "2023-04-25T06:03:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1521196863",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5ayrKd",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Heads up as I'm starting the KEP to add backoffLimitPerIndex for 1.28 (still in early phase of drafting): https://github.com/kubernetes/enhancements/pull/3967. \r\n\r\nI'm thinking of scoping it to `restartPolicy=Never`. The `maxRestartTimes` could provide similar functionality when a pod's `restartPolicy=OnFailure`. I think the motivation for `maxRestartTimes` could be similar to the stories I describe.\r\n",
+      "createdAt": "2023-04-26T11:05:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1523233437",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5a5dA1",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Thanks @mimowo I'll read the KEP when I have time. ",
+      "createdAt": "2023-04-27T07:46:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1525010485",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5bmjGb",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Based on this comment: https://github.com/kubernetes/enhancements/pull/3967#discussion_r1185667857 - it sounds like you want to work on this KEP in 1.28. Should we track it for 1.28?",
+      "createdAt": "2023-05-05T22:04:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1536831899",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5bnLxs",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Yes, I'm working on the KEP.",
+      "createdAt": "2023-05-06T02:40:46Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1536998508",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5br816",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "FYI: KEP is ready for review.",
+      "createdAt": "2023-05-08T12:05:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1538248058",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dR44J",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "There is an active PR: https://github.com/kubernetes/enhancements/pull/3339\r\n\r\n/remove-lifecycle rotten\r\n/milestone v1.28",
+      "createdAt": "2023-05-26T21:22:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1564970505",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5eTGp2",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/label lead-opted-in",
+      "createdAt": "2023-06-08T07:43:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1582066294",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5eTbUs",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/stage alpha",
+      "createdAt": "2023-06-08T08:41:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1582150956",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5euQ09",
+      "author": {
+        "login": "ruheenaansari34"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hello @kerthcet 👋, 1.28 Enhancements team here.\r\n\r\nJust checking in as we approach **enhancements freeze on 1:00 UTC on Friday 16th June 2023**.\r\n\r\nThis enhancement is targeting stage `alpha` for 1.28 (correct me, if otherwise)\r\n\r\nHere's where this enhancement currently stands:\r\n\r\n- [ ] KEP readme using the [latest template](https://github.com/kubernetes/enhancements/tree/master/keps/NNNN-kep-template) has been merged into the k/enhancements repo.\r\n- [ ] KEP status is marked as `implementable` for `latest-milestone: 1.28`\r\n- [ ] KEP readme has a [updated detailed test plan section](https://github.com/kubernetes/enhancements/blob/master/keps/NNNN-kep-template/README.md?plain=1#L257-L328) filled out\r\n- [ ] KEP readme has up-to-date graduation criteria\r\n- [ ] KEP has a production readiness review that has been completed and merged into k/enhancements.\r\n\r\nFor this KEP, we would need to take care of:\r\n- Merging [KEP update PR](https://github.com/kubernetes/enhancements/pull/3339)\r\n\r\nThe status of this enhancement is marked as `at risk`. Please keep the issue description up-to-date with the appropriate stages as well. Thank you!\r\n",
+      "createdAt": "2023-06-13T12:14:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1589185853",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5ev5gD",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "We sill have several argus about the KEP and no sig node folk is reviewing. It's really at risk then.🤔",
+      "createdAt": "2023-06-13T16:08:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1589614595",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5e9-88",
+      "author": {
+        "login": "ruheenaansari34"
+      },
+      "authorAssociation": "NONE",
+      "body": "@kerthcet 👋🏼 Gentle reminder that 1.28 Enhancements freeze is right around the corner. Please take care of merging [KEP update PR](https://github.com/kubernetes/enhancements/pull/3339) to meet the KEP requirements. \r\n\r\nThe status of this enhancement is still marked as `at risk`. Please keep the issue description up-to-date with the appropriate stages as well. Thank you!",
+      "createdAt": "2023-06-15T15:37:12Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1593306940",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5fAgfj",
+      "author": {
+        "login": "Atharva-Shinde"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hello @kerthcet 👋, 1.28 Enhancements Lead here.\r\nUnfortunately, this enhancement did not meet requirements for v1.28 [enhancements freeze](https://github.com/kubernetes/sig-release/blob/master/releases/release_phases.md#enhancements-freeze).\r\nFeel free to file an [exception](https://github.com/kubernetes/sig-release/blob/master/releases/EXCEPTIONS.md) to add this back to the release tracking process. Thanks!",
+      "createdAt": "2023-06-16T01:51:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1593968611",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5fAoGS",
+      "author": {
+        "login": "Atharva-Shinde"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/milestone clear",
+      "createdAt": "2023-06-16T02:20:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1593999762",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5f7HbA",
+      "author": {
+        "login": "taniaduggal"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hello @kerthcet ! 1.28 Docs Shadow here.\r\n\r\nDoes this enhancement work planned for 1.28 require any new docs or modification to existing docs?\r\n\r\nIf so, please follows the steps [here](https://kubernetes.io/docs/contribute/new-content/new-features/#open-a-placeholder-pr) to open a PR against dev-1.28 branch in the k/website repo. This PR can be just a placeholder at this time and must be created before Thursday 20th July 2023.\r\n\r\nAlso, take a look at [Documenting for a release](https://kubernetes.io/docs/contribute/new-content/new-features/#for-developers-or-other-sig-members) to get yourself familiarize with the docs requirement for the release.\r\n\r\nThank you!",
+      "createdAt": "2023-06-27T11:42:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1609332416",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5gT6Kk",
+      "author": {
+        "login": "Rishit-dagli"
+      },
+      "authorAssociation": "NONE",
+      "body": "@taniaduggal This is removed from 1.28 release so I have marked this as \"removed form release\" and there is no need for 1.28 docs PR",
+      "createdAt": "2023-07-01T10:18:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1615831716",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5mocXG",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@kerthcet  do you plan to keep working on this in 1.29?",
+      "createdAt": "2023-09-15T21:22:47Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1721877958",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5mrc-1",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "No I think, this will pending for one more release.",
+      "createdAt": "2023-09-18T02:10:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1722666933",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5nZ8X8",
+      "author": {
+        "login": "rayandas"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Hello @kerthcet 👋, v1.29 Enhancements team here.\r\n\r\nJust checking in as we approach **enhancements freeze on 01:00 UTC, Friday, 6th October, 2023**.\r\n\r\nThis enhancement is targeting for stage `alpha` for v1.29 (correct me, if otherwise)\r\n\r\nHere's where this enhancement currently stands:\r\n\r\n- [ ] KEP readme using the [latest template](https://github.com/kubernetes/enhancements/tree/master/keps/NNNN-kep-template) has been merged into the k/enhancements repo.\r\n- [ ] KEP status is marked as implementable for latest-milestone: 1.29\r\n- [ ] KEP readme has a [updated detailed test plan section](https://github.com/kubernetes/enhancements/blob/master/keps/NNNN-kep-template/README.md?plain=1#L257-L328) filled out\r\n- [ ] KEP readme has up to date graduation criteria\r\n- [ ] KEP has a production readiness review that has been completed and merged into k/enhancements.\r\n\r\nFor this KEP, we would just need to update the following:\r\n- Update and merge PR https://github.com/kubernetes/enhancements/pull/3339\r\n\r\nThe status of this enhancement is marked as `at risk for enhancement freeze`. Please keep the issue description up-to-date with appropriate stages as well. Thank you!",
+      "createdAt": "2023-09-26T05:28:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1734854140",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5oI2rU",
+      "author": {
+        "login": "rayandas"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Hi @kerthcet 👋 checking in once more as we approach the 1.29 enhancement freeze deadline **on 01:00 UTC, Friday, 6th October, 2023**. The status of this enhancement is marked as `at risk`.\nIt looks like PR https://github.com/kubernetes/enhancements/pull/3339 will address most of the requirements. Let me know if I missed anything. Thanks.",
+      "createdAt": "2023-10-04T15:37:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1747151572",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5oTQwO",
+      "author": {
+        "login": "npolshakova"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hello 👋, 1.29 Enhancements Lead here.\r\nUnfortunately, this enhancement did not meet requirements for v1.29[ enhancements freeze](https://github.com/kubernetes/sig-release/blob/master/releases/release_phases.md#enhancements-freeze).\r\nFeel free to file an[ exception](https://github.com/kubernetes/sig-release/blob/master/releases/EXCEPTIONS.md) to add this back to the release tracking process. Thanks!\r\n\r\n/milestone clear",
+      "createdAt": "2023-10-06T01:51:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1749879822",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5wCsEC",
+      "author": {
+        "login": "salehsedghpour"
+      },
+      "authorAssociation": "NONE",
+      "body": "/remove-label lead-opted-in",
+      "createdAt": "2024-01-06T16:51:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-1879752962",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM55nH1r",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle stale`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2024-04-05T17:24:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-2040298859",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM55q8kC",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lifecycle frozen",
+      "createdAt": "2024-04-07T04:03:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-2041301250",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM7JH_MG",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "As far as I can tell this is not moving forward in 1.35. Please correct me if I am wrong. Moving it away from triage column",
+      "createdAt": "2025-10-06T21:40:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-3374314246",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM7gX6rA",
+      "author": {
+        "login": "lmktfy"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "We don't have a merged KEP README. Maybe the best choice is to close this.",
+      "createdAt": "2026-01-17T21:32:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-3764366016",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM7gsXgB",
+      "author": {
+        "login": "haircommander"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "yeah I agree, we can reopen if it seems we'll take this on",
+      "createdAt": "2026-01-19T18:59:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3322#issuecomment-3769726977",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2022-05-29T08:39:57Z",
+  "number": 3322,
+  "title": "Add a new field maxRestartTimes to podSpec when running into RestartPolicyOnFailure",
+  "url": "https://github.com/kubernetes/enhancements/issues/3322"
+}

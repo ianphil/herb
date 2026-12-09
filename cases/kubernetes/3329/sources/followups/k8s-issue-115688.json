@@ -1,0 +1,756 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjU0NTU3NDA3",
+    "is_bot": false,
+    "login": "jensentanlo",
+    "name": ""
+  },
+  "body": "### What happened?\n\nI've noticed an edge case when trying out the PodFailurePolicy example from Story 3 of the KEP. When a pod is marked as a DisruptionTarget but then completes successful, it retries anyways. I wasn't able to add some sort of Ignore rule to exclude the 0 case\n\n### What did you expect to happen?\n\nI'm not sure what the expected behavior should be, but I expected that the job should succeed.\n\n### How can we reproduce it (as minimally and precisely as possible)?\n\nHere's a job that reproduces the issue 99% of the time\r\n\r\n```\r\napiVersion: batch/v1\r\nkind: Job\r\nmetadata:\r\n  name: test-job\r\nspec:\r\n  template:\r\n    spec:\r\n      activeDeadlineSeconds: 60\r\n      containers:\r\n        - name: busybox\r\n          image: busybox\r\n          command: [\"sleep\", \"1m\"]\r\n      restartPolicy: Never\r\n  backoffLimit: 3\r\n  podFailurePolicy:\r\n    rules:\r\n      - action: Count\r\n        onPodConditions:\r\n          - type: DisruptionTarget\r\n      - action: FailJob\r\n        onExitCodes:\r\n          operator: NotIn\r\n          values: [0]\r\n```\n\n### Anything else we need to know?\n\n_No response_\n\n### Kubernetes version\n\n<details>\r\n\r\n```console\r\n$ kubectl version\r\nServer Version: version.Info{Major:\"1\", Minor:\"26\", GitVersion:\"v1.26.1-gke.200\", GitCommit:\"e7a3bc760915b7368460d2ed0bd2c2568645ab70\", GitTreeState:\"clean\", BuildDate:\"2023-01-20T09:28:11Z\", GoVersion:\"go1.19.5 X:boringcrypto\", Compiler:\"gc\", Platform:\"linux/amd64\"}\r\n```\r\n\r\n</details>\r\n\n\n### Cloud provider\n\n<details>\r\nGKE\r\n</details>\r\n\n\n### OS version\n\n<details>\r\n\r\n```console\r\n# On Linux:\r\n$ cat /etc/os-release\r\n# paste output here\r\n$ uname -a\r\n# paste output here\r\n\r\n# On Windows:\r\nC:\\> wmic os get Caption, Version, BuildNumber, OSArchitecture\r\n# paste output here\r\n```\r\n\r\n</details>\r\n\n\n### Install tools\n\n<details>\r\n\r\n</details>\r\n\n\n### Container runtime (CRI) and version (if applicable)\n\n<details>\r\n\r\n</details>\r\n\n\n### Related plugins (CNI, CSI, ...) and versions (if applicable)\n\n<details>\r\n\r\n</details>\r\n",
+  "closedAt": null,
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5VACu4",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/wg batch\r\n/sig apps\r\n/area job",
+      "createdAt": "2023-02-10T16:48:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1426074552",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VACwB",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor: The label(s) `area/job` cannot be applied, because the repository doesn't have them.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1426074552):\n\n>/wg batch\r\n>/sig apps\r\n>/area job\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-02-10T16:48:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1426074625",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VADJH",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "In your yaml, it seems that this is a single pod Job. Since you say the pod is succeeding, is the job marked as succeeded even after creating a replacement pod? This can help us understand whether there is an additional problem.",
+      "createdAt": "2023-02-10T16:50:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1426076231",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VAF1D",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/area workload-api/job",
+      "createdAt": "2023-02-10T16:59:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1426087235",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VAGtv",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "NONE",
+      "body": "> In your yaml, it seems that this is a single pod Job. Since you say the pod is succeeding, is the job marked as succeeded even after creating a replacement pod? This can help us understand whether there is an additional problem.\r\n\r\nLooks like it fails with a backoff limit error.\r\n\r\n```\r\napiVersion: batch/v1\r\nkind: Job\r\nmetadata:\r\n  annotations:\r\n    batch.kubernetes.io/job-tracking: \"\"\r\n    kubectl.kubernetes.io/last-applied-configuration: |\r\n      {\"apiVersion\":\"batch/v1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{},\"name\":\"test-job\",\"namespace\":\"default\"},\"spec\":{\"backoffLimit\":3,\"podFailurePolicy\":{\"rules\":[{\"action\":\"Count\",\"onPodConditions\":[{\"type\":\"DisruptionTarget\"}]},{\"action\":\"FailJob\",\"onExitCodes\":{\"operator\":\"NotIn\",\"values\":[0]}}]},\"template\":{\"spec\":{\"activeDeadlineSeconds\":60,\"containers\":[{\"command\":[\"sleep\",\"1m\"],\"image\":\"busybox\",\"name\":\"busybox\"}],\"restartPolicy\":\"Never\"}}}}\r\n  creationTimestamp: \"2023-02-10T16:52:04Z\"\r\n  generation: 1\r\n  labels:\r\n    controller-uid: 74b33f35-dd4c-4504-9c11-13ae7f99356e\r\n    job-name: test-job\r\n  name: test-job\r\n  namespace: default\r\n  resourceVersion: \"25103390\"\r\n  uid: 74b33f35-dd4c-4504-9c11-13ae7f99356e\r\nspec:\r\n  backoffLimit: 3\r\n  completionMode: NonIndexed\r\n  completions: 1\r\n  parallelism: 1\r\n  podFailurePolicy:\r\n    rules:\r\n    - action: Count\r\n      onExitCodes: null\r\n      onPodConditions:\r\n      - status: \"True\"\r\n        type: DisruptionTarget\r\n    - action: FailJob\r\n      onExitCodes:\r\n        containerName: null\r\n        operator: NotIn\r\n        values:\r\n        - 0\r\n      onPodConditions: null\r\n  selector:\r\n    matchLabels:\r\n      controller-uid: 74b33f35-dd4c-4504-9c11-13ae7f99356e\r\n  suspend: false\r\n  template:\r\n    metadata:\r\n      creationTimestamp: null\r\n      labels:\r\n        controller-uid: 74b33f35-dd4c-4504-9c11-13ae7f99356e\r\n        job-name: test-job\r\n    spec:\r\n      activeDeadlineSeconds: 60\r\n      containers:\r\n      - command:\r\n        - sleep\r\n        - 1m\r\n        image: busybox\r\n        imagePullPolicy: Always\r\n        name: busybox\r\n        resources: {}\r\n        terminationMessagePath: /dev/termination-log\r\n        terminationMessagePolicy: File\r\n      dnsPolicy: ClusterFirst\r\n      restartPolicy: Never\r\n      schedulerName: default-scheduler\r\n      securityContext: {}\r\n      terminationGracePeriodSeconds: 30\r\nstatus:\r\n  conditions:\r\n  - lastProbeTime: \"2023-02-10T16:57:21Z\"\r\n    lastTransitionTime: \"2023-02-10T16:57:21Z\"\r\n    message: Job has reached the specified backoff limit\r\n    reason: BackoffLimitExceeded\r\n    status: \"True\"\r\n    type: Failed\r\n  failed: 4\r\n  ready: 0\r\n  startTime: \"2023-02-10T16:52:04Z\"\r\n  uncountedTerminatedPods: {}\r\n```",
+      "createdAt": "2023-02-10T17:02:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1426090863",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VALB2",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "And how are the pods terminating? Are you reproducing by deleting the Pod?\r\n\r\nA local run of `busybox sleep 1m`, followed by ctrl-C gives me a 130 exit code.",
+      "createdAt": "2023-02-10T17:16:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1426108534",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VALo9",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "NONE",
+      "body": "> And how are the pods terminating? Are you reproducing by deleting the Pod?\r\n> \r\n> A local run of `busybox sleep 1m`, followed by ctrl-C gives me a 130 exit code.\r\n\r\nThe pod is deleted because \"activeDeadlineSeconds: 60\" is the same as the sleep duration, so you can reproduce this by just applying the yaml and letting it run to completion",
+      "createdAt": "2023-02-10T17:19:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1426111037",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VAULY",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Ah ok, so this seems to be WAI from the job controller perspective. Not sure why a pod would be marked as Failed if it exits with exit code 0.\r\n@bobbypage, can you provide some context?\r\n\r\n/sig node",
+      "createdAt": "2023-02-10T17:53:55Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1426146008",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VAkK6",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "NONE",
+      "body": "Sorry, I misspoke, what I meant was that the pods complete successfully with exit code 0, so the pod runs to completion successfully 4 times. But the reason that any of this happens is because of the ActiveDeadlineSeconds trying to terminate the pods. Here are the yaml:\r\n\r\n```\r\nNAME                                                              READY   STATUS      RESTARTS   AGE\r\ntest-job-cx57f                                                    0/1     Completed   0          4m47s\r\ntest-job-f9xqv                                                    0/1     Completed   0          5m49s\r\ntest-job-h7lfb                                                    0/1     Completed   0          3m46s\r\ntest-job-rbwtt                                                    0/1     Completed   0          6m50s\r\n```\r\n\r\n```\r\napiVersion: v1\r\nkind: Pod\r\nmetadata:\r\n  creationTimestamp: \"2023-02-10T18:51:45Z\"\r\n  generateName: test-job-\r\n  labels:\r\n    controller-uid: 8b6ae15c-a915-49c5-8c2e-8222ab3de087\r\n    job-name: test-job\r\n  name: test-job-rbwtt\r\n  namespace: default\r\n  ownerReferences:\r\n  - apiVersion: batch/v1\r\n    blockOwnerDeletion: true\r\n    controller: true\r\n    kind: Job\r\n    name: test-job\r\n    uid: 8b6ae15c-a915-49c5-8c2e-8222ab3de087\r\n  resourceVersion: \"11425763\"\r\n  uid: 8bce0528-5c15-4b60-aad4-0a72cc5c18a3\r\nspec:\r\n  activeDeadlineSeconds: 60\r\n  containers:\r\n  - command:\r\n    - sleep\r\n    - 1m\r\n    image: busybox\r\n    imagePullPolicy: Always\r\n    name: busybox\r\n    resources: {}\r\n    terminationMessagePath: /dev/termination-log\r\n    terminationMessagePolicy: File\r\n    volumeMounts:\r\n    - mountPath: /var/run/secrets/kubernetes.io/serviceaccount\r\n      name: kube-api-access-6vv9q\r\n      readOnly: true\r\n  dnsPolicy: ClusterFirst\r\n  enableServiceLinks: true\r\n  nodeName: gke-us-central1-clus-us-central1-1-t2-ad255f6f-9x8f\r\n  preemptionPolicy: PreemptLowerPriority\r\n  priority: 0\r\n  restartPolicy: Never\r\n  schedulerName: default-scheduler\r\n  securityContext: {}\r\n  serviceAccount: default\r\n  serviceAccountName: default\r\n  terminationGracePeriodSeconds: 30\r\n  tolerations:\r\n  - effect: NoExecute\r\n    key: node.kubernetes.io/not-ready\r\n    operator: Exists\r\n    tolerationSeconds: 300\r\n  - effect: NoExecute\r\n    key: node.kubernetes.io/unreachable\r\n    operator: Exists\r\n    tolerationSeconds: 300\r\n  volumes:\r\n  - name: kube-api-access-6vv9q\r\n    projected:\r\n      defaultMode: 420\r\n      sources:\r\n      - serviceAccountToken:\r\n          expirationSeconds: 3607\r\n          path: token\r\n      - configMap:\r\n          items:\r\n          - key: ca.crt\r\n            path: ca.crt\r\n          name: kube-root-ca.crt\r\n      - downwardAPI:\r\n          items:\r\n          - fieldRef:\r\n              apiVersion: v1\r\n              fieldPath: metadata.namespace\r\n            path: namespace\r\nstatus:\r\n  conditions:\r\n  - lastProbeTime: null\r\n    lastTransitionTime: \"2023-02-10T18:51:45Z\"\r\n    status: \"True\"\r\n    type: Initialized\r\n  - lastProbeTime: null\r\n    lastTransitionTime: \"2023-02-10T18:52:45Z\"\r\n    reason: PodFailed\r\n    status: \"False\"\r\n    type: Ready\r\n  - lastProbeTime: null\r\n    lastTransitionTime: \"2023-02-10T18:52:45Z\"\r\n    reason: PodFailed\r\n    status: \"False\"\r\n    type: ContainersReady\r\n  - lastProbeTime: null\r\n    lastTransitionTime: \"2023-02-10T18:51:45Z\"\r\n    status: \"True\"\r\n    type: PodScheduled\r\n  containerStatuses:\r\n  - containerID: containerd://9529ee05bd276a70d534a3688639596b0a96e06b8b3f111da9008a99bdb8b0ea\r\n    image: docker.io/library/busybox:latest\r\n    imageID: docker.io/library/busybox@sha256:7b3ccabffc97de872a30dfd234fd972a66d247c8cfc69b0550f276481852627c\r\n    lastState: {}\r\n    name: busybox\r\n    ready: false\r\n    restartCount: 0\r\n    started: false\r\n    state:\r\n      terminated:\r\n        containerID: containerd://9529ee05bd276a70d534a3688639596b0a96e06b8b3f111da9008a99bdb8b0ea\r\n        exitCode: 0\r\n        finishedAt: \"2023-02-10T18:52:46Z\"\r\n        reason: Completed\r\n        startedAt: \"2023-02-10T18:51:46Z\"\r\n  hostIP: 10.128.0.112\r\n  message: Pod was active on the node longer than the specified deadline\r\n  phase: Failed\r\n  podIP: 10.20.2.202\r\n  podIPs:\r\n  - ip: 10.20.2.202\r\n  qosClass: BestEffort\r\n  reason: DeadlineExceeded\r\n  startTime: \"2023-02-10T18:51:45Z\"\r\n```\r\n",
+      "createdAt": "2023-02-10T18:56:58Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1426211514",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VAved",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Highlighting the important bits:\r\n\r\n```yaml\r\n  containerStatuses:\r\n  - containerID: containerd://9529ee05bd276a70d534a3688639596b0a96e06b8b3f111da9008a99bdb8b0ea\r\n    image: docker.io/library/busybox:latest\r\n    name: busybox\r\n    ready: false\r\n    restartCount: 0\r\n    started: false\r\n    state:\r\n      terminated:\r\n        exitCode: 0\r\n        finishedAt: \"2023-02-10T18:52:46Z\"\r\n        reason: Completed\r\n  message: Pod was active on the node longer than the specified deadline\r\n  phase: Failed\r\n```",
+      "createdAt": "2023-02-10T19:43:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1426257821",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VBDpp",
+      "author": {
+        "login": "Cool-Coder174"
+      },
+      "authorAssociation": "NONE",
+      "body": "Have you tried re-writing your code? You can try modifying the rules field of the podFailurePolicy as follows:\n,,,\napiVersion: batch/v1\nkind: Job\nmetadata:\n  name: test-job\nspec:\n  template:\n    spec:\n      activeDeadlineSeconds: 60\n      containers:\n        - name: busybox\n          image: busybox\n          command: [\"sleep\", \"1m\"]\n      restartPolicy: Never\n  backoffLimit: 3\n  podFailurePolicy:\n    rules:\n      - action: Count\n        onPodConditions:\n          - type: DisruptionTarget\n      - action: FailJob\n        onExitCodes:\n          operator: In\n          values: [1, 2, 3, ..., 255]\n,,,\n\nThe modification specifies that the job should only fail if the exit code is one of the values in the range [1, 2, 3, ..., 255]. This should exclude the exit code 0 and resolve the issue with retrying the pod when it completes successfully.",
+      "createdAt": "2023-02-10T21:01:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1426340457",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VBGr9",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "NONE",
+      "body": "@Cool-Coder174 I think that our podFailurePolicies are basically the same. The rules are applied sequentially so first it checks for DisruptionTarget, then it checks for the exit code.\r\n\r\nIn the yaml I provided, I use NotIn [0].",
+      "createdAt": "2023-02-10T21:11:48Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1426352893",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VBWyI",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> Ah ok, so this seems to be WAI from the job controller perspective. Not sure why a pod would be marked as Failed if it exits with exit code 0. @bobbypage, can you provide some context?\r\n> \r\n> /sig node\r\n\r\nI think in this case the pod is being marked as Failed because it exceeded the `activeDeadlineSeconds`. The reproduction script has a busybox sleep of 1 minute and the activeDeadlineSeconds is also 60 seconds. So it seems like there is a race here between the containers terminating and the active deadline seconds (and active deadline is winning). ",
+      "createdAt": "2023-02-10T22:25:07Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1426418824",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VFXq8",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> @Cool-Coder174 I think that our podFailurePolicies are basically the same. The rules are applied sequentially so first it checks for DisruptionTarget, then it checks for the exit code.\r\n> \r\n> In the yaml I provided, I use NotIn [0].\r\n\r\nYes, the rule with `In` 1..255 is effectively the same as the `NotIn` for 0. However, you can do the following workaround to cover `0` with `FailJob` action.\r\n\r\n```yaml\r\n  podFailurePolicy:\r\n    rules:\r\n      - action: Count\r\n        onPodConditions:\r\n          - type: DisruptionTarget\r\n      - action: FailJob   # this rules covers all exit codes != 0\r\n        onExitCodes:\r\n          operator: NotIn\r\n          values: [0]\r\n      - action: FailJob   # this rules covers all exit codes != 1, but effectively when exit code = 0\r\n        onExitCodes:\r\n          operator: NotIn\r\n          values: [1]\r\n``` \r\n\r\nAlso note, that the behavior that an individual pod is in `Failed` phase, when the container exit code equals 0 can be reproduced at the pod level, with the following example: \r\n```yaml\r\napiVersion: v1\r\nkind: Pod\r\nmetadata:\r\n  name: test-pob\r\nspec:\r\n  activeDeadlineSeconds: 60\r\n  containers:\r\n  - name: busybox\r\n    image: busybox\r\n    command: [\"sleep\", \"1m\"]\r\n  restartPolicy: Never\r\n```",
+      "createdAt": "2023-02-13T07:28:09Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1427471036",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VFYBl",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "So I think what might be missing here is a cleaner API to express that workaround:\r\n```yaml\r\n      - action: FailJob   # this rules covers all exit codes != 0\r\n        onExitCodes:\r\n          operator: NotIn\r\n          values: [0]\r\n      - action: FailJob   # this rules covers all exit codes != 1, but effectively when exit code = 0\r\n        onExitCodes:\r\n          operator: NotIn\r\n          values: [1]\r\n```\r\nFor that we could relax the validation for the `In` operator to allow for `0`.",
+      "createdAt": "2023-02-13T07:30:03Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1427472485",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VHnyf",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Before we do that in the Job validation, I want to have a clear understanding whether this is expected behavior in kubelet.",
+      "createdAt": "2023-02-13T14:46:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1428061343",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VbO8o",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I was consulting this with @bobbypage and it seems the fact that the pod is failed and the container has 0 exit codes is WAI by Kubelet. There are also other eviction scenarios in which this can happen. So I think we should open a PR to relax the validation.",
+      "createdAt": "2023-02-16T14:48:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1433202472",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VcQpF",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "+1\r\n\r\nThe only thing to note is that relaxing validation requires 2 releases:\r\n\r\n- In release N, we allow Job updates to have a policy with exit code zero, if they already had it.\r\n- In release N+1, we allow Job creations with exit code zero.\r\n\r\nThis is similar to adding a new Enum value https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api_changes.md#new-enum-value-in-existing-field\r\n\r\n/help",
+      "createdAt": "2023-02-16T17:43:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1433471557",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XEGZy",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-sig node",
+      "createdAt": "2023-03-08T18:48:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1460692594",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YEAwE",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I'd like to work on this one as this issue is labels `help wanted`, and @mimowo closed #115841 .\r\n/assign",
+      "createdAt": "2023-03-21T08:36:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1477446660",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YEDUL",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@kidddddddddddddddddddddd sounds great. I think the idea is to relax validation to allow for 0 exit code to be used with the `In` operator\r\n\r\nI have some initial implementation which you could consider using as a starting point: https://github.com/kubernetes/kubernetes/pull/115841. \r\n\r\nThis is suspended as I got busy with other things and there is a complication of relaxing validation for upgrades, as pointed out by @alculquicondor here: https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1433471557. \r\n\r\nOne extra decision to make is how to handle `NotIn`. Currently `NotIn: [1,2,3]` would not match `0`, but it would match `4`. I think it makes sense to keep the logic for `NotIn` and just extend it for `In`. WDYT?",
+      "createdAt": "2023-03-21T08:46:43Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1477457163",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YEF4q",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> One extra decision to make is how to handle `NotIn`. Currently `NotIn: [1,2,3]` would not match `0`, but it would match `4`. I think it makes sense to keep the logic for `NotIn` and just extend it for `In`. WDYT?\r\n\r\nI think the reason why this issue happened is because we allowed users to use `0` in `NotIn`, but we don't really deal with it.https://github.com/kubernetes/kubernetes/blob/c9ff2866682432075da1a961bc5c3f681b34c8ea/pkg/controller/job/pod_failure_policy.go#L100\r\nSo the key movement is to remove this line, but not the logic for `NotIn`, am I right?\r\nI saw #115688 before, and I think you have done the most of the work, it's just we have to add a feature gate to control the relaxing.",
+      "createdAt": "2023-03-21T08:55:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1477467690",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YEZqG",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> So the key movement is to remove this line, but not the logic for `NotIn`, am I right?\r\n\r\nI **think** so. Hence, one possible solution is to remove this line, and handle `0` inside the `isOnExitCodesOperatorMatching` function under the `NotIn` case.\r\n",
+      "createdAt": "2023-03-21T09:55:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1477548678",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YFNQM",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I got confused by writing the related code:\r\n\r\n1. Currently, I just removed the check for `exitcode!=0`:\r\n\r\nhttps://github.com/kubernetes/kubernetes/blob/c9ff2866682432075da1a961bc5c3f681b34c8ea/pkg/controller/job/pod_failure_policy.go#L100\r\n\r\nso if the config is like `operator: NotIn values: [1]`, and container exits with code `0`, I think previouly we will return a nil in `matchOnExitCodes`, but currently we'll return the corresponding container, is this acceptable?\r\n\r\n2. If the config is like `operator: NotIn values: [0]`, and container exits with code 0. I think previouly we got a nil in `getMatchingContainerFromList` because we only check rules when exit codes aren't 0. After this change, we try to match containers, but we'll still get a nil, because the code doesn't match the rule. \r\nSo it seems that we always get a nil for `matchOnExitCodes` before and after this code change. And how does this behavior help with this issue?\r\n\r\nI'd be glad if someone can answer my questions :)",
+      "createdAt": "2023-03-21T12:32:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1477760012",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YFX6m",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> 3\\. And how does this behavior help with this issue?\r\n\r\nThis should solve the issue for the `In` operator. However, as you point out removal of the line changes logic for the `NotIn` operator, in a non-obvious way, as a side effect. \r\n\r\nI think it makes sense to keep the current behavior for the `NotIn` operator to be backward-compatible, in that case, one solution is to exclude containers with 0 exit code here: https://github.com/kubernetes/kubernetes/blob/c9ff2866682432075da1a961bc5c3f681b34c8ea/pkg/controller/job/pod_failure_policy.go#L120 inject `if exitCode == 0 { return false }`.",
+      "createdAt": "2023-03-21T13:04:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1477803686",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YIIiO",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> One extra decision to make is how to handle `NotIn`. Currently `NotIn: [1,2,3]` would not match `0`, but it would match `4`. I think it makes sense to keep the logic for `NotIn` and just extend it for `In`. WDYT?\r\n\r\nI think we should maintain consistency and make it match `0`. Since the feature is beta we are allowed to change the behavior, given the proper release note and documentation updates.",
+      "createdAt": "2023-03-21T20:17:40Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1478527118",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YJaca",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Created #116805  for code changes, but I didn't find where to update documentation. I can do that after you guys reviewed the code part.",
+      "createdAt": "2023-03-22T03:12:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1478862618",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YKWFo",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> I think we should maintain consistency and make it match `0`. Since the feature is beta we are allowed to change the behavior, given the proper release note and documentation updates.\r\n\r\n+1 This makes sense.\r\n\r\n> I didn't find where to update documentation.\r\n\r\nA couple of places will need adjustments:\r\n1. The API field description: \r\n  - https://github.com/kubernetes/kubernetes/blob/master/pkg/apis/batch/types.go#L145-L146\r\n  - https://github.com/kubernetes/kubernetes/blob/master/pkg/apis/batch/types.go#L155-L157\r\n  \r\n2. KEP:\r\n - https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures#jobspec-api\r\n - https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures#story-3\r\n here I think we could extend the example with (along with a comment):\r\n ```yaml\r\n     - action: FailJob\r\n      onExitCodes:\r\n        operator: In\r\n        values: [0]\r\n```\r\n\r\n3. user-facing documentation (but it does not seem to be affected by the change):\r\n- https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-failure-policy\r\n- https://kubernetes.io/docs/tasks/job/pod-failure-policy/\r\n\r\nEDIT: we do not touch the edge case in the examples in the user-facing documentation, but we could add a note. To be discussed.",
+      "createdAt": "2023-03-22T08:36:53Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1479106920",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YKcFB",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> A couple of places will need adjustments:\r\n\r\nI think in `user-facing documentation`, we didn't say that exit code 0 is excluded, so it should be enough to only update the API field description and KEP?\r\n\r\nThis example seems a little weird though, as 0 is typically considered a success lol.\r\n```\r\n    - action: FailJob\r\n     onExitCodes:\r\n       operator: In\r\n       values: [0]\r\n```\r\nMaybe this would be better?\r\n```\r\n    - action: Ignore\r\n     onExitCodes:\r\n       operator: In\r\n       values: [0]\r\n```",
+      "createdAt": "2023-03-22T08:54:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1479131457",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YLcqB",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Well, yes it is a weird corner case, where the phase of the pod is Failed, but all individual pods are completed with exit code 0. Still, it is possible. Setting `Ignore` in that case wouldn't work well, because the re-tried pod would fail 99% percent of time (as pointed out in the Issue description). Thus, it would create an infinite loop of retries.\r\n\r\n",
+      "createdAt": "2023-03-22T11:32:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1479395969",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Y3aaY",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "After an API review pass with @liggitt, we concluded that we need to go back to the design board and reconsider this as a set of bugs and feature requests for kubelet.\r\n/sig node\r\n\r\nCan we make a list of the scenarios where a pod could be marked as Failed while all exit codes are zero?\r\n\r\nIn this thread 2 were already mentioned:\r\n\r\n- ActiveDeadline: this sounds like a bug. If the pod exits right when the deadline is reached, it wasn't really the kubelet who killed the pod, so it shouldn't be marked as Failed. Alternatively, if it's marked as Failed, we should probably add a Pod condition (not DisruptionTarget, but a different one, probably specific to ActiveDeadline).\r\n- Eviction: In this case it makes sense to mark the pod as Failed. And it doesn't really matter what the exit code is. Users should probably be matching against the DisruptionTarget condition, not the exit code. So we don't need to relax the validation to support this use case.\r\n\r\nAre there any other cases, like a Pod terminating with 0 exit codes while a `PreStop` hook is running?",
+      "createdAt": "2023-03-30T20:39:16Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1490921112",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Y3a_-",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@jensentanlo please confirm if the notes above match your expectations.",
+      "createdAt": "2023-03-30T20:40:48Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1490923518",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ZyYQD",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> * ActiveDeadline: this sounds like a bug. If the pod exits right when the deadline is reached, it wasn't really the kubelet who killed the pod, so it shouldn't be marked as Failed. Alternatively, if it's marked as Failed, we should probably add a Pod condition (not DisruptionTarget, but a different one, probably specific to ActiveDeadline).\r\n\r\nI think it is reasonable to set the pod phase as Failed, since the pod violated the runtime constraint, even if its container is exited with 0. \r\n\r\nIn fact, we have a sig node conformance test for ActiveDeadline, which would fail if the phase was Succeeded, as the `pause` container exits with 0: https://github.com/kubernetes/kubernetes/blob/297dc976b96895332f8e800c531f47d5cca68bfd/test/e2e/common/node/pods.go#L437. While checking the Failed phase may not be the intention of the test, it might be problematic to change.\r\n\r\nI see two options going forward:\r\n- relax the validation for 0 as started in https://github.com/kubernetes/kubernetes/pull/116805\r\n- introduce `ActiveDeadline` and expect users to use it in that situations\r\n\r\nI would actually prefer doing both. Adding `ActiceDeadlineExceeded` seems sensible anyway and by itself would solve the issue. However, it might be hard to ensure that there is no other scenario when pod is Failed, while container is 0, or to ensure such scenario isn't created in the future.\r\n\r\nWDYT @alculquicondor @liggitt @bobbypage ?",
+      "createdAt": "2023-04-13T05:44:53Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1506378755",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Z0Z09",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "If the kubelet killed the container because of active deadline seconds, then Failed status makes sense, but the right way for a user to match against this is not by matching exitCode 0, but by some positive indication the kubelet killed the container.\r\n\r\nIf the deadline and the container exiting normally raced, and the kubelet _didn't_ actually kill the container, and it exited with 0, I don't think we should mark it Failed.",
+      "createdAt": "2023-04-13T12:49:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1506909501",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5arbRL",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> … the right way for a user to match against this is not by matching exitCode 0, but by some positive indication the kubelet killed the container.\r\n\r\nYes, the 0 exit code is typically associated with success so it might also be misleading for users to see matching of 0 exit code in pod failure policy, even if possible. Let’s try to use pod conditions in such cases.\r\n\r\nI would like to prepare a KEP update about the ActiveDeadline condition and implement it for 1.28.\r\n\r\n> If the deadline and the container exiting normally raced, and the kubelet didn't actually kill the container, and it exited with 0, I don't think we should mark it Failed.\r\n\r\nThe way the active deadline handling works currently is:\r\n1. set the phase reason & message, based on the exceeding of timeout: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/kubelet_pods.go#L1566-L1573\r\n2. pod workers trigger termination based on the phase: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/pod_workers.go#L860-L863\r\n3. the pod containers are killed in SyncTerminatingPod: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/kubelet.go#L1955\r\n\r\nThis means, that it is currently possible that the pod has the phase Failed, the Reason and Message indicating that it exceeded the timeout, even though it wasn’t actually killed, because its container completed between steps 1 and 3.\r\n\r\nI think it sort of makes sense. The pod didn’t complete within the specified time, even if it completed before killing. Thus, it seems fair to still mark the pod as failed, along with setting the reason & message.\r\n\r\nIf we want to only set the reason, message and phase if we actually killed the pod containers, then we will need to refactor the active deadline handling. In this case we will need to use the eviction. We could do that by passing the appropriate status function to `eviction.killPodFunc`, graceful node shutdown manager does it. However, I’m not sure this is the way we want to go, because then we would lose the information about the fact that the pod didn’t complete within the specified time.\r\n\r\nWDYT @bobbypage, @smarterclayton ?\r\n",
+      "createdAt": "2023-04-25T07:56:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1521333323",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5bZjg0",
+      "author": {
+        "login": "mmiranda96"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/triage accepted",
+      "createdAt": "2023-05-03T17:22:08Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1533425716",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5bZpqS",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@mmiranda96, we are still looking for input from SIG Node.",
+      "createdAt": "2023-05-03T17:42:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1533450898",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5bhDGP",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-help",
+      "createdAt": "2023-05-04T20:46:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1535390095",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5cH74T",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I propose to address the issue by adding the new pod condition, ActiveDeadlineExceeded whenever the pod exceeds timeout, based on the currently implemented semantics which sets the `status.reason`, `status.message`, and `status.phase`. I suggest this simple implementation in order to avoid the potentially costly refactoring, without a clear indication of how much of an issue this is for users.\r\n\r\nIn order to mitigate the risk of misinterpreting the condition raised in https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1506909501 I suggest to just document the behavior.  Additionally, we will add a documentation note that the behavior is subject to change when the pods exceeds the timeout, but its containers complete before SIGKILL (either before SIGTERM, or after).\r\n\r\nI make the proposal in the KEP update (PTAL): https://github.com/kubernetes/enhancements/pull/3999. It is accompanied with a POC implementation: https://github.com/kubernetes/kubernetes/pull/117973. PTAL.",
+      "createdAt": "2023-05-12T11:17:50Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1545584147",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5dgQJb",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "While it seems we have a consensus regarding the dedicated pod condition, it does not seem to be a priority for batch, so we are going to decouple it from the pod failure policy KEP. Feel free to pick it up as a separate KEP if needed.\r\n\r\nFYI @jensentanlo @alculquicondor ",
+      "createdAt": "2023-05-30T16:30:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1568735835",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5dgd9H",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/help",
+      "createdAt": "2023-05-30T17:16:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1568792391",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5dgd9Z",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor: \n\tThis request has been marked as needing help from a contributor.\n\n### Guidelines\nPlease ensure that the issue body includes answers to the following questions:\n- Why are we solving this issue?\n- To address this issue, are there any code changes? If there are code changes, what needs to be done in the code and what places can the assignee treat as reference points?\n- Does this issue have zero to low barrier of entry?\n- How can the assignee reach out to you for help?\n\n\nFor more details on the requirements of such an issue, please see [here](https://git.k8s.io/community/contributors/guide/help-wanted.md) and ensure that they are met.\n\nIf this request no longer meets these requirements, the label can be removed\nby commenting with the `/remove-help` command.\n\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/115688):\n\n>/help\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-05-30T17:16:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1568792409",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5dgeLm",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Note that this needs a KEP. For anyone interested, it might be better to do this for the 1.29 release, as the enhancements freeze for 1.28 is coming up soon.",
+      "createdAt": "2023-05-30T17:17:12Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1568793318",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5di_8x",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "It seems like the main logic of `ActiveDeadlineSeconds` is already implemented, and all we have to do is to add a `PodConditionType` and make them relatd?\r\nI'm not familiar with kubelet logic, but if I'm understanding correctly, this is a rather small KEP(or not?) and I can be of some help under guidance.",
+      "createdAt": "2023-05-31T03:51:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1569455921",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5dmRnx",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Not that simple. There is the open question of whether a pod that finishes (exit code 0) right at the time when the deadline is exceeded should be considered Failed.\r\nCurrently it is considered Failed. The debate is whether this is a bug that should be fixed. So you need to drive this discussion as part of the KEP.",
+      "createdAt": "2023-05-31T14:10:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1570314737",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5_ikrh",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "This issue has not been updated in over 1 year, and should be re-triaged.\n\nYou can:\n- Confirm that this issue is still relevant with `/triage accepted` (org members only)\n- Close this issue with `/close`\n\nFor more details on the triage process, see https://www.kubernetes.dev/docs/guide/issue-triage/\n\n/remove-triage accepted",
+      "createdAt": "2024-05-30T14:46:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-2139769569",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6YHUkd",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/triage accepted\r\n/remove-kind bug\r\n/kind feature\r\n\r\nThis is really looking for an owner to drive this discussion.",
+      "createdAt": "2024-12-18T18:58:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-2552056093",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2023-02-10T16:47:14Z",
+  "number": 115688,
+  "title": "Pod Failure Policy Edge Case: Job Retries When Pod Finishes Successfully",
+  "url": "https://github.com/kubernetes/kubernetes/issues/115688"
+}

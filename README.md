@@ -11,9 +11,9 @@ A replay is the human baseline. Downstream work, which is out of scope for this 
 | Step | Mechanical (script) | Judgment (agent) |
 |---|---|---|
 | 1. Select | `collect.py triage`: candidate table | Is the history rich enough? |
-| 2. Collect | `collect.py`: issues, PRs, inline reviews, force-push history, per-commit patches, KEP revisions and unmerged drafts, CHANGELOG extracts, SIG meeting notes, test snapshots | Which references to follow; pruning `collect.py search` hits; dating meeting-note entries |
+| 2. Collect | `collect.py refs` lists the tracking issue's links; `collect.py`: issues, PRs, inline reviews, force-push history, per-commit patches, KEP revisions and unmerged drafts, CHANGELOG extracts, SIG meeting notes, test snapshots | Which references to follow; pruning ranked `collect.py search` hits; confirming `meeting-dates` suggestions |
 | 3. Event log | `events.py`: atomic, chronological event log | (none) |
-| 4. Timeline | `timeline.py`: resolves and checks annotations | Which moments matter; their classification |
+| 4. Timeline | `digest.py` prints a PR or issue as a readable timeline; `timeline.py` resolves and checks annotations | Which moments matter; their classification |
 | 5. Baseline | `baseline.py`: finds, fetches, builds and tests the starting commit | Which rule defines "before implementation" |
 | 6. Narrative | (none) | The human story, citing the timeline |
 | 7. Validate | `validate.py`: 7 structural checks plus coverage tables | Limitations and friction |
@@ -31,10 +31,12 @@ Leading principles:
 S=.agents/skills/herb-kubernetes/scripts
 $S/collect.py triage 1287 3329           # compare candidates
 mkdir -p cases/kubernetes/<kep>
-cp .agents/skills/herb-kubernetes/assets/{case,moments}.yaml cases/kubernetes/<kep>/
+cp .agents/skills/herb-kubernetes/assets/{case,moments,manifest}.yaml cases/kubernetes/<kep>/
+$S/collect.py refs <kep>                  # links from the tracking issue
 $S/collect.py cases/kubernetes/<kep>      # iterate: edit case.yaml, re-run
 $S/events.py cases/kubernetes/<kep>
-$S/timeline.py cases/kubernetes/<kep>     # after annotating moments.yaml
+$S/digest.py cases/kubernetes/<kep> <pr>  # read while annotating moments.yaml
+$S/timeline.py cases/kubernetes/<kep>
 $S/baseline.py cases/kubernetes/<kep>
 $S/validate.py cases/kubernetes/<kep>
 ```

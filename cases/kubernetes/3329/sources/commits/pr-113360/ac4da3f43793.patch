@@ -1,0 +1,57 @@
+From ac4da3f43793fc6a723d0eccce40c0e66a07c2bd Mon Sep 17 00:00:00 2001
+From: Michal Wozniak <mw219725@gmail.com>
+Date: Wed, 9 Nov 2022 11:56:27 +0100
+Subject: [PATCH] Add the "patch" permission to the "pods/status"
+ unconditionally
+
+---
+ .../authorizer/rbac/bootstrappolicy/controller_policy.go   | 3 +--
+ .../rbac/bootstrappolicy/testdata/controller-roles.yaml    | 7 +------
+ 2 files changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/controller_policy.go b/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/controller_policy.go
+index 13d147848172c..a0e93659f6368 100644
+--- a/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/controller_policy.go
++++ b/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/controller_policy.go
+@@ -254,7 +254,7 @@ func buildControllerRoles() ([]rbacv1.ClusterRole, []rbacv1.ClusterRoleBinding)
+ 				rbacv1helpers.NewRule("get", "list", "update", "delete", "patch").Groups(legacyGroup).Resources("nodes").RuleOrDie(),
+ 				rbacv1helpers.NewRule("patch", "update").Groups(legacyGroup).Resources("nodes/status").RuleOrDie(),
+ 				// used for pod deletion
+-				rbacv1helpers.NewRule("update").Groups(legacyGroup).Resources("pods/status").RuleOrDie(),
++				rbacv1helpers.NewRule("patch", "update").Groups(legacyGroup).Resources("pods/status").RuleOrDie(),
+ 				rbacv1helpers.NewRule("list", "delete").Groups(legacyGroup).Resources("pods").RuleOrDie(),
+ 				rbacv1helpers.NewRule("get", "list", "create", "update").Groups(networkingGroup).Resources("clustercidrs").RuleOrDie(),
+ 				eventsRule(),
+@@ -262,7 +262,6 @@ func buildControllerRoles() ([]rbacv1.ClusterRole, []rbacv1.ClusterRoleBinding)
+ 		}
+ 		if utilfeature.DefaultFeatureGate.Enabled(features.PodDisruptionConditions) {
+ 			role.Rules = append(role.Rules, rbacv1helpers.NewRule("get").Groups(legacyGroup).Resources("pods").RuleOrDie())
+-			role.Rules = append(role.Rules, rbacv1helpers.NewRule("patch").Groups(legacyGroup).Resources("pods/status").RuleOrDie())
+ 		}
+ 		return role
+ 	}())
+diff --git a/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/testdata/controller-roles.yaml b/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/testdata/controller-roles.yaml
+index e5bfccfef9f0f..e9cd9730cc184 100644
+--- a/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/testdata/controller-roles.yaml
++++ b/plugin/pkg/auth/authorizer/rbac/bootstrappolicy/testdata/controller-roles.yaml
+@@ -905,6 +905,7 @@ items:
+     resources:
+     - pods/status
+     verbs:
++    - patch
+     - update
+   - apiGroups:
+     - ""
+@@ -937,12 +938,6 @@ items:
+     - pods
+     verbs:
+     - get
+-  - apiGroups:
+-    - ""
+-    resources:
+-    - pods/status
+-    verbs:
+-    - patch
+ - apiVersion: rbac.authorization.k8s.io/v1
+   kind: ClusterRole
+   metadata:

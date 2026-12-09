@@ -1,0 +1,231 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: KEP update for the next iteration of Beta 1.28\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments:\r\n  - fix the omission and add DisruptionTarget condition to pods preempted by Kubelet to make room for critical pods. POC PR: https://github.com/kubernetes/kubernetes/pull/117586\r\n- Cherrypicks: \r\n  - 1.26: https://github.com/kubernetes/kubernetes/pull/118221\r\n  - 1.27: https://github.com/kubernetes/kubernetes/pull/118219",
+  "closedAt": "2023-05-31T16:19:46Z",
+  "comments": [
+    {
+      "id": "IC_kwDOA3OuhM5atm09",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/sig apps",
+      "createdAt": "2023-04-25T14:37:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3965#issuecomment-1521904957",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5atnDx",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/sig node\r\nreview will be needed for the the ActiveDeadlineExceeded condition and the handling of critical pods",
+      "createdAt": "2023-04-25T14:38:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3965#issuecomment-1521905905",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5cr9zM",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Thanks for updating the KEP to capture this update!\r\n\r\n/lgtm",
+      "createdAt": "2023-05-19T17:50:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3965#issuecomment-1555029196",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5cyi4W",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @SergeyKanzhelev @dchen1107 ",
+      "createdAt": "2023-05-22T08:16:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3965#issuecomment-1556753942",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dCDMl",
+      "author": {
+        "login": "pacoxu"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "createdAt": "2023-05-24T09:59:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3965#issuecomment-1560818469",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dkWTv",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/hold",
+      "createdAt": "2023-05-31T09:14:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3965#issuecomment-1569809647",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dkWeP",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Looks like it auto-approves, so hold for the sig-node sign-off",
+      "createdAt": "2023-05-31T09:15:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3965#issuecomment-1569810319",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dm-T9",
+      "author": {
+        "login": "dchen1107"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm\r\n/approve",
+      "createdAt": "2023-05-31T15:54:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3965#issuecomment-1570497789",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dm-X-",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/enhancements/pull/3965#issuecomment-1570497789\" title=\"Approved\">dchen1107</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3965#\" title=\"Author self-approved\">mimowo</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3965#pullrequestreview-1453588844\" title=\"LGTM\">SergeyKanzhelev</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3965#pullrequestreview-1452598046\" title=\"LGTM\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fenhancements).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[keps/sig-apps/OWNERS](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/OWNERS)~~ [soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2023-05-31T15:54:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3965#issuecomment-1570498046",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dnGuJ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> /hold\r\n> Looks like it auto-approves, so hold for the sig-node sign-off\r\n\r\n/hold cancel\r\nas approved by sig-node.",
+      "createdAt": "2023-05-31T16:16:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3965#issuecomment-1570532233",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2023-04-25T14:32:56Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2023-05-24T07:59:48Z",
+      "messageBody": "",
+      "messageHeadline": "KEP update for 1.28",
+      "oid": "89496a4a5ea6258a333171d74f3d4e08e922c4b6"
+    }
+  ],
+  "createdAt": "2023-04-25T14:36:28Z",
+  "files": [
+    {
+      "path": "keps/sig-apps/3329-retriable-and-non-retriable-failures/README.md",
+      "additions": 15,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "keps/sig-apps/3329-retriable-and-non-retriable-failures/kep.yaml",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2023-05-31T16:19:46Z",
+  "number": 3965,
+  "reviews": [
+    {
+      "id": "PRR_kwDOA3OuhM5WlOMe",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n\r\nI'll approve once we have node sign-off ",
+      "submittedAt": "2023-05-31T09:14:38Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "89496a4a5ea6258a333171d74f3d4e08e922c4b6"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5WpAFs",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "submittedAt": "2023-05-31T15:49:14Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "89496a4a5ea6258a333171d74f3d4e08e922c4b6"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Beta update for Kubelet preemption (1.28) \"KEP-3329: Retriable and non-retriable Pod failures for Jobs\" ",
+  "url": "https://github.com/kubernetes/enhancements/pull/3965"
+}

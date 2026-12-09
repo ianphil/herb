@@ -1,0 +1,46 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "### What happened?\n\nThe `status` of a stale pod disruption condition remains `True` after two minutes as the disruption controller fails to change it to `False` to disable the condition.\n\n### What did you expect to happen?\n\nThe `status` of a stale pod disruption condition should be changed to `False` after two minutes.\n\n### How can we reproduce it (as minimally and precisely as possible)?\n\n0. cluster with Alpha `PodDisurptionConditions` feature gate enabled\r\n1. `DisruptionTarget` is added without associated delete operation (it may happen if preemption delete call fails, but it can be simulated by API)\r\n2. Wait 2min as after this time the condition is recognized as stale by disruption controller, as the pod is not terminating\r\n\n\n### Anything else we need to know?\n\nThe patch of disruption controller fails with the following message in the logs:\r\n`disruption.go:651] error syncing Pod default/job-mem-pressure-k85rr to clear DisruptionTarget condition, requeueing: failed to patch status \"{\\\"metadata\\\":{\\\"uid\\\":\\\"0369be75-680c-4676-ba8e-ba5075cbf22e\\\"},\\\"status\\\":{\\\"$setElementOrder/conditions\\\":[{\\\"type\\\":\\\"DisruptionTarget\\\"},{\\\"type\\\":\\\"Initialized\\\"},{\\\"type\\\":\\\"Ready\\\"},{\\\"type\\\":\\\"ContainersReady\\\"},{\\\"type\\\":\\\"PodScheduled\\\"}],\\\"conditions\\\":[{\\\"lastTransitionTime\\\":\\\"2022-11-02T18:24:36Z\\\",\\\"message\\\":null,\\\"reason\\\":null,\\\"status\\\":\\\"False\\\",\\\"type\\\":\\\"DisruptionTarget\\\"}]}}\" for pod \"default\"/\"job-mem-pressure-k85rr\": pods \"job-mem-pressure-k85rr\" is forbidden: User \"system:serviceaccount:kube-system:disruption-controller\" cannot patch resource \"pods/status\" in API group \"\" in the namespace \"default\"`\n\n### Kubernetes version\n\n<details>\r\n1.25.x\r\n<!--```console\r\n$ kubectl version\r\n```\r\n-->\r\n\r\n</details>\r\n\n\n### Cloud provider\n\n<details>\r\nReproducible on KIND.\r\n</details>\r\n\n\n### OS version\n\n<details>\r\n\r\n</details>\r\n\n\n### Install tools\n\n<details>\r\n\r\n</details>\r\n\n\n### Container runtime (CRI) and version (if applicable)\n\n<details>\r\n\r\n</details>\r\n\n\n### Related plugins (CNI, CSI, ...) and versions (if applicable)\n\n<details>\r\n\r\n</details>\r\n",
+  "closedAt": "2022-11-04T01:54:26Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5Nl7_9",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mimowo: This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2022-11-03T08:43:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113578#issuecomment-1301790717",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Nl8CL",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/sig apps\r\n/assign",
+      "createdAt": "2022-11-03T08:43:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113578#issuecomment-1301790859",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2022-11-03T08:42:58Z",
+  "number": 113578,
+  "title": "Disruption controller fails to clean up a stale disruption condition [when alpha PodDisruptionConditions enabled]",
+  "url": "https://github.com/kubernetes/kubernetes/issues/113578"
+}

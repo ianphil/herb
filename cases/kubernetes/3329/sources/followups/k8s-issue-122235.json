@@ -1,0 +1,195 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjIzMDE4NQ==",
+    "is_bot": false,
+    "login": "superbrothers",
+    "name": "Kazuki Suda"
+  },
+  "body": "### What happened?\n\nI encountered the following panic. The situation occurred when some nodes on which Job pods were running became NotReady.\r\n\r\nkube-controller-manager version is 1.28.4 and `PodRecreationPolicy` feature gate is not enabled.\r\n\r\n```\r\nE1206 07:42:50.514010       1 runtime.go:79] Observed a panic: runtime.boundsError{x:5, y:0, signed:true, code:0x2} (runtime error: slice bounds out of range [:5] with capacity 0)\r\ngoroutine 3391 [running]:\r\nk8s.io/apimachinery/pkg/util/runtime.logPanic({0x45ea720?, 0xc0f86db8f0})\r\n     vendor/k8s.io/apimachinery/pkg/util/runtime/runtime.go:75 +0x99\r\nk8s.io/apimachinery/pkg/util/runtime.HandleCrash({0x0, 0x0, 0xc0a72ba240?})\r\n     vendor/k8s.io/apimachinery/pkg/util/runtime/runtime.go:49 +0x75\r\npanic({0x45ea720, 0xc0f86db8f0})\r\n     /usr/local/go/src/runtime/panic.go:884 +0x213\r\nk8s.io/kubernetes/pkg/controller/job.activePodsForRemoval(0xc0fa589900?, {0x0?, 0x74aa080?, 0x74a1198?}, 0x5)\r\n     pkg/controller/job/job_controller.go:1670 +0x26b\r\nk8s.io/kubernetes/pkg/controller/job.(*Controller).manageJob(0xc0038360e0, {0x50b6fe0?, 0xc00042d130}, 0xc0fa589900, 0xc0f7fdcfc0)\r\n     pkg/controller/job/job_controller.go:1500 +0x565\r\nk8s.io/kubernetes/pkg/controller/job.(*Controller).syncJob(0xc0038360e0, {0x50b6fe0, 0xc00042d130}, {0xc0a6931b80, 0x3f})\r\n     pkg/controller/job/job_controller.go:871 +0x18f8\r\nk8s.io/kubernetes/pkg/controller/job.(*Controller).processNextWorkItem(0xc0038360e0, {0x50b6fe0, 0xc00042d130})\r\n     pkg/controller/job/job_controller.go:589 +0x123\r\nk8s.io/kubernetes/pkg/controller/job.(*Controller).worker(...)\r\n     pkg/controller/job/job_controller.go:578\r\nk8s.io/apimachinery/pkg/util/wait.JitterUntilWithContext.func1()\r\n     vendor/k8s.io/apimachinery/pkg/util/wait/backoff.go:259 +0x25\r\nk8s.io/apimachinery/pkg/util/wait.BackoffUntil.func1(0x30?)\r\n     vendor/k8s.io/apimachinery/pkg/util/wait/backoff.go:226 +0x3e\r\nk8s.io/apimachinery/pkg/util/wait.BackoffUntil(0xc001461bc0?, {0x508ccc0, 0xc0aa5a2000}, 0x1, 0xc000de5440)\r\n     vendor/k8s.io/apimachinery/pkg/util/wait/backoff.go:227 +0xb6\r\nk8s.io/apimachinery/pkg/util/wait.JitterUntil(0x508ccc0?, 0x3b9aca00, 0x0, 0xa0?, 0x1000000000001f4?)\r\n     vendor/k8s.io/apimachinery/pkg/util/wait/backoff.go:204 +0x89\r\nk8s.io/apimachinery/pkg/util/wait.JitterUntilWithContext({0x50b6fe0, 0xc00042d130}, 0xc06957e860, 0xc0042d5fa0?, 0x170e606?, 0x20?)\r\n     vendor/k8s.io/apimachinery/pkg/util/wait/backoff.go:259 +0x99\r\nk8s.io/apimachinery/pkg/util/wait.UntilWithContext({0x50b6fe0?, 0xc00042d130?}, 0xc0004cc3a8?, 0xc0042d5fb8?)\r\n     vendor/k8s.io/apimachinery/pkg/util/wait/backoff.go:170 +0x2b\r\ncreated by k8s.io/kubernetes/pkg/controller/job.(*Controller).Run\r\n     pkg/controller/job/job_controller.go:234 +0x40d\r\npanic: runtime error: slice bounds out of range [:5] with capacity 0 [recovered]\r\n     panic: runtime error: slice bounds out of range [:5] with capacity 0\r\n```\r\n\r\nThe configuration of kube-controller-manager is as follows:\r\n\r\n```\r\n      - kube-controller-manager\r\n      - --allocate-node-cidrs=true\r\n      - --authentication-kubeconfig=/etc/kubernetes/controller-manager.conf\r\n      - --authorization-kubeconfig=/etc/kubernetes/controller-manager.conf\r\n      - --bind-address=127.0.0.1\r\n      - --client-ca-file=/etc/kubernetes/pki/ca.crt\r\n      - --cluster-cidr=10.244.0.0/16\r\n      - --cluster-name=mnjg2\r\n      - --cluster-signing-cert-file=/etc/kubernetes/pki/ca.crt\r\n      - --cluster-signing-key-file=/etc/kubernetes/pki/ca.key\r\n      - --controllers=*,bootstrapsigner,tokencleaner\r\n      - --kubeconfig=/etc/kubernetes/controller-manager.conf\r\n      - --leader-elect=true\r\n      - --node-cidr-mask-size-ipv4=26\r\n      - --requestheader-client-ca-file=/etc/kubernetes/pki/front-proxy-ca.crt\r\n      - --root-ca-file=/etc/kubernetes/pki/ca.crt\r\n      - --service-account-private-key-file=/etc/kubernetes/pki/sa.key\r\n      - --service-cluster-ip-range=10.192.24.0/22\r\n      - --use-service-account-credentials=true\r\n      image: registry.k8s.io/kube-controller-manager:v1.28.4\r\n```\n\n### What did you expect to happen?\n\nno panic\n\n### How can we reproduce it (as minimally and precisely as possible)?\n\nTODO\n\n### Anything else we need to know?\n\nhttps://github.com/kubernetes/kubernetes/pull/121147 might fix it. The Job object that seems to have caused the problem was NonIndexed, but I have no proof that this is the cause.\r\n\r\ncc/ @mimowo\n\n### Kubernetes version\n\n<details>\r\n\r\n```console\r\n$ k get po -n kube-system -l component=kube-controller-manager -o yaml | grep image: | head -n 1\r\n      image: registry.k8s.io/kube-controller-manager:v1.28.4\r\n```\r\n\r\n\r\n</details>\r\n\n\n### Cloud provider\n\n<details>\r\n\r\n</details>\r\n\n\n### OS version\n\n<details>\r\n\r\n```console\r\n# On Linux:\r\n$ cat /etc/os-release\r\nPRETTY_NAME=\"Ubuntu 22.04.3 LTS\"\r\nNAME=\"Ubuntu\"\r\nVERSION_ID=\"22.04\"\r\nVERSION=\"22.04.3 LTS (Jammy Jellyfish)\"\r\nVERSION_CODENAME=jammy\r\nID=ubuntu\r\nID_LIKE=debian\r\nHOME_URL=\"https://www.ubuntu.com/\"\r\nSUPPORT_URL=\"https://help.ubuntu.com/\"\r\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\r\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\r\nUBUNTU_CODENAME=jammy\r\n\r\n$ uname -a\r\nLinux jm00z0cm04 5.15.0-84-generic #93-Ubuntu SMP Tue Sep 5 17:16:10 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux\r\n```\r\n\r\n</details>\r\n\n\n### Install tools\n\n<details>\r\n\r\n</details>\r\n\n\n### Container runtime (CRI) and version (if applicable)\n\n<details>\r\n\r\n</details>\r\n\n\n### Related plugins (CNI, CSI, ...) and versions (if applicable)\n\n<details>\r\n\r\n</details>\r\n",
+  "closedAt": "2023-12-14T08:37:37Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5uFsVr",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-12-08T11:16:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122235#issuecomment-1846986091",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uFsk1",
+      "author": {
+        "login": "superbrothers"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig apps",
+      "createdAt": "2023-12-08T11:17:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122235#issuecomment-1846987061",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uF3yS",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Thanks for opening!\r\n\r\nDo you have also kube-controller-manager logs to share, the yaml for the created job, or other details (for example if the job was manually scaled up or down) that may help to narrow down the investigation?\r\n\r\ncc @alculquicondor ",
+      "createdAt": "2023-12-08T11:38:59Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122235#issuecomment-1847032978",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uGDL0",
+      "author": {
+        "login": "superbrothers"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I cannot provide any more kube-controller-manager logs.\r\n\r\nI believe it is the following Job that is causing the problem, but I am not sure. The panic occurred when some of the nodes running this Job pods became NotReady, so I suspect it is a combination of factors.\r\n\r\n\r\n```yaml\r\napiVersion: batch/v1\r\nkind: Job\r\nmetadata:\r\n  creationTimestamp: \"2023-12-06T06:51:15Z\"\r\n  generation: 23\r\n  labels:\r\n    creation_timestamp: \"1701845472\"\r\n    magmom: atoms\r\n  name: xxxxxxx\r\n  namespace: xxxxx\r\n  resourceVersion: \"6733039505\"\r\n  uid: e8f1f6e0-1bec-467a-a8dc-d1a24c53c424\r\nspec:\r\n  backoffLimit: 32\r\n  completionMode: NonIndexed\r\n  parallelism: 13\r\n  podFailurePolicy:\r\n    rules:\r\n    - action: Ignore\r\n      onExitCodes:\r\n        containerName: container\r\n        operator: In\r\n        values:\r\n        - 137\r\n      onPodConditions: null\r\n  selector:\r\n    matchLabels:\r\n      batch.kubernetes.io/controller-uid: e8f1f6e0-1bec-467a-a8dc-d1a24c53c424\r\n  suspend: false\r\n  template:\r\n    metadata:\r\n      annotations:\r\n        kubectl.kubernetes.io/default-container: container\r\n        kubectl.kubernetes.io/default-logs-container: container\r\n      creationTimestamp: null\r\n      labels:\r\n        batch.kubernetes.io/controller-uid: e8f1f6e0-1bec-467a-a8dc-d1a24c53c424\r\n        batch.kubernetes.io/job-name: xxxxxxxxxxxxx\r\n        controller-uid: e8f1f6e0-1bec-467a-a8dc-d1a24c53c424\r\n        creation_timestamp: \"1701845472\"\r\n        job-name: xxxxxxxxxxxxxxxx\r\n    spec:\r\n      containers:\r\n      - args:\r\n        - |\r\n          sleep inf # replaced\r\n        command:\r\n        - zsh\r\n        - -euxc\r\n        env:\r\n        image: xxxxxxxxxxxxx\r\n        imagePullPolicy: IfNotPresent\r\n        name: container\r\n        resources:\r\n          limits:\r\n            ephemeral-storage: 64Gi\r\n            memory: 180Gi\r\n            nvidia.com/gpu: \"4\"\r\n          requests:\r\n            cpu: \"16\"\r\n        terminationMessagePath: /dev/termination-log\r\n        terminationMessagePolicy: File\r\n        volumeMounts:\r\n        - mountPath: /dev/shm\r\n          name: dshm\r\n        workingDir: /tmp\r\n      dnsPolicy: ClusterFirst\r\n      priorityClassName: lowest\r\n      restartPolicy: Never\r\n      schedulerName: default-scheduler\r\n      terminationGracePeriodSeconds: 30\r\n      volumes:\r\n      - emptyDir:\r\n          medium: Memory\r\n          sizeLimit: 16Gi\r\n        name: dshm\r\nstatus:\r\n  active: 12\r\n  ready: 0\r\n  startTime: \"2023-12-06T06:51:15Z\"\r\n  uncountedTerminatedPods: {}\r\n```",
+      "createdAt": "2023-12-08T12:21:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122235#issuecomment-1847079668",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uHweK",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Do you have any other FeatureGates enabled?",
+      "createdAt": "2023-12-08T16:59:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122235#issuecomment-1847527306",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uISL6",
+      "author": {
+        "login": "imyashkale"
+      },
+      "authorAssociation": "NONE",
+      "body": "/assign",
+      "createdAt": "2023-12-08T18:50:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122235#issuecomment-1847665402",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uIS4Q",
+      "author": {
+        "login": "imyashkale"
+      },
+      "authorAssociation": "NONE",
+      "body": "/unassign\r\n",
+      "createdAt": "2023-12-08T18:53:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122235#issuecomment-1847668240",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uLJZu",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/cc",
+      "createdAt": "2023-12-09T13:51:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122235#issuecomment-1848415854",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uPxgj",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign\r\nI can confirm that https://github.com/kubernetes/kubernetes/pull/121147 fixes it. We should cherry-pick this. The reason is that the number `terminating>0`, because the field is computed also when PodFailurePolicy is used: https://github.com/kubernetes/kubernetes/blob/bae2c62678db2b5053817bc97181fcc2e8388103/pkg/controller/job/job_controller.go#L1880.\r\n\r\nSo, I would suggest to add more unit tests for master (I will open the PR), then make cherry-pick of https://github.com/kubernetes/kubernetes/pull/121147 + of the new unit tests.",
+      "createdAt": "2023-12-11T09:19:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122235#issuecomment-1849628707",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ul0qb",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/close \r\nThis is fixed on the release-1.28 branch after: https://github.com/kubernetes/kubernetes/pull/122267. This fix will be released in 1.28.5.\r\n\r\nThank you for reporting the issue!",
+      "createdAt": "2023-12-14T08:37:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122235#issuecomment-1855408795",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ul0sa",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mimowo: Closing this issue.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/122235#issuecomment-1855408795):\n\n>/close \r\n>This is fixed on the release-1.28 branch after: https://github.com/kubernetes/kubernetes/pull/122267. This fix will be released in 1.28.5.\r\n>\r\n>Thank you for reporting the issue!\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-12-14T08:37:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122235#issuecomment-1855408922",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2023-12-08T11:16:44Z",
+  "number": 122235,
+  "title": "job controller has panic",
+  "url": "https://github.com/kubernetes/kubernetes/issues/122235"
+}

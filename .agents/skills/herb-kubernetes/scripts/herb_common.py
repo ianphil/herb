@@ -85,3 +85,5 @@ def read_jsonl(path):
 
 def write_jsonl(path, rows):
     pathlib.Path(path).write_text("".join(json.dumps(r) + "\n" for r in rows))
+
+GAP_KINDS = ["discussion", "recording", "revision", "ci_history", "adoption", "delay_rationale", "validation", "other"]

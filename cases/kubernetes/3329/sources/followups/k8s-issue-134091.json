@@ -1,0 +1,76 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjIyMDc2",
+    "is_bot": false,
+    "login": "pohly",
+    "name": "Patrick Ohly"
+  },
+  "body": "### What happened?\n\nFound in an [experiment](https://github.com/kubernetes/kubernetes/pull/133870) which enables race detection in the e2e.test binary:\n\nhttps://prow.k8s.io/view/gs/kubernetes-ci-logs/pr-logs/pull/133870/pull-kubernetes-e2e-kind-alpha-beta-features-race/1967952266430255104\n```\nWARNING: DATA RACE\nWrite at 0x00c0017820e0 by goroutine 7401:\n  k8s.io/kubernetes/test/e2e/apps.init.func4.4.1()\n      k8s.io/kubernetes/test/e2e/apps/job.go:257 +0x758\n  k8s.io/kubernetes/test/e2e/apps.init.func4.4.1()\n      k8s.io/kubernetes/test/e2e/apps/job.go:257 +0x73e\n  k8s.io/client-go/util/workqueue.ParallelizeUntil.func1()\n      k8s.io/client-go/util/workqueue/parallelizer.go:90 +0x238\n\nPrevious write at 0x00c0017820e0 by goroutine 7399:\n  k8s.io/kubernetes/test/e2e/apps.init.func4.4.1()\n      k8s.io/kubernetes/test/e2e/apps/job.go:257 +0x758\n  k8s.io/kubernetes/test/e2e/apps.init.func4.4.1()\n      k8s.io/kubernetes/test/e2e/apps/job.go:257 +0x73e\n  k8s.io/client-go/util/workqueue.ParallelizeUntil.func1()\n      k8s.io/client-go/util/workqueue/parallelizer.go:90 +0x238\n\nGoroutine 7401 (running) created at:\n  k8s.io/client-go/util/workqueue.ParallelizeUntil()\n      k8s.io/client-go/util/workqueue/parallelizer.go:76 +0x2d1\n  k8s.io/kubernetes/test/e2e/apps.init.func4.4()\n      k8s.io/kubernetes/test/e2e/apps/job.go:242 +0xf47\n  k8s.io/kubernetes/test/e2e/apps.init.func4.4()\n      k8s.io/kubernetes/test/e2e/apps/job.go:233 +0x7b8\n  github.com/onsi/ginkgo/v2/internal.extractBodyFunction.func2()\n      github.com/onsi/ginkgo/v2@v2.21.0/internal/node.go:465 +0x5d\n  github.com/onsi/ginkgo/v2/internal.(*Suite).runNode.func3()\n      github.com/onsi/ginkgo/v2@v2.21.0/internal/suite.go:894 +0x128\n\nGoroutine 7399 (finished) created at:\n  k8s.io/client-go/util/workqueue.ParallelizeUntil()\n      k8s.io/client-go/util/workqueue/parallelizer.go:76 +0x2d1\n  k8s.io/kubernetes/test/e2e/apps.init.func4.4()\n      k8s.io/kubernetes/test/e2e/apps/job.go:242 +0xf47\n  k8s.io/kubernetes/test/e2e/apps.init.func4.4()\n      k8s.io/kubernetes/test/e2e/apps/job.go:233 +0x7b8\n  github.com/onsi/ginkgo/v2/internal.extractBodyFunction.func2()\n      github.com/onsi/ginkgo/v2@v2.21.0/internal/node.go:465 +0x5d\n  github.com/onsi/ginkgo/v2/internal.(*Suite).runNode.func3()\n      github.com/onsi/ginkgo/v2@v2.21.0/internal/suite.go:894 +0x128\n==================\n==================\nWARNING: DATA RACE\nRead at 0x00c0017820e0 by goroutine 7401:\n  k8s.io/kubernetes/test/e2e/apps.init.func4.4.1()\n      k8s.io/kubernetes/test/e2e/apps/job.go:258 +0x7a4\n  k8s.io/kubernetes/test/e2e/apps.init.func4.4.1()\n      k8s.io/kubernetes/test/e2e/apps/job.go:257 +0x73e\n  k8s.io/client-go/util/workqueue.ParallelizeUntil.func1()\n      k8s.io/client-go/util/workqueue/parallelizer.go:90 +0x238\n\nPrevious write at 0x00c0017820e0 by goroutine 7400:\n  k8s.io/kubernetes/test/e2e/apps.init.func4.4.1()\n      k8s.io/kubernetes/test/e2e/apps/job.go:257 +0x758\n  k8s.io/kubernetes/test/e2e/apps.init.func4.4.1()\n      k8s.io/kubernetes/test/e2e/apps/job.go:257 +0x73e\n  k8s.io/client-go/util/workqueue.ParallelizeUntil.func1()\n      k8s.io/client-go/util/workqueue/parallelizer.go:90 +0x238\n\nGoroutine 7401 (running) created at:\n  k8s.io/client-go/util/workqueue.ParallelizeUntil()\n      k8s.io/client-go/util/workqueue/parallelizer.go:76 +0x2d1\n  k8s.io/kubernetes/test/e2e/apps.init.func4.4()\n      k8s.io/kubernetes/test/e2e/apps/job.go:242 +0xf47\n  k8s.io/kubernetes/test/e2e/apps.init.func4.4()\n      k8s.io/kubernetes/test/e2e/apps/job.go:233 +0x7b8\n  github.com/onsi/ginkgo/v2/internal.extractBodyFunction.func2()\n      github.com/onsi/ginkgo/v2@v2.21.0/internal/node.go:465 +0x5d\n  github.com/onsi/ginkgo/v2/internal.(*Suite).runNode.func3()\n      github.com/onsi/ginkgo/v2@v2.21.0/internal/suite.go:894 +0x128\n\nGoroutine 7400 (finished) created at:\n  k8s.io/client-go/util/workqueue.ParallelizeUntil()\n      k8s.io/client-go/util/workqueue/parallelizer.go:76 +0x2d1\n  k8s.io/kubernetes/test/e2e/apps.init.func4.4()\n      k8s.io/kubernetes/test/e2e/apps/job.go:242 +0xf47\n  k8s.io/kubernetes/test/e2e/apps.init.func4.4()\n      k8s.io/kubernetes/test/e2e/apps/job.go:233 +0x7b8\n  github.com/onsi/ginkgo/v2/internal.extractBodyFunction.func2()\n      github.com/onsi/ginkgo/v2@v2.21.0/internal/node.go:465 +0x5d\n  github.com/onsi/ginkgo/v2/internal.(*Suite).runNode.func3()\n      github.com/onsi/ginkgo/v2@v2.21.0/internal/suite.go:894 +0x128\n```\n\nRelevant source code lines:\n\nhttps://github.com/kubernetes/kubernetes/blob/d1af46054f6f0e9a0ac2fac5ef29184a315b2a41/test/e2e/apps/job.go#L257\n\nAll parallel invocations write to the same `err` instance without locking.\n\n\n\n### What did you expect to happen?\n\nNo data race.\n\n\n### How can we reproduce it (as minimally and precisely as possible)?\n\nRun `ginkgo --race --focus=\"Job should allow to use a pod failure policy to ignore failure matching on DisruptionTarget condition\" ./test/e2e`.\n\n\n### Anything else we need to know?\n\n/sig apps\n\n### Kubernetes version\n\n<details>\n\n```console\n$ kubectl version\n# paste output here\n```\n\n</details>\n\n\n### Cloud provider\n\n<details>\n\n</details>\n\n\n### OS version\n\n<details>\n\n```console\n# On Linux:\n$ cat /etc/os-release\n# paste output here\n$ uname -a\n# paste output here\n\n# On Windows:\nC:\\> wmic os get Caption, Version, BuildNumber, OSArchitecture\n# paste output here\n```\n\n</details>\n\n\n### Install tools\n\n<details>\n\n</details>\n\n\n### Container runtime (CRI) and version (if applicable)\n\n<details>\n\n</details>\n\n\n### Related plugins (CNI, CSI, ...) and versions (if applicable)\n\n<details>\n\n</details>\n",
+  "closedAt": "2025-12-19T06:39:05Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks7Ep-v9",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2025-09-16T15:40:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/134091#issuecomment-3299339261",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks7Z8lc7",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle stale`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2025-12-15T16:27:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/134091#issuecomment-3656537915",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks7aGVt2",
+      "author": {
+        "login": "pohly"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2025-12-16T06:53:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/134091#issuecomment-3659094902",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks7aMCeT",
+      "author": {
+        "login": "pohly"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Will be fixed by https://github.com/kubernetes/kubernetes/pull/135610.\n",
+      "createdAt": "2025-12-16T13:43:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/134091#issuecomment-3660588947",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2025-09-16T15:40:10Z",
+  "number": 134091,
+  "title": "DATA RACE: Job should allow to use a pod failure policy to ignore failure matching on DisruptionTarget condition [Conformance]",
+  "url": "https://github.com/kubernetes/kubernetes/issues/134091"
+}

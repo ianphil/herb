@@ -1,0 +1,188 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjY0NTAwODE=",
+    "is_bot": false,
+    "login": "aojea",
+    "name": "Antonio Ojea"
+  },
+  "body": "Since the last days there is an unusual rate of flakiness on kind jobs, but couldn't find a pattern\r\n\r\n![image](https://user-images.githubusercontent.com/6450081/201342503-14bccf80-0550-4d6a-8065-1ffa1d56e0eb.png)\r\n\r\nhttps://testgrid.k8s.io/sig-release-master-blocking#kind-master-parallel&width=20\r\n\r\nhttps://storage.googleapis.com/k8s-triage/index.html?ci=0&pr=1\r\n\r\n\r\nWhile looking at one test failure \r\nhttps://prow.k8s.io/view/gs/kubernetes-jenkins/logs/ci-kubernetes-kind-e2e-parallel/1590913411464564736 \r\n\r\nand checking at the controller manager logs, there is a panic on the controller manager that makes the controller manager to restart and impacts on all the test that are running at that time.\r\n\r\nhttps://storage.googleapis.com/kubernetes-jenkins/logs/ci-kubernetes-kind-e2e-parallel/1590913411464564736/artifacts/kind-control-plane/pods/kube-system_kube-controller-manager-kind-control-plane_3e273dfbea12b5e2f257cbecf138676d/kube-controller-manager/1.log\r\n\r\n```\r\n2022-11-11T04:14:03.708643025Z stderr F I1111 04:14:03.708431       1 controller_utils.go:938] Ignoring inactive pod job-4201/pod-disruption-failure-ignore-3-ghfx4 in state Succeeded, deletion time <nil>\r\n2022-11-11T04:14:03.708665068Z stderr F I1111 04:14:03.708479       1 job_controller.go:669] Finished syncing job \"job-4201/pod-disruption-failure-ignore\" (395.972µs)\r\n2022-11-11T04:14:03.708719804Z stderr F E1111 04:14:03.708598       1 runtime.go:79] Observed a panic: \"invalid memory address or nil pointer dereference\" (runtime error: invalid memory address or nil pointer dereference)\r\n2022-11-11T04:14:03.708771633Z stderr F goroutine 1971 [running]:\r\n2022-11-11T04:14:03.708780922Z stderr F k8s.io/apimachinery/pkg/util/runtime.logPanic({0x3ed03e0?, 0x755d570})\r\n2022-11-11T04:14:03.708787473Z stderr F \tvendor/k8s.io/apimachinery/pkg/util/runtime/runtime.go:75 +0x99\r\n2022-11-11T04:14:03.70879195Z stderr F k8s.io/apimachinery/pkg/util/runtime.HandleCrash({0x0, 0x0, 0xc0017ea430?})\r\n2022-11-11T04:14:03.708796399Z stderr F \tvendor/k8s.io/apimachinery/pkg/util/runtime/runtime.go:49 +0x75\r\n2022-11-11T04:14:03.70880099Z stderr F panic({0x3ed03e0, 0x755d570})\r\n2022-11-11T04:14:03.708805824Z stderr F \t/usr/local/go/src/runtime/panic.go:884 +0x212\r\n2022-11-11T04:14:03.708810477Z stderr F k8s.io/kubernetes/pkg/controller/job.getMatchingContainerFromList(...)\r\n2022-11-11T04:14:03.70881498Z stderr F \tpkg/controller/job/pod_failure_policy.go:92\r\n2022-11-11T04:14:03.708820503Z stderr F k8s.io/kubernetes/pkg/controller/job.matchOnExitCodes(0xc001342310, 0xc0011e2720)\r\n2022-11-11T04:14:03.708825213Z stderr F \tpkg/controller/job/pod_failure_policy.go:72 +0x2e3\r\n2022-11-11T04:14:03.70882944Z stderr F k8s.io/kubernetes/pkg/controller/job.matchPodFailurePolicy(0xc002267ae8, 0xc001342000)\r\n2022-11-11T04:14:03.708833602Z stderr F \tpkg/controller/job/pod_failure_policy.go:41 +0x1d7\r\n2022-11-11T04:14:03.708838331Z stderr F k8s.io/kubernetes/pkg/controller/job.getStatus.func2(0xc001342000)\r\n2022-11-11T04:14:03.708843178Z stderr F \tpkg/controller/job/job_controller.go:1374 +0xd0\r\n2022-11-11T04:14:03.70884815Z stderr F k8s.io/kubernetes/pkg/controller/job.countValidPodsWithFilter(0xc000933900, {0xc000a40760, 0x4, 0x8?}, 0xc0011e28d0, 0x0?, 0xc0018692e8)\r\n2022-11-11T04:14:03.70885299Z stderr F \tpkg/controller/job/job_controller.go:1619 +0x18d\r\n2022-11-11T04:14:03.708857836Z stderr F k8s.io/kubernetes/pkg/controller/job.getStatus(0xc000933900, {0xc000a40760, 0x4, 0x4}, 0xc0008f6ff0, 0x0?)\r\n2022-11-11T04:14:03.708861735Z stderr F \tpkg/controller/job/job_controller.go:1369 +0xf9\r\n2022-11-11T04:14:03.708866774Z stderr F k8s.io/kubernetes/pkg/controller/job.(*Controller).syncJob(0xc001096a90, {0x511ae50, 0xc0009d2280}, {0xc0017cc4b0, 0x26})\r\n2022-11-11T04:14:03.708871081Z stderr F \tpkg/controller/job/job_controller.go:738 +0x9f8\r\n2022-11-11T04:14:03.708875083Z stderr F k8s.io/kubernetes/pkg/controller/job.(*Controller).processNextWorkItem(0xc001096a90, {0x511ae50, 0xc0009d2280})\r\n2022-11-11T04:14:03.708879414Z stderr F \tpkg/controller/job/job_controller.go:537 +0x123\r\n2022-11-11T04:14:03.708883985Z stderr F k8s.io/kubernetes/pkg/controller/job.(*Controller).worker(0xc0011e2690?, {0x511ae50, 0xc0009d2280})\r\n2022-11-11T04:14:03.708888449Z stderr F \tpkg/controller/job/job_controller.go:526 +0x39\r\n2022-11-11T04:14:03.708892768Z stderr F k8s.io/apimachinery/pkg/util/wait.JitterUntilWithContext.func1()\r\n2022-11-11T04:14:03.708897013Z stderr F \tvendor/k8s.io/apimachinery/pkg/util/wait/wait.go:190 +0x25\r\n2022-11-11T04:14:03.70893803Z stderr F k8s.io/apimachinery/pkg/util/wait.BackoffUntil.func1(0x203000?)\r\n2022-11-11T04:14:03.708944858Z stderr F \tvendor/k8s.io/apimachinery/pkg/util/wait/wait.go:157 +0x3e\r\n2022-11-11T04:14:03.708949425Z stderr F k8s.io/apimachinery/pkg/util/wait.BackoffUntil(0x0?, {0x50ee060, 0xc0011e2690}, 0x1, 0xc000a5b2c0)\r\n2022-11-11T04:14:03.70895385Z stderr F \tvendor/k8s.io/apimachinery/pkg/util/wait/wait.go:158 +0xb6\r\n2022-11-11T04:14:03.708957959Z stderr F k8s.io/apimachinery/pkg/util/wait.JitterUntil(0x40dc27?, 0x3b9aca00, 0x0, 0x1?, 0xc0018db770?)\r\n2022-11-11T04:14:03.708974504Z stderr F \tvendor/k8s.io/apimachinery/pkg/util/wait/wait.go:135 +0x89\r\n2022-11-11T04:14:03.70897939Z stderr F k8s.io/apimachinery/pkg/util/wait.JitterUntilWithContext({0x511ae50, 0xc0009d2280}, 0xc0008f6b60, 0x3b9aca00?, 0x0?, 0x80?)\r\n2022-11-11T04:14:03.708983365Z stderr F \tvendor/k8s.io/apimachinery/pkg/util/wait/wait.go:190 +0x99\r\n2022-11-11T04:14:03.70898773Z stderr F k8s.io/apimachinery/pkg/util/wait.UntilWithContext({0x511ae50?, 0xc0009d2280?}, 0xc0004ad208?, 0xc0018db7b8?)\r\n2022-11-11T04:14:03.708991872Z stderr F \tvendor/k8s.io/apimachinery/pkg/util/wait/wait.go:101 +0x2b\r\n2022-11-11T04:14:03.709023054Z stderr F created by k8s.io/kubernetes/pkg/controller/job.(*Controller).Run\r\n2022-11-11T04:14:03.709029377Z stderr F \tpkg/controller/job/job_controller.go:199 +0x3b4\r\n2022-11-11T04:14:03.712299955Z stderr F panic: runtime error: invalid memory address or nil pointer dereference [recovered]\r\n2022-11-11T04:14:03.712318039Z stderr F \tpanic: runtime error: invalid memory address or nil pointer dereference\r\n2022-11-11T04:14:03.71232312Z stderr F [signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0x1785d63]\r\n2022-11-11T04:14:03.712327233Z stderr F \r\n2022-11-11T04:14:03.712340911Z stderr F goroutine 1971 [running]:\r\n2022-11-11T04:14:03.712346136Z stderr F k8s.io/apimachinery/pkg/util/runtime.HandleCrash({0x0, 0x0, 0xc0017ea430?})\r\n````\r\n\r\n\r\nLessons learned, we should not increase timeouts forever or these problems will go unnoticed, still, they are really hard to find and is not the first time that this happens, maybe Kubernetes is too good reconciling XD\r\n\r\nIt will be great to have a tool that detect panics on the components\r\n\r\n/sig scheduling",
+  "closedAt": "2022-11-11T16:14:11Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5OLk_f",
+      "author": {
+        "login": "aojea"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/release blocker\r\n/priority important-soon\r\n/kind bug\r\n/cc @liggitt @alculquicondor ",
+      "createdAt": "2022-11-11T12:45:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113852#issuecomment-1311657951",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OLtCg",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "looks like the exit code matching doesn't handle a mix of terminated and unterminated containers, needs something like this:\r\n\r\n```diff\r\ndiff --git a/pkg/controller/job/pod_failure_policy.go b/pkg/controller/job/pod_failure_policy.go\r\nindex a49030a4c3a..5a8f888118e 100644\r\n--- a/pkg/controller/job/pod_failure_policy.go\r\n+++ b/pkg/controller/job/pod_failure_policy.go\r\n@@ -68,6 +68,8 @@ func matchPodFailurePolicy(podFailurePolicy *batch.PodFailurePolicy, failedPod *\r\n \treturn nil, true, nil\r\n }\r\n \r\n+// matchOnExitCodes returns a terminated container status that matches the error code requirement, if any exists.\r\n+// If the returned status is non-nil, it has a non-nil Terminated field\r\n func matchOnExitCodes(podStatus *v1.PodStatus, requirement *batch.PodFailurePolicyOnExitCodesRequirement) *v1.ContainerStatus {\r\n \tif containerStatus := getMatchingContainerFromList(podStatus.ContainerStatuses, requirement); containerStatus != nil {\r\n \t\treturn containerStatus\r\n@@ -86,8 +88,13 @@ func matchOnPodConditions(podStatus *v1.PodStatus, requirement []batch.PodFailur\r\n \treturn nil\r\n }\r\n \r\n+// getMatchingContainerFromList returns the first terminated container status in the list that matches the error code requirement, or nil if none match.\r\n+// If the returned status is non-nil, it has a non-nil Terminated field\r\n func getMatchingContainerFromList(containerStatuses []v1.ContainerStatus, requirement *batch.PodFailurePolicyOnExitCodesRequirement) *v1.ContainerStatus {\r\n \tfor _, containerStatus := range containerStatuses {\r\n+\t\tif containerStatus.State.Terminated == nil {\r\n+\t\t\tcontinue\r\n+\t\t}\r\n \t\tif requirement.ContainerName == nil || *requirement.ContainerName == containerStatus.Name {\r\n \t\t\tif containerStatus.State.Terminated.ExitCode != 0 {\r\n \t\t\t\tif isOnExitCodesOperatorMatching(containerStatus.State.Terminated.ExitCode, requirement) {\r\n\r\n```",
+      "createdAt": "2022-11-11T13:22:46Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113852#issuecomment-1311690912",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OLuRz",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> It will be great to have a tool that detect panics on the components\r\n\r\nbig +1, a restart or panic detector on control plane components would be excellent",
+      "createdAt": "2022-11-11T13:27:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113852#issuecomment-1311695987",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OLvli",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "cc @mimowo ",
+      "createdAt": "2022-11-11T13:32:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113852#issuecomment-1311701346",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OLvxq",
+      "author": {
+        "login": "aojea"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> > It will be great to have a tool that detect panics on the components\r\n> \r\n> big +1, a restart or panic detector on control plane components would be excellent\r\n\r\n@MadhavJivrajani this sounds like a nice project ^^^ but is better to check first with @BenTheElder and @spiffxp , I see there are some scripts that parse and dump the logs here https://github.com/kubernetes/test-infra/blob/f89c3d9701ef9fb70caeadebab2865069651863e/logexporter/cluster/log-dump.sh#L871 \r\n\r\nmaybe we can add some `grep panic` thing to report them somehow?\r\n\r\n",
+      "createdAt": "2022-11-11T13:33:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "EYES",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113852#issuecomment-1311702122",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OLv9y",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @mimowo ",
+      "createdAt": "2022-11-11T13:34:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113852#issuecomment-1311702898",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OLwFP",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "oops, it's holiday in Poland\r\n/unassign @mimowo \r\n/assign",
+      "createdAt": "2022-11-11T13:35:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113852#issuecomment-1311703375",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OLwdF",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-sig scheduling",
+      "createdAt": "2022-11-11T13:36:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113852#issuecomment-1311704901",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OMB70",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I can add the fix proposed by @liggitt, but the underlying problem is #113855.\r\n\r\nI'll prepare a PR for each and see if we are ok merging both or just the hotfix.",
+      "createdAt": "2022-11-11T14:42:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113852#issuecomment-1311776500",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OMD8h",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "commented on https://github.com/kubernetes/kubernetes/issues/113855\r\n\r\nwe'll merge the panic fix right away in either case",
+      "createdAt": "2022-11-11T14:51:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113852#issuecomment-1311784737",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OMJiT",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Fix and unit test is up #113856",
+      "createdAt": "2022-11-11T15:13:46Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/113852#issuecomment-1311807635",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2022-11-11T12:45:12Z",
+  "number": 113852,
+  "title": "Panic on job controller",
+  "url": "https://github.com/kubernetes/kubernetes/issues/113852"
+}

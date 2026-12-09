@@ -1,0 +1,263 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "Opening the issue to move the discussion here, based on the [message to CNCF Tag Runtime](https://lists.cncf.io/g/cncf-tag-runtime/topic/standardization_of_the_oom/94093173?p=,,,20,0,0,0::recentpostdate/sticky,,,20,2,0,94093173,previd%3D1664812590813586286,nextid%3D1637210209940337491&previd=1664812590813586286&nextid=1637210209940337491) and the group meeting discussion.\r\n\r\nThe motivation is from the KEP we are working on in Kubernetes: “Retriable and non-retriable Pod failures for Jobs“ (https://github.com/kubernetes/enhancements/issues/3329). In particular, for Beta, we are going to add a Pod condition `ResourceExhausted` to the Pod status whenever a pod’s container is killed by the OOM killer.\r\n\r\nCurrently, the leading implementations of the CRI set the container’s `reason` field to `OOMKilled`:\r\n\r\nContainerd (see: https://github.com/containerd/containerd/blob/23f66ece59654ea431700576b6020baffe1a4e49/pkg/cri/server/events.go#L344 and https://github.com/containerd/containerd/blob/36d0cfd0fddb3f2ca4301533a7e7dcf6853dc92c/pkg/cri/server/helpers.go#L62)\r\n\r\nand CRI-O (see: https://github.com/cri-o/cri-o/blob/edf889bd277ae9a8aa699c354f12baaef3d9b71d/server/container_status.go#L88-L89).\r\n\r\nHowever, there are two issues with the status quo:\r\n\r\n1. The communication between container runtime and Kubelet is not standardized, leaving the reason field an unrestricted CamelCase string (see CRI API: https://github.com/kubernetes/cri-api/blob/3af67d6e7a5160e066444dac2a62e6218d67066b/pkg/apis/runtime/v1/api.proto#L1147).\r\n\r\n2. There is no way to determine from within the Kubelet if the container was OOM killed due to exceeding its configured limits or due to the system running low on memory.\r\n\r\nWe suggest the following solutions (up for discussion):\r\n\r\nFor the first issue, we suggest extending the documentation of the CRI API field `reason`, to say that the reason field should be set to `OOMKilled` if the container is killed due to “OOM killer”. This way we would ensure (in a backwards-compatible way) that the systems which recognize the OOM kill events by observing the `reason` field equal to OOMKill would not break in the future.\r\n\r\nFor the second issue we suggest either:\r\n- extend the CRI API documentation of the message field to make sure the implementations communicate the information via message in a standard way; \r\n- Introduce a new dedicated field, such as “oom_reason”.\r\n- standardize the `OOMKilled` as a prefix for the OOM kill reasons. In this approach we would introduce a pair of new reasons: `OOMKilledNamespaceMemoryExceeded` and `OOMKilledMemoryPressure`. However, this might be risky as the current implementations of containerd and CRI-O have 5 years so many systems may already depend on the field being equal to `OOMKilled`.\r\n\r\nWhile both issues are related and important from the perspective of our work we could also consider decoupling them, as the first issue of standardization has a higher priority and should be just about freezing the status quo. Fixing the second issue may involve substantial work on the side of the container runtime implementations to convey the information.",
+  "closedAt": "2023-04-25T08:20:59Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5Lx1UX",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mimowo: This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2022-10-07T09:33:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/112910#issuecomment-1271354647",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Lx1ps",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/sig-node",
+      "createdAt": "2022-10-07T09:34:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/112910#issuecomment-1271356012",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Lx2P3",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "FYI\r\n/cc @alculquicondor @soltysh @bobbypage @SergeyKanzhelev @raravena80 @haircommander ",
+      "createdAt": "2022-10-07T09:37:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/112910#issuecomment-1271358455",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Lx6tz",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "cc @mikebrow and @Random-Liu for thoughts, as maintainers of containerd",
+      "createdAt": "2022-10-07T09:52:42Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/112910#issuecomment-1271376755",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5LyU3I",
+      "author": {
+        "login": "vaibhav2107"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig node",
+      "createdAt": "2022-10-07T11:42:46Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/112910#issuecomment-1271483848",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5L-1LT",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "It turns out event currently k8s depends on the exact reason equal to OOMKilled:\r\nhttps://github.com/kubernetes/kubernetes/blob/6a6a36f5695029f142f165c58b41b2f585e383f9/pkg/kubelet/kuberuntime/helpers.go#L149",
+      "createdAt": "2022-10-11T14:14:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/112910#issuecomment-1274761939",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5L_4gJ",
+      "author": {
+        "login": "Random-Liu"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> For the first issue, we suggest extending the documentation of the CRI API field reason, to say that the reason field should be set to OOMKilled if the container is killed due to “OOM killer”.\r\n\r\nThis is the reality today, and totally make sense to officially document it.\r\n\r\n> standardize the OOMKilled as a prefix for the OOM kill reasons. In this approach we would introduce a pair of new reasons: OOMKilledNamespaceMemoryExceeded and OOMKilledMemoryPressure. \r\n\r\nAt least based on the containerd API today, it does not distinguish these 2 cases. Is this distinguishable by containerd in theory? https://github.com/containerd/containerd/tree/77d53d2d230c3bcd3f02e6f493019a72905c875b/pkg/oom",
+      "createdAt": "2022-10-11T17:25:53Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 2
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/112910#issuecomment-1275037705",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5L_9-f",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "The same reason is set by the cri-dockerd project: https://github.com/Mirantis/cri-dockerd/blob/8fbda54cdda558bfabe42b0aa7b8253947d290a8/core/container_status.go#L90.",
+      "createdAt": "2022-10-11T17:47:55Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/112910#issuecomment-1275060127",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5MJ-AB",
+      "author": {
+        "login": "mikebrow"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Agree with @Random-Liu totally makes sense to officially document \"OOMKilled\"\r\n\r\nNot clear if/how we could/would determine/distinguish the two cases with certainty.\r\n\r\n",
+      "createdAt": "2022-10-13T14:12:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/112910#issuecomment-1277681665",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5MKIQy",
+      "author": {
+        "login": "haircommander"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I had some thoughts on this too. I am not sure it would be deterministic, but I guessed the runtime could check if the cgroup is using more memory than its limit_in_bytes. If not, then it's generic node contention, if so, then it would be MemoryExceeded",
+      "createdAt": "2022-10-13T14:40:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/112910#issuecomment-1277723698",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5MMQjI",
+      "author": {
+        "login": "mikebrow"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "was thinking timing might be an issue..  maybe register an eventfd for thresholds on the cgroup that occur before the oom kill..",
+      "createdAt": "2022-10-13T23:30:46Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/112910#issuecomment-1278281928",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5MMgiz",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> Not clear if/how we could/would determine/distinguish the two cases with certainty.\r\n\r\nI think for OOM kills the kernel OOM killer prints a message that contains `oom_memcg` which is the cgroup which went over the memory limit. If the `oom_memcg` cgroup matches to the container cgroup, it means the OOM kill was a result of the container, otherwise a different cgroup went over the limit.\r\n\r\nxref: https://github.com/torvalds/linux/blob/v5.10/mm/memcontrol.c#L1641-L1642\r\n\r\ncAdvisor does some parsing of the OOM kill logs to make sense of this - https://github.com/google/cadvisor/blob/master/utils/oomparser/oomparser.go#L31",
+      "createdAt": "2022-10-14T01:11:30Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/112910#issuecomment-1278347443",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5SPHVG",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues and PRs according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue or PR as fresh with `/remove-lifecycle stale`\n- Mark this issue or PR as rotten with `/lifecycle rotten`\n- Close this issue or PR with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2023-01-12T01:27:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/112910#issuecomment-1379693894",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5SRn8e",
+      "author": {
+        "login": "nikhita"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2023-01-12T13:24:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/112910#issuecomment-1380351774",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Zufq-",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle stale`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2023-04-12T14:16:48Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/112910#issuecomment-1505360574",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5arlQd",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/close \r\nThe first part of the issue about standardization of the status quo is done: https://github.com/kubernetes/kubernetes/pull/112977\r\n\r\nThe second part, \"There is no way to determine from within the Kubelet if the container was OOM killed due to exceeding its configured limits or due to the system running low on memory.\" is more of a feature request. \r\n\r\nWe can open a dedicated issue to track progress related to it in the future, when someone is actively working on it. ",
+      "createdAt": "2023-04-25T08:20:59Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/112910#issuecomment-1521374237",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2022-10-07T09:33:41Z",
+  "number": 112910,
+  "title": "Standardization of the OOM kill communication between container runtime and kubelet",
+  "url": "https://github.com/kubernetes/kubernetes/issues/112910"
+}

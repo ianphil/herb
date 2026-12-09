@@ -1,0 +1,135 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: Additional updates to the KEP-3329\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments: main changes motivated by implementation in PRs https://github.com/kubernetes/kubernetes/pull/110959 and https://github.com/kubernetes/kubernetes/pull/111113:\r\n  - added graduation criteria for Beta to commonize the code for appending pod conditions between components\r\n  - added graduation criteria for Beta to do not update the pod condition if already present with `status=True`\r\n  - renamed the `Terminate` action as `FailJob`\r\n  - improved comments to the new API structures\r\n  - adjusted API for specifying the onPodConditions requirement",
+  "closedAt": "2022-08-01T17:56:29Z",
+  "comments": [
+    {
+      "id": "IC_kwDOA3OuhM5HdvKG",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hi @mimowo. Thanks for your PR.\n\nI'm waiting for a [kubernetes](https://github.com/orgs/kubernetes/people) member to verify that this patch is reasonable to test. If it is, they should reply with `/ok-to-test` on its own line. Until that is done, I will not automatically test new commits in this PR, but the usual testing commands by org members will still work. Regular contributors should [join the org](https://git.k8s.io/community/community-membership.md#member) to skip this step.\n\nOnce the patch is verified, the new status will be reflected by the `ok-to-test` label.\n\nI understand the commands that are listed [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fenhancements).\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>\n",
+      "createdAt": "2022-07-29T07:42:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3447#issuecomment-1198977670",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5HgEgZ",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "createdAt": "2022-07-29T15:49:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3447#issuecomment-1199589401",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5HgxmM",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm\r\n/ok-to-test",
+      "createdAt": "2022-07-29T17:18:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3447#issuecomment-1199774092",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5HndCi",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/enhancements/pull/3447#\" title=\"Author self-approved\">mimowo</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3447#pullrequestreview-1057658555\" title=\"Approved\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fenhancements).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[keps/sig-apps/OWNERS](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/OWNERS)~~ [soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2022-08-01T17:53:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3447#issuecomment-1201524898",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2022-07-29T07:40:03Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2022-07-29T17:12:56Z",
+      "messageBody": "",
+      "messageHeadline": "Additional updates for KEP-3329",
+      "oid": "78cbd01eca3897fc35fc13c1bb2317b4d435acb7"
+    }
+  ],
+  "createdAt": "2022-07-29T07:41:53Z",
+  "files": [
+    {
+      "path": "keps/sig-apps/3329-retriable-and-non-retriable-failures/README.md",
+      "additions": 38,
+      "deletions": 37,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2022-08-01T17:56:29Z",
+  "number": 3447,
+  "reviews": [
+    {
+      "id": "PRR_kwDOA3OuhM4-7SWQ",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "submittedAt": "2022-07-29T15:25:56Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2320e1d27e5b2a23c27a9460d42849e69cf95960"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4_Cpa7",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/approve",
+      "submittedAt": "2022-08-01T17:53:21Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "78cbd01eca3897fc35fc13c1bb2317b4d435acb7"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Additional update for KEP-3329 \"Retriable and non-retriable Pod failures for Jobs\"",
+  "url": "https://github.com/kubernetes/enhancements/pull/3447"
+}

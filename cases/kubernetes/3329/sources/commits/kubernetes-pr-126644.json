@@ -1,0 +1,300 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjE0MjU5MDM=",
+    "is_bot": false,
+    "login": "Huang-Wei",
+    "name": "Wei Huang"
+  },
+  "body": "#### What type of PR is this?\r\n\r\n/kind bug\r\n/kind regression\r\n\r\n#### What this PR does / why we need it:\r\n\r\nPod's status was incorrectly patched, which blocks the further deletion, and hence preemption doesn't work. It's a typo regression introduced in v1.29 in #121103.\r\n\r\n#### Which issue(s) this PR fixes:\r\n\r\nReported by #126643\r\n\r\n#### Special notes for your reviewer:\r\n\r\nI didn't include test as 1) it's an obvious typo, and 2) in UT and integration test we don't have enforced API validation [check](https://github.com/kubernetes/kubernetes/blob/bbe8ca8b2ab14992389bc67e3bcfa209adcb13d4/pkg/apis/core/validation/validation.go#L4996), and hence victim would be deleted immediately after being patched, which makes it hard to verify the status.\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nFix a 1.29 scheduler preemption regression where the victim pod was not deleted due to incorrect status patching. This issue occurred when the preemptor and victim pods had different QoS classes in their status, causing the preemption to fail entirely.\r\n```\r\n",
+  "closedAt": "2024-08-14T05:12:10Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks6IMq3Z",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Please note that we're already in [Test Freeze](https://github.com/kubernetes/sig-release/blob/master/releases/release_phases.md#test-freeze) for the `release-1.31` branch. This means every merged PR will be automatically fast-forwarded via the periodic [ci-fast-forward](https://testgrid.k8s.io/sig-release-releng-blocking#git-repo-kubernetes-fast-forward) job to the release branch of the upcoming v1.31.0 release.\n\nFast forwards are scheduled to happen every 6 hours, whereas the most recent run was: Mon Aug 12 17:37:05 UTC 2024.\n",
+      "createdAt": "2024-08-12T22:42:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126644#issuecomment-2285022681",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6IMq4a",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2024-08-12T22:42:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126644#issuecomment-2285022746",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6IMrS2",
+      "author": {
+        "login": "Huang-Wei"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "cc @alculquicondor @mimowo ",
+      "createdAt": "2024-08-12T22:44:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126644#issuecomment-2285024438",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6IMups",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/126644#\" title=\"Author self-approved\">Huang-Wei</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/126644#pullrequestreview-2234154814\" title=\"Approved\">xiazhan</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[pkg/scheduler/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/OWNERS)~~ [Huang-Wei]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2024-08-12T22:58:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126644#issuecomment-2285038188",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6IN8qr",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\nThank you for the fix!",
+      "createdAt": "2024-08-13T05:18:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126644#issuecomment-2285357739",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6IN8sK",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 58e34b39a055e45292ac3fd14cb9a6ceff9a0fcd</details>",
+      "createdAt": "2024-08-13T05:18:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126644#issuecomment-2285357834",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6ITHII",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Are bugfixes candidates for test freeze?",
+      "createdAt": "2024-08-13T17:00:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126644#issuecomment-2286711304",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6ITH7S",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I suppose we have to wait for the next set of patch releases.",
+      "createdAt": "2024-08-13T17:01:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126644#issuecomment-2286714578",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6IUeJV",
+      "author": {
+        "login": "Huang-Wei"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> I suppose we have to wait for the next set of patch releases.\r\n\r\nYup, it's not a regression introduced in 1.31. Let's wait for code freeze lift-up and cherrypick it back to 1.29 to 1.31.",
+      "createdAt": "2024-08-13T20:24:45Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126644#issuecomment-2287067733",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6IbIee",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "The freeze is over :)",
+      "createdAt": "2024-08-14T13:50:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126644#issuecomment-2288813982",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6IbJgp",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "In the release notes:\r\n\r\n>  leading to preemption not functioning as expected\r\n\r\nCan you be more specific? What is not functioning as expected? Does the preemption not occur at all, or does the status get wiped out in an unpredictable way?",
+      "createdAt": "2024-08-14T13:51:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126644#issuecomment-2288818217",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6IeECW",
+      "author": {
+        "login": "Huang-Wei"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> Can you be more specific? What is not functioning as expected? Does the preemption not occur at all, or does the status get wiped out in an unpredictable way?\r\n\r\nIt's preemption not occur at all as the faulty patch operation would abort the whole scheduling cycle to return Error. Reworded the release notes.",
+      "createdAt": "2024-08-14T18:43:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126644#issuecomment-2289582230",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6IeEoB",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "That sounds like a major problem, can you prepare cherry-picks?",
+      "createdAt": "2024-08-14T18:44:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126644#issuecomment-2289584641",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6IeLyE",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "We also need a fix for 1.28 https://github.com/kubernetes/kubernetes/blob/release-1.28/pkg/scheduler/framework/preemption/preemption.go#L365, which hasn't reached EoL, and was broken by https://github.com/kubernetes/kubernetes/pull/121379",
+      "createdAt": "2024-08-14T19:00:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126644#issuecomment-2289613956",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6IeL1Z",
+      "author": {
+        "login": "Huang-Wei"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> That sounds like a major problem, can you prepare cherry-picks?\r\n\r\nYup, creating now.",
+      "createdAt": "2024-08-14T19:00:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126644#issuecomment-2289614169",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6IeMM-",
+      "author": {
+        "login": "Huang-Wei"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> We also need a fix for 1.28 [`release-1.28`/pkg/scheduler/framework/preemption/preemption.go#L365](https://github.com/kubernetes/kubernetes/blob/release-1.28/pkg/scheduler/framework/preemption/preemption.go?rgh-link-date=2024-08-14T19%3A00%3A44Z#L365), which hasn't reached EoL, and was broken by #121379\r\n\r\nOops, let me create one for 1.28.",
+      "createdAt": "2024-08-14T19:01:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126644#issuecomment-2289615678",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2024-08-12T22:25:10Z",
+      "authors": [
+        {
+          "email": "weihuang@apple.com",
+          "id": "MDQ6VXNlcjE0MjU5MDM=",
+          "login": "Huang-Wei",
+          "name": "Wei Huang"
+        }
+      ],
+      "committedDate": "2024-08-12T22:25:10Z",
+      "messageBody": "",
+      "messageHeadline": "fix a scheduler preemption issue that victim is not patched properly",
+      "oid": "f6a11da279877be45048cafe92a6027fcf91cfe5"
+    }
+  ],
+  "createdAt": "2024-08-12T22:42:18Z",
+  "files": [
+    {
+      "path": "pkg/scheduler/framework/preemption/preemption.go",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2024-08-14T05:12:10Z",
+  "number": 126644,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks6FKn8-",
+      "author": {
+        "login": "xiazhan"
+      },
+      "authorAssociation": "NONE",
+      "body": "Thanks for quick fix. ",
+      "submittedAt": "2024-08-12T22:58:10Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "f6a11da279877be45048cafe92a6027fcf91cfe5"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Fix a scheduler preemption issue where the victim isn't properly patched, leading to preemption not functioning as expected",
+  "url": "https://github.com/kubernetes/kubernetes/pull/126644"
+}

@@ -1,0 +1,166 @@
+[
+  {
+    "sha": "2ed15ef95fa11fce991caa28fc5e8083dd76deb9",
+    "node_id": "C_kwDOCSrIWNoAKDJlZDE1ZWY5NWZhMTFmY2U5OTFjYWEyOGZjNWU4MDgzZGQ3NmRlYjk",
+    "commit": {
+      "author": {
+        "name": "Aldo Culquicondor",
+        "email": "acondor@google.com",
+        "date": "2022-11-11T17:14:50Z"
+      },
+      "committer": {
+        "name": "Aldo Culquicondor",
+        "email": "acondor@google.com",
+        "date": "2022-11-11T21:17:10Z"
+      },
+      "message": "Wait for Pods to finish before considering Failed\n\nLimit behavior to feature gates PodDisruptionConditions and\nJobPodFailurePolicy and jobs with a podFailurePolicy.\n\nChange-Id: I926391cc2521b389c8e52962afb0d4a6a845ab8f",
+      "tree": {
+        "sha": "05202b60f9350c7e1a7586945cf672aea08ab437",
+        "url": "https://api.github.com/repos/kubernetes/kubernetes/git/trees/05202b60f9350c7e1a7586945cf672aea08ab437"
+      },
+      "url": "https://api.github.com/repos/kubernetes/kubernetes/git/commits/2ed15ef95fa11fce991caa28fc5e8083dd76deb9",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unknown_key",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niQIzBAABCgAdFiEEY+f1dGuuLVnmEjaDUdkDkSJw1O4FAmNuu9gACgkQUdkDkSJw\n1O7fPg/+Iu1VPeifNLtpPcy6aANhimYm1l0xOaj8MjgpSW352+EEydhx1Qd3KJNB\naTlKsfWfLTmvC3tWBaK2T3kmLPhHm2p07jZkMI9xAi3qKuZy0/onQk5I222x/m9S\nbctlRfnwveuL27/J3ZF51Ofx10bLw9MVgvBr4FOf0UfKoyRJ4ubWUQorJIS6cMnV\noj9cqTkmjkkiy07IJ3EWqL4UAU9NsmV3mX2S0G57qv+JX9rdNT6LeyXnglOrKP7p\nEfrAP6g8syYwRPBd+RvmrPwfx7f0NjKrmNHoqnOBYSQxo0RBfEdQU5kIXrl0JLHk\n5ml/RexQB/Qw3x/hq6MbNHczElk8H5b11zw45UorNI1TF2cUe2x4t4pbbkzl7qep\nnz/wDWewho6tAfNHxzrQkCHKzgTwheXOcG4G7lnf8IojLxiEDUTBngiH63SFoht/\nP7ghiEbrNC1ewD3Vc1sI5donsJzr4/7crhce380tsPpZvqldsFdwZzDE1oTpj9Wc\npP1YqbIK4xB4v0O7ttcV9BeMlKlSVv06N9ho3sxcaLZ2ukLW25nCHiB2IKq7KsoE\nWUvUoWYppoANwxMNWZQKcG6MYnbNJKaqPpVR8I/V83AsJjbPIv+k/+wM9AYrHolu\nep+F5tyRf4JyIMLgoZtwSU0+7mLV5nZWexDWmXjZEqSocxsFcvY=\n=qk9T\n-----END PGP SIGNATURE-----",
+        "payload": "tree 05202b60f9350c7e1a7586945cf672aea08ab437\nparent bc5afaf580fad21dbc9b09a4fc412cb056058999\nauthor Aldo Culquicondor <acondor@google.com> 1668186890 -0500\ncommitter Aldo Culquicondor <acondor@google.com> 1668201430 -0500\n\nWait for Pods to finish before considering Failed\n\nLimit behavior to feature gates PodDisruptionConditions and\nJobPodFailurePolicy and jobs with a podFailurePolicy.\n\nChange-Id: I926391cc2521b389c8e52962afb0d4a6a845ab8f\n",
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/kubernetes/kubernetes/commits/2ed15ef95fa11fce991caa28fc5e8083dd76deb9",
+    "html_url": "https://github.com/kubernetes/kubernetes/commit/2ed15ef95fa11fce991caa28fc5e8083dd76deb9",
+    "comments_url": "https://api.github.com/repos/kubernetes/kubernetes/commits/2ed15ef95fa11fce991caa28fc5e8083dd76deb9/comments",
+    "author": {
+      "login": "alculquicondor",
+      "id": 1299064,
+      "node_id": "MDQ6VXNlcjEyOTkwNjQ=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1299064?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/alculquicondor",
+      "html_url": "https://github.com/alculquicondor",
+      "followers_url": "https://api.github.com/users/alculquicondor/followers",
+      "following_url": "https://api.github.com/users/alculquicondor/following{/other_user}",
+      "gists_url": "https://api.github.com/users/alculquicondor/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/alculquicondor/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/alculquicondor/subscriptions",
+      "organizations_url": "https://api.github.com/users/alculquicondor/orgs",
+      "repos_url": "https://api.github.com/users/alculquicondor/repos",
+      "events_url": "https://api.github.com/users/alculquicondor/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/alculquicondor/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "alculquicondor",
+      "id": 1299064,
+      "node_id": "MDQ6VXNlcjEyOTkwNjQ=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1299064?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/alculquicondor",
+      "html_url": "https://github.com/alculquicondor",
+      "followers_url": "https://api.github.com/users/alculquicondor/followers",
+      "following_url": "https://api.github.com/users/alculquicondor/following{/other_user}",
+      "gists_url": "https://api.github.com/users/alculquicondor/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/alculquicondor/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/alculquicondor/subscriptions",
+      "organizations_url": "https://api.github.com/users/alculquicondor/orgs",
+      "repos_url": "https://api.github.com/users/alculquicondor/repos",
+      "events_url": "https://api.github.com/users/alculquicondor/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/alculquicondor/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "bc5afaf580fad21dbc9b09a4fc412cb056058999",
+        "url": "https://api.github.com/repos/kubernetes/kubernetes/commits/bc5afaf580fad21dbc9b09a4fc412cb056058999",
+        "html_url": "https://github.com/kubernetes/kubernetes/commit/bc5afaf580fad21dbc9b09a4fc412cb056058999"
+      }
+    ]
+  },
+  {
+    "sha": "720bf3dd4a00c27e794e3048a03c01e2c153c23c",
+    "node_id": "C_kwDOCSrIWNoAKDcyMGJmM2RkNGEwMGMyN2U3OTRlMzA0OGEwM2MwMWUyYzE1M2MyM2M",
+    "commit": {
+      "author": {
+        "name": "Aldo Culquicondor",
+        "email": "acondor@google.com",
+        "date": "2022-11-15T14:02:38Z"
+      },
+      "committer": {
+        "name": "Aldo Culquicondor",
+        "email": "acondor@google.com",
+        "date": "2022-11-15T14:02:38Z"
+      },
+      "message": "Remove check for unsheduled terminating pod\n\nChange-Id: I3dc05bb4ea3738604f01bf8cb5fc8cc0f6ea54ec",
+      "tree": {
+        "sha": "88606a6fddec88cbab5ead3473c2a6e5b622bdf2",
+        "url": "https://api.github.com/repos/kubernetes/kubernetes/git/trees/88606a6fddec88cbab5ead3473c2a6e5b622bdf2"
+      },
+      "url": "https://api.github.com/repos/kubernetes/kubernetes/git/commits/720bf3dd4a00c27e794e3048a03c01e2c153c23c",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unknown_key",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\niQIzBAABCgAdFiEEY+f1dGuuLVnmEjaDUdkDkSJw1O4FAmNzm/8ACgkQUdkDkSJw\n1O6E0w/8DqzlP/+zpEUN3gtTnbUxBi+t0NzwW2X39QLs2bU6QjaQdVp3MJV5Nyaa\nWPXwFscB6uGUj0lcYq28150gke1+dOA3fU1Rirp2Q7a44VfEOYv2VQHKrDTaYBgR\nQsWsXnfsEsIejbNjtNHLKdOXgjgDR2ZWg/H+7vSP+LkeBvLqBqeIKYbcskDmtHNA\nGAG+lW+LGpvkHSP5l3BD5ydC8PzbqruW0dEFhW00faBo5XNT0/ViLk6tyLhHw4zF\njJ7Sqh1EbIdKA2SUrOZJVjw7Gw4PonV9P6mk6CLuVGpM32eUpjoDkgJESJQz57ov\nTaOADIlQJpz8wcV86wsK06lFQNTNHPR2iZ1FVvZr3T9sn1G452JrKv8o6i0FzOkJ\naN0JTrTKLIL0XTsqxkN6STUF9nmCLZTbBYMDZ2VOADc7VUvGLxzGbUSRQyr4bgyy\nyqj4Y2SFnDyiQ5zIyfJCH21KhnMKBVhbDtlw+U5xiXBuPjlSmAM7asmVroV0rMjU\nq/so5+jl+JQAY8M8SLUAcNUoLmyRlym9kug8sJd2y/SmRZt7klXt4dT8nAwYG/I3\nEk/ieiRHB10t+c62ilE4GDOrVqV/Qa7RX1erOGMZMeDK8NSiC4WjV70prc+XfKu7\nI0GXssPhYbckuHH3CsQG9Ya3UdM7cAW+8azd7r8rMmmREKxen1M=\n=tMjt\n-----END PGP SIGNATURE-----",
+        "payload": "tree 88606a6fddec88cbab5ead3473c2a6e5b622bdf2\nparent 2ed15ef95fa11fce991caa28fc5e8083dd76deb9\nauthor Aldo Culquicondor <acondor@google.com> 1668520958 -0500\ncommitter Aldo Culquicondor <acondor@google.com> 1668520958 -0500\n\nRemove check for unsheduled terminating pod\n\nChange-Id: I3dc05bb4ea3738604f01bf8cb5fc8cc0f6ea54ec\n",
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/kubernetes/kubernetes/commits/720bf3dd4a00c27e794e3048a03c01e2c153c23c",
+    "html_url": "https://github.com/kubernetes/kubernetes/commit/720bf3dd4a00c27e794e3048a03c01e2c153c23c",
+    "comments_url": "https://api.github.com/repos/kubernetes/kubernetes/commits/720bf3dd4a00c27e794e3048a03c01e2c153c23c/comments",
+    "author": {
+      "login": "alculquicondor",
+      "id": 1299064,
+      "node_id": "MDQ6VXNlcjEyOTkwNjQ=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1299064?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/alculquicondor",
+      "html_url": "https://github.com/alculquicondor",
+      "followers_url": "https://api.github.com/users/alculquicondor/followers",
+      "following_url": "https://api.github.com/users/alculquicondor/following{/other_user}",
+      "gists_url": "https://api.github.com/users/alculquicondor/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/alculquicondor/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/alculquicondor/subscriptions",
+      "organizations_url": "https://api.github.com/users/alculquicondor/orgs",
+      "repos_url": "https://api.github.com/users/alculquicondor/repos",
+      "events_url": "https://api.github.com/users/alculquicondor/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/alculquicondor/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "alculquicondor",
+      "id": 1299064,
+      "node_id": "MDQ6VXNlcjEyOTkwNjQ=",
+      "avatar_url": "https://avatars.githubusercontent.com/u/1299064?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/alculquicondor",
+      "html_url": "https://github.com/alculquicondor",
+      "followers_url": "https://api.github.com/users/alculquicondor/followers",
+      "following_url": "https://api.github.com/users/alculquicondor/following{/other_user}",
+      "gists_url": "https://api.github.com/users/alculquicondor/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/alculquicondor/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/alculquicondor/subscriptions",
+      "organizations_url": "https://api.github.com/users/alculquicondor/orgs",
+      "repos_url": "https://api.github.com/users/alculquicondor/repos",
+      "events_url": "https://api.github.com/users/alculquicondor/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/alculquicondor/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "2ed15ef95fa11fce991caa28fc5e8083dd76deb9",
+        "url": "https://api.github.com/repos/kubernetes/kubernetes/commits/2ed15ef95fa11fce991caa28fc5e8083dd76deb9",
+        "html_url": "https://github.com/kubernetes/kubernetes/commit/2ed15ef95fa11fce991caa28fc5e8083dd76deb9"
+      }
+    ]
+  }
+]

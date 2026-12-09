@@ -1,0 +1,707 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjQ5ODk1NDc2",
+    "is_bot": false,
+    "login": "AxeZhan",
+    "name": "Zhan Sheng"
+  },
+  "body": "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n#### What type of PR is this?\r\n/kind bug\r\n/kind api-change\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n#### What this PR does / why we need it:\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\nPart of #115688\r\n\r\n#### Special notes for your reviewer:\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nDo not exclude failed pods with 0 exit code from matching against the pod failure policy for the In operator or the NotIn operator. Also, accept validation of job updates when pod failure policy is using 0 exit code for the In operator or the NotIn operator if the old job already uses it.\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\n\r\n```\r\n",
+  "closedAt": "2023-05-25T17:00:16Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5YFJJ0",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-03-21T12:20:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1477743220",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YJS-n",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "This PR [may require API review](https://git.k8s.io/community/sig-architecture/api-review-process.md#what-apis-need-to-be-reviewed).\n\nIf so, when the changes are ready, [complete the pre-review checklist and request an API review](https://git.k8s.io/community/sig-architecture/api-review-process.md#mechanics).\n\nStatus of requested reviews is tracked in the [API Review project](https://github.com/orgs/kubernetes/projects/13).",
+      "createdAt": "2023-03-22T02:20:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1478832039",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YMOna",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Updated to resolve some review(thanks @mimowo for your detailed review). Left the rest for disscussion. I'll add the tests for the code in the following days.",
+      "createdAt": "2023-03-22T13:48:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1479600602",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YMQ_A",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I'll wait for an LGTM from @mimowo before taking a look",
+      "createdAt": "2023-03-22T13:54:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1479610304",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YMZ0D",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> I'll wait for an LGTM from @mimowo before taking a look\r\n\r\n@alculquicondor Yes, but we have somthing about the implementation to consult https://github.com/kubernetes/kubernetes/pull/116805#discussion_r1144660154 \r\nMaybe you can help us with the plan, and let @mimowo review the details?\r\n",
+      "createdAt": "2023-03-22T14:17:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1479646467",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YOGQR",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Please also adjust the release note, maybe \r\n\"Do not exclude failed pods with 0 exit code from matching against the pod failure policy. Also, accept validation\r\nof job updates when pod failure policy is using 0 exit code for the `In` operator if the old job already uses it.\".",
+      "createdAt": "2023-03-22T18:48:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1480090641",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YRsNv",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm \r\n@alculquicondor  over to you",
+      "createdAt": "2023-03-23T11:35:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "HOORAY",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1481032559",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YRuFu",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Ah, seems like I brought the wrong commit message. \r\nThe first commit is about the code changes, and the second one(\"save\") is document updates.\r\nI'll amend if necessary after another review.",
+      "createdAt": "2023-03-23T11:42:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1481040238",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YTIAv",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "IIUC, there was also a behavior change for the `NotIn` operator. Can you add this to the release note?",
+      "createdAt": "2023-03-23T15:32:08Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1481408559",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YTMHj",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> IIUC, there was also a behavior change for the `NotIn` operator. Can you add this to the release note?\r\n\r\nUpdated, but I think we already allow create job using 0 exit code for the  NotIn operator. The validation for `NotIn` doesn't changed? And `Do not exclude failed pods with 0 exit code from matching against the pod failure policy.` includes `NotIn` operator.",
+      "createdAt": "2023-03-23T15:42:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1481425379",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YTNmz",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Even though the validation didn't change, the behavior changed.",
+      "createdAt": "2023-03-23T15:46:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1481431475",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YqcmF",
+      "author": {
+        "login": "cici37"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-sig api-machinery",
+      "createdAt": "2023-03-28T20:03:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1487522181",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YsGky",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @smarterclayton",
+      "createdAt": "2023-03-29T05:11:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1487956274",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5YvEEb",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/unassign @smarterclayton \r\n\r\nPlease let the API reviewers team assign a reviewer.",
+      "createdAt": "2023-03-29T14:27:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "ROCKET",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1488732443",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5bhsht",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "PR needs rebase.\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-05-05T00:36:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1535559789",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5bkDJr",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve cancel\r\n/lgtm cancel\r\n/hold\r\nhttps://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1490921112",
+      "createdAt": "2023-05-05T12:19:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1536176747",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5bkDP9",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **NOT APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/116805#\" title=\"Author self-approved\">AxeZhan</a>*\n**Once this PR has been reviewed and has the lgtm label**, please ask for approval from liggitt. For more information see [the Kubernetes Code Review Process](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process).\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\n<details open>\nNeeds approval from an approver in each of these files:\n\n- **[pkg/apis/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/apis/OWNERS)**\n- **[pkg/controller/job/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/controller/job/OWNERS)**\n- **[pkg/registry/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/registry/OWNERS)**\n- **[test/integration/job/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/integration/job/OWNERS)**\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[\"liggitt\"]} -->",
+      "createdAt": "2023-05-05T12:20:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1536177149",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5dLDHW",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "based on https://github.com/kubernetes/kubernetes/issues/115688#issuecomment-1545584147, it doesn't seem like API changes here are needed any more. is that correct?",
+      "createdAt": "2023-05-25T16:18:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1563177430",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5dLPvx",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "yeah, we won't be doing validation changes\r\n\r\n/close",
+      "createdAt": "2023-05-25T17:00:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1563229169",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5dLPyb",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor: Closed this PR.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1563229169):\n\n>yeah, we won't be doing validation changes\r\n>\r\n>/close\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-05-25T17:00:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/116805#issuecomment-1563229339",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2023-03-21T12:14:27Z",
+      "authors": [
+        {
+          "email": "1062602710@qq.com",
+          "id": "MDQ6VXNlcjQ5ODk1NDc2",
+          "login": "AxeZhan",
+          "name": "kidddddddddddddddddddddd"
+        }
+      ],
+      "committedDate": "2023-03-23T17:10:34Z",
+      "messageBody": "",
+      "messageHeadline": "allow 0 exit code to be used with the In operator",
+      "oid": "542644f296eec7bc63dceec87ec3d48a79e245ad"
+    }
+  ],
+  "createdAt": "2023-03-21T12:20:10Z",
+  "files": [
+    {
+      "path": "pkg/apis/batch/validation/validation.go",
+      "additions": 21,
+      "deletions": 17,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/apis/batch/validation/validation_test.go",
+      "additions": 151,
+      "deletions": 40,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/job/pod_failure_policy.go",
+      "additions": 2,
+      "deletions": 4,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/job/pod_failure_policy_test.go",
+      "additions": 35,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/batch/cronjob/strategy.go",
+      "additions": 16,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/batch/cronjob/strategy_test.go",
+      "additions": 201,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/batch/job/strategy.go",
+      "additions": 17,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/batch/job/strategy_test.go",
+      "additions": 117,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/integration/job/job_test.go",
+      "additions": 1,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": null,
+  "number": 116805,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks5QlfKI",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-22T10:07:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Qmz8A",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-22T11:34:37Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QndJU",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-22T12:56:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Qn2xs",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-22T13:46:38Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QocIF",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-22T14:53:27Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QosZF",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-22T15:18:12Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Qou5m",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-22T15:21:52Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QqLvZ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-22T18:26:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QqNDi",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Another pass after reading some more about the API policies. I think we can drop the `AllowZeroInPodFailurePolicy`  feature gate. You will also need to probably adjust some unit and integration tests as now `0` will match [1,2,3] for `NotIn`. If there is no such tests, then add.",
+      "submittedAt": "2023-03-22T18:40:45Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Qtc8V",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "The implementation lgtm. Some nits to the tests, and reference the issue under the TODO comment.",
+      "submittedAt": "2023-03-23T09:26:38Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QuCJO",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-23T10:23:18Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QueVn",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-23T11:15:25Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Quewf",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-23T11:15:56Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QuhEr",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-23T11:21:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Qws25",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "missing test cases",
+      "submittedAt": "2023-03-23T15:58:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Qw8fv",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-23T16:20:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QxByb",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-23T16:31:55Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QxKLg",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-23T16:50:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QxUmg",
+      "author": {
+        "login": "AxeZhan"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-23T17:11:36Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QyIfg",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm\r\n/approve\r\n/label api-review",
+      "submittedAt": "2023-03-23T18:34:06Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "542644f296eec7bc63dceec87ec3d48a79e245ad"
+      }
+    }
+  ],
+  "state": "CLOSED",
+  "title": "Allow matching podFailurePolicy against failed pods with containers with 0 exit code",
+  "url": "https://github.com/kubernetes/kubernetes/pull/116805"
+}

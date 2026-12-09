@@ -8,7 +8,9 @@
 Usage:
   scripts/collect.py <case-dir> [STEP ...] [--force]
   scripts/collect.py triage <kep-number> ...        # quick candidate table
-  scripts/collect.py search <case-dir>              # list follow-up candidates
+  scripts/collect.py refs <kep>                     # PR/issue table from the tracking issue
+  scripts/collect.py search <case-dir>              # ranked follow-up candidates
+  scripts/collect.py meeting-dates <file> <regex>   # suggest case.yaml `meetings` entries
 
 STEPs (default: all, in this order):
   issues      case.yaml issues.<folder>   -> sources/<folder>/<stem>.json
@@ -21,6 +23,7 @@ STEPs (default: all, in this order):
   changelog   case.yaml changelog_*       -> sources/docs/changelog-<v>.txt
   meetings    case.yaml meeting_docs      -> sources/discussions/<name>.txt
   tests       case.yaml test_snapshots    -> sources/tests/<label>/<path_with_underscores>
+  community   case.yaml community_files   -> sources/discussions/<basename> (kubernetes/community, pinned SHA)
   absences    writes README.md in any empty artifact folder (edit the text by hand)
 
 Existing files are skipped unless --force. Requires: gh (authenticated), git, curl.
@@ -170,11 +173,11 @@ def step_drafts(c):
     kep = c.cfg["kep"]
     for pr in c.cfg.get("kep_draft_prs") or []:
         r = _clone("kubernetes/enhancements", [f"pull/{pr}/head:herb-pr{pr}"])
-        base = run(["git", "-C", str(r), "merge-base", "origin/HEAD", f"herb-pr{pr}"]).strip()
-        shas = run(["git", "-C", str(r), "log", "--reverse", "--format=%H %aI", f"{base}..herb-pr{pr}"]).split("\n")
+        # The PR's own commit list; works for merged and unmerged PRs alike.
+        commits = gh_api_paginated(f"repos/kubernetes/enhancements/pulls/{pr}/commits")
         out = c.S / "proposals" / f"pr{pr}-revisions"
-        for line in filter(None, shas):
-            sha, date = line.split()
+        for cm in commits:
+            sha, date = cm["sha"], cm["commit"]["author"]["date"]
             files = run(["git", "-C", str(r), "ls-tree", "-r", "--name-only", sha, "keps/"]).split()
             readme = next((f for f in files if re.search(rf"/{kep}-[^/]+/README\.md$", f)), None)
             if not readme:
@@ -182,7 +185,7 @@ def step_drafts(c):
             p = out / f"{date[:10]}-{sha[:8]}-README.md"
             if not c.skip(p):
                 p.write_text(run(["git", "-C", str(r), "show", f"{sha}:{readme}"]))
-        c.say(f"PR {pr} drafts -> {out.relative_to(c.root)}")
+        c.say(f"PR {pr}: {len(commits)} commits -> {out.relative_to(c.root)}")
 
 
 def step_changelog(c):
@@ -226,6 +229,20 @@ def step_tests(c):
         c.say(f"tests/{label} @ {sha[:12]}")
 
 
+def step_community(c):
+    files = c.cfg.get("community_files") or []
+    if not files:
+        return
+    r = _clone("kubernetes/community")
+    sha = run(["git", "-C", str(r), "rev-parse", "HEAD"]).strip()
+    for f in files:
+        p = c.S / "discussions" / pathlib.Path(f).name
+        if c.skip(p):
+            continue
+        p.write_text(run(["git", "-C", str(r), "show", f"{sha}:{f}"]))
+        c.say(f"{p.relative_to(c.root)} @ community {sha[:12]}")
+
+
 def step_absences(c):
     for t in ARTIFACT_TYPES:
         d = c.S / t
@@ -237,7 +254,7 @@ def step_absences(c):
 
 STEPS = dict(issues=step_issues, prs=step_prs, inline=step_inline, timelines=step_timelines,
              patches=step_patches, kep=step_kep, drafts=step_drafts, changelog=step_changelog,
-             meetings=step_meetings, tests=step_tests, absences=step_absences)
+             meetings=step_meetings, tests=step_tests, community=step_community, absences=step_absences)
 
 
 def triage(keps):
@@ -248,19 +265,79 @@ def triage(keps):
               + ("   <- still open: no settled outcome" if d["state"] == "OPEN" else ""))
 
 
+REF = re.compile(r"(?:https://github\.com/)?(kubernetes/(?:kubernetes|enhancements|website|community))(?:/(?:pull|issues)/|#)(\d+)")
+
+
+def refs(kep):
+    """Every kubernetes/* PR or issue linked from the tracking issue body and comments."""
+    d = gh_json("issue", "view", str(kep), "-R", "kubernetes/enhancements", "--json", "body,comments")
+    text = d["body"] + "\n".join(c["body"] for c in d["comments"])
+    found = set(REF.findall(text))
+    # bare "#123" in the body refers to kubernetes/enhancements
+    found |= {("kubernetes/enhancements", n) for n in re.findall(r"(?m)^\s*-\s*#(\d+)", d["body"])}
+    rows = []
+    for repo, n in found:
+        if repo == "kubernetes/enhancements" and int(n) == int(kep):
+            continue
+        x = gh_json("api", f"repos/{repo}/issues/{n}")
+        pr = "pull_request" in x
+        merged = (x.get("pull_request") or {}).get("merged_at")
+        rows.append((x["created_at"][:10], f"{repo}#{n}", "pr" if pr else "issue",
+                     (merged or "unmerged")[:10] if pr else x["state"], x["user"]["login"], x["comments"], x["title"]))
+    print(f"{'created':10}  {'ref':32} {'kind':5} {'merged/state':12} {'author':18} {'cmts':>4}  title")
+    for r in sorted(rows):
+        print(f"{r[0]:10}  {r[1]:32} {r[2]:5} {r[3]:12} {r[4][:18]:18} {r[5]:>4}  {r[6][:90]}")
+    print("\nSort into case.yaml issues.<folder> / prs.<folder>. Unmerged PRs usually belong in experiments.")
+
+
 def search(root):
     cfg = load_yaml(root / "case.yaml")
     known = {parse_ref(r)[1] for v in list((cfg.get("issues") or {}).values()) + list((cfg.get("prs") or {}).values()) for r in v}
+    keys = cfg.get("search_keys") or []
+    kep = str(cfg.get("kep", ""))
     seen = {}
-    for key in cfg.get("search_keys") or []:
+    for key in keys:
         for kind in ("issues", "prs"):
             for d in gh_json("search", kind, "--repo", "kubernetes/kubernetes", key, "--limit", "100",
-                             "--json", "number,title,state,createdAt"):
+                             "--json", "number,title,state,createdAt,body"):
                 seen.setdefault(d["number"], (kind, d))
-    for n, (kind, d) in sorted(seen.items(), key=lambda x: x[1][1]["createdAt"]):
-        flag = " " if n in known else "+"
-        print(f"{flag} {kind[:-1]:5} #{n:<7} {d['state']:7} {d['createdAt'][:10]} {d['title']}")
-    print("\n'+' = not yet in case.yaml. Prune by hand; add relevant ones under issues/prs.followups.")
+    rows = []
+    for n, (kind, d) in seen.items():
+        if n in known or re.match(r"(?i)automated cherry pick", d["title"]):
+            continue
+        text = f"{d['title']}\n{d.get('body') or ''}"
+        score = sum(k.lower() in d["title"].lower() for k in keys) * 3 \
+            + sum(k.lower() in text.lower() for k in keys) \
+            + (3 if kep and re.search(rf"\b{kep}\b", text) else 0)
+        rows.append((score, kind, n, d))
+    rows.sort(key=lambda r: (-r[0], r[3]["createdAt"]))
+    for score, kind, n, d in rows:
+        print(f"{score:>2} {kind[:-1]:5} #{n:<7} {d['state']:7} {d['createdAt'][:10]} {d['title'][:100]}")
+    print(f"\n{len(rows)} new candidates (known refs and cherry-picks hidden), ranked by mentions of "
+          "search_keys/KEP in title (x3) and body.\nKeep: defects, requests, or design changes about this feature. "
+          "Drop: incidental mentions, test/infra churn, other features' work.")
+
+
+DATE_HDR = re.compile(r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2})(?:st|nd|rd|th)?,? (20\d\d)")
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def meeting_dates(path, pattern):
+    """For each line matching pattern, the nearest preceding date header (notes are newest-first or oldest-first;
+    the nearest header above the item is its meeting)."""
+    p = pathlib.Path(path)
+    lines = p.read_text().splitlines()
+    rx = re.compile(pattern, re.I)
+    last = None
+    for i, line in enumerate(lines, 1):
+        m = DATE_HDR.search(line)
+        if m and len(line.strip()) < 80:  # headers are short lines; avoid dates inside prose
+            last = (f"{m[3]}-{MONTHS.index(m[1][:3]) + 1:02d}-{int(m[2]):02d}", i)
+        if rx.search(line) and last:
+            title = re.sub(r"\s+", " ", line.strip(" *\t"))[:110].replace('"', "'")
+            print(f'  - {{at: "{last[0]}", source: sources/discussions/{p.name}, locator: line {i}, '
+                  f'title: "{title}"}}   # header line {last[1]}')
+    print("\n# Review each: check the header really is this item's meeting, then paste under `meetings:`.")
 
 
 def main(argv):
@@ -273,6 +350,10 @@ def main(argv):
         return triage(args[1:]) or 0
     if args[0] == "search":
         return search(case_dir(args[1])) or 0
+    if args[0] == "refs":
+        return refs(args[1]) or 0
+    if args[0] == "meeting-dates":
+        return meeting_dates(args[1], args[2]) or 0
     c = Ctx(case_dir(args[0]), "--force" in argv)
     steps = args[1:] or list(STEPS)
     for s in steps:

@@ -1,0 +1,360 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n/sig apps\r\n\r\n#### What type of PR is this?\r\n\r\n/kind documentation\r\n/kind cleanup\r\n\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n#### What this PR does / why we need it:\r\n\r\nIt adds an e2e test which tests job pod failure policy in reaction to pod disruption conditions (`DisruptionTarget`) added.\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\n- Tracking issue: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n#### Special notes for your reviewer:\r\n\r\nThis is a follow up PR, see discussion: https://github.com/kubernetes/kubernetes/pull/113360#discussion_r1016742310.\r\n\r\nThe test uses the eviction API to disrupt the pod so that it is not disruptive to the cluster and thus can run in parallel. \r\n\r\nAdding of disruption target condition alone due to preemption and `NoExecute` taints is already e2e tested. \r\n\r\nRenamed the `WaitForAllJobPodsRunning` function as `WaitForJobPodsRunning` to better reflect that it does not neccesarily need to wait for `all` pods, just the specified count of them. In fact, the `test/e2e/scheduling/nvidia-gpus.go` test is already using this function to await the first pod to start.\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nNONE\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n ```docs\r\n- [KEP]: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures \r\n```",
+  "closedAt": "2022-11-10T21:58:09Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5OFfQ5",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2022-11-10T10:17:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113812#issuecomment-1310061625",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OFjRg",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2022-11-10T10:31:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113812#issuecomment-1310078048",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OGF-h",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @alculquicondor @soltysh",
+      "createdAt": "2022-11-10T12:37:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113812#issuecomment-1310220193",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OGUB3",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This is just tests so it's eligible for 1.26\r\n/milestone v1.26 ",
+      "createdAt": "2022-11-10T13:24:07Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113812#issuecomment-1310277751",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OGfeN",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2022-11-10T14:02:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113812#issuecomment-1310324621",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OGgfq",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/triage accepted\r\n/priority important-longterm",
+      "createdAt": "2022-11-10T14:05:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113812#issuecomment-1310328810",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OGsMu",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2022-11-10T14:31:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113812#issuecomment-1310376750",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OG0Hx",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@soltysh please renew the LGTM. I had to fix a typo found by the verify:\r\n`\"succesfully\" is a misspelling of \"successfully\"`",
+      "createdAt": "2022-11-10T14:51:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113812#issuecomment-1310409201",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OG1BQ",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/113812#\" title=\"Author self-approved\">mimowo</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/113812#pullrequestreview-1175930014\" title=\"LGTM\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[test/e2e/apps/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/e2e/apps/OWNERS)~~ [soltysh]\n- ~~[test/e2e/framework/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/e2e/framework/OWNERS)~~ [soltysh]\n- ~~[test/e2e/scheduling/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/e2e/scheduling/OWNERS)~~ [soltysh]\n- ~~[test/e2e/upgrades/apps/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/e2e/upgrades/apps/OWNERS)~~ [soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2022-11-10T14:53:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113812#issuecomment-1310412880",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OHF3-",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2022-11-10T15:39:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113812#issuecomment-1310481918",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OHtXm",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2022-11-10T17:29:48Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113812#issuecomment-1310643686",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OIFe6",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2022-11-10T18:39:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113812#issuecomment-1310742458",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OIfG0",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2022-11-10T20:19:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113812#issuecomment-1310847412",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OIiNq",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2022-11-10T20:32:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113812#issuecomment-1310860138",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2022-11-09T15:44:52Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2022-11-10T14:50:02Z",
+      "messageBody": "",
+      "messageHeadline": "Add e2e test for job pod failure policy used to match pod disruption",
+      "oid": "41285a7c91c395f585263c0f135b2f0713251a1b"
+    }
+  ],
+  "createdAt": "2022-11-10T09:54:00Z",
+  "files": [
+    {
+      "path": "test/e2e/apps/job.go",
+      "additions": 92,
+      "deletions": 5,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e/framework/job/fixtures.go",
+      "additions": 23,
+      "deletions": 10,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e/framework/job/rest.go",
+      "additions": 15,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e/framework/job/wait.go",
+      "additions": 14,
+      "deletions": 4,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e/scheduling/nvidia-gpus.go",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e/upgrades/apps/job.go",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2022-11-10T21:58:09Z",
+  "number": 113812,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks5GFKw1",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "One nit, and this is good to go",
+      "submittedAt": "2022-11-10T13:19:22Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5GFZ-T",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-11-10T13:53:26Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5GFe17",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n/approve",
+      "submittedAt": "2022-11-10T14:04:56Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5GF0Se",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "submittedAt": "2022-11-10T14:53:06Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "41285a7c91c395f585263c0f135b2f0713251a1b"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5GGdCm",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "submittedAt": "2022-11-10T16:15:16Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "41285a7c91c395f585263c0f135b2f0713251a1b"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Add e2e test for job pod failure policy used to match pod disruption",
+  "url": "https://github.com/kubernetes/kubernetes/pull/113812"
+}

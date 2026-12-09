@@ -1,0 +1,715 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n#### What type of PR is this?\r\n\r\n/kind feature\r\n/kind api-change\r\n/sig apps\r\n/sig node\r\n\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n#### What this PR does / why we need it:\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\nTracking issue: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n#### Special notes for your reviewer:\r\n\r\nThe related code PRs for the graduation:\r\n- https://github.com/kubernetes/kubernetes/pull/125461\r\n- https://github.com/kubernetes/kubernetes/pull/125442\r\n- https://github.com/kubernetes/kubernetes/pull/125482\r\n\r\nThe PRs are split for ease of reviewing as the changes are independent and may require different expertise / reviewers.\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nGraduate PodDisruptionConditions to GA and lock\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\nhttps://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures\r\n```\r\n",
+  "closedAt": "2024-07-09T18:08:13Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks6A67Xo",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-gce-cos-alpha-features\r\n/test pull-kubernetes-e2e-kind-ipv6",
+      "createdAt": "2024-06-12T12:50:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125461#issuecomment-2162931176",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6BCaAT",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/cc @atiratree @alculquicondor \r\nFor sig-apps part review\r\n/cc @bobbypage \r\nfor sig-node part review",
+      "createdAt": "2024-06-13T07:51:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125461#issuecomment-2164891667",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6BCrkU",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "This PR [may require API review](https://git.k8s.io/community/sig-architecture/api-review-process.md#what-apis-need-to-be-reviewed).\n\nIf so, when the changes are ready, [complete the pre-review checklist and request an API review](https://git.k8s.io/community/sig-architecture/api-review-process.md#mechanics).\n\nStatus of requested reviews is tracked in the [API Review project](https://github.com/orgs/kubernetes/projects/169).",
+      "createdAt": "2024-06-13T08:19:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125461#issuecomment-2164963604",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6B-6vw",
+      "author": {
+        "login": "dejanzele"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "createdAt": "2024-06-20T13:47:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125461#issuecomment-2180754416",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6B-6zM",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: cf8aefbacce24d20a516ee2908eea3dde8d82f2e</details>",
+      "createdAt": "2024-06-20T13:47:48Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125461#issuecomment-2180754636",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6ClycM",
+      "author": {
+        "login": "bart0sh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/triage accepted",
+      "createdAt": "2024-06-26T06:49:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125461#issuecomment-2190944012",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6C9lb6",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 37807929cf0dd2c5e95e1708982f5117ab0bacad</details>",
+      "createdAt": "2024-06-28T15:29:46Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125461#issuecomment-2197182202",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6C9pso",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> * when or where do you plan to commit the code changes (i.e. not just tests) for removing the PodDisruptionConditions gating?\r\n\r\nI was going to commit it along with the test changes, as in this PR. This strategy was applied for some of the other feature gates, for example: https://github.com/kubernetes/kubernetes/pull/123575, or https://github.com/kubernetes/kubernetes/pull/121302. I like to commit test changes along with the feature gate, because the change to the feature gate is a \"proof\" that we didn't forget to adjust any tests.",
+      "createdAt": "2024-06-28T15:40:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125461#issuecomment-2197199656",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6C9v74",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> * did you get a chance to investigate the E2E failures to see if they are legit? [Graduate Job Pod Failure Policy to stable enhancements#4661 (comment)](https://github.com/kubernetes/enhancements/pull/4661#issuecomment-2149761835)\r\n\r\nYes, first note that all test failing test cases [here](https://storage.googleapis.com/k8s-triage/index.html?test=when%20we%20need%20to%20admit%20a%20critical%20pod%20should%20add%20DisruptionTarget%20condition%20to%20the%20preempted%20pod) are for cgroupv1: \r\n![image](https://github.com/kubernetes/kubernetes/assets/10359181/46eda255-0794-406a-93db-8acd4a3d82c6)\r\n\r\nI looked at them and in all the cases I saw the line `run.go:72] \"command failed\" err=\"failed to run Kubelet: swap feature is enabled and LimitedSwap but it is only supported with cgroupv2\".` which attributes them to this issue: https://github.com/kubernetes/kubernetes/issues/125173, and I bumped it with the last [comment](https://github.com/kubernetes/kubernetes/issues/125173#issuecomment-2197215367). I didn't see a single case when the DisruptionTarget-specific assert would fail.",
+      "createdAt": "2024-06-28T15:56:26Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125461#issuecomment-2197225208",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6DpEoQ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@SergeyKanzhelev I believe all comments are addressed. PTAL",
+      "createdAt": "2024-07-04T09:56:07Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125461#issuecomment-2208582160",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6ENaRI",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 9fc0cd04e38918066848b38efbe351d6effe16fe</details>",
+      "createdAt": "2024-07-09T16:10:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125461#issuecomment-2218107976",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6ENdWz",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/125461#pullrequestreview-2148320699\" title=\"Approved\">alculquicondor</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/125461#\" title=\"Author self-approved\">mimowo</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/125461#pullrequestreview-2166828582\" title=\"Approved\">mrunalp</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/125461#pullrequestreview-2166811522\" title=\"Approved\">SergeyKanzhelev</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/125461#pullrequestreview-2138262172\" title=\"Approved\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[pkg/controller/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/controller/OWNERS)~~ [soltysh]\n- ~~[pkg/features/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/features/OWNERS)~~ [SergeyKanzhelev,mrunalp,soltysh]\n- ~~[pkg/kubelet/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/OWNERS)~~ [mrunalp]\n- ~~[pkg/registry/core/pod/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/registry/core/pod/OWNERS)~~ [mrunalp]\n- ~~[pkg/scheduler/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/OWNERS)~~ [alculquicondor]\n- ~~[test/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/OWNERS)~~ [soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2024-07-09T16:16:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125461#issuecomment-2218120627",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EOEDM",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> I looked at them and in all the cases I saw the line run.go:72] \"command failed\" err=\"failed to run Kubelet: swap feature is enabled and LimitedSwap but it is only supported with cgroupv2\". which attributes them to this issue: https://github.com/kubernetes/kubernetes/issues/125173, and I bumped it with the last https://github.com/kubernetes/kubernetes/issues/125173#issuecomment-2197215367. I didn't see a single case when the DisruptionTarget-specific assert would fail.\r\n\r\n@mimowo good to know, thanks a lot for looking into the failures.",
+      "createdAt": "2024-07-09T17:25:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125461#issuecomment-2218279116",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2024-06-13T07:34:56Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-06-28T14:36:51Z",
+      "messageBody": "",
+      "messageHeadline": "Graduate PodDisruptionConditions to stable",
+      "oid": "bf0c9885a49b70479c80cbac5f122a4a9ae5e170"
+    },
+    {
+      "authoredDate": "2024-06-28T14:36:45Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-06-28T15:32:27Z",
+      "messageBody": "",
+      "messageHeadline": "review remarks for graduating PodDisruptionConditions",
+      "oid": "780191bea653e45a322053e19b5f28a29c8b596d"
+    }
+  ],
+  "createdAt": "2024-06-12T09:06:54Z",
+  "files": [
+    {
+      "path": "pkg/controller/job/job_controller_test.go",
+      "additions": 1,
+      "deletions": 37,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/podgc/gc_controller_test.go",
+      "additions": 36,
+      "deletions": 62,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/tainteviction/taint_eviction_test.go",
+      "additions": 30,
+      "deletions": 63,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/features/kube_features.go",
+      "additions": 2,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/kubelet/eviction/eviction_manager_test.go",
+      "additions": 224,
+      "deletions": 263,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/kubelet/kubelet_pods_test.go",
+      "additions": 6,
+      "deletions": 9,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/kubelet/nodeshutdown/nodeshutdown_manager_linux_test.go",
+      "additions": 17,
+      "deletions": 5,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/kubelet/status/status_manager_test.go",
+      "additions": 13,
+      "deletions": 67,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/kubelet/types/pod_status_test.go",
+      "additions": 0,
+      "deletions": 3,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/core/pod/storage/eviction_test.go",
+      "additions": 32,
+      "deletions": 39,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/scheduler/framework/plugins/defaultpreemption/default_preemption_test.go",
+      "additions": 3,
+      "deletions": 29,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e/nodefeature/nodefeature.go",
+      "additions": 0,
+      "deletions": 3,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e_node/critical_pod_test.go",
+      "additions": 1,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e_node/eviction_test.go",
+      "additions": 3,
+      "deletions": 7,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e_node/node_shutdown_linux_test.go",
+      "additions": 1,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/integration/evictions/evictions_test.go",
+      "additions": 13,
+      "deletions": 31,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/integration/node/lifecycle_test.go",
+      "additions": 3,
+      "deletions": 14,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/integration/podgc/podgc_test.go",
+      "additions": 16,
+      "deletions": 48,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/integration/scheduler/preemption/preemption_test.go",
+      "additions": 8,
+      "deletions": 41,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2024-07-09T18:08:13Z",
+  "number": 125461,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks5--ZCK",
+      "author": {
+        "login": "dejanzele"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-20T12:26:14Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "5527e3e7358d8173a1497ed35463d16a6fbd5271"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5--dLT",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-20T12:34:08Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "5527e3e7358d8173a1497ed35463d16a6fbd5271"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5_KNjZ",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-06-21T20:34:50Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5_KORg",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-06-21T20:37:06Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5_KYwS",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "- when or where do you plan to commit the code changes (i.e. not just tests) for removing the PodDisruptionConditions gating?\r\n- did you get a chance to investigate the E2E failures to see if they are legit? https://github.com/kubernetes/enhancements/pull/4661#issuecomment-2149761835",
+      "submittedAt": "2024-06-21T22:02:01Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5_Vi0d",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "some questions, but overall LGTM",
+      "submittedAt": "2024-06-24T17:54:43Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5_c0qc",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "There are several comments from various folks, but the sig-apps parts lgtm\r\n/approve",
+      "submittedAt": "2024-06-25T10:49:25Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6ACydX",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-28T14:38:45Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AC0D2",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-28T14:42:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AC-6k",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-28T15:02:29Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AC_0k",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-28T15:04:27Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6ADAFB",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-28T15:05:01Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6ADBXS",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-28T15:07:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6ADBtD",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-28T15:08:29Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6ADEA9",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-28T15:12:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6ADGFJ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-28T15:17:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6ADIc5",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-28T15:22:24Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6ADIje",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-28T15:22:33Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6ADLyk",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-06-28T15:28:22Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6ADMW7",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm\r\n/approve",
+      "submittedAt": "2024-06-28T15:29:40Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1e7615fce5fe03c4648a905b203084e2af77ef86"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6ADP3q",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-28T15:37:42Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1abe99b157b605ecfefd4fdc65bfc908c1c33ade"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BJuuC",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm\r\n/approve",
+      "submittedAt": "2024-07-09T16:10:31Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "780191bea653e45a322053e19b5f28a29c8b596d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BJy4m",
+      "author": {
+        "login": "mrunalp"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-09T16:16:43Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "780191bea653e45a322053e19b5f28a29c8b596d"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Graduate PodDisruptionConditions to stable",
+  "url": "https://github.com/kubernetes/kubernetes/pull/125461"
+}

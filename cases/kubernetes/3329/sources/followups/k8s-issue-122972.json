@@ -1,0 +1,239 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjQwMzYxODk3",
+    "is_bot": false,
+    "login": "ahg-g",
+    "name": "Abdullah Gharaibeh"
+  },
+  "body": "### What would you like to be added?\n\nWhen a Job failure is triggered via PodFailurePolicy, we currently set a generic reason on the failure condition, which is \"PodFailurePolicy\"\r\n\r\nIt would be great if the reason is more specific about the failure reason, which exact rule failed the job. There are few ways of doing that: \r\n\r\n1) Add a `Reason` field to `PodFailurePolicyRule` to allow users to _optionally_ decide what reason should show up on the condition when the rule is triggered. We verify that it should be a single word with a specific length limit (because reasons are typically machine readable codes).\r\n\r\n2) In the case of onExitCodes to have the code appended to the reason, like \"PodFailurePolicy-ExitCode143\". But this will be tricky to do for the OnPodConditions case.\r\n\r\nMy preference is the first option.\r\n\r\n\n\n### Why is this needed?\n\nThis will give higher order APIs that use Job as a building block (such as JobSet) control in how they react to the child Job failure based on the container exit code. See https://github.com/kubernetes-sigs/jobset/pull/381 for more details.\r\n\r\n\r\n/wg batch\r\n/sig apps",
+  "closedAt": "2025-07-04T23:47:46Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5x5e_7",
+      "author": {
+        "login": "ahg-g"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/cc @mwielgus @soltysh @alculquicondor @liggitt ",
+      "createdAt": "2024-01-25T19:55:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122972#issuecomment-1910894587",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5x5usO",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "+1 from me for option 1",
+      "createdAt": "2024-01-25T20:36:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122972#issuecomment-1910958862",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5x7zH6",
+      "author": {
+        "login": "danielvegamyhre"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "+1 for option 1, this would be super useful for building a configurable failure policy API for JobSet, as described in https://github.com/kubernetes-sigs/jobset/pull/381. \r\n\r\nI can work on a KEP for this.",
+      "createdAt": "2024-01-26T05:21:09Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122972#issuecomment-1911501306",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5x9iH3",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "+1, I also think option 1 is preferable, because the rules let you group exit codes, say 1-10, so it is likely the user would want to group them under one reason, rather than needed to deal with 10 different reasons, one per exit code.\r\n\r\nAs for the specific API we can discuss under the KEP, but two comments:\r\n- I find `Reason` ambiguous. In case of pod conditions it might suggest this is the reason expected on the matching pod condition. Maybe `SetFailureReason` or such?\r\n- instead of letting the users to configure the reason entirely I would rather let them configure just the suffix. For example  `AddFailureReasonSuffix: ExitCode143` would result in the reason as `PodFailurePolicy-ExitCode143`. This provides the same expressiveness for JobSet, yet prevents users from shooting in their own foot with non-descriptive reasons. This may matter for user / admin interactions.",
+      "createdAt": "2024-01-26T11:55:07Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122972#issuecomment-1911955959",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5x_4dE",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/triage accepted\r\n\r\nSince there is a few +1, I think the feature is valid. @danielvegamyhre I'm not sure your timeline on the feature but you may want to bring this up to a sig-apps meeting. Feature planning for 1.30 may have finished for most sigs so you might find it difficult to get reviews this cycle.",
+      "createdAt": "2024-01-26T19:20:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122972#issuecomment-1912571716",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5yC3b8",
+      "author": {
+        "login": "danielvegamyhre"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> /triage accepted\r\n> \r\n> Since there is a few +1, I think the feature is valid. @danielvegamyhre I'm not sure your timeline on the feature but you may want to bring this up to a sig-apps meeting. Feature planning for 1.30 may have finished for most sigs so you might find it difficult to get reviews this cycle.\r\n\r\nOk I added an agenda item to discuss this at the next Batch WG meeting on Feb 1st, hopefully we can make it work. I'll try to have the KEP ready before then as well.",
+      "createdAt": "2024-01-27T22:29:15Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122972#issuecomment-1913353980",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ysP3a",
+      "author": {
+        "login": "tenzen-y"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> * instead of letting the users to configure the reason entirely I would rather let them configure just the suffix. For example  `AddFailureReasonSuffix: ExitCode143` would result in the reason as `PodFailurePolicy-ExitCode143`. This provides the same expressiveness for JobSet, yet prevents users from shooting in their own foot with non-descriptive reasons. This may matter for user / admin interactions.\r\n\r\n@mimowo @danielvegamyhre As I can see in the API recommendation, it seems that we should use the camelCase in the Reason. So, I think that we need to consider alternative approaches.\r\n\r\n> In condition types, and everywhere else they appear in the API, Reason is intended to be a one-word, CamelCase representation of the category of cause of the current status\r\n\r\nhttps://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#typical-status-properties\r\n",
+      "createdAt": "2024-02-02T16:21:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122972#issuecomment-1924201946",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5y7YIc",
+      "author": {
+        "login": "danielvegamyhre"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> > * instead of letting the users to configure the reason entirely I would rather let them configure just the suffix. For example  `AddFailureReasonSuffix: ExitCode143` would result in the reason as `PodFailurePolicy-ExitCode143`. This provides the same expressiveness for JobSet, yet prevents users from shooting in their own foot with non-descriptive reasons. This may matter for user / admin interactions.\r\n> \r\n> @mimowo @danielvegamyhre As I can see in the API recommendation, it seems that we should use the camelCase in the Reason. So, I think that we need to consider alternative approaches.\r\n> \r\n> > In condition types, and everywhere else they appear in the API, Reason is intended to be a one-word, CamelCase representation of the category of cause of the current status\r\n> \r\n> https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#typical-status-properties\r\n\r\nThat was just an example, adhering to CamelCase reason is fine and something we can validate as well. \r\n\r\nIn the example above, we could remove the \"-\" character and have `PodFailurePolicyExitCode3`, or similar.\r\n\r\nAlso the KEP has been published, please review when you have time: https://github.com/kubernetes/enhancements/pull/4479",
+      "createdAt": "2024-02-05T21:57:42Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122972#issuecomment-1928167964",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6dEa17",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "This issue has not been updated in over 1 year, and should be re-triaged.\n\nYou can:\n- Confirm that this issue is still relevant with `/triage accepted` (org members only)\n- Close this issue with `/close`\n\nFor more details on the triage process, see https://www.kubernetes.dev/docs/guide/issue-triage/\n\n/remove-triage accepted",
+      "createdAt": "2025-02-04T22:08:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122972#issuecomment-2635181435",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6qBUuY",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle stale`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2025-05-05T22:19:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122972#issuecomment-2852473752",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6vWTbC",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle rotten`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle rotten\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2025-06-04T23:02:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122972#issuecomment-2941859522",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks61C5Gu",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Reopen this issue with `/reopen`\n- Mark this issue as fresh with `/remove-lifecycle rotten`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/close not-planned\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2025-07-04T23:47:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122972#issuecomment-3037434286",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks61C5Hx",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@k8s-triage-robot: Closing this issue, marking it as \"Not Planned\".\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/122972#issuecomment-3037434286):\n\n>The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.\n>\n>This bot triages issues according to the following rules:\n>- After 90d of inactivity, `lifecycle/stale` is applied\n>- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n>- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n>\n>You can:\n>- Reopen this issue with `/reopen`\n>- Mark this issue as fresh with `/remove-lifecycle rotten`\n>- Offer to help out with [Issue Triage][1]\n>\n>Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n>\n>/close not-planned\n>\n>[1]: https://www.kubernetes.dev/docs/guide/issue-triage/\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2025-07-04T23:47:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/122972#issuecomment-3037434353",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2024-01-25T19:40:37Z",
+  "number": 122972,
+  "title": "Publish finer-grained failure reason for podFailurePolicy",
+  "url": "https://github.com/kubernetes/kubernetes/issues/122972"
+}

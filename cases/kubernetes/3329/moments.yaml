@@ -1,0 +1,479 @@
+# Annotated moments for KEP-3329. Hand-authored; resolved by scripts/timeline.py.
+# IDs are stable: never renumber; add new moments with the next free ID.
+moments:
+- id: T01
+  moment: problem_known
+  class: external
+  design_dependent: false
+  basis: User request against existing Job behavior
+  summary: "RFE: let a special container exit code terminate the whole Job instead of retrying it (k/k#17244)."
+  anchors:
+  - {source: k8s-issue-17244, at: "2015-11-13T21:35", kind: issue_opened}
+- id: T02
+  moment: alternative_proposed
+  class: decision
+  design_dependent: false
+  basis: Early design options for signalling non-retriable failure
+  summary: "bgrant0607: Borg uses exit code 42; prefers a user-specified exit code, or the termination message / a new 'upward API' path carrying Reason and Message; kubelet would have to stop restarting OnFailure containers."
+  anchors:
+  - {source: k8s-issue-17244, at: "2015-11-14", actor: bgrant0607}
+- id: T03
+  moment: alternative_proposed
+  class: decision
+  design_dependent: false
+  basis: Pod-level design option
+  summary: "erictune: pod-level field .spec.container[].abortOnExitCode (1-127); soltysh notes this is kubelet-level and does not address the Job-level issue. Issue then goes stale and is frozen."
+  anchors:
+  - {source: k8s-issue-17244, at: "2015-12-02", actor: erictune}
+  - {source: k8s-issue-17244, at: "2015-12-02", actor: soltysh}
+- id: T04
+  moment: requirement_added
+  class: external
+  design_dependent: false
+  basis: Batch/ML user need
+  summary: "SIG Apps: Job requirements for ML training (kubeflow tf-operator) include exit codes (#17244); alculquicondor to pursue."
+  anchors:
+  - {source: sig-apps-meeting-notes, at: "2021-07-26", kind: meeting_agenda_item}
+  - {source: k8s-issue-17244, at: "2021-08-31", actor: gaocegege}
+- id: T05
+  moment: requirement_added
+  class: external
+  design_dependent: false
+  basis: Customer need distinguishing user errors from infrastructure disruptions
+  summary: "alculquicondor: a customer wants to abort on container errors (user error) but retry on eviction/shutdown, visible in pod status.reason, so the request is about reason, not only exit codes."
+  anchors:
+  - {source: k8s-issue-17244, at: "2022-01-07T16:39", actor: alculquicondor}
+- id: T06
+  moment: requirement_added
+  class: external
+  design_dependent: false
+  basis: Existing framework convention for retriable exit codes
+  summary: "gaocegege: TensorFlow/kubeflow defines permanent (1,2,126,127,128,139) vs retriable (130,137,143,138) exit codes."
+  anchors:
+  - {source: k8s-issue-17244, at: "2022-01-19", actor: gaocegege}
+- id: T07
+  moment: requirement_added
+  class: external
+  design_dependent: false
+  basis: Problem framing before any design
+  summary: "alculquicondor frames the requirement: fail the Job on user errors, recreate pods on infrastructure failures (VM preemption, OOM, eviction, scheduler preemption); open questions on reason vs exit code, restartPolicy, and backoffLimit semantics. /wg batch."
+  anchors:
+  - {source: k8s-issue-17244, at: "2022-05-05T18:52", actor: alculquicondor}
+- id: T08
+  moment: constraint_added
+  class: external
+  design_dependent: false
+  basis: Existing controller behavior
+  summary: "With restartPolicy=OnFailure the Job controller cannot accurately count retries (k/k#109870), a pre-existing limitation."
+  anchors:
+  - {source: k8s-issue-109870, at: "2022-05-06", kind: issue_opened}
+- id: T09
+  moment: evidence_obtained
+  class: external
+  design_dependent: false
+  basis: Parallel proposals touching the same area
+  summary: "Parallel work: Indexed Job mode allowing every index to execute (k/k#109712) and a pod-level maxRestartTimes KEP (enhancements#3322)."
+  anchors:
+  - {source: k8s-issue-109712, at: "2022-04-28", kind: issue_opened}
+  - {source: enhancements-issue-3322, at: "2022-05-29", kind: issue_opened}
+- id: T10
+  moment: alternative_proposed
+  class: decision
+  design_dependent: true
+  basis: First concrete API sketch of the chosen direction
+  summary: "Tracking issue opened targeting alpha 1.25. alculquicondor sketches a Job backoffPolicy with onConditions rules (ExitCode, StatusReason) and actions Terminate/Ignore; keeps it independent of #109712 for the 1.25 deadline."
+  anchors:
+  - {source: enhancements-issue-3329, at: "2022-06-01T17:36", kind: issue_opened}
+  - {source: k8s-issue-17244, at: "2022-06-01T17:42", actor: alculquicondor}
+- id: T11
+  moment: alternative_proposed
+  class: decision
+  design_dependent: true
+  basis: First KEP draft
+  summary: "First KEP draft (enhancements#3374): Job spec backoffPolicy matching exit codes and pod status reasons; components pass a Reason in DeleteOptions; feature gate JobBackoffPolicy. Discussed at WG Batch and SIG Apps."
+  anchors:
+  - {source: enhancements-pr-3374, at: "2022-06-09T13:52", kind: pr_opened}
+  - {source: wg-batch-meeting-notes, at: "2022-06-09", kind: meeting_agenda_item}
+  - {source: sig-apps-meeting-notes, at: "2022-06-13", kind: meeting_agenda_item}
+- id: T12
+  moment: review_finding
+  class: evidence
+  design_dependent: true
+  basis: Finding against the DeleteOptions-reason mechanism
+  summary: "API machinery review: lavalamp advises against changing the generic delete API for pods; set a status condition before deleting instead (deads2k asked to review the DeleteOptions Reason)."
+  anchors:
+  - {source: enhancements-pr-3374, at: "2022-06-13T15:08", actor: alculquicondor, kind: comment}
+  - {source: enhancements-pr-3374-inline, at: "2022-06-14T15:54", actor: lavalamp}
+- id: T13
+  moment: decision_revised
+  class: decision
+  design_dependent: true
+  basis: Mechanism changed in response to review
+  summary: "Draft switches from DeleteOptions reasons to pod conditions appended before deletion; review settles on supporting both exit codes and pod conditions, with node-affinity-like operator/values API."
+  anchors:
+  - {source: enhancements-pr-3374, at: "2022-06-15T15:07", actor: alculquicondor, kind: review_commented}
+  - {source: enhancements-pr-3374, at: "2022-06-15T15:11", actor: alculquicondor, kind: comment}
+  - {source: enhancements-pr-3374-inline, at: "2022-06-15T18:26", actor: alculquicondor}
+- id: T14
+  moment: alternative_proposed
+  class: decision
+  design_dependent: false
+  basis: Placement alternative (Job vs Pod spec)
+  summary: "Reviewers (kerthcet, soltysh, liggitt) ask whether the policy belongs at the pod-spec level (cf. maxRestartTimes KEP, #31147) or only pod-level failures; the KEP records Job-level vs Pod-level in Alternatives."
+  anchors:
+  - {source: enhancements-pr-3374-inline, at: "2022-06-15T10:19", actor: kerthcet}
+  - {source: enhancements-pr-3374-inline, at: "2022-06-15T14:21", actor: soltysh}
+  - {source: enhancements-pr-3374-inline, at: "2022-06-16T17:03", actor: liggitt}
+- id: T15
+  moment: constraint_added
+  class: external
+  design_dependent: false
+  basis: SIG Node concern about API contracts
+  summary: "SergeyKanzhelev: matching on status makes status a contract (renames like #102820 become breaking); asks for test coverage of failure types."
+  anchors:
+  - {source: enhancements-pr-3374-inline, at: "2022-06-16T17:32", actor: SergeyKanzhelev}
+- id: T16
+  moment: decision_made
+  class: decision
+  design_dependent: true
+  basis: Scope and design of alpha
+  summary: "Alpha scope narrowed: no kubelet changes in alpha (re-evaluate for beta); SIG Node accepts but asks to be involved earlier. KEP merged for alpha 1.25 (beta 1.26, GA 1.27 planned)."
+  anchors:
+  - {source: enhancements-pr-3374, at: "2022-06-22T19:22", actor: mimowo}
+  - {source: enhancements-pr-3374, at: "2022-06-22T22:34", actor: dchen1107}
+  - {source: enhancements-pr-3374, at: "2022-06-23T15:15", kind: pr_merged}
+- id: T17
+  moment: implementation_began
+  class: decision
+  design_dependent: true
+  basis: Implementation PRs of the chosen design
+  summary: "Implementation starts: DisruptionTarget conditions appended on deletion by scheduler, taint manager, eviction API, PodGC (k/k#110959), prep refactors (#111070, #111084, #111091), and the Job podFailurePolicy controller logic (#111113)."
+  anchors:
+  - {source: kubernetes-pr-110959.json, at: "2022-07-05T13:11", kind: pr_opened}
+  - {source: kubernetes-pr-111113.json, at: "2022-07-13T11:52", kind: pr_opened}
+- id: T18
+  moment: review_finding
+  class: evidence
+  design_dependent: true
+  basis: Finding on component responsibilities in the chosen mechanism
+  summary: "alculquicondor: preemption must not set phase Failed (kubelet owns phase); only set Failed when kubelet is known down (orphan/unreachable); no condition for pods already terminating."
+  anchors:
+  - {source: kubernetes-pr-110959-inline, at: "2022-07-06", actor: alculquicondor}
+- id: T19
+  moment: review_finding
+  class: evidence
+  design_dependent: true
+  basis: Finding on rule semantics
+  summary: "alculquicondor: since the first matching rule wins, add an action for the default behaviour, leading to the Count action; also feature-gate old vs new code paths explicitly."
+  anchors:
+  - {source: kubernetes-pr-111113-inline, at: "2022-07-25", actor: alculquicondor}
+  - {source: kubernetes-pr-111113-inline, at: "2022-07-19", actor: alculquicondor}
+- id: T20
+  moment: decision_revised
+  class: decision
+  design_dependent: true
+  basis: KEP updated from implementation learnings
+  summary: "KEP updated from implementation: gate renamed JobBackoffPolicy→JobPodFailurePolicy, new PodDisruptionConditions gate, field backoffPolicy→podFailurePolicy, Count action, Terminate→FailJob, FailureTarget job condition, status in onPodConditions, stale-condition cleanup worker."
+  anchors:
+  - {source: enhancements-pr-3438, at: "2022-07-28", kind: pr_merged}
+  - {source: enhancements-pr-3447, at: "2022-08-01", kind: pr_merged}
+  - {source: enhancements-pr-3452, at: "2022-08-09", kind: pr_merged}
+  - {source: kubernetes-pr-111475.json, at: "2022-07-27", kind: pr_opened}
+- id: T21
+  moment: released_to_users
+  class: outcome
+  design_dependent: true
+  basis: Alpha delivery
+  stage: alpha
+  release: v1.25
+  summary: "Alpha implementation merged under a release-team code-freeze exception (#110959, #111113, #111475); ships in 1.25."
+  anchors:
+  - {source: enhancements-issue-3329, at: "2022-08-03T01:28", kind: comment}
+  - {source: kubernetes-pr-110959.json, at: "2022-08-02", kind: pr_merged}
+  - {source: kubernetes-pr-111113.json, at: "2022-08-04", kind: pr_merged}
+- id: T22
+  moment: alternative_proposed
+  class: decision
+  design_dependent: true
+  basis: Beta extension of the chosen mechanism
+  summary: "Beta KEP update (enhancements#3463): kubelet-initiated disruption conditions (graceful node shutdown, node-pressure eviction), a ResourceExhausted condition for OOM / ephemeral-storage limits, admission failures."
+  anchors:
+  - {source: enhancements-pr-3463, at: "2022-08-12", kind: pr_opened}
+- id: T23
+  moment: review_finding
+  class: evidence
+  design_dependent: true
+  basis: Findings on condition naming and retry semantics
+  summary: "Beta review: ahg-g suggests 'Disrupted' and questions reason constants users cannot match; qelo questions infinite retries for disruptions; alculquicondor: OOMKilled cannot distinguish limit-exceeded from node pressure."
+  anchors:
+  - {source: enhancements-pr-3463-inline, at: "2022-09-12T19:22", actor: ahg-g}
+  - {source: enhancements-pr-3463-inline, at: "2022-09-13T10:40", actor: qelo}
+  - {source: enhancements-pr-3463-inline, at: "2022-09-14T20:34", actor: alculquicondor}
+- id: T24
+  moment: feedback_received
+  class: outcome
+  design_dependent: true
+  basis: Defect in alpha mechanism
+  summary: "Defect: with PodDisruptionConditions enabled, pods were not terminated on NoExecute taint (k/k#112517); fixed by #112518 and cherry-picked."
+  anchors:
+  - {source: k8s-issue-112517, at: "2022-09-16", kind: issue_opened}
+  - {source: kubernetes-pr-112518.json, at: "2022-09-23", kind: pr_merged}
+- id: T25
+  moment: constraint_added
+  class: external
+  design_dependent: false
+  basis: Container runtime behavior
+  summary: "SIG Apps / SIG Node discuss OOM handling for beta; OOM-kill reporting is not standardized across runtimes (k/k#112910, #112977 CRI docs)."
+  anchors:
+  - {source: sig-apps-meeting-notes, at: "2022-09-19", kind: meeting_agenda_item}
+  - {source: meeting-notes-2022, at: "2022-09-20", kind: meeting_agenda_item}
+  - {source: k8s-issue-112910, at: "2022-10-07", kind: issue_opened}
+- id: T26
+  moment: decision_made
+  class: decision
+  design_dependent: true
+  basis: Beta plan
+  summary: "Beta KEP merged for 1.26; SIG Node opts in noting the feature does not derive intelligence from kubelet/runtime conditions."
+  anchors:
+  - {source: enhancements-issue-3329, at: "2022-10-03", actor: derekwaynecarr}
+  - {source: enhancements-pr-3463, at: "2022-10-05", kind: pr_merged}
+- id: T27
+  moment: review_finding
+  class: evidence
+  design_dependent: true
+  basis: Finding on kubelet status ownership
+  summary: "bobbypage/liggitt on #112360: kubelet owns pod status and rewrites it, so a condition added by kubelet persists; who owns DisruptionTarget and how kubelet reconciles it."
+  anchors:
+  - {source: kubernetes-pr-112360-inline, at: "2022-10-31", actor: bobbypage}
+  - {source: kubernetes-pr-112360-inline, at: "2022-11-04", actor: liggitt}
+- id: T28
+  moment: decision_revised
+  class: decision
+  design_dependent: true
+  basis: Beta scope cut during implementation
+  summary: "Beta scope cut: ResourceExhausted condition (#113248) and admission-failure conditions (#113399) dropped; kubelet reason renamed TerminationByKubelet; new metric instead of extending existing one (enhancements#3646)."
+  anchors:
+  - {source: enhancements-pr-3646, at: "2022-11-04", kind: pr_opened}
+  - {source: kubernetes-pr-113248.json, at: "2022-11-08", kind: pr_closed}
+  - {source: kubernetes-pr-113399.json, at: "2022-11-08", kind: pr_closed}
+- id: T29
+  moment: released_to_users
+  class: outcome
+  design_dependent: true
+  basis: Beta delivery
+  stage: beta
+  release: v1.26
+  summary: "Beta enabled by default: kubelet disruption conditions (#112360), SSA for conditions (#113304), metrics (#113324), feature to beta (#113360); ships in 1.26."
+  anchors:
+  - {source: kubernetes-pr-112360.json, at: "2022-11-08", kind: pr_merged}
+  - {source: kubernetes-pr-113360.json, at: "2022-11-09", kind: pr_merged}
+- id: T30
+  moment: evidence_obtained
+  class: evidence
+  design_dependent: true
+  basis: CI failure of the beta mechanism
+  summary: "Right after beta enablement, kind CI flakes reveal a job controller panic: exit-code matching mishandles a mix of terminated and unterminated containers (k/k#113852, release blocker); fixed by #113856."
+  anchors:
+  - {source: k8s-issue-113852, at: "2022-11-11", kind: issue_opened}
+  - {source: kubernetes-pr-113856.json, at: "2022-11-11", kind: pr_merged}
+- id: T31
+  moment: decision_made
+  class: decision
+  design_dependent: true
+  basis: Semantics change found necessary
+  summary: "Job controller must wait for pods to terminate before matching the failure policy (k/k#113855); implemented for jobs using podFailurePolicy (#113860)."
+  anchors:
+  - {source: k8s-issue-113855, at: "2022-11-11", kind: issue_opened}
+  - {source: kubernetes-pr-113860.json, at: "2022-11-15", kind: pr_merged}
+- id: T32
+  moment: feedback_received
+  class: outcome
+  design_dependent: true
+  basis: Post-release defects of beta-on-by-default
+  summary: "1.26 regressions: stale-condition rate limiter (#114770), preemptor metadata leaked in condition message (#114914), PodGC adds conditions to terminal pods (#115056), dry-run eviction persisted DisruptionTarget (k/k#116552, #116554)."
+  anchors:
+  - {source: kubernetes-pr-114770.json, at: "2023-01-03", kind: pr_merged}
+  - {source: kubernetes-pr-114914.json, at: "2023-01-09", kind: pr_merged}
+  - {source: kubernetes-pr-115056.json, at: "2023-01-16", kind: pr_merged}
+  - {source: k8s-issue-116552, at: "2023-03-13", kind: issue_opened}
+- id: T33
+  moment: alternative_proposed
+  class: decision
+  design_dependent: false
+  basis: Post-beta challenge to placement and API shape
+  summary: "thockin challenges the design: why not pod-level restart rules for kubelet, express signals separately from exit codes, rename DisruptionTarget, structure one-of fields as a union."
+  anchors:
+  - {source: enhancements-issue-3329, at: "2023-01-28", actor: thockin}
+  - {source: enhancements-issue-3329, at: "2023-01-31T00", actor: thockin}
+- id: T34
+  moment: decision_made
+  class: decision
+  design_dependent: true
+  basis: Decision to keep the shipped design
+  summary: "Team and API reviewer (liggitt) keep Job-level policy and requirement-style rules; signals and pod-level retries left as future extensions; thockin concedes it is not worth retooling."
+  anchors:
+  - {source: enhancements-issue-3329, at: "2023-01-31T14:23", actor: alculquicondor}
+  - {source: enhancements-issue-3329, at: "2023-02-01T14:48", actor: liggitt}
+  - {source: enhancements-issue-3329, at: "2023-02-01T15:43", actor: thockin}
+- id: T35
+  moment: delay
+  class: outcome
+  design_dependent: true
+  basis: GA slipped from 1.27 to 1.29 because of discovered engineering work
+  delay_cause: engineering
+  summary: "Second beta instead of GA: KEP plans kubelet change to move terminating pending pods to Failed and refreshes GA criteria; stable target moves 1.27→1.29 (enhancements#3757, SIG Node review)."
+  anchors:
+  - {source: meeting-notes-2023, at: "2023-01-31", kind: meeting_agenda_item}
+  - {source: enhancements-pr-3757, at: "2023-02-07", kind: pr_merged}
+- id: T36
+  moment: feedback_received
+  class: outcome
+  design_dependent: true
+  basis: User feedback on shipped API
+  summary: "User reports edge case: a DisruptionTarget pod that then exits 0 is still retried (k/k#115688); original RFE #17244 closed as done."
+  anchors:
+  - {source: k8s-issue-17244, at: "2023-02-10T16:33", kind: issue_closed}
+  - {source: k8s-issue-115688, at: "2023-02-10", kind: issue_opened}
+- id: T37
+  moment: feedback_received
+  class: outcome
+  design_dependent: false
+  basis: Pre-existing Job behavior exposed by users
+  summary: "Jobs create replacement pods as soon as a pod is marked for deletion, breaking frameworks like TensorFlow (k/k#115844); spun out as KEP-3939 (enhancements#3940, #117015)."
+  anchors:
+  - {source: k8s-issue-115844, at: "2023-02-16", kind: issue_opened}
+  - {source: enhancements-pr-3940, at: "2023-06-14", kind: pr_merged}
+  - {source: kubernetes-pr-117015.json, at: "2023-07-21", kind: pr_merged}
+- id: T38
+  moment: released_to_users
+  class: outcome
+  design_dependent: true
+  basis: Second beta delivery
+  stage: beta-2
+  release: v1.27
+  summary: "Kubelet gives a terminal phase to all pods that will not be restarted (#115331), shipping in 1.27."
+  anchors:
+  - {source: kubernetes-pr-115331.json, at: "2023-03-16", kind: pr_merged}
+- id: T39
+  moment: feedback_received
+  class: outcome
+  design_dependent: true
+  basis: Regression from the 1.27 kubelet change and omission
+  summary: "Pod phase change for containers exiting 0 after #115331 (k/k#118310); omission found: kubelet critical-pod preemption lacked DisruptionTarget (#117586, cherry-picked; enhancements#3965)."
+  anchors:
+  - {source: kubernetes-pr-117586.json, at: "2023-05-23", kind: pr_merged}
+  - {source: k8s-issue-118310, at: "2023-05-29", kind: issue_opened}
+  - {source: enhancements-pr-3965, at: "2023-05-31", kind: pr_merged}
+- id: T40
+  moment: decision_revised
+  class: decision
+  design_dependent: true
+  basis: Mechanism change after production failures
+  summary: "SSA for the DisruptionTarget patch fails on pods with duplicate port entries, blocking deletion on node failure (k/k#118741 dup of #118261); switched to plain Patch (#121103, cherry-picked)."
+  anchors:
+  - {source: k8s-issue-118741, at: "2023-06-19", kind: issue_opened}
+  - {source: kubernetes-pr-121103.json, at: "2023-10-19", kind: pr_merged}
+- id: T41
+  moment: feedback_received
+  class: outcome
+  design_dependent: true
+  basis: Production defect
+  summary: "Job controller panic in 1.28.4 when nodes go NotReady (k/k#122235); regression test #122261."
+  anchors:
+  - {source: k8s-issue-122235, at: "2023-12-08", kind: issue_opened}
+  - {source: kubernetes-pr-122261.json, at: "2023-12-14", kind: pr_merged}
+- id: T42
+  moment: delay
+  class: outcome
+  design_dependent: false
+  basis: GA not attempted in 1.29/1.30
+  delay_cause: unknown
+  summary: "GA target (1.29, then 1.30) not attempted: 1.28 milestone closed with no opt-in; 1.30 KEP update records decisions (SSA decoupled, #116858 dropped) with no implementation changes."
+  anchors:
+  - {source: enhancements-issue-3329, at: "2024-01-16", actor: salehsedghpour}
+  - {source: enhancements-pr-4442, at: "2024-01-26", kind: pr_merged}
+- id: T43
+  moment: feedback_received
+  class: outcome
+  design_dependent: true
+  basis: Requests building on the shipped API
+  summary: "Requests: finer-grained Job failure reasons per rule (k/k#122972, led to KEP-4443); relax restartPolicy=Never restriction for JobSet in-place restarts (k/k#125677)."
+  anchors:
+  - {source: k8s-issue-122972, at: "2024-01-25", kind: issue_opened}
+  - {source: k8s-issue-125677, at: "2024-06-24", kind: issue_opened}
+- id: T44
+  moment: decision_made
+  class: decision
+  design_dependent: true
+  basis: GA decision
+  summary: "Graduate to stable in 1.31: no major changes since 1.27, dual code paths across components costly, other features (KEP-4443) build on it; #115688 deemed not a mechanism issue."
+  anchors:
+  - {source: sig-apps-meeting-notes, at: "2024-05-13", kind: meeting_agenda_item}
+  - {source: enhancements-pr-4661, at: "2024-06-11", kind: pr_merged}
+- id: T45
+  moment: released_to_users
+  class: outcome
+  design_dependent: true
+  basis: GA delivery
+  stage: stable
+  release: v1.31
+  summary: "GA: JobPodFailurePolicy (#125442) and PodDisruptionConditions (#125461) to stable, e2e promoted to Conformance (#125482); ships in 1.31."
+  anchors:
+  - {source: kubernetes-pr-125461.json, at: "2024-07-09", kind: pr_merged}
+  - {source: kubernetes-pr-125442.json, at: "2024-07-12", kind: pr_merged}
+  - {source: kubernetes-pr-125482.json, at: "2024-07-17", kind: pr_merged}
+- id: T46
+  moment: feedback_received
+  class: outcome
+  design_dependent: true
+  basis: Post-GA defects
+  summary: "Post-GA: onExitCodes wrongly required in validation (k/k#126040, #126046); backoff delay grows despite Ignore (k/k#130881); defaults missing for CronJob (#131525)."
+  anchors:
+  - {source: k8s-issue-126040, at: "2024-07-11", kind: issue_opened}
+  - {source: k8s-issue-130881, at: "2025-03-18", kind: issue_opened}
+  - {source: kubernetes-pr-131525.json, at: "2025-04", kind: pr_merged}
+- id: T47
+  moment: released_to_users
+  class: outcome
+  design_dependent: false
+  basis: Cleanup after GA
+  stage: gates-removed
+  summary: "Feature gates removed: JobPodFailurePolicy and PodDisruptionConditions (#129498, #129501), later dropped entirely (#132148)."
+  anchors:
+  - {source: kubernetes-pr-129498.json, at: "2025-02-27", kind: pr_merged}
+  - {source: kubernetes-pr-129501.json, at: "2025-06-12", kind: pr_merged}
+  - {source: kubernetes-pr-132148.json, at: "2025", kind: pr_merged}
+- id: T48
+  moment: feedback_received
+  class: outcome
+  design_dependent: true
+  basis: Ecosystem friction with the condition-based mechanism
+  summary: "Ecosystem: out-of-tree controllers (Karpenter) delete pods without DisruptionTarget so policies never fire (k/k#141316); Kueue preemption SIGTERM (143) matches FailJob rules (k/k#144544, fix #144696)."
+  anchors:
+  - {source: k8s-issue-141316, at: "2026-08", kind: issue_opened}
+  - {source: k8s-issue-144544, at: "2026-11", kind: issue_opened}
+missing:
+- id: M01
+  missing_kind: discussion
+  summary: "Offline and Slack discussions (e.g. 'surfacing discussion from offline discussion' on naming; the 1.25 code-freeze exception discussed in Slack) are not archived publicly."
+  searched: "PR threads, tracking issue, SIG Apps / WG Batch notes, kubernetes-sig-release group link"
+- id: M02
+  missing_kind: revision
+  summary: "Force-pushed revisions of the main PRs are lost: #110959 (83), #111113 (130), #112360 (110), #115331 (85); only SHAs survive in timelines."
+  searched: "PR timeline API, per-commit patches"
+- id: M03
+  missing_kind: recording
+  summary: "SIG Apps, SIG Node and WG Batch meeting recordings not transcribed; only notes used."
+  searched: "community repo meeting notes, Google Doc exports"
+- id: M04
+  missing_kind: ci_history
+  summary: "Testgrid history for the 2022 kind flakes (#113852) and e2e jobs is not retained."
+  searched: "testgrid links in issues"
+- id: M05
+  missing_kind: adoption
+  summary: "No measured adoption or private user feedback ('we have already received good user feedback' 2023-06-02) is available."
+  searched: "tracking issue, KEP PRR sections, annual reports"
+- id: M06
+  missing_kind: delay_rationale
+  summary: "Why GA was not attempted in 1.29/1.30 is not stated beyond 'no implementation changes needed in the cycle'."
+  searched: "tracking issue, enhancements#4442, SIG Apps notes"

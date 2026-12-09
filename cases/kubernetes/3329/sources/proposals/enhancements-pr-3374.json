@@ -1,0 +1,1751 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: Extend semantics of handling failed pods\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments:",
+  "closedAt": "2022-06-23T15:15:44Z",
+  "comments": [
+    {
+      "id": "IC_kwDOA3OuhM5EnSkI",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Welcome @mimowo! <br><br>It looks like this is your first PR to <a href='https://github.com/kubernetes/enhancements'>kubernetes/enhancements</a> 🎉. Please refer to our [pull request process documentation](https://git.k8s.io/community/contributors/guide/pull-requests.md) to help your PR have a smooth ride to approval. <br><br>You will be prompted by a bot to use commands during the review process. Do not be afraid to follow the prompts! It is okay to experiment. [Here is the bot commands documentation](https://go.k8s.io/bot-commands). <br><br>You can also check if kubernetes/enhancements has [its own contribution guidelines](https://github.com/kubernetes/enhancements/tree/master/CONTRIBUTING.md). <br><br>You may want to refer to our [testing guide](https://git.k8s.io/community/contributors/devel/sig-testing/testing.md) if you run into trouble with your tests not passing. <br><br>If you are having difficulty getting your pull request seen, please follow the [recommended escalation practices](https://github.com/kubernetes/community/blob/master/contributors/guide/pull-requests.md#why-is-my-pull-request-not-getting-reviewed). Also, for tips and tricks in the contribution process you may want to read the [Kubernetes contributor cheat sheet](https://git.k8s.io/community/contributors/guide/contributor-cheatsheet/README.md). We want to make sure your contribution gets all the attention it needs! <br><br>Thank you, and welcome to Kubernetes. :smiley:",
+      "createdAt": "2022-06-09T13:53:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1151150344",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5EnSkU",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hi @mimowo. Thanks for your PR.\n\nI'm waiting for a [kubernetes](https://github.com/orgs/kubernetes/people) member to verify that this patch is reasonable to test. If it is, they should reply with `/ok-to-test` on its own line. Until that is done, I will not automatically test new commits in this PR, but the usual testing commands by org members will still work. Regular contributors should [join the org](https://git.k8s.io/community/community-membership.md#member) to skip this step.\n\nOnce the patch is verified, the new status will be reflected by the `ok-to-test` label.\n\nI understand the commands that are listed [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fenhancements).\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>\n",
+      "createdAt": "2022-06-09T13:53:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1151150356",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5Eny6d",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/ok-to-test",
+      "createdAt": "2022-06-09T15:30:55Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1151282845",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5EyVA9",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@deads2k could you take a look from api-machinery perspective? Primarily about adding a Reason to the DeleteOptions.",
+      "createdAt": "2022-06-13T15:08:36Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1154043965",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5EznfJ",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "It seems appropriate to have an API reviewer at this stage.\r\n\r\n/label api-review",
+      "createdAt": "2022-06-13T20:11:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1154381769",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5E4ngG",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-sig api-machinery\r\n/sig node",
+      "createdAt": "2022-06-14T20:42:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1155692550",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5E4nga",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor: Those labels are not set on the issue: `sig/api-machinery`\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1155692550):\n\n>/remove-sig api-machinery\r\n>/sig node\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2022-06-14T20:42:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1155692570",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5E4nlW",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig scheduling",
+      "createdAt": "2022-06-14T20:42:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1155692886",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5E8Em7",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "My answers:\r\n\r\n1. Do we still want to support exit codes? or should we focus on PodConditions in this KEP?\r\n\r\nThe long standing request was for exit codes, and we see that some CRDs use them, so it's clearly something users need. I think we should satisfy this demand.\r\n\r\n3. Should the API for exit codes not be based on nodeAffinity, like PodConditions is?\r\n\r\nI think we should make it as similar as possible, even if they have different structs.",
+      "createdAt": "2022-06-15T15:11:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1156598203",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5FWdKv",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-sig node\r\nWe do not modify kubelet in Alpha. It will be re-evaluated for Beta",
+      "createdAt": "2022-06-22T19:22:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1163514543",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5FWgF6",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @soltysh  @johnbelamaric \r\n",
+      "createdAt": "2022-06-22T19:36:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1163526522",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5FXORi",
+      "author": {
+        "login": "dchen1107"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Just came to this KEP to review and realized the scope is narrowed. Looks like the SIG Node / Kubelet dependencies are removed for alpha phase after the scope is changed. This is a useful feature and the decision is fine with me. Please come to SIG Node earlier next time to discuss the enhancement if needed. Thanks!",
+      "createdAt": "2022-06-22T22:34:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1163715682",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5FZe7E",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "createdAt": "2022-06-23T11:46:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1164308164",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5FaWfR",
+      "author": {
+        "login": "johnbelamaric"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve",
+      "createdAt": "2022-06-23T15:10:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1164535761",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5FaWya",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/enhancements/pull/3374#pullrequestreview-1015727786\" title=\"Approved\">alculquicondor</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1164535761\" title=\"Approved\">johnbelamaric</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3374#\" title=\"Author self-approved\">mimowo</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3374#pullrequestreview-1016812326\" title=\"Approved\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fenhancements).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[keps/prod-readiness/OWNERS](https://github.com/kubernetes/enhancements/blob/master/keps/prod-readiness/OWNERS)~~ [johnbelamaric]\n- ~~[keps/sig-apps/OWNERS](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/OWNERS)~~ [johnbelamaric,soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2022-06-23T15:11:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3374#issuecomment-1164536986",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2022-06-23T11:34:50Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2022-06-23T11:42:22Z",
+      "messageBody": "",
+      "messageHeadline": "Add KEP for Retriable and non-retriable Pod failures for Jobs",
+      "oid": "aa8af12764d53f82745da36827de6259656cbce2"
+    }
+  ],
+  "createdAt": "2022-06-09T13:52:56Z",
+  "files": [
+    {
+      "path": "keps/prod-readiness/sig-apps/3329.yaml",
+      "additions": 3,
+      "deletions": 0,
+      "changeType": "ADDED"
+    },
+    {
+      "path": "keps/sig-apps/3329-retriable-and-non-retriable-failures/README.md",
+      "additions": 1542,
+      "deletions": 0,
+      "changeType": "ADDED"
+    },
+    {
+      "path": "keps/sig-apps/3329-retriable-and-non-retriable-failures/kep.yaml",
+      "additions": 46,
+      "deletions": 0,
+      "changeType": "ADDED"
+    }
+  ],
+  "mergedAt": "2022-06-23T15:15:43Z",
+  "number": 3374,
+  "reviews": [
+    {
+      "id": "PRR_kwDOA3OuhM47svn3",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-09T15:59:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2e1fa76059c0bb7a6b7f97f7d5a67d4254a3674d"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM47tXru",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-09T17:51:32Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2e1fa76059c0bb7a6b7f97f7d5a67d4254a3674d"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM47w839",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-10T12:27:09Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2e1fa76059c0bb7a6b7f97f7d5a67d4254a3674d"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM47w_RI",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-10T12:35:49Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2e1fa76059c0bb7a6b7f97f7d5a67d4254a3674d"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM47xuGg",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-10T14:33:28Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2e1fa76059c0bb7a6b7f97f7d5a67d4254a3674d"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4707ib",
+      "author": {
+        "login": "SOF3"
+      },
+      "authorAssociation": "NONE",
+      "body": "",
+      "submittedAt": "2022-06-13T02:42:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "ec98e7dbe1bfdc925720e265b53280c855fdf7c0"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM472L9r",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-13T09:42:17Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2e1fa76059c0bb7a6b7f97f7d5a67d4254a3674d"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM473rgL",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-13T14:34:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2e1fa76059c0bb7a6b7f97f7d5a67d4254a3674d"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4730SG",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-13T15:00:40Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM473tuW",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-13T15:07:55Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM474RzG",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-13T16:17:12Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM477J1m",
+      "author": {
+        "login": "SOF3"
+      },
+      "authorAssociation": "NONE",
+      "body": "",
+      "submittedAt": "2022-06-14T07:26:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2e1fa76059c0bb7a6b7f97f7d5a67d4254a3674d"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM477KEw",
+      "author": {
+        "login": "SOF3"
+      },
+      "authorAssociation": "NONE",
+      "body": "",
+      "submittedAt": "2022-06-14T07:27:44Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2e1fa76059c0bb7a6b7f97f7d5a67d4254a3674d"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4771yM",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-14T09:31:06Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM4776qE",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-14T09:45:24Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM478J2F",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-14T10:31:45Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM478LFn",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-14T10:35:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM478b2G",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-14T11:33:54Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2e1fa76059c0bb7a6b7f97f7d5a67d4254a3674d"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM479h8W",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-14T14:32:56Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM479sA4",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-14T14:55:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2e1fa76059c0bb7a6b7f97f7d5a67d4254a3674d"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM479t70",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-14T15:00:16Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM479wAj",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-14T15:04:15Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM47-AJP",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-14T15:47:22Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c7864d37ecce23fd6ef494b4fefe9cae682b0c86"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM47-FKI",
+      "author": {
+        "login": "lavalamp"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-14T15:54:36Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c7864d37ecce23fd6ef494b4fefe9cae682b0c86"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM47-God",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-14T15:58:41Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c7864d37ecce23fd6ef494b4fefe9cae682b0c86"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM47-IVS",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-14T16:03:28Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c7864d37ecce23fd6ef494b4fefe9cae682b0c86"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM47-Ir7",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-14T16:04:31Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c7864d37ecce23fd6ef494b4fefe9cae682b0c86"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM47-p0Y",
+      "author": {
+        "login": "lavalamp"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-14T17:38:08Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c7864d37ecce23fd6ef494b4fefe9cae682b0c86"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM47-qZV",
+      "author": {
+        "login": "lavalamp"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-14T17:40:11Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c7864d37ecce23fd6ef494b4fefe9cae682b0c86"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM47_Rga",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-14T19:12:24Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c7864d37ecce23fd6ef494b4fefe9cae682b0c86"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM47_pmH",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-14T20:37:23Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c7864d37ecce23fd6ef494b4fefe9cae682b0c86"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM47_zfv",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-14T21:05:15Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c7864d37ecce23fd6ef494b4fefe9cae682b0c86"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48BclA",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T07:40:12Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c7864d37ecce23fd6ef494b4fefe9cae682b0c86"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48BVhf",
+      "author": {
+        "login": "ahg-g"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-15T09:15:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b2da62aae5ba3de69a76349193fae1caff47f990"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48CFvl",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T09:30:45Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48CMs7",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T09:51:26Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b2da62aae5ba3de69a76349193fae1caff47f990"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48CM3n",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T09:51:58Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c7864d37ecce23fd6ef494b4fefe9cae682b0c86"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48CM6r",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T09:52:06Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c7864d37ecce23fd6ef494b4fefe9cae682b0c86"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48CNCo",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T09:52:28Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c7864d37ecce23fd6ef494b4fefe9cae682b0c86"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48CVbr",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-15T10:31:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "aac82e4e79490395b50e2defe7e97e1a185cbf53"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48DrIg",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T14:27:00Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "daad01cbad439811a4faca291d249cda6c383c64"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48Du5e",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T14:28:52Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c7864d37ecce23fd6ef494b4fefe9cae682b0c86"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48DwVM",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T14:32:00Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48D7qK",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I see two high level questions, one depending on the other:\r\n\r\n1. Do we still want to support exit codes? or should we focus on PodConditions in this KEP?\r\n2. Should the API for exit codes not be based on nodeAffinity, like PodConditions is?\r\n\r\n",
+      "submittedAt": "2022-06-15T15:07:05Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "bcc18832ff0ba736d53429e437ac59e19f248a05"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48EQ0L",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T15:51:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48ESMC",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T15:55:02Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48ETCD",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T15:57:20Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2e1fa76059c0bb7a6b7f97f7d5a67d4254a3674d"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48EUKD",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T16:00:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48EYmm",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T16:13:18Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c7864d37ecce23fd6ef494b4fefe9cae682b0c86"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48Eawe",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T16:19:51Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "daad01cbad439811a4faca291d249cda6c383c64"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48EcR4",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T16:24:40Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "daad01cbad439811a4faca291d249cda6c383c64"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48EciV",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-15T16:25:28Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "daad01cbad439811a4faca291d249cda6c383c64"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48FA1G",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-15T18:50:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4395be60eb381c14dfed7270d92358a6763e680e"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48KaYO",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-16T16:37:32Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4395be60eb381c14dfed7270d92358a6763e680e"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48Klh5",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-16T17:02:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4395be60eb381c14dfed7270d92358a6763e680e"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48KmAn",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-16T17:03:51Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4395be60eb381c14dfed7270d92358a6763e680e"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48KupB",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-16T17:31:37Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4395be60eb381c14dfed7270d92358a6763e680e"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48Kuvq",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-16T17:32:02Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4395be60eb381c14dfed7270d92358a6763e680e"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48Kvr_",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-16T17:34:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4395be60eb381c14dfed7270d92358a6763e680e"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48KvzS",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-16T17:35:11Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4395be60eb381c14dfed7270d92358a6763e680e"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48K9hs",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-16T18:16:50Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "daad01cbad439811a4faca291d249cda6c383c64"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48LERX",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-16T18:42:33Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4395be60eb381c14dfed7270d92358a6763e680e"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48NSJm",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-17T07:35:39Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48NTly",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-17T07:41:15Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "daad01cbad439811a4faca291d249cda6c383c64"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48NbwR",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-17T08:07:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4395be60eb381c14dfed7270d92358a6763e680e"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48Ncfx",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-17T08:10:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4395be60eb381c14dfed7270d92358a6763e680e"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48Ndhi",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-17T08:13:58Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4395be60eb381c14dfed7270d92358a6763e680e"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48NehM",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-17T08:17:31Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4395be60eb381c14dfed7270d92358a6763e680e"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48Nf0B",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-17T08:22:01Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4395be60eb381c14dfed7270d92358a6763e680e"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48PI5s",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-17T14:44:13Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "a41ef3c5d22c12d65b432b386bbd296c73c7e2ca"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48PK7k",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-17T15:01:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "a41ef3c5d22c12d65b432b386bbd296c73c7e2ca"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48PoPG",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-17T15:54:24Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "0d50ca454be74e81719b501090208ca15f02fa61"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48WT1a",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-20T16:03:02Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "9a4f6aa0c3ccffbfa5f828afd3666d0f2b97c51f"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48WmtO",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-20T17:01:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4649974f3cc9fa242a396e073a931edbcf5fb9f1"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48ZSJv",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-21T09:21:28Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "aac82e4e79490395b50e2defe7e97e1a185cbf53"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48ZVks",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-21T09:30:15Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "a41ef3c5d22c12d65b432b386bbd296c73c7e2ca"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48b_zy",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-21T17:18:08Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b84e508ab54907df0ceb1c616deb291cb608ddae"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48b8WL",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-21T17:20:26Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b84e508ab54907df0ceb1c616deb291cb608ddae"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48cfa2",
+      "author": {
+        "login": "ddebroy"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I am curious if, in the context of this KEP, there are scenario where the backOffPolicy specifying onPodConditions can benefit from a new pod condition like https://github.com/kubernetes/enhancements/pull/3087 is proposing.",
+      "submittedAt": "2022-06-21T19:56:45Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b84e508ab54907df0ceb1c616deb291cb608ddae"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48czEk",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-21T20:08:24Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b84e508ab54907df0ceb1c616deb291cb608ddae"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48eCY1",
+      "author": {
+        "login": "johnbelamaric"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-22T04:16:17Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7f0980d31ac24ff982a85717e0ff24d42fb785dd"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48eC9V",
+      "author": {
+        "login": "johnbelamaric"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Looks pretty interesting. Unfortunately I didn't have time for a detailed review, but the PRR sections look OK.",
+      "submittedAt": "2022-06-22T04:21:03Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7f0980d31ac24ff982a85717e0ff24d42fb785dd"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48gwIo",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-22T13:50:01Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b84e508ab54907df0ceb1c616deb291cb608ddae"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48hzaU",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-22T16:06:30Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b84e508ab54907df0ceb1c616deb291cb608ddae"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48iRR0",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-22T17:21:09Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b84e508ab54907df0ceb1c616deb291cb608ddae"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48iTjO",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-22T17:29:00Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7df92d0051b8350c94b5972d8322ee3e15adc449"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48iWOT",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-22T17:37:52Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7df92d0051b8350c94b5972d8322ee3e15adc449"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48iXWF",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-22T17:41:55Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "feb39fbf683dad08c0e7139590ce26eda6e45017"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48isaq",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve\r\nusing my SIG scheduling hat",
+      "submittedAt": "2022-06-22T19:01:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4b70bda6f0611ebd2047d7b023b65a98d1709814"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48ixh_",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-22T19:12:24Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4b70bda6f0611ebd2047d7b023b65a98d1709814"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48iy_T",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-06-22T19:17:52Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4b70bda6f0611ebd2047d7b023b65a98d1709814"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48jA5E",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-22T20:08:43Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4b70bda6f0611ebd2047d7b023b65a98d1709814"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48jBEU",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-22T20:09:26Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4b70bda6f0611ebd2047d7b023b65a98d1709814"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48jBKN",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-06-22T20:09:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4b70bda6f0611ebd2047d7b023b65a98d1709814"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48k3VT",
+      "author": {
+        "login": "johnbelamaric"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Awaiting SIG apps approval, then I can give the PRR approval.",
+      "submittedAt": "2022-06-23T03:47:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4b60e2ee567a6896b6860335be1775ee7d1135d9"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48m1Mm",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n/approve\r\nfor sig-apps pov",
+      "submittedAt": "2022-06-23T11:12:15Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "9b9836c8c2e4a517b65ac4aa189583f25d7ad584"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM48nti_",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "submittedAt": "2022-06-23T13:48:14Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "aa8af12764d53f82745da36827de6259656cbce2"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "KEP-3329 Add KEP for Retriable and non-retriable Pod failures for Jobs",
+  "url": "https://github.com/kubernetes/enhancements/pull/3374"
+}

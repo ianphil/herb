@@ -1,0 +1,185 @@
+From 720bf3dd4a00c27e794e3048a03c01e2c153c23c Mon Sep 17 00:00:00 2001
+From: Aldo Culquicondor <acondor@google.com>
+Date: Tue, 15 Nov 2022 09:02:38 -0500
+Subject: [PATCH] Remove check for unsheduled terminating pod
+
+Change-Id: I3dc05bb4ea3738604f01bf8cb5fc8cc0f6ea54ec
+---
+ pkg/api/v1/pod/util.go                    |  5 ---
+ pkg/api/v1/pod/util_test.go               | 43 --------------------
+ pkg/controller/job/job_controller.go      |  7 ++--
+ pkg/controller/job/job_controller_test.go | 49 -----------------------
+ pkg/controller/job/pod_failure_policy.go  |  2 -
+ 5 files changed, 3 insertions(+), 103 deletions(-)
+
+diff --git a/pkg/api/v1/pod/util.go b/pkg/api/v1/pod/util.go
+index 1777d8e85f648..dc526b62eb27c 100644
+--- a/pkg/api/v1/pod/util.go
++++ b/pkg/api/v1/pod/util.go
+@@ -302,11 +302,6 @@ func IsPodTerminal(pod *v1.Pod) bool {
+ 	return IsPodPhaseTerminal(pod.Status.Phase)
+ }
+ 
+-// IsNeverScheduled returns true if the pod was never scheduled and never will.
+-func IsNeverScheduled(pod *v1.Pod) bool {
+-	return pod.DeletionTimestamp != nil && pod.Spec.NodeName == ""
+-}
+-
+ // IsPodPhaseTerminal returns true if the pod's phase is terminal.
+ func IsPodPhaseTerminal(phase v1.PodPhase) bool {
+ 	return phase == v1.PodFailed || phase == v1.PodSucceeded
+diff --git a/pkg/api/v1/pod/util_test.go b/pkg/api/v1/pod/util_test.go
+index 1fd4e67580301..20b32206f209d 100644
+--- a/pkg/api/v1/pod/util_test.go
++++ b/pkg/api/v1/pod/util_test.go
+@@ -761,49 +761,6 @@ func TestIsPodTerminal(t *testing.T) {
+ 	}
+ }
+ 
+-func TestIsNeverScheduled(t *testing.T) {
+-	now := metav1.Now()
+-	cases := map[string]struct {
+-		pod  v1.Pod
+-		want bool
+-	}{
+-		"not scheduled yet": {},
+-		"scheduled": {
+-			pod: v1.Pod{
+-				Spec: v1.PodSpec{
+-					NodeName: "foo-node",
+-				},
+-			},
+-		},
+-		"deleted but scheduled": {
+-			pod: v1.Pod{
+-				ObjectMeta: metav1.ObjectMeta{
+-					DeletionTimestamp: &now,
+-				},
+-				Spec: v1.PodSpec{
+-					NodeName: "foo-node",
+-				},
+-			},
+-		},
+-		"deleted and not scheduled": {
+-			pod: v1.Pod{
+-				ObjectMeta: metav1.ObjectMeta{
+-					DeletionTimestamp: &now,
+-				},
+-			},
+-			want: true,
+-		},
+-	}
+-	for name, tc := range cases {
+-		t.Run(name, func(t *testing.T) {
+-			got := IsNeverScheduled(&tc.pod)
+-			if got != tc.want {
+-				t.Errorf("Pod is never scheduled: %t, want %t", got, tc.want)
+-			}
+-		})
+-	}
+-}
+-
+ func TestGetContainerStatus(t *testing.T) {
+ 	type ExpectedStruct struct {
+ 		status v1.ContainerStatus
+diff --git a/pkg/controller/job/job_controller.go b/pkg/controller/job/job_controller.go
+index 55e3d99a8673f..81416671ce813 100644
+--- a/pkg/controller/job/job_controller.go
++++ b/pkg/controller/job/job_controller.go
+@@ -1737,13 +1737,12 @@ func ensureJobConditionStatus(list []batch.JobCondition, cType batch.JobConditio
+ 
+ func isPodFailed(p *v1.Pod, job *batch.Job, wFinalizers bool) bool {
+ 	if feature.DefaultFeatureGate.Enabled(features.PodDisruptionConditions) && feature.DefaultFeatureGate.Enabled(features.JobPodFailurePolicy) && job.Spec.PodFailurePolicy != nil {
+-		// When PodDisruptionConditions is enabled, orphan Pods are marked as Failed.
+-		// We can wait for Pods to fully terminate to check the pod failure policy.
++		// When PodDisruptionConditions is enabled, orphan Pods and unschedulable
++		// terminating Pods are marked as Failed. So we only need to check the phase.
+ 		// TODO(#113855): Stop limiting this behavior to Jobs with podFailurePolicy.
+ 		// For now, we do so to avoid affecting all running Jobs without the
+ 		// avaibility to opt-out into the old behavior.
+-		return p.Status.Phase == v1.PodFailed ||
+-			podutil.IsNeverScheduled(p) // The Pod will not be marked as Failed, because it was never scheduled.
++		return p.Status.Phase == v1.PodFailed
+ 	}
+ 	if p.Status.Phase == v1.PodFailed {
+ 		return true
+diff --git a/pkg/controller/job/job_controller_test.go b/pkg/controller/job/job_controller_test.go
+index cefe174c6d951..6c38631dee688 100644
+--- a/pkg/controller/job/job_controller_test.go
++++ b/pkg/controller/job/job_controller_test.go
+@@ -2938,52 +2938,6 @@ func TestSyncJobWithJobPodFailurePolicy(t *testing.T) {
+ 					},
+ 				},
+ 			},
+-			pods: []v1.Pod{
+-				{
+-					ObjectMeta: metav1.ObjectMeta{
+-						DeletionTimestamp: &now,
+-					},
+-					Spec: v1.PodSpec{
+-						NodeName: "foo",
+-					},
+-				},
+-			},
+-			wantConditions: &[]batch.JobCondition{
+-				{
+-					Type:    batch.JobFailed,
+-					Status:  v1.ConditionTrue,
+-					Reason:  "BackoffLimitExceeded",
+-					Message: "Job has reached the specified backoff limit",
+-				},
+-			},
+-			wantStatusFailed: 1,
+-		},
+-		"not scheduled deleted Pod considered failed when PodDisruptionConditions is enabled": {
+-			enableJobPodFailurePolicy:     true,
+-			enablePodDisruptionConditions: true,
+-			job: batch.Job{
+-				TypeMeta:   metav1.TypeMeta{Kind: "Job"},
+-				ObjectMeta: validObjectMeta,
+-				Spec: batch.JobSpec{
+-					Parallelism:  pointer.Int32(1),
+-					Selector:     validSelector,
+-					Template:     validTemplate,
+-					BackoffLimit: pointer.Int32(0),
+-					PodFailurePolicy: &batch.PodFailurePolicy{
+-						Rules: []batch.PodFailurePolicyRule{
+-							{
+-								Action: batch.PodFailurePolicyActionCount,
+-								OnPodConditions: []batch.PodFailurePolicyOnPodConditionsPattern{
+-									{
+-										Type:   v1.DisruptionTarget,
+-										Status: v1.ConditionTrue,
+-									},
+-								},
+-							},
+-						},
+-					},
+-				},
+-			},
+ 			pods: []v1.Pod{
+ 				{
+ 					ObjectMeta: metav1.ObjectMeta{
+@@ -3032,9 +2986,6 @@ func TestSyncJobWithJobPodFailurePolicy(t *testing.T) {
+ 					ObjectMeta: metav1.ObjectMeta{
+ 						DeletionTimestamp: &now,
+ 					},
+-					Spec: v1.PodSpec{
+-						NodeName: "foo",
+-					},
+ 					Status: v1.PodStatus{
+ 						Phase: v1.PodRunning,
+ 					},
+diff --git a/pkg/controller/job/pod_failure_policy.go b/pkg/controller/job/pod_failure_policy.go
+index 10f1b923a34b3..eb66161ae0a51 100644
+--- a/pkg/controller/job/pod_failure_policy.go
++++ b/pkg/controller/job/pod_failure_policy.go
+@@ -94,8 +94,6 @@ func getMatchingContainerFromList(containerStatuses []v1.ContainerStatus, requir
+ 	for _, containerStatus := range containerStatuses {
+ 		if containerStatus.State.Terminated == nil {
+ 			// This container is still be terminating. There is no exit code to match.
+-			// TODO(#113855): Remove this check when it's guaranteed that the
+-			// container is terminated.
+ 			continue
+ 		}
+ 		if requirement.ContainerName == nil || *requirement.ContainerName == containerStatus.Name {

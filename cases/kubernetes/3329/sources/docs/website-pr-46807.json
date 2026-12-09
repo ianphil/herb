@@ -1,0 +1,791 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "Tracking issue: https://github.com/kubernetes/enhancements/issues/3329\r\n<!--\r\n\r\n Hello!\r\n\r\n Remember to ADD A DESCRIPTION and delete this note before submitting\r\n your pull request. The description should explain what will change,\r\n and why.\r\n\r\n PLEASE title the FIRST commit appropriately, so that if you squash all\r\n your commits into one, the combined commit message makes sense.\r\n For overall help on editing and submitting pull requests, visit:\r\n  https://kubernetes.io/docs/contribute/suggesting-improvements/\r\n\r\n Use the default base branch, “main”, if you're documenting existing\r\n features in the English localization.\r\n\r\n If you're working on a different localization (not English), see\r\n https://kubernetes.io/docs/contribute/new-content/overview/#choose-which-git-branch-to-use\r\n for advice.\r\n\r\n If you're documenting a feature that will be part of a future release, see\r\n https://kubernetes.io/docs/contribute/new-content/new-features/ for advice.\r\n\r\n-->\r\n",
+  "closedAt": "2024-07-29T18:56:09Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAxF--s6BEiB3",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">👷</span> Deploy Preview for *kubernetes-io-vnext-staging* processing.\n\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | 441b8c2d482d35cfd0e7146566a33f4d0ab0c5a5 |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-vnext-staging/deploys/66a746243f60440008471f1c |",
+      "createdAt": "2024-06-13T11:57:46Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2165448823",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6BEiVa",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">✅</span> Pull request preview available for checking\nBuilt [without sensitive environment variables](https://docs.netlify.com/configure-builds/environment-variables/#sensitive-variable-policy)\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | 61982839abe53d57473b7a20f18a0500bc782d0a |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-main-staging/deploys/666ade3c7e87bb000859ffeb |\n|<span aria-hidden=\"true\">😎</span> Deploy Preview | [https://deploy-preview-46807--kubernetes-io-main-staging.netlify.app](https://deploy-preview-46807--kubernetes-io-main-staging.netlify.app) |\n|<span aria-hidden=\"true\">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQ2ODA3LS1rdWJlcm5ldGVzLWlvLW1haW4tc3RhZ2luZy5uZXRsaWZ5LmFwcCJ9.8hZh_g9tWYuDL8dfSInlxokLu-M42wjBYQU2NJMzVEo)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n\n_To edit notification comments on pull requests, go to your [Netlify site configuration](https://app.netlify.com/sites/kubernetes-io-main-staging/configuration/deploys#deploy-notifications)._",
+      "createdAt": "2024-06-13T11:58:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2165450074",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6BEjy6",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">✅</span> Pull request preview available for checking\nBuilt [without sensitive environment variables](https://docs.netlify.com/configure-builds/environment-variables/#sensitive-variable-policy)\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | 894db726c54c9fc6f2aa3fa87f67ac6c987743a3 |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-main-staging/deploys/666adeabfd7c580008a45ff3 |\n|<span aria-hidden=\"true\">😎</span> Deploy Preview | [https://deploy-preview-46807--kubernetes-io-main-staging.netlify.app](https://deploy-preview-46807--kubernetes-io-main-staging.netlify.app) |\n|<span aria-hidden=\"true\">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQ2ODA3LS1rdWJlcm5ldGVzLWlvLW1haW4tc3RhZ2luZy5uZXRsaWZ5LmFwcCJ9.8hZh_g9tWYuDL8dfSInlxokLu-M42wjBYQU2NJMzVEo)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n\n_To edit notification comments on pull requests, go to your [Netlify site configuration](https://app.netlify.com/sites/kubernetes-io-main-staging/configuration/deploys#deploy-notifications)._",
+      "createdAt": "2024-06-13T12:01:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2165456058",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6BEkNW",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-area blog localization release-eng\r\n",
+      "createdAt": "2024-06-13T12:02:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2165457750",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6BEksw",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-language es id ja pt zh\r\n/remove-sig release\r\ncleanup after rebase against dev-1.31",
+      "createdAt": "2024-06-13T12:02:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2165459760",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6BElUY",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">✅</span> Pull request preview available for checking\nBuilt [without sensitive environment variables](https://docs.netlify.com/configure-builds/environment-variables/#sensitive-variable-policy)\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | 441b8c2d482d35cfd0e7146566a33f4d0ab0c5a5 |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-main-staging/deploys/66a746246992010008c09d70 |\n|<span aria-hidden=\"true\">😎</span> Deploy Preview | [https://deploy-preview-46807--kubernetes-io-main-staging.netlify.app](https://deploy-preview-46807--kubernetes-io-main-staging.netlify.app) |\n|<span aria-hidden=\"true\">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQ2ODA3LS1rdWJlcm5ldGVzLWlvLW1haW4tc3RhZ2luZy5uZXRsaWZ5LmFwcCJ9.8hZh_g9tWYuDL8dfSInlxokLu-M42wjBYQU2NJMzVEo)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n\n_To edit notification comments on pull requests, go to your [Netlify site configuration](https://app.netlify.com/sites/kubernetes-io-main-staging/configuration/deploys#deploy-notifications)._",
+      "createdAt": "2024-06-13T12:04:10Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2165462296",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6BGc3u",
+      "author": {
+        "login": "dipesh-rawat"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/retitle [WIP] Graduate Job Pod Failure Policy to stable \r\n\r\n",
+      "createdAt": "2024-06-13T15:07:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2165951982",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6BGc6Z",
+      "author": {
+        "login": "dipesh-rawat"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig apps",
+      "createdAt": "2024-06-13T15:07:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2165952153",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GGme1",
+      "author": {
+        "login": "hacktivist123"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hello @mimowo 👋! I'm reaching out from the Docs team. Just checking in as we approach Docs Freeze on Tuesday July 30th 18:00 PDT. This documentation appears to still be under review. To meet the Docs Freeze, this PR must have a technical review as well as lgtm and approve labels applied, without any unaddressed comments or concerns from SIG Docs. The status of this enhancement is marked as at risk for docs freeze. Thank you!",
+      "createdAt": "2024-07-25T09:23:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2249877429",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GGmxq",
+      "author": {
+        "login": "hacktivist123"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/sig apps",
+      "createdAt": "2024-07-25T09:23:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2249878634",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GGqnf",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@hacktivist123 thanks for reaching out. I will try to update the PR this week and ask for reviews.",
+      "createdAt": "2024-07-25T09:31:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2249894367",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GGzcj",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/cc @atiratree @soltysh \r\nFor review from sig-apps POV",
+      "createdAt": "2024-07-25T09:51:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2249930531",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GK2sh",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/cc @tenzen-y \r\nFor another pair of sig-apps eyes on it.",
+      "createdAt": "2024-07-25T17:03:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2250992417",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GPy7i",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 94e9230b07fa6ad09eea5acd1c79452ca37b4377</details>",
+      "createdAt": "2024-07-26T08:59:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2252287714",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GRHad",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "lgtm (with a caveat that we are addressing the missing pieces in https://github.com/kubernetes/website/pull/46808)",
+      "createdAt": "2024-07-26T12:12:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2252633757",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GSOw4",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "^ the missing pieces have just been addressed in https://github.com/kubernetes/website/pull/46808",
+      "createdAt": "2024-07-26T14:46:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "HOORAY",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2252926008",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GdCYS",
+      "author": {
+        "login": "Princesso"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hello @SergeyKanzhelev,\r\n\r\nv1.31 Doc Lead here. This PR has been marked as at risk for Doc Freeze.\r\n\r\nPlease note that the Doc freeze deadline is tomorrow, and if the PR is not merged by tomorrow, you will need to file an exception or this enhancement will be removed from this release. Thank you!",
+      "createdAt": "2024-07-29T12:08:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2255758866",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GdDYf",
+      "author": {
+        "login": "Princesso"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hello @mimowo,\r\n\r\nv1.31 Doc Lead here. This PR has been marked as at risk for Doc Freeze.\r\n\r\nPlease note that the Doc freeze deadline is tomorrow, and if the PR is not merged by tomorrow, you will need to file an exception or this enhancement will be removed from this release. Thank you!",
+      "createdAt": "2024-07-29T12:10:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2255762975",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GdIK_",
+      "author": {
+        "login": "tengqm"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/approve\r\n",
+      "createdAt": "2024-07-29T12:20:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "HEART",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2255782591",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GfgWU",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> /approve\r\n\r\n@shannonxtreme would you like to LGTM so that it can merge?",
+      "createdAt": "2024-07-29T16:39:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2256405908",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GfwYp",
+      "author": {
+        "login": "Princesso"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n/approve",
+      "createdAt": "2024-07-29T17:12:33Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "HOORAY",
+          "users": {
+            "totalCount": 3
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2256471593",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6Gfwbo",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 8bcbe887d20d9da8773ec8c74ac46f1d51fb11c8</details>",
+      "createdAt": "2024-07-29T17:12:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2256471784",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GgOOh",
+      "author": {
+        "login": "shannonxtreme"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Yeah this LGTM, thanks @mimowo ",
+      "createdAt": "2024-07-29T18:08:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2256593825",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6GghX5",
+      "author": {
+        "login": "Princesso"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/approve",
+      "createdAt": "2024-07-29T18:52:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2256672249",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6Gghar",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/website/pull/46807#issuecomment-2256672249\" title=\"Approved\">Princesso</a>*, *<a href=\"https://github.com/kubernetes/website/pull/46807#issuecomment-2255782591\" title=\"Approved\">tengqm</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fwebsite).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[content/en/docs/OWNERS](https://github.com/kubernetes/website/blob/dev-1.31/content/en/docs/OWNERS)~~ [Princesso,tengqm]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2024-07-29T18:52:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/46807#issuecomment-2256672427",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2024-06-13T11:54:46Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-07-26T08:10:58Z",
+      "messageBody": "",
+      "messageHeadline": "Graduate Job Pod Failure Policy to stable",
+      "oid": "17057e782b44abe8da9e7134d319ec4fc208379c"
+    },
+    {
+      "authoredDate": "2024-07-29T07:30:20Z",
+      "authors": [
+        {
+          "email": "mimowo@users.noreply.github.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michał Woźniak"
+        },
+        {
+          "email": "ax3shannonkularathna@gmail.com",
+          "id": "MDQ6VXNlcjMwMzkyODU0",
+          "login": "shannonxtreme",
+          "name": "Shannon Kularathna"
+        }
+      ],
+      "committedDate": "2024-07-29T07:30:20Z",
+      "messageBody": "Co-authored-by: Shannon Kularathna <ax3shannonkularathna@gmail.com>",
+      "messageHeadline": "Update content/en/docs/concepts/workloads/controllers/job.md",
+      "oid": "dec9d7be62e43e705079330a9a5127a3f2c969e8"
+    },
+    {
+      "authoredDate": "2024-07-29T07:34:49Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-07-29T07:34:55Z",
+      "messageBody": "",
+      "messageHeadline": "Break the line after link",
+      "oid": "441b8c2d482d35cfd0e7146566a33f4d0ab0c5a5"
+    }
+  ],
+  "createdAt": "2024-06-13T11:55:38Z",
+  "files": [
+    {
+      "path": "content/en/docs/concepts/workloads/controllers/job.md",
+      "additions": 2,
+      "deletions": 14,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/disruptions.md",
+      "additions": 4,
+      "deletions": 10,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/pod-lifecycle.md",
+      "additions": 1,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/reference/command-line-tools-reference/feature-gates/job-pod-failure-policy.md",
+      "additions": 4,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/reference/command-line-tools-reference/feature-gates/pod-disruption-conditions.md",
+      "additions": 4,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/tasks/job/pod-failure-policy.md",
+      "additions": 0,
+      "deletions": 3,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2024-07-29T18:56:09Z",
+  "number": 46807,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAxF--s5-IP4g",
+      "author": {
+        "login": "dipesh-rawat"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-06-13T15:09:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c582a237bfb588dc47e84cf3d8aac96c14dfad1d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5-IQFf",
+      "author": {
+        "login": "dipesh-rawat"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-06-13T15:10:06Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c582a237bfb588dc47e84cf3d8aac96c14dfad1d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6DD9I4",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-25T09:55:38Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c582a237bfb588dc47e84cf3d8aac96c14dfad1d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6DD9NZ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-25T09:55:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c582a237bfb588dc47e84cf3d8aac96c14dfad1d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6DGS-I",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-07-25T15:02:08Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "973c165256ffee4ede2cad4d33bfa045b09ee3ab"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6DGxD4",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-25T15:04:27Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "973c165256ffee4ede2cad4d33bfa045b09ee3ab"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6DHHlf",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-07-25T15:38:16Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "973c165256ffee4ede2cad4d33bfa045b09ee3ab"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6DHnSH",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-25T16:25:48Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "973c165256ffee4ede2cad4d33bfa045b09ee3ab"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6DH81j",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-25T17:02:42Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "973c165256ffee4ede2cad4d33bfa045b09ee3ab"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6DMGit",
+      "author": {
+        "login": "tenzen-y"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Overall lgtm.\r\n",
+      "submittedAt": "2024-07-26T05:51:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "973c165256ffee4ede2cad4d33bfa045b09ee3ab"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6DM7aF",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-26T08:11:48Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "973c165256ffee4ede2cad4d33bfa045b09ee3ab"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6DM8TJ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-26T08:13:50Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "973c165256ffee4ede2cad4d33bfa045b09ee3ab"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6DM8Y4",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-26T08:14:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "973c165256ffee4ede2cad4d33bfa045b09ee3ab"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6DNQfd",
+      "author": {
+        "login": "tenzen-y"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-07-26T08:57:18Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "973c165256ffee4ede2cad4d33bfa045b09ee3ab"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6DNRno",
+      "author": {
+        "login": "tenzen-y"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Thank you!\r\n/lgtm\r\n\r\n@atiratree Could you take another look as a sig-apps approver?\r\n",
+      "submittedAt": "2024-07-26T08:59:41Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "HOORAY",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "17057e782b44abe8da9e7134d319ec4fc208379c"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6DR3qA",
+      "author": {
+        "login": "shannonxtreme"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This PR LGTM, looks like more is in #46808 \r\n\r\n/lgtm",
+      "submittedAt": "2024-07-26T18:34:34Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "17057e782b44abe8da9e7134d319ec4fc208379c"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6DYKoK",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-29T07:30:36Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "17057e782b44abe8da9e7134d319ec4fc208379c"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6DYOGn",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-29T07:38:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "17057e782b44abe8da9e7134d319ec4fc208379c"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Graduate Job Pod Failure Policy to stable",
+  "url": "https://github.com/kubernetes/website/pull/46807"
+}

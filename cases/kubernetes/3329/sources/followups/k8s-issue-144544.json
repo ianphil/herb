@@ -1,0 +1,403 @@
+{
+  "author": {
+    "id": "U_kgDOBZwC2A",
+    "is_bot": false,
+    "login": "XiaLing233",
+    "name": ""
+  },
+  "body": "### What happened?\n\nWe run batch/v1 Jobs with `podFailurePolicy` rules and use a queue controller ([Kueue](https://github.com/kubernetes-sigs/kueue), [classic preemption](https://kueue.sigs.k8s.io/docs/concepts/preemption/)) to preempt lower-priority Jobs. Classic preemption is implemented by suspending the victim Job; [KEP-975](https://github.com/kubernetes-sigs/kueue/blob/main/keps/975-partial-preemption/README.md) describes today's behavior as: \"the victim is evicted, `stopJob` suspends it, and all of its Pods are torn down.\" Kueue only patches `spec.suspend=true`; it does not delete Pods or set `DisruptionTarget`.\n\nOur policy:\n\n```yaml\npodFailurePolicy:\n  rules:\n    - action: FailJob\n      onExitCodes:\n        containerName: main\n        operator: In\n        values: [125, 137, 143] # 125 = container runtime error; 137 = SIGKILL (128+9); 143 = SIGTERM (128+15)\n    - action: Ignore # never matches: Job-controller plain deletes set no DisruptionTarget\n      onPodConditions:\n        - type: DisruptionTarget\n          status: \"True\"\n```\n\nWhen the Job is suspended, the Job controller deletes the active Pod. The container receives SIGTERM and exits with 143. On some preemptions the Job then ends `Failed` with `reason: PodFailurePolicy` while `Suspended=True` is still present. Because the Job is terminal, the queue controller never resumes it and the workload is reported as failed.\n\nThe outcome is **timing-dependent**. If a `syncJob` observes the Pod after it reached `Failed` with `terminated.exitCode=143` and before the Pod object is deleted, `getFailJobMessage` matches the `FailJob` rule and writes `FailureTarget`; if the Pod object is already gone, nothing matches and the Job stays suspended. The suspend path removes the Job tracking finalizer before deleting Pods, and `getNewFinishedPods` excludes Pods without it, but `getFailJobMessage` does not apply that filter and does not check `jobSuspended`. `FailureTarget` is never cleared. A later sync - in the reproduction below, the unsuspend - converts it to `Failed` once there are no terminating or uncounted Pods. Without such a sync the Job can stay at `Suspended=True` + `FailureTarget=True`, which is already unrecoverable.\n\nObserved conditions from the reproduction (names redacted):\n\n```yaml\n# kubectl get job <job> -o yaml\nstatus:\n  conditions:\n    - lastProbeTime: \"2026-11-30T13:25:58Z\"\n      lastTransitionTime: \"2026-11-30T13:25:58Z\"\n      message: Job suspended\n      reason: JobSuspended\n      status: \"True\"\n      type: Suspended\n    - lastProbeTime: \"2026-11-30T13:26:01Z\"\n      lastTransitionTime: \"2026-11-30T13:26:01Z\"\n      message: 'Container main for pod <ns>/<pod> failed with exit code 143 matching FailJob rule at index 0'\n      reason: PodFailurePolicy\n      status: \"True\"\n      type: FailureTarget\n    - lastProbeTime: \"2026-11-30T13:26:04Z\"\n      lastTransitionTime: \"2026-11-30T13:26:04Z\"\n      message: 'Container main for pod <ns>/<pod> failed with exit code 143 matching FailJob rule at index 0'\n      reason: PodFailurePolicy\n      status: \"True\"\n      type: Failed\n```\n\nNote that `Suspended=True` and `Failed=True` coexist: the unsuspend triggers the sync that records `Failed`, but the failure path does not run `manageJob`, so the `Suspended` condition is never flipped to `False`.\n\n<details>\n<summary>Detailed sequence and code references (v1.37.0)</summary>\n\n1. **Suspend sync.** Kueue patches `spec.suspend=true`. On the next `syncJob`, failure evaluation runs before pod management: `getFailJobMessage(&job, pods)` ([L1075](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/controller/job/job_controller.go#L1075)) sees only the running Pod, so nothing matches.\n2. **Pod deletion.** `syncJob` calls `manageJob` ([L1133](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/controller/job/job_controller.go#L1133)). Its suspended branch ([L1756](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/controller/job/job_controller.go#L1756)) calls `deleteJobPods` ([L1760](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/controller/job/job_controller.go#L1760)), which removes the Job tracking finalizer ([L1277](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/controller/job/job_controller.go#L1277)) and then issues `DeletePod` via `RealPodControl.DeletePod` with empty `DeleteOptions`. That is a graceful API delete: the API server sets `deletionTimestamp` and applies the Pod's `terminationGracePeriodSeconds`.\n3. **Suspended status.** Back in `syncJob`, because `manageJob` was called, the controller writes the `Suspended=True` condition ([L1159-1169](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/controller/job/job_controller.go#L1159-L1169)). The Pod is now terminating.\n4. **Kubelet termination and early deletion.** Kubelet sends SIGTERM; the container exits with 143. The kubelet status manager patches the terminal container status (including `terminated.exitCode=143`) to the Pod and, in the same `syncPod` flow, deletes the Pod from the API server with `GracePeriodSeconds: 0` once `canBeDeleted` returns true (`pkg/kubelet/status/status_manager.go`: `syncPod` [L1244](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/kubelet/status/status_manager.go#L1244), grace-0 delete [L1305](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/kubelet/status/status_manager.go#L1305), `canBeDeleted` [L1334](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/kubelet/status/status_manager.go#L1334); requires `deletionTimestamp` set, non-mirror Pod, terminal phase, termination finished). This second delete is why the Pod object usually disappears immediately after the 143 status is written, instead of waiting for the grace period.\n5. **Next Job sync: two outcomes.** The next sync lists Pods at [L1015](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/controller/job/job_controller.go#L1015). **If the informer's Pod list still contains the Pod after it reached `Failed` with `terminated.exitCode=143`**, `getFailJobMessage` ([L1075](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/controller/job/job_controller.go#L1075)) matches `FailJob` on 143 and [L1077](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/controller/job/job_controller.go#L1077) writes `JobFailureTarget`; a later sync converts it to `Failed`. **If the Pod object is already gone** - the common case, helped by the Job controller batching Pod update/delete events with `SyncJobBatchPeriod = time.Second` ([L71](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/controller/job/job_controller.go#L71)) - `getPodsForJob` does not return it, nothing matches, and the Job stays suspended. A Pod finalizer that pins the object makes the first outcome deterministic, as in the reproduction below.\n\nThis bypasses the controller's own protection for suspension-deleted Pods: removing the tracking finalizer keeps them out of `getNewFinishedPods`/`getValidPodsWithFilter`, but `getFailJobMessage` ([L1709](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/controller/job/job_controller.go#L1709)) applies no such filter and does not check `jobSuspended`. It evaluates every Pod for which `isPodFailed` ([L2126](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/controller/job/job_controller.go#L2126)) returns true; `matchPodFailurePolicy` then matches the `FailJob` rule on the container status `terminated.exitCode=143`.\n\n</details>\n\n### What did you expect to happen?\n\nA Job suspended by its owner should not become terminal `Failed` merely because the suspension itself caused SIGTERM/143. It should stay suspended and be resumable - that is the contract suspend-based requeue relies on.\n\nThis is also what the documentation says. The [Job docs](https://kubernetes.io/docs/concepts/workloads/controllers/job/) state that Pods terminated by suspension \"will not count towards the Job's `completions` count\", and [the \"Introducing Suspended Jobs\" blog post](https://kubernetes.io/blog/2021/04/12/introducing-suspended-jobs/) is explicit: \"Pods terminated this way will not be counted as failures by the Job controller.\" Nothing documents that `podFailurePolicy` changes this, and nothing warns that unsuspending a Job can fail.\n\nIf the current behavior is intentional, it needs to be documented: `spec.suspend` combined with `FailJob` rules on 143 (or 137, when the grace period expires) is unsafe, and a suspended Job may become unresumable. If it is not intentional, the PodFailurePolicy evaluation could exclude Pods whose deletion was initiated by the Job controller's suspension handling - analogous to the existing tracking-finalizer filtering in `getValidPodsWithFilter` - while exit codes from terminations not initiated by suspension would still match the policy. The controller does not need to distinguish by exit code; it knows which Pods it deleted for suspension.\n\n### How can we reproduce it (as minimally and precisely as possible)?\n\nNo queue controller is required.\n\n```yaml\napiVersion: batch/v1\nkind: Job\nmetadata:\n  name: suspend-failjob-repro\n  namespace: default\nspec:\n  backoffLimit: 0\n  template:\n    metadata:\n      finalizers:\n        - example.com/hold # keeps the Pod object visible after deletion; makes the race deterministic\n    spec:\n      restartPolicy: Never\n      terminationGracePeriodSeconds: 30\n      containers:\n        - name: main\n          image: registry.k8s.io/busybox:1.36\n          command: [\"sh\", \"-c\", \"trap 'sleep 1; exit 143' TERM; sleep 3600 & wait\"] # PID 1 ignores unhandled SIGTERM\n          resources:\n            requests:\n              cpu: \"100m\"\n              memory: \"64Mi\"\n  podFailurePolicy:\n    rules:\n      - action: FailJob\n        onExitCodes:\n          containerName: main\n          operator: In\n          values: [143]\n```\n\nSteps:\n\n```console\nkubectl apply -f suspend-failjob-repro.yaml\nkubectl wait --for=jsonpath='{.status.phase}'=Running pod -l job-name=suspend-failjob-repro --timeout=120s\nkubectl patch job suspend-failjob-repro --type merge -p '{\"spec\":{\"suspend\":true}}'\nkubectl wait --for=jsonpath='{.status.phase}'=Failed pod -l job-name=suspend-failjob-repro --timeout=60s\nkubectl get job suspend-failjob-repro -o yaml\nkubectl patch job suspend-failjob-repro --type merge -p '{\"spec\":{\"suspend\":false}}'\nsleep 2\nkubectl get job suspend-failjob-repro -o yaml\n```\n\nThe Pod should show `metadata.deletionTimestamp`, `status.phase: Failed`, and `containerStatuses[].state.terminated.exitCode: 143`. The hold finalizer keeps the Pod object visible after deletion.\n\nActual: while still suspended, the Job shows `Suspended=True` and `FailureTarget=True` with `reason: PodFailurePolicy` and the message above. After setting `spec.suspend` back to `false`, a later sync records `Failed=True`; the `Suspended=True` condition can remain because the failure path does not run `manageJob`.\n\nExpected: the Job remains `Suspended` with no failure condition, and resumes when `spec.suspend` is set back to `false`.\n\nNotes:\n\n- The explicit TERM trap is required. A container's PID 1 ignores unhandled signals whose default action would terminate it, so `sleep infinity` is not killed by SIGTERM: kubelet waits for `terminationGracePeriodSeconds` and sends SIGKILL, and the Pod exits 137 instead of 143.\n- The Pod finalizer only widens the observation window; it does not change controller logic. Without it, the same problem reproduces probabilistically: the result depends on whether a Job sync observes the Pod after it reaches `Failed` with exit code 143 and before the Pod object is deleted.\n- `values: [143]` is enough to demonstrate the problem. Rules containing 137 are affected as well: SIGKILL after `terminationGracePeriodSeconds` hits the same path.\n\n### Anything else we need to know?\n\n- Real-world trigger: Kueue's classic preemption. Kueue's Job integration `Stop()` only patches `spec.suspend=true` plus the `kueue.x-k8s.io/stopping` annotation and resets `status.startTime`; it never deletes Pods or adds `DisruptionTarget`. All termination is performed by the Job controller.\n- [Kueue KEP-975 (partial preemption)](https://github.com/kubernetes-sigs/kueue/blob/main/keps/975-partial-preemption/README.md) explicitly recognizes this gap: \"A plain delete skips PodDisruptionBudgets and sets no DisruptionTarget condition, so a Job's podFailurePolicy cannot tell a removed Pod from a failure.\" Partial preemption uses the Eviction API to provide `DisruptionTarget`; classic preemption cannot.\n- Workaround we applied: remove 143 from the `FailJob` values (Kueue suspension is the only SIGTERM source in our environment). This weakens failure detection: genuine SIGTERM failures no longer fail the Job. The workaround assumes that our applications handle SIGTERM and exit gracefully within `terminationGracePeriodSeconds`, so a suspension never ends in SIGKILL. If that assumption does not hold, exit code 137 hits the same race and must also be removed or handled.\n- Versions: source-inspected v1.33.12, v1.34.2, v1.35.0 and v1.37.0; reproduced on v1.37.0 with default feature gates. In v1.33-v1.35, `onlyReplaceFailedPods` also returns true when `podFailurePolicy` is set, so only a Pod that reached phase `Failed` is eligible there; the failure path is otherwise the same.\n\n/sig apps\n\n### Kubernetes version\n\n<details>\n\n```console\n$ kubectl version\nClient Version: v1.37.0\nServer Version: v1.37.0\n```\n\nAll control plane components (kube-apiserver, kube-controller-manager, kube-scheduler) and kubelet on all nodes are v1.37.0 with default feature gates. The reproduction was performed with kubectl v1.37.0.\n\n</details>\n\n### Cloud provider\n\n<details>\n\nNone (self-hosted, bare-metal cluster).\n\n</details>\n\n### OS version\n\n<details>\n\n```console\n# master: Rocky Linux 9.4, 5.14.0-427.42.1.el9_4.x86_64 (linux/amd64)\n# worker: Rocky Linux 9.6, 5.14.0-570.58.1.el9_6.x86_64 (linux/amd64)\n```\n\n</details>\n\n### Install tools\n\n<details>\n\nkubeadm v1.37.0\n\n</details>\n\n### Container runtime (CRI) and version (if applicable)\n\n<details>\n\n```console\ncontainerd 2.2.10; runc 1.2.4; crictl v1.33.0\n```\n\n</details>\n\n### Related plugins (CNI, CSI, ...) and versions (if applicable)\n\n<details>\n\nCNI: Cilium 1.19.4\nCSI: OpenEBS LVM 1.8.0; JuiceFS CSI 0.32.0\nQueue controller: Kueue v0.20.8 (test cluster)\n\n</details>",
+  "closedAt": null,
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks8AAAABsosQ-g",
+      "author": {
+        "login": "sarooshmehboob"
+      },
+      "authorAssociation": "NONE",
+      "body": "/assign",
+      "createdAt": "2026-11-30T20:06:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": true,
+      "minimizedReason": "SPAM",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7290425594",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABsqAjOQ",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/unassign @sarooshmehboob \n\nPlease validate the issue and wait for some discussion. ",
+      "createdAt": "2026-11-30T21:01:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7291806521",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABsqEKGQ",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "cc @mimowo @tenzen-y \n",
+      "createdAt": "2026-11-30T21:03:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7291865625",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABsqrHTA",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I believe the bug is probably there, because the suspend path wasn't well exercised in the tests - we focused primarily on external disruptions outside of Job controller itself. I think the next step would be to reproduce the bug in an integration test.",
+      "createdAt": "2026-11-30T21:30:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7292503884",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABsqwpKw",
+      "author": {
+        "login": "sakiphan"
+      },
+      "authorAssociation": "NONE",
+      "body": "@kannon92 I validated this on master (ce9710e5109) with an integration test and it reproduces: after suspend the Job gets FailureTarget=True (PodFailurePolicy) once the deleted pod reports exit code 143.\n\nTwo things on top of the report:\n\n- The Job stays at Suspended + FailureTarget because the API server rejects the Failed update with `startTime is required for finished job` (startTime is cleared on suspend). The controller keeps retrying until the Job is unsuspended.\n- It's not only suspend. Scaling down spec.parallelism goes through the same deleteJobPods path and fails the Job the same way.\n\nFor the fix, filtering getFailJobMessage on the tracking finalizer alone looks risky to me, I can share details. Skipping pods that have a deletionTimestamp and no tracking finalizer might be enough.\n\nI can open a PR with a fix and a regression test if you agree on the direction.",
+      "createdAt": "2026-11-30T21:34:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7292594475",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABsvHzJQ",
+      "author": {
+        "login": "sarooshmehboob"
+      },
+      "authorAssociation": "NONE",
+      "body": "<details><summary>Details</summary>\n<p>\n\n\n\n</p>\n</details> ",
+      "createdAt": "2026-12-01T01:10:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": true,
+      "minimizedReason": "SPAM",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7297168165",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABsvI2iw",
+      "author": {
+        "login": "sarooshmehboob"
+      },
+      "authorAssociation": "NONE",
+      "body": "/assign ",
+      "createdAt": "2026-12-01T01:10:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": true,
+      "minimizedReason": "SPAM",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7297185419",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABsxaHGg",
+      "author": {
+        "login": "tenzen-y"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/unassign @sarooshmehboob ",
+      "createdAt": "2026-12-01T03:18:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7299565338",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABsxah-g",
+      "author": {
+        "login": "tenzen-y"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "This has not been accepted yet.",
+      "createdAt": "2026-12-01T03:18:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7299572218",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABtEaiiQ",
+      "author": {
+        "login": "pavankumargp6"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hi! I'd like to take a stab at this one. The symptom is clear — suspended Jobs transitioning to Failed when podFailurePolicy FailJob matches the suspension SIGTERM. I'll look at how the job controller reconciles suspended Jobs against podFailurePolicy and send a fix with tests. Are you open to a contribution here?",
+      "createdAt": "2026-12-01T17:33:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7319495305",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABtW4Otg",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I'm looking into this to propose some approach. I will try to have something in the coming days, ping me if nothing moves EOW.",
+      "createdAt": "2026-12-02T07:59:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7338856118",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABu2kBRw",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I looked deeper, and I confirm this is a bug. Pods deleted on suspend must not count as failures:\n\n- [Blog for the Suspend feature](https://kubernetes.io/blog/2021/04/12/introducing-suspended-jobs/): \"Pods terminated this way will not be counted as failures by the Job controller.\"\n- [KEP-2307 - Tracking Finalizers](https://git.k8s.io/enhancements/keps/sig-apps/2307-job-tracking-without-lingering-pods/README.md#deleted-pods): \"if the Job controller deletes the Pod (when the user decreases parallelism or suspends the Job, for example), the controller removes the finalizer before deleting it. Thus, these deletions don't count towards the failures.\"\n\n\nMoreover, we have inconsistency, because `FailIndex` already [ignores Pods without the tracking finalizer](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/controller/job/indexed_job_utils.go#L87), and `FailJob` does not, see  [`getFailJobMessage`](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/controller/job/job_controller.go#L1709-L1722).\n\n**Proposal**\nSkip the check for `FailJob` from Pods which already removed the tracking finalizer (analogously as for handling of `FailIndex`:\n```go\nif !hasJobTrackingFinalizer(p) {\n\tcontinue\n}\n```\n\nThis rule alone breaks one case. When a regular (no suspend) failed Pod matches `FailJob`, the controller deletes the other Pods. If deleting one of them fails, it [forgets the decision](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/controller/job/job_controller.go#L1121-L1125) but still removes the finalizer of the failed Pod. The new rule would skip it, and the Job would not fail.\n\nWe can save `FailureTarget` in the Job status before the finalizer is removed. Then the next sync does not need the Pod.\n```go\nfailureTargetAdded := false // new: set when this sync adds FailureTarget to the Job status\n...\nif deleted != active || !satisfiedExpectations {\n\t// new: add FailureTarget before the decision is forgotten\n\tif c := jobCtx.finishedCondition; c.Type == batch.JobFailureTarget {\n\t\tjob.Status.Conditions, failureTargetAdded = ensureJobConditionStatus(\n\t\t\tjob.Status.Conditions, c.Type, c.Status, c.Reason, c.Message, jm.clock.Now())\n\t}\n\tjobCtx.finishedCondition = nil\n}\n...\nneedsStatusUpdate := suspendCondChanged || schedulingCondChanged || countersChanged || failureTargetAdded\n```\n\nThis also fixes a small (corner case) gap: in the scenario described above (a DELETE of another Pod fails, but the finalizer of the failed Pod is removed), Pod garbage collection can remove the failed Pod before the next sync. In this case the controller no longer knows that the Job should fail. With FailureTarget recorded, the next sync fails the Job even without the Pod.\n\n**Workaround**\n\nUntil this is fixed, you can probably workaround the issue by exploring the fact that `FailIndex` already handles this correctly: an Indexed Job with `FailIndex` and `maxFailedIndexes: 0` is not failed by suspend.\n\n```yaml\napiVersion: batch/v1\nkind: Job\nmetadata:\n  name: suspend-failindex-workaround\nspec:\n  completionMode: Indexed\n  completions: 1\n  parallelism: 1\n  backoffLimitPerIndex: 3 # retries per index for other exit codes\n  maxFailedIndexes: 0     # the first failed index fails the Job\n  podFailurePolicy:\n    rules:\n      - action: Ignore    # first, so that disruptions are not fatal\n        onPodConditions:\n          - type: DisruptionTarget\n            status: \"True\"\n      - action: FailIndex # instead of FailJob\n        onExitCodes:\n          containerName: main\n          operator: In\n          values: [125, 137, 143]\n  template:\n    spec:\n      restartPolicy: Never\n      terminationGracePeriodSeconds: 30\n      containers:\n        - name: main\n          image: registry.k8s.io/busybox:1.36\n          command: [\"sh\", \"-c\", \"trap 'sleep 1; exit 143' TERM; sleep 3600 & wait\"]\n```\n\nIt would be great if @XiaLing233 could confirm that the workaround works well.\n\nIf we agree on this approach, I can submit a PR with unit and integration tests. I am also fine if someone else takes it.\n\ncc @soltysh @tenzen-y @kannon92  any recommendation how / if we can proceed fixing that?\n",
+      "createdAt": "2026-12-05T13:58:50Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "HEART",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7439188295",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABu22OIA",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> For the fix, filtering getFailJobMessage on the tracking finalizer alone looks risky to me, I can share details. Skipping pods that have a deletionTimestamp and no tracking finalizer might be enough.\n\n@sakiphan Thank you for also working on the issue. Could you verify on your end if the proposal from my comment about preserving the FailureTarget solves the issue reliably? If so, I'm happy if you can proceed with the actual fix.",
+      "createdAt": "2026-12-05T14:20:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7439486496",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABu4K8ng",
+      "author": {
+        "login": "sakiphan"
+      },
+      "authorAssociation": "NONE",
+      "body": "@mimowo I tried your proposal locally and it works. I still had the reproduction tests from when I validated the issue, so it was quick to put your two changes on top of them. I ended up with integration tests for four cases: suspend, lowering parallelism, and a FailJob match where deleting the other pod fails (with the failed pod kept, and with it deleted before the retry, like PodGC would do).\n\n- master: suspend and scale-down both end up with FailureTarget, and in the delete-failure case the Job only fails while the failed pod still exists.\n- finalizer check only: suspend and scale-down pass, but in the delete-failure case the Job never fails.\n- finalizer check + recording FailureTarget: all four pass, along with the existing job unit and integration tests.\n\nOne thing to confirm: your snippet records FailureTarget for every failure reason on that path, not just PodFailurePolicy, so two existing unit tests now expect FailureTarget with BackoffLimitExceeded. I kept it, but I can limit it to PodFailurePolicy if you prefer.\n\nSeparately, the `startTime is required for finished job` loop is still reachable without any podFailurePolicy (a pod that was already terminating fails after the Job is suspended). I can open a separate issue for that.\n\nIf this looks right to you, I'll open the PR with the fix and the tests.",
+      "createdAt": "2026-12-05T15:56:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7440874654",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABu5mCXQ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Separately, the startTime is required for finished job loop is still reachable without any podFailurePolicy (a pod that was already terminating fails after the Job is suspended). I can open a separate issue for that.\n\nThis looks to me like separate issue.\n\nFrkm my PoV it would be great if you can submit the PR with integration tests. Thanks!",
+      "createdAt": "2026-12-05T17:39:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7442367069",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABu6de7g",
+      "author": {
+        "login": "XiaLing233"
+      },
+      "authorAssociation": "NONE",
+      "body": "> **Workaround**\n> \n> Until this is fixed, you can probably workaround the issue by exploring the fact that `FailIndex` already handles this correctly: an Indexed Job with `FailIndex` and `maxFailedIndexes: 0` is not failed by suspend.\n> \n> apiVersion: batch/v1\n> kind: Job\n> metadata:\n>   name: suspend-failindex-workaround\n> spec:\n>   completionMode: Indexed\n>   completions: 1\n>   parallelism: 1\n>   backoffLimitPerIndex: 3 # retries per index for other exit codes\n>   maxFailedIndexes: 0     # the first failed index fails the Job\n>   podFailurePolicy:\n>     rules:\n>       - action: Ignore    # first, so that disruptions are not fatal\n>         onPodConditions:\n>           - type: DisruptionTarget\n>             status: \"True\"\n>       - action: FailIndex # instead of FailJob\n>         onExitCodes:\n>           containerName: main\n>           operator: In\n>           values: [125, 137, 143]\n>   template:\n>     spec:\n>       restartPolicy: Never\n>       terminationGracePeriodSeconds: 30\n>       containers:\n>         - name: main\n>           image: registry.k8s.io/busybox:1.36\n>           command: [\"sh\", \"-c\", \"trap 'sleep 1; exit 143' TERM; sleep 3600 & wait\"]\n> It would be great if [@XiaLing233](https://github.com/XiaLing233) could confirm that the workaround works well.\n\nThank you for your work and time! I tested this workaround in our cluster: It works functionally and is compatible to our business logic. It's better than the one I proposed in the issue (remove 143 from failjob code) and the reorder of failure policy rules considered other disruption source.\n",
+      "createdAt": "2026-12-05T18:36:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "HEART",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7443275502",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABu6hfCg",
+      "author": {
+        "login": "sakiphan"
+      },
+      "authorAssociation": "NONE",
+      "body": "@mimowo I opened #144696 with the fix and the integration tests",
+      "createdAt": "2026-12-05T18:41:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7443341066",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABvCU3TQ",
+      "author": {
+        "login": "XiaLing233"
+      },
+      "authorAssociation": "NONE",
+      "body": "> apiVersion: batch/v1\n> kind: Job\n> metadata:\n> name: suspend-failindex-workaround\n> spec:\n> completionMode: Indexed\n\nA thing to mention is that changing to indexed job would insert the index into the name of the generated pod (i.e. `<jobname>-<index>-<hash>`). So some lookup business logic need to be changed if we need to extract the job name from the raw pod name.",
+      "createdAt": "2026-12-06T04:28:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7451522893",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABvIugbw",
+      "author": {
+        "login": "sakiphan"
+      },
+      "authorAssociation": "NONE",
+      "body": "> > apiVersion: batch/v1\n> > kind: Job\n> > metadata:\n> > name: suspend-failindex-workaround\n> > spec:\n> > completionMode: Indexed\n> \n> A thing to mention is that changing to indexed job would insert the index into the name of the generated pod (i.e. `<jobname>-<index>-<hash>`). So some lookup business logic need to be changed if we need to extract the job name from the raw pod name.\n\nFor the lookup you probably don't need to parse the Pod name: Job Pods have the `batch.kubernetes.io/job-name` label (unless `manualSelector` is set), and it's the same for Indexed and non-Indexed Jobs.\n",
+      "createdAt": "2026-12-06T13:31:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7458234479",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABvShPAQ",
+      "author": {
+        "login": "XiaLing233"
+      },
+      "authorAssociation": "NONE",
+      "body": "> > > apiVersion: batch/v1\n> > > kind: Job\n> > > metadata:\n> > > name: suspend-failindex-workaround\n> > > spec:\n> > > completionMode: Indexed\n> > \n> > \n> > A thing to mention is that changing to indexed job would insert the index into the name of the generated pod (i.e. `<jobname>-<index>-<hash>`). So some lookup business logic need to be changed if we need to extract the job name from the raw pod name.\n> \n> For the lookup you probably don't need to parse the Pod name: Job Pods have the `batch.kubernetes.io/job-name` label (unless `manualSelector` is set), and it's the same for Indexed and non-Indexed Jobs.\n\nYes, that makes sense if we could get the full pod object using client-go package. But if the service runs on the host machine and we only rely on kubelet to get pod information, then the `namespace` and `podName` are the only things we could get about the pod, per the [API proto](https://github.com/kubernetes/kubelet/blob/master/pkg/apis/podresources/v1/api.proto#L34-L46). \n\nCurrently we assume the naming convention of a job is `<jobname>-<hash>` so that we could extract our *business* job name without the deps of client-go. But that assumption is not a good practice... Now considering a better way like querying the business database by passing the pod name to get the job name or introducing the client-go deps.",
+      "createdAt": "2026-12-07T01:03:05Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7468502785",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABvgVGig",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/triage accepted",
+      "createdAt": "2026-12-07T13:07:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7482984074",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABvgW96g",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/priority important-soon\n\n",
+      "createdAt": "2026-12-07T13:08:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7483014634",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABwJJqWA",
+      "author": {
+        "login": "tenzen-y"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> **Proposal**\n> Skip the check for `FailJob` from Pods which already removed the tracking finalizer (analogously as for handling of `FailIndex`:\n> ```go\n> if !hasJobTrackingFinalizer(p) {\n> \tcontinue\n> }\n> ```\n> \n> This rule alone breaks one case. When a regular (no suspend) failed Pod matches `FailJob`, the controller deletes the other Pods. If deleting one of them fails, it [forgets the decision](https://github.com/kubernetes/kubernetes/blob/v1.37.0/pkg/controller/job/job_controller.go#L1121-L1125) but still removes the finalizer of the failed Pod. The new rule would skip it, and the Job would not fail.\n> \n> We can save `FailureTarget` in the Job status before the finalizer is removed. Then the next sync does not need the Pod.\n> ```go\n> failureTargetAdded := false // new: set when this sync adds FailureTarget to the Job status\n> ...\n> if deleted != active || !satisfiedExpectations {\n> \t// new: add FailureTarget before the decision is forgotten\n> \tif c := jobCtx.finishedCondition; c.Type == batch.JobFailureTarget {\n> \t\tjob.Status.Conditions, failureTargetAdded = ensureJobConditionStatus(\n> \t\t\tjob.Status.Conditions, c.Type, c.Status, c.Reason, c.Message, jm.clock.Now())\n> \t}\n> \tjobCtx.finishedCondition = nil\n> }\n> ...\n> needsStatusUpdate := suspendCondChanged || schedulingCondChanged || countersChanged || failureTargetAdded\n> ```\n> \n> This also fixes a small (corner case) gap: in the scenario described above (a DELETE of another Pod fails, but the finalizer of the failed Pod is removed), Pod garbage collection can remove the failed Pod before the next sync. In this case the controller no longer knows that the Job should fail. With FailureTarget recorded, the next sync fails the Job even without the Pod.\n> \n\nBasically, LGTM. But, your proposal stores FailureTarget for all reasons and not only for PodFailurePolicy.\nSo, I'm wondering if we should narrow down the fixing scope only for PodFailurePolicy.\n\nAnyway, let's discuss in the opened PR.",
+      "createdAt": "2026-12-08T17:47:55Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/144544#issuecomment-7525788248",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2026-11-30T14:55:53Z",
+  "number": 144544,
+  "title": "Job controller: suspended Job becomes Failed when podFailurePolicy FailJob matches the suspension SIGTERM (143)",
+  "url": "https://github.com/kubernetes/kubernetes/issues/144544"
+}

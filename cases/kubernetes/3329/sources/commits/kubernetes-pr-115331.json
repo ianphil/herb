@@ -1,0 +1,3640 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n#### What type of PR is this?\r\n\r\n/kind feature\r\n\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n#### What this PR does / why we need it:\r\n\r\nThis is needed to make sure all pods are eventually transitioned to a terminal phase (Failed or Succeeded). Currently, running pods with RestartPolicy equals `OnFailure` or `Always` are not transitioned to a terminal phase. \r\nThe case for `OnFailure` is problematic for jobs:\r\n-  currently workaround to determine if a pod is failed by looking at the `deletionTimestamp` to determine if a pod is failed (which can actually end up succeeded). See related Issue:  \r\nhttps://github.com/kubernetes/kubernetes/issues/113855 (superseded by https://github.com/kubernetes/kubernetes/issues/116858). \r\n- the replacement pod is created too early in some scenarios. See related Issue: https://github.com/kubernetes/kubernetes/issues/115844.\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\n- Tracking issue: https://github.com/kubernetes/enhancements/issues/3329\r\n- Fixes: #116410\r\n\r\n#### Special notes for your reviewer:\r\n\r\nThis PR extends the scope from the PR to transition not only Pending pods, but also Running.\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nGive terminal phase correctly to all pods that will not be restarted. \r\n\r\nIn particular, assign Failed phase to pods which are deleted while pending. Also, assign a terminal \r\nphase (Succeeded or Failed, depending on the exit statuses of the pod containers) to pods which\r\nare deleted while running.\r\n\r\nThis fixes the issue for jobs using pod failure policy (with JobPodFailurePolicy and PodDisruptionConditions \r\nfeature gates enabled) that their pods could get stuck in the pending phase when deleted.\r\n\r\nACTION REQUIRED: Users who maintain controllers which relied on the fact that pods with RestartPolicy=Always\r\nnever enter the Succeeded phase may need to adapt their controllers. This is because as a consequence of \r\nthe change pods which use RestartPolicy=Always may end up in the Succeeded phase in two scenarios: pod \r\ndeletion and graceful node shutdown.\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n ```docs\r\n- [KEP]: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures \r\n```\r\n",
+  "closedAt": "2023-03-16T23:47:18Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5TusbA",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-01-26T09:35:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1404749504",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5UxbXQ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-02-08T08:52:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1422243280",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5VFcxv",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-node-crio-cgrpv2-e2e-kubetest2 ",
+      "createdAt": "2023-02-13T07:52:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1427491951",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WCj_Y",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-02-24T11:01:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1443512280",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WC_8a",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-02-24T12:36:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1443626778",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WDKuq",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-02-24T13:16:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1443670954",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WDRXK",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-02-24T13:42:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1443698122",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WDeK8",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest\n",
+      "createdAt": "2023-02-24T14:22:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1443750588",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WECRS",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-02-24T16:00:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1443898450",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WIy26",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-02-25T15:47:55Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1445146042",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WI2h_",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-02-25T17:09:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1445161087",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WI4Op",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-02-25T17:47:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1445168041",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WI5hv",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-02-25T18:14:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1445173359",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WI6uu",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-02-25T18:38:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1445178286",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WI8Vs",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-02-25T19:11:07Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1445184876",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WI-iv",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-02-25T20:06:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1445193903",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WI_UA",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-02-25T20:26:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1445197056",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WLjek",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-02-27T08:02:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1445869476",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WMhWR",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind-ipv6 ",
+      "createdAt": "2023-02-27T11:03:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1446122897",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WNxOb",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @bobbypage \r\nPlease review",
+      "createdAt": "2023-02-27T14:40:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1446450075",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WU1xL",
+      "author": {
+        "login": "bart0sh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/triage accepted\r\n/priority important-longterm",
+      "createdAt": "2023-02-28T14:41:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1448303691",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Wj9kf",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind",
+      "createdAt": "2023-03-02T17:45:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1452267807",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WkDWg",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-03-02T17:57:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1452291488",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Wmxxt",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind-ipv6",
+      "createdAt": "2023-03-03T05:42:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1453005933",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Wm5kc",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind-ipv6",
+      "createdAt": "2023-03-03T06:19:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1453037852",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WnBhi",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2023-03-03T07:01:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1453070434",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WoU9V",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-unit",
+      "createdAt": "2023-03-03T11:46:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1453412181",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WoYWZ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-integration",
+      "createdAt": "2023-03-03T11:59:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1453426073",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Wp8iW",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-gce",
+      "createdAt": "2023-03-03T17:06:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1453836438",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WtMtw",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-typecheck",
+      "createdAt": "2023-03-04T10:17:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1454689136",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WxGSf",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-integration",
+      "createdAt": "2023-03-06T08:41:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1455711391",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WyN0F",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-node-e2e-containerd",
+      "createdAt": "2023-03-06T11:59:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1456004357",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5WywBC",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind-ipv6",
+      "createdAt": "2023-03-06T13:32:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1456144450",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Wy1Gj",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-integration ",
+      "createdAt": "2023-03-06T13:47:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1456165283",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Wy8cf",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind-ipv6 ",
+      "createdAt": "2023-03-06T14:04:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1456195359",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5W5I4L",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-gce ",
+      "createdAt": "2023-03-07T09:15:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1457819147",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5W532Q",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@bobbypage I think I have applied all the remarks. PTAL. I put the setting of the phase into the `generateAPIPodStatus`, so the defaulting of containers may not happen, but it does not seem necessary after all. As for handling the Running pods I opened the follow up: https://github.com/kubernetes/kubernetes/pull/116324.",
+      "createdAt": "2023-03-07T11:33:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1458011536",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XFHmh",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/test pull-kubernetes-cos-cgroupv2-containerd-node-e2e-serial",
+      "createdAt": "2023-03-08T22:23:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1460959649",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XFYgi",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Thanks for the updates. LGTM overall on the kubelet changes, mostly nit comments.",
+      "createdAt": "2023-03-08T23:27:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1461028898",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XIaUI",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@bobbypage all remarks applied. I needed to actually move the transitioning to the `TerminatePod`. Otherwise flakes happen, here is an example log at v5:\r\n```\r\nI0309 09:34:27.439821 1419536 config.go:398] \"Receiving a new pod\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\"\r\nI0309 09:34:27.439928 1419536 kubelet.go:2238] \"SyncLoop ADD\" source=\"api\" pods=[deleted-pods-test-2942/deleted-while-pending-pod141bdb6a-8695-4841-84c2-41c3c2cf63ed deleted-pods-test-4001/deleted-while-pending-podf01774e9-666d-4497-a99e-44e4675757bd deleted-pods-test-5229/deleted-while-pending-pod1421498b-5ac6-4019-a209-cd873d3b4b7d deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572 deleted-pods-test-8387/deleted-while-pending-pode66c01e3-6f0d-482d-9ee5-055089f16cd8 deleted-pods-test-9989/deleted-while-pending-pod72f82538-2af0-4f66-927e-2a92fc48279f deleted-pods-test-112/deleted-while-pending-pod2536e03d-8621-45d0-8132-6d9b209b1e12 deleted-pods-test-25/deleted-while-pending-pod47947552-68e8-46a6-bef8-731c690e6b00]\r\nI0309 09:34:27.440376 1419536 pod_workers.go:585] \"Pod is being synced for the first time\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459\r\nI0309 09:34:27.440408 1419536 pod_workers.go:639] \"Pod is marked for graceful deletion, begin teardown\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459\r\nI0309 09:34:27.440488 1419536 pod_workers.go:902] \"Processing pod event\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 updateType=1\r\nI0309 09:34:27.440495 1419536 pod_workers.go:1019] \"Pod worker has observed request to terminate\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459\r\nI0309 09:34:27.440506 1419536 kubelet.go:1881] \"syncTerminatingPod enter\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459\r\nI0309 09:34:27.440511 1419536 kubelet_pods.go:1485] \"Generating pod status\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\"\r\nI0309 09:34:27.440826 1419536 kubelet_pods.go:1498] \"Got phase for pod\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" oldPhase=Pending phase=Pending\r\nI0309 09:34:27.441058 1419536 status_manager.go:623] \"updateStatusInternal\" version=1 pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 containers=\"(deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572 state=waiting previous=<none>)\"\r\nI0309 09:34:27.441091 1419536 status_manager.go:653] \"Status Manager: adding pod with new status to podStatusChannel\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 statusVersion=1 status={Phase:Failed Conditions:[{Type:Initialized Status:True LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason: Message:} {Type:Ready Status:False LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason:PodFailed Message:} {Type:ContainersReady Status:False LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason:PodFailed Message:} {Type:PodScheduled Status:True LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason: Message:}] Message:Deleted while in pending phase Reason:Deleted NominatedNodeName: HostIP:192.168.26.48 PodIP: PodIPs:[] StartTime:2023-03-09 09:34:27 +0100 CET InitContainerStatuses:[] ContainerStatuses:[{Name:deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572 State:{Waiting:&ContainerStateWaiting{Reason:ContainerCreating,Message:,} Running:nil Terminated:nil} LastTerminationState:{Waiting:nil Running:nil Terminated:nil} Ready:false RestartCount:0 Image:non-existing-repo/non-existing-image:v1.0 ImageID: ContainerID: Started:0xc000a6cd88 ResourcesAllocated:map[] Resources:nil}] QOSClass:BestEffort EphemeralContainerStatuses:[] Resize:}\r\nI0309 09:34:27.441101 1419536 kubelet.go:1911] \"Pod terminating with grace period\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 gracePeriod=30\r\nI0309 09:34:27.442231 1419536 kuberuntime_manager.go:1346] \"getSandboxIDByPodUID got sandbox IDs for pod\" podSandboxID=[] pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\"\r\nI0309 09:34:27.443906 1419536 kubelet.go:1962] \"Post-termination container state\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 containers=[]\r\nI0309 09:34:27.443930 1419536 kubelet.go:1978] \"Pod termination stopped all running containers\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459\r\nI0309 09:34:27.443942 1419536 kubelet.go:1980] \"syncTerminatingPod exit\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459\r\nI0309 09:34:27.443967 1419536 pod_workers.go:1064] \"Pod terminated all containers successfully\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459\r\nI0309 09:34:27.443983 1419536 pod_workers.go:1002] \"Processing pod event done\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 updateType=1\r\nI0309 09:34:27.443990 1419536 pod_workers.go:902] \"Processing pod event\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 updateType=2\r\nI0309 09:34:27.457947 1419536 kubelet.go:2289] \"SyncLoop (SYNC) pods\" total=8 pods=[deleted-pods-test-2942/deleted-while-pending-pod141bdb6a-8695-4841-84c2-41c3c2cf63ed deleted-pods-test-4001/deleted-while-pending-podf01774e9-666d-4497-a99e-44e4675757bd deleted-pods-test-5229/deleted-while-pending-pod1421498b-5ac6-4019-a209-cd873d3b4b7d deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572 deleted-pods-test-8387/deleted-while-pending-pode66c01e3-6f0d-482d-9ee5-055089f16cd8 deleted-pods-test-9989/deleted-while-pending-pod72f82538-2af0-4f66-927e-2a92fc48279f deleted-pods-test-112/deleted-while-pending-pod2536e03d-8621-45d0-8132-6d9b209b1e12 deleted-pods-test-25/deleted-while-pending-pod47947552-68e8-46a6-bef8-731c690e6b00]\r\nI0309 09:34:27.464834 1419536 status_manager.go:218] \"Status Manager: syncing pod with status from podStatusChannel\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 statusVersion=1 status={Phase:Failed Conditions:[{Type:Initialized Status:True LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason: Message:} {Type:Ready Status:False LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason:PodFailed Message:} {Type:ContainersReady Status:False LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason:PodFailed Message:} {Type:PodScheduled Status:True LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason: Message:}] Message:Deleted while in pending phase Reason:Deleted NominatedNodeName: HostIP:192.168.26.48 PodIP: PodIPs:[] StartTime:2023-03-09 09:34:27 +0100 CET InitContainerStatuses:[] ContainerStatuses:[{Name:deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572 State:{Waiting:&ContainerStateWaiting{Reason:ContainerCreating,Message:,} Running:nil Terminated:nil} LastTerminationState:{Waiting:nil Running:nil Terminated:nil} Ready:false RestartCount:0 Image:non-existing-repo/non-existing-image:v1.0 ImageID: ContainerID: Started:0xc000a6cd88 ResourcesAllocated:map[] Resources:nil}] QOSClass:BestEffort EphemeralContainerStatuses:[] Resize:}\r\nI0309 09:34:27.467992 1419536 kubelet.go:2251] \"SyncLoop RECONCILE\" source=\"api\" pods=[deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572]\r\nI0309 09:34:27.468027 1419536 status_manager.go:796] \"Patch status for pod\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 patch=\"{\\\"metadata\\\":{\\\"uid\\\":\\\"88b8e8f0-1527-4147-9f8e-5913d2c62459\\\"},\\\"status\\\":{\\\"conditions\\\":[{\\\"lastProbeTime\\\":null,\\\"lastTransitionTime\\\":\\\"2023-03-09T08:34:27Z\\\",\\\"status\\\":\\\"True\\\",\\\"type\\\":\\\"Initialized\\\"},{\\\"lastProbeTime\\\":null,\\\"lastTransitionTime\\\":\\\"2023-03-09T08:34:27Z\\\",\\\"reason\\\":\\\"PodFailed\\\",\\\"status\\\":\\\"False\\\",\\\"type\\\":\\\"Ready\\\"},{\\\"lastProbeTime\\\":null,\\\"lastTransitionTime\\\":\\\"2023-03-09T08:34:27Z\\\",\\\"reason\\\":\\\"PodFailed\\\",\\\"status\\\":\\\"False\\\",\\\"type\\\":\\\"ContainersReady\\\"},{\\\"lastProbeTime\\\":null,\\\"lastTransitionTime\\\":\\\"2023-03-09T08:34:27Z\\\",\\\"status\\\":\\\"True\\\",\\\"type\\\":\\\"PodScheduled\\\"}],\\\"containerStatuses\\\":[{\\\"image\\\":\\\"non-existing-repo/non-existing-image:v1.0\\\",\\\"imageID\\\":\\\"\\\",\\\"lastState\\\":{},\\\"name\\\":\\\"deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\\\",\\\"ready\\\":false,\\\"restartCount\\\":0,\\\"started\\\":false,\\\"state\\\":{\\\"waiting\\\":{\\\"reason\\\":\\\"ContainerCreating\\\"}}}],\\\"hostIP\\\":\\\"192.168.26.48\\\",\\\"message\\\":\\\"Deleted while in pending phase\\\",\\\"phase\\\":\\\"Failed\\\",\\\"reason\\\":\\\"Deleted\\\",\\\"startTime\\\":\\\"2023-03-09T08:34:27Z\\\"}}\"\r\nI0309 09:34:27.468098 1419536 status_manager.go:805] \"Status for pod updated successfully\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" statusVersion=1 status={Phase:Failed Conditions:[{Type:Initialized Status:True LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason: Message:} {Type:Ready Status:False LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason:PodFailed Message:} {Type:ContainersReady Status:False LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason:PodFailed Message:} {Type:PodScheduled Status:True LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason: Message:}] Message:Deleted while in pending phase Reason:Deleted NominatedNodeName: HostIP:192.168.26.48 PodIP: PodIPs:[] StartTime:2023-03-09 09:34:27 +0100 CET InitContainerStatuses:[] ContainerStatuses:[{Name:deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572 State:{Waiting:&ContainerStateWaiting{Reason:ContainerCreating,Message:,} Running:nil Terminated:nil} LastTerminationState:{Waiting:nil Running:nil Terminated:nil} Ready:false RestartCount:0 Image:non-existing-repo/non-existing-image:v1.0 ImageID: ContainerID: Started:0xc000a6cd88 ResourcesAllocated:map[] Resources:nil}] QOSClass:BestEffort EphemeralContainerStatuses:[] Resize:}\r\nI0309 09:34:27.468226 1419536 kubelet_pods.go:978] \"Pod is terminated and all resources are reclaimed\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\"\r\nI0309 09:34:27.468879 1419536 kubelet.go:1988] \"syncTerminatedPod enter\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459\r\nI0309 09:34:27.468901 1419536 kubelet_pods.go:1485] \"Generating pod status\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\"\r\nI0309 09:34:27.469033 1419536 kubelet_pods.go:1498] \"Got phase for pod\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" oldPhase=Failed phase=Pending\r\nI0309 09:34:27.469122 1419536 kubelet_pods.go:1505] \"Status manager phase was terminal, updating phase to match\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" phase=Failed\r\nI0309 09:34:27.469873 1419536 kubelet.go:2254] \"SyncLoop DELETE\" source=\"api\" pods=[deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572]\r\nI0309 09:34:27.469895 1419536 status_manager.go:834] \"Pod fully terminated and removed from etcd\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\"\r\nI0309 09:34:27.470245 1419536 status_manager.go:623] \"updateStatusInternal\" version=2 pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 containers=\"(deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572 state=waiting previous=<none>)\"\r\nI0309 09:34:27.470284 1419536 status_manager.go:653] \"Status Manager: adding pod with new status to podStatusChannel\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 statusVersion=2 status={Phase:Failed Conditions:[{Type:Initialized Status:True LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason: Message:} {Type:Ready Status:False LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason:PodFailed Message:} {Type:ContainersReady Status:False LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason:PodFailed Message:} {Type:PodScheduled Status:True LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason: Message:}] Message:Deleted while in pending phase Reason:Deleted NominatedNodeName: HostIP:192.168.26.48 PodIP: PodIPs:[] StartTime:2023-03-09 09:34:27 +0100 CET InitContainerStatuses:[] ContainerStatuses:[{Name:deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572 State:{Waiting:&ContainerStateWaiting{Reason:ContainerCreating,Message:,} Running:nil Terminated:nil} LastTerminationState:{Waiting:nil Running:nil Terminated:nil} Ready:false RestartCount:0 Image:non-existing-repo/non-existing-image:v1.0 ImageID: ContainerID: Started:0xc00189ba70 ResourcesAllocated:map[] Resources:nil}] QOSClass:BestEffort EphemeralContainerStatuses:[] Resize:}\r\nI0309 09:34:27.470301 1419536 volume_manager.go:442] \"Waiting for volumes to unmount for pod\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\"\r\nI0309 09:34:27.470315 1419536 volume_manager.go:469] \"All volumes are unmounted for pod\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\"\r\nI0309 09:34:27.470321 1419536 kubelet.go:2002] \"Pod termination unmounted volumes\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459\r\nI0309 09:34:27.470366 1419536 kubelet.go:2023] \"Pod termination removed cgroups\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459\r\nI0309 09:34:27.470920 1419536 status_manager.go:466] \"TerminatePod calling updateStatusInternal\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459\r\nI0309 09:34:27.470934 1419536 status_manager.go:623] \"updateStatusInternal\" version=1 pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 containers=\"\"\r\nI0309 09:34:27.470951 1419536 status_manager.go:653] \"Status Manager: adding pod with new status to podStatusChannel\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 statusVersion=1 status={Phase:Pending Conditions:[] Message: Reason: NominatedNodeName: HostIP: PodIP: PodIPs:[] StartTime:2023-03-09 09:34:27 +0100 CET InitContainerStatuses:[] ContainerStatuses:[] QOSClass:BestEffort EphemeralContainerStatuses:[] Resize:}\r\nI0309 09:34:27.470960 1419536 kubelet.go:2030] \"Pod is terminated and will need no more status updates\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459\r\nI0309 09:34:27.470973 1419536 kubelet.go:2032] \"syncTerminatedPod exit\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459\r\nI0309 09:34:27.470987 1419536 pod_workers.go:1119] \"Pod is complete and the worker can now stop\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459\r\nI0309 09:34:27.471004 1419536 pod_workers.go:973] \"Processing pod event done\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 updateType=2\r\nI0309 09:34:27.526727 1419536 status_manager.go:218] \"Status Manager: syncing pod with status from podStatusChannel\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 statusVersion=2 status={Phase:Failed Conditions:[{Type:Initialized Status:True LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason: Message:} {Type:Ready Status:False LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason:PodFailed Message:} {Type:ContainersReady Status:False LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason:PodFailed Message:} {Type:PodScheduled Status:True LastProbeTime:0001-01-01 00:00:00 +0000 UTC LastTransitionTime:2023-03-09 09:34:27 +0100 CET Reason: Message:}] Message:Deleted while in pending phase Reason:Deleted NominatedNodeName: HostIP:192.168.26.48 PodIP: PodIPs:[] StartTime:2023-03-09 09:34:27 +0100 CET InitContainerStatuses:[] ContainerStatuses:[{Name:deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572 State:{Waiting:&ContainerStateWaiting{Reason:ContainerCreating,Message:,} Running:nil Terminated:nil} LastTerminationState:{Waiting:nil Running:nil Terminated:nil} Ready:false RestartCount:0 Image:non-existing-repo/non-existing-image:v1.0 ImageID: ContainerID: Started:0xc00189ba70 ResourcesAllocated:map[] Resources:nil}] QOSClass:BestEffort EphemeralContainerStatuses:[] Resize:}\r\nI0309 09:34:27.528084 1419536 status_manager.go:796] \"Patch status for pod\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 patch=\"{\\\"metadata\\\":{\\\"uid\\\":\\\"88b8e8f0-1527-4147-9f8e-5913d2c62459\\\"}}\"\r\nI0309 09:34:27.528104 1419536 status_manager.go:803] \"Status for pod is up-to-date\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" statusVersion=2\r\nI0309 09:34:27.528166 1419536 kubelet_pods.go:978] \"Pod is terminated and all resources are reclaimed\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\"\r\nI0309 09:34:27.529720 1419536 status_manager.go:834] \"Pod fully terminated and removed from etcd\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\"\r\nI0309 09:34:27.545428 1419536 kubelet_pods.go:978] \"Pod is terminated and all resources are reclaimed\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\"\r\nI0309 09:34:27.548593 1419536 kubelet.go:2251] \"SyncLoop RECONCILE\" source=\"api\" pods=[deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572]\r\nI0309 09:34:27.548681 1419536 status_manager.go:796] \"Patch status for pod\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459 patch=\"{\\\"metadata\\\":{\\\"uid\\\":\\\"88b8e8f0-1527-4147-9f8e-5913d2c62459\\\"},\\\"status\\\":{\\\"conditions\\\":null,\\\"containerStatuses\\\":null,\\\"hostIP\\\":null,\\\"message\\\":null,\\\"phase\\\":\\\"Pending\\\",\\\"reason\\\":null}}\"\r\nI0309 09:34:27.548750 1419536 status_manager.go:805] \"Status for pod updated successfully\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" statusVersion=1 status={Phase:Pending Conditions:[] Message: Reason: NominatedNodeName: HostIP: PodIP: PodIPs:[] StartTime:2023-03-09 09:34:27 +0100 CET InitContainerStatuses:[] ContainerStatuses:[] QOSClass:BestEffort EphemeralContainerStatuses:[] Resize:}\r\nI0309 09:39:27.872037 1419536 kubelet.go:2248] \"SyncLoop REMOVE\" source=\"api\" pods=[deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572]\r\nI0309 09:39:27.872076 1419536 kubelet.go:2077] \"Pod has been deleted and must be killed\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459\r\nI0309 09:39:27.872096 1419536 pod_workers.go:625] \"Pod is finished processing, no further updates\" pod=\"deleted-pods-test-6661/deleted-while-pending-pod481b40e1-7c96-470d-be84-7374e7d6e572\" podUID=88b8e8f0-1527-4147-9f8e-5913d2c62459\r\n```\r\nWhen the code is at the `TerminatePod` I don't observe any flakes, with over 500 repeats.",
+      "createdAt": "2023-03-09T11:10:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1461822728",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XLPtH",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-conformance-kind-ipv6-parallel",
+      "createdAt": "2023-03-09T18:26:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1462565703",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XLwVz",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-conformance-kind-ga-only-parallel",
+      "createdAt": "2023-03-09T20:06:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1462699379",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XLzE7",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-unit",
+      "createdAt": "2023-03-09T20:17:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1462710587",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XQcla",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@smarterclayton I've made the suggested updates and aligned the branch with master. \r\n\r\nHowever, there is currently race condition as the test which deleted a pod which exits with 0 does not necessarily transition to Succeeded as the test expects, but to Failed.\r\n\r\nIt seems the reason is that the container is deleted before exiting with 0, and the phase computation triggered by the `syncTerminatedPod`. \r\n\r\nHere are the important logs at the level 10 (between exiting with 0:\r\n\r\n`\r\nI0310 15:24:13.971959  653463 generic.go:184] \"GenericPLEG\" podUID=6e8ad59c-e19e-4614-ac85-5f2da65cbfb1 containerID=\"6bc4d88df30bc4bf9ec4b3bcda53d07514675f2d73827960003fd6467628e12e\" oldState=exited newState=non-existent\r\n`\r\nThen, `syncTerminatedPod` is invoked and it already does not see the container, so it computes the phase as Failed.\r\n`\r\nI0310 15:24:13.975276  653463 kubelet_pods.go:1601] \"Got phase for pod\" pod=\"deleted-pods-test-3025/deleted-while-running-62d721a7-3ac2-41c0-bea2-50a668661f5a\" oldPhase=Running phase=Failed\r\n`\r\n\r\nBtw, I've checked that this happens independently of your recent commit. \r\n\r\nAny suggestion how to proceed? Some ideas:\r\n1. just accept it as a race condition, and relax the test to check if it is Failed or Succeeded. At least it is terminal.\r\n2. somehow delay the deletion of the exited container until after syncTerminatedPod.\r\n3.  in `generateAPIPodStatus` use deletionTimestamp instead of isPodTerminal (or along with) so that the syncTerminatingPod can compute the phase properly before the container is deleted.",
+      "createdAt": "2023-03-10T15:00:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1463929178",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XQioZ",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Let me take a look.  Did the mirror pod failure recur after my change landed?",
+      "createdAt": "2023-03-10T15:18:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1463953945",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XQmTu",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Did the mirror pod failure recur after my change landed?\r\n\r\nYes, it fails consistently, if I remove from code the special conditions for `MirrorPod`. This is an example failure:\r\n```\r\n  [FAILED] Timed out after 120.001s.\r\n  Expected\r\n      <*errors.errorString | 0xc000848300>: {\r\n          s: \"expected the mirror pod \\\"static-pod-a3e8080f-9b57-49b4-b038-9b30c6199d43-mwlinux.c.googlers.com\\\" to be running, got \\\"Succeeded\\\"\",\r\n      }\r\n  to be nil\r\n```",
+      "createdAt": "2023-03-10T15:29:49Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1463969006",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XQuhO",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Let me take a look.\r\n\r\nFrom my experiments the container is never deleted before `syncTerminatingPod` completes. Thus, if we compute the end phase there we are guaranteed to have the containers around. \r\n\r\nSo maybe after all the check for `deletionTimestamp!=nil` makes sense (to replace isPodTerminal or OR them), unless there are some other problematic scenarios, but I don't see. There is a check that containers with deletionTimestamp are not restarted: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/container/helpers.go#L73-L76.",
+      "createdAt": "2023-03-10T15:48:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1464002638",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XYmoS",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-cos-cgroupv2-containerd-node-e2e-serial",
+      "createdAt": "2023-03-13T12:36:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1466067474",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XZQYd",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-cos-cgroupv2-containerd-node-e2e-serial",
+      "createdAt": "2023-03-13T14:23:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1466238493",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XZzqI",
+      "author": {
+        "login": "ffromani"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/cc",
+      "createdAt": "2023-03-13T15:37:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1466382984",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XbN6x",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-unit",
+      "createdAt": "2023-03-13T18:52:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1466752689",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XbqK5",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-gce",
+      "createdAt": "2023-03-13T19:56:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1466868409",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XgC1Q",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@bobbypage @smarterclayton squashed the commits so far. Tested that version with 700 repeats, all passed.",
+      "createdAt": "2023-03-14T12:30:02Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1468018000",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XiJMF",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind",
+      "createdAt": "2023-03-14T17:55:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1468568325",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XnlvI",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-conformance-kind-ipv6-parallel",
+      "createdAt": "2023-03-15T13:16:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1469995976",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XnnX8",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-unit",
+      "createdAt": "2023-03-15T13:21:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1470002684",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XoG1l",
+      "author": {
+        "login": "salaxander"
+      },
+      "authorAssociation": "NONE",
+      "body": "/milestone v1.27",
+      "createdAt": "2023-03-15T14:40:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1470131557",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XoyGW",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-node-e2e-containerd\r\n/test pull-kubernetes-conformance-kind-ipv6-parallel\r\n/test pull-kubernetes-conformance-kind-ga-only-parallel",
+      "createdAt": "2023-03-15T16:00:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1470308758",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XtAsx",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-kind-ipv6",
+      "createdAt": "2023-03-16T06:58:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1471417137",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Xu2dT",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@bobbypage @smarterclayton Thank you for reviewing. Updates from me:\r\n1. I have rebased and squashed my commits, @smarterclayton your cherry-picked commit is first. I guess I will rebase my commits again once yours is merged, unless we want to roll your commit under my PR, but it appears currently there is one test failing on your branch, so I haven’t synced to the latest yet.\r\n2. I have changed the `panic` into “programmer error” message: https://github.com/kubernetes/kubernetes/blob/5434af6d5159b4e462a527ebf1ec08d495d44cad/pkg/kubelet/status/status_manager.go#L569. I have not hit failures related to this, except for static pods, so had to add an if.\r\n3. I ran all the new tests in a loop, and they failed at the 394th retry, due to exceeding time for grace period termination for a pending, which took slightly over 30s. I tested then and it typically takes <1s until pod deletion by Kubelet). Thus, I decided to drop the check <30s check as it is dependent on the machine performance and isn’t really the main objective of the PR. Normally, we give >1min for the e2e node tests to progress between steps, so I think it could have been too strick. I attach the logs in case you suspect there might be more to investigate: https://files.fm/u/hmp6y4aut.\r\n4. I have cleaned up unit tests\r\n",
+      "createdAt": "2023-03-16T12:51:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1471899475",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Xwp2h",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/test pull-kubernetes-cos-cgroupv2-containerd-node-e2e-serial",
+      "createdAt": "2023-03-16T17:08:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1472372129",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Xw_sw",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@bobbypage @smarterclayton one more update as I was looking at the logs of the recent (successful) builds to search for \"programmer errors\". This is the most interesting log: https://storage.googleapis.com/kubernetes-jenkins/pr-logs/pull/115331/pull-kubernetes-node-e2e-containerd/1636339980571774976/artifacts/tmp-node-e2e-d248e2ae-ubuntu-gke-2204-1-24-v20230314/kubelet.log.\r\nThere are two categorizes:\r\n1. There is 34 \"Programmer error, did not report a kubelet_working_pods metric for a value returned by SyncKnownPods\". I suppose we should open an issue to fix it, or change the log if it is expected in these scenarios.\r\n2. There is one \"Terminal running pod should have already been marked as failed, programmer error\". It comes from this test: https://github.com/kubernetes/kubernetes/blob/master/test/e2e/common/storage/configmap_volume.go. I looked at this and I think it uncovers a realistic scenario. Here, the pod is deleted with a short graceful period from the API server and the test does not make any asserts on the final state. Then, the pod status is removed from cache -  you can see this line \"Orphaned pod found, removing pod cgroups\" podUID=41cf46e5-b87a-462e-8341-1abd5c008468\". As it is not in cache, then `TerminatePod` sees the old phase as `Running`, which is WAI, IIUC. ",
+      "createdAt": "2023-03-16T18:02:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1472461616",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XyBP1",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-node-e2e-containerd \r\nretesting successful run to increase a chance of detecting if there are flakes",
+      "createdAt": "2023-03-16T20:58:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1472730101",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XyDuL",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-unit",
+      "createdAt": "2023-03-16T21:06:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1472740235",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XyQ2v",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-node-e2e-containerd\r\nretesting successful run to increase a chance of detecting if there are flakes",
+      "createdAt": "2023-03-16T21:50:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1472794031",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Xyheh",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/approve\r\n\r\nLGTM.  David, tag when ready.",
+      "createdAt": "2023-03-16T22:47:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1472862113",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Xyhkk",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/115331#\" title=\"Author self-approved\">mimowo</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1472862113\" title=\"Approved\">smarterclayton</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[pkg/kubelet/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/OWNERS)~~ [smarterclayton]\n- ~~[test/e2e/framework/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/e2e/framework/OWNERS)~~ [smarterclayton]\n- ~~[test/e2e_node/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/e2e_node/OWNERS)~~ [smarterclayton]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2023-03-16T22:48:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1472862500",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Xyh-f",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "LGTM from my side as well. \r\n\r\nThanks @mimowo for all your work on this, this will help simplify the kubelet pod termination and terminal status logic not just for job controller case, but for all pods and kubelet as a whole.\r\n\r\n/lgtm\r\n",
+      "createdAt": "2023-03-16T22:50:48Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "HEART",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1472864159",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5XyiAa",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 903f4b84d77e7da1537de43f4ae4345f5ae47f5c</details>",
+      "createdAt": "2023-03-16T22:50:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1472864282",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Xyk6Y",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This is a great example of KEP changes moving the kubelet into a better state overall and new tests closing off old failure modes.",
+      "createdAt": "2023-03-16T23:05:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        },
+        {
+          "content": "HEART",
+          "users": {
+            "totalCount": 4
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1472876184",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5X2DPX",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/wg batch\r\nIt's great to hear that the batch efforts are valuable for the rest of the ecosystem!",
+      "createdAt": "2023-03-17T12:50:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 2
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1473786839",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5X3qp1",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Re: programmer error for the metric: I saw this as well, it's a bug I'll fix in 1.28.  It happens for pods that haven't been synced for the first time by the pod worker - I forgot to also set HasConfig to true when `podSyncStatus.pendingUpdate.Pod != nil`.",
+      "createdAt": "2023-03-17T17:58:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1474210421",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5X3t1I",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Terminal running pod should have already been marked as failed\r\n\r\nIn the scenario you describe we purge the status from the status_manager because it's not in the list of desired pods.  However.... we probably shouldn't purge it until the pod is fully terminated.  I'll think about this more, but there could be info in status_manager relevant to other logging flows that we want to preserve.",
+      "createdAt": "2023-03-17T18:10:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1474223432",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5egOyo",
+      "author": {
+        "login": "Tusenka"
+      },
+      "authorAssociation": "NONE",
+      "body": "Approved.\nFollow you",
+      "createdAt": "2023-06-10T06:11:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1585507496",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5egTQ2",
+      "author": {
+        "login": "Tusenka"
+      },
+      "authorAssociation": "NONE",
+      "body": "Approved.\nFollow you",
+      "createdAt": "2023-06-10T06:58:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#issuecomment-1585525814",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2023-03-14T21:00:07Z",
+      "authors": [
+        {
+          "email": "smarterclayton@gmail.com",
+          "id": "MDQ6VXNlcjExNjMxNzU=",
+          "login": "smarterclayton",
+          "name": "Clayton Coleman"
+        }
+      ],
+      "committedDate": "2023-03-16T20:22:43Z",
+      "messageBody": "The status manager channel forces all container status to be\nprocessed, even if multiple updates are generated in succession.\nInstead of queueing the updates, just remember which ones changed\nand process them in a batch. This should reduce QPS load from\nthe Kubelet for status, reduce latency of status propagation to\nthe API in general, and is easier to reason about.\n\nThis also prevents status from being lost when the channel is\nfull - all updates sent by SetPodStatus are guaranteed to be\nrecorded. Changing to remove the channel allows us to set a\nmarker flag when the pod worker state machine completes that\navoids the status manager having to call into the pod worker\ndirectly.",
+      "messageHeadline": "kubelet: Remove status manager channel",
+      "oid": "58d1dc669f80e00e1abecfa1eea65a29ceaf78bd"
+    },
+    {
+      "authoredDate": "2023-03-16T20:11:26Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2023-03-16T20:25:29Z",
+      "messageBody": "",
+      "messageHeadline": "Give terminal phase correctly to all pods that will not be restarted",
+      "oid": "3d68f362c372ea2af5165198c0c60f19ebc60a3f"
+    }
+  ],
+  "createdAt": "2023-01-26T08:55:30Z",
+  "files": [
+    {
+      "path": "pkg/kubelet/kubelet.go",
+      "additions": 28,
+      "deletions": 6,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/kubelet/kubelet_pods.go",
+      "additions": 23,
+      "deletions": 66,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/kubelet/kubelet_pods_test.go",
+      "additions": 59,
+      "deletions": 17,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/kubelet/kubelet_test.go",
+      "additions": 6,
+      "deletions": 6,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/kubelet/pod_workers.go",
+      "additions": 27,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/kubelet/pod_workers_test.go",
+      "additions": 6,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/kubelet/status/status_manager.go",
+      "additions": 116,
+      "deletions": 75,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/kubelet/status/status_manager_test.go",
+      "additions": 124,
+      "deletions": 41,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/kubelet/status/testing/fake_pod_deletion_safety.go",
+      "additions": 0,
+      "deletions": 5,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/kubelet/status/testing/mock_pod_status_provider.go",
+      "additions": 0,
+      "deletions": 14,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e/framework/pod/wait.go",
+      "additions": 8,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e_node/deleted_pods_test.go",
+      "additions": 207,
+      "deletions": 0,
+      "changeType": "ADDED"
+    }
+  ],
+  "mergedAt": "2023-03-16T23:47:18Z",
+  "number": 115331,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks5OwJ5R",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-02T08:27:10Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5OwLXP",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-02T08:31:03Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5OwLZX",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-02T08:31:09Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5OwPZy",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-02T08:41:58Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Oxlz6",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-02T11:17:16Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5O0GYC",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-02T17:16:49Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5O3WGB",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-03T05:46:17Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5O3fua",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-03T06:36:29Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5O3gd1",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-03T06:40:20Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5O38TG",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-03T08:25:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PKgYG",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-07T11:14:36Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PXpm4",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-08T23:21:33Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Pa5zz",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T10:33:44Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Pa5_Z",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T10:34:16Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Pa6Dq",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T10:34:25Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Pa6Gw",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T10:34:32Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Pa6J5",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T10:34:40Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Pa6PA",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T10:34:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Pa7y_",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T10:38:54Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PbOJ-",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T11:08:22Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PdSil",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T15:17:27Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PdU4Q",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T15:21:41Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PdVOm",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T15:22:21Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PdV2l",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T15:23:32Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Pdf3F",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T15:42:54Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PdhhT",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T15:46:18Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Pdlqj",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T15:54:05Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PdnOC",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T15:57:11Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PdoAY",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T15:58:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Pd2Fu",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T16:23:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PeDHN",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T16:48:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PeO0U",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T17:05:29Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PePqb",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T17:06:21Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PedpY",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T17:37:44Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PeqlL",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T17:56:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PgPG2",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T21:36:13Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PgRzZ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T21:45:45Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PgUdI",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T21:55:30Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PgXHg",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T22:04:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PgZLo",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T22:12:31Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Pgcl6",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T22:26:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PgVVq",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T22:29:36Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Pge-X",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T22:35:56Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PggNa",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T22:41:28Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Pgidh",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T22:51:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PgkI9",
+      "author": {
+        "login": "jiahuif"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-09T22:59:40Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PkBnE",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T13:14:25Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PkDju",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T13:20:05Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PkVMn",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T14:04:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Pk5AL",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T15:22:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Plqzi",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T17:17:24Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PlsSJ",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T17:20:02Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Pl6Zy",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T17:49:40Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PmAEY",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T17:59:26Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PmNES",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T18:37:23Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PmcDF",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T19:13:59Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PmdpV",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T19:18:37Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PmihY",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T19:29:33Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PmzhL",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T20:32:41Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PnHNC",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T21:28:16Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PnJOS",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T21:37:33Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PnKYV",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T21:42:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PnMSj",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T21:51:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PnNdK",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T21:55:51Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PnPZv",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T22:04:24Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PnUsu",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T22:32:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PnXtA",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T22:51:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PnX0g",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-10T22:52:33Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PsLOu",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-13T12:49:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PsR4w",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-13T13:04:15Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5PuRSH",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-13T16:52:23Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Put5I",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-13T17:52:41Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5Pv26G",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-13T21:01:33Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P1gqG",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T14:25:17Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P1iYl",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T14:27:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P1ky-",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T14:32:01Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P1lMP",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T14:32:42Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P1lQG",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T14:32:49Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P1n2u",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T14:37:34Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P1p4r",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T14:41:16Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P1r3D",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T14:44:11Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P1sX-",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T14:45:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P1sr2",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T14:45:42Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P1ym0",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T14:56:22Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P10_C",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T14:59:36Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P18ZW",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T15:12:11Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P18ch",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T15:12:17Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P12iD",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T15:51:00Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P3OPr",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T17:26:37Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P3Tul",
+      "author": {
+        "login": "msau42"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-14T17:34:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P3UBa",
+      "author": {
+        "login": "msau42"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-14T17:34:33Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P4C_p",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T18:54:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P4IjT",
+      "author": {
+        "login": "msau42"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-14T19:10:11Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P4S8Q",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T19:41:56Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P4T_c",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T19:44:50Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P4XVi",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T19:55:02Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P4ZDo",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T19:58:32Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P4cas",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T20:07:33Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P4fbE",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T20:16:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P4gFa",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T20:18:38Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P4g8s",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T20:21:15Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1340215084",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P4h3Y",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T20:24:05Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1340218840",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P4kON",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T20:30:50Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1340228493",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P4l5o",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T20:33:10Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1340235368",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P4wXv",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T21:05:41Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1340278255",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P4ysg",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T21:12:22Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1340287776",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P5KSM",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T22:35:51Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1340384396",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P5MW6",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-14T22:41:51Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1340392890",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P9LWW",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T12:55:52Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1341437334",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P938L",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T14:22:40Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1341619979",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P-k_P",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T15:32:43Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1341804495",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P-uae",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T15:50:00Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1341843102",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P_xyb",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T18:16:12Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342119067",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5P_35W",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T18:32:56Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342144086",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QAC1n",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T19:01:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342188903",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QADzu",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T19:04:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342192878",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QAEB3",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T19:04:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342193783",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QAFFH",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T19:08:12Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342198087",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QAFe5",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T19:09:27Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342199737",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QAICk",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T19:13:26Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342210212",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QALQH",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T19:18:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342223367",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QAO-2",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T19:22:15Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342238646",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QAeJQ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T19:39:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342300752",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QAefv",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T19:40:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342302191",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QAkiH",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-15T20:46:41Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342326919",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QA6GJ",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T20:56:27Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342415241",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QA6er",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T20:57:42Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342416811",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QA7AA",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T20:59:05Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342418944",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QA7iI",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T21:00:39Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342421128",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QA7rZ",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T21:01:08Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342421721",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QA7yz",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T21:01:29Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342422195",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QA79w",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T21:02:00Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342422896",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QA84r",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T21:04:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342426667",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QA_W3",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T21:12:29Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342436791",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QBDVr",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-15T21:24:11Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342453099",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QBF5U",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T21:33:24Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342463572",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QBJ1k",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T21:47:42Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342479716",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QBKMd",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T21:49:08Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342481181",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QBPOm",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T22:06:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342501798",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QBPah",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T22:07:26Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342502561",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QBSJn",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-15T22:19:18Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342513767",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QBpSp",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-15T23:53:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342608553",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QBqyu",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-16T00:01:18Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342614702",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QBtr8",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-03-16T00:16:05Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342626556",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QCCVV",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-16T01:04:58Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342711125",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QCCq_",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-16T01:07:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1342712511",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QFnGY",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-16T12:25:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1343648152",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QIuNm",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-16T18:16:14Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1344463718",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QIzH8",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-16T18:25:44Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1344483836",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QI8jz",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-16T18:52:38Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1344522483",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QI88J",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-16T18:53:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1344524041",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QI-yD",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-16T18:59:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1344531587",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5QJAEE",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2023-03-16T19:01:38Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "url": "https://github.com/kubernetes/kubernetes/pull/115331#pullrequestreview-1344536836",
+      "commit": {
+        "oid": ""
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Give terminal phase correctly to all pods that will not be restarted",
+  "url": "https://github.com/kubernetes/kubernetes/pull/115331"
+}

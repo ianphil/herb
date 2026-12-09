@@ -1,0 +1,285 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEyOTkwNjQ=",
+    "is_bot": false,
+    "login": "alculquicondor",
+    "name": "Aldo Culquicondor"
+  },
+  "body": "### What would you like to be added?\n\nUse SSA instead of Patch.\r\n\r\nEssentially, revert https://github.com/kubernetes/kubernetes/pull/121103\r\nAlthough it might be desirable to leave Update for the disruption target garbage collector.\r\n\r\n/sig apps\n\n### Why is this needed?\n\nWith #113482 fixed, we can use SSA again.",
+  "closedAt": "2024-12-04T16:27:23Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5qp09x",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-11-01T17:19:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-1789349745",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5qp1Em",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @mimowo\r\n\r\nFeel free to delegate.\r\n\r\nWe need to wait for the code freeze to finish anyways.",
+      "createdAt": "2023-11-01T17:20:05Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-1789350182",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5tj7yB",
+      "author": {
+        "login": "kaisoz"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign\r\n\r\nI can work on this 😊 cc @mimowo ",
+      "createdAt": "2023-12-04T09:19:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-1838136449",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5tnSSa",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/unassign @mimowo ",
+      "createdAt": "2023-12-04T16:33:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-1839015066",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uPi8p",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Essentially, revert #121103\r\n\r\nNot exactly, reverting the PR would mean using SMP (Strategic-Merge Patch) for SSA in unit tests. This was discussed as not the right thing to do, see: https://github.com/kubernetes/kubernetes/issues/116851. \r\n\r\nThe options I can see:\r\n1. wait for https://github.com/kubernetes/kubernetes/pull/118211 to support unit tests\r\n2. in the code of the unit tests install an observer which applies SMP, but don't do it at the global level\r\n3. in the code of the unit tests install an observer which hardcodes the object modifications for matched patches\r\n\r\nMy preference is (1.), but provided the support is going to happen for 1.30, @apelisse do you have capacity working on this for 1.30?\r\n\r\nIf (1.) is not an option, I would go for (2.) for code simplicity, just add TODO(https://github.com/kubernetes/kubernetes/issues/116851), to replace SMP once https://github.com/kubernetes/kubernetes/pull/118211 is merged.\r\n\r\ncc @alculquicondor @liggitt \r\n\r\n> Although it might be desirable to leave Update for the disruption target garbage collector.\r\n\r\nI would use SSA for consistency. Here we use Update just so that it fails in case there was a concurrent update (based on ResoureVersion bump). This semantics can be expressed using SSA and passing the ResourceVersion as in the reverted PR.",
+      "createdAt": "2023-12-11T08:46:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-1849569065",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uQe93",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Ah, I just realized the revert would technically work, because we still have this line: https://github.com/kubernetes/kubernetes/blob/0c645922edcc06adff43c70c02fb56751364bbb5/staging/src/k8s.io/client-go/testing/fixture.go#L184. The line remains there, because there are other unit tests still relying on it: https://github.com/kubernetes/kubernetes/pull/116855#issuecomment-1787576774.\r\n\r\nBut it is highly questionable we want to go this path, so maybe until we have the proper testing framework we could do (2.). Still, asking @alculquicondor @liggitt @apelisse for the suggested way forward.",
+      "createdAt": "2023-12-11T10:48:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-1849814903",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks52chRR",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle stale`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2024-03-10T11:08:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-1987187793",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks52fpF6",
+      "author": {
+        "login": "kaisoz"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2024-03-11T09:49:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-1988006266",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6AiH9-",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle stale`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2024-06-09T10:18:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-2156429182",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Aop_p",
+      "author": {
+        "login": "kaisoz"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2024-06-10T11:53:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-2158141417",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6AoqZR",
+      "author": {
+        "login": "kaisoz"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mimowo does this still make sense?\r\n\r\ncc @alculquicondor ",
+      "createdAt": "2024-06-10T11:54:08Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-2158143057",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6C6XQA",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> @mimowo does this still make sense?\r\n\r\nWe don't have (as far as I'm aware) any issues with adding the DisruptionTarget conditions using SMP, that would be solved by SSA, so I consider it cleanup at this point.\r\n\r\nSomething might have changed, but a while ago we didn't have a good unit testing approach for SSA as mentioned in the [comment](https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-1849814903). \r\n\r\nI would prefer to get input from API reviewers / approvers first.\r\n\r\n\r\n",
+      "createdAt": "2024-06-28T07:47:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-2196337664",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6No349",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle stale`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2024-09-26T08:33:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-2376302141",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6RZvNe",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle rotten`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle rotten\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2024-10-26T09:13:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-2439443294",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6SVKbg",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "wasn't this completed already?",
+      "createdAt": "2024-11-04T15:30:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-2455021280",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6WFOUZ",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Reopen this issue with `/reopen`\n- Mark this issue as fresh with `/remove-lifecycle rotten`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/close not-planned\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2024-12-04T16:27:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-2517951769",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6WFOY2",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@k8s-triage-robot: Closing this issue, marking it as \"Not Planned\".\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-2517951769):\n\n>The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.\n>\n>This bot triages issues according to the following rules:\n>- After 90d of inactivity, `lifecycle/stale` is applied\n>- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n>- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n>\n>You can:\n>- Reopen this issue with `/reopen`\n>- Mark this issue as fresh with `/remove-lifecycle rotten`\n>- Offer to help out with [Issue Triage][1]\n>\n>Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n>\n>/close not-planned\n>\n>[1]: https://www.kubernetes.dev/docs/guide/issue-triage/\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2024-12-04T16:27:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/121678#issuecomment-2517952054",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2023-11-01T17:19:39Z",
+  "number": 121678,
+  "title": "Use SSA for DisruptionTarget Pod conditions",
+  "url": "https://github.com/kubernetes/kubernetes/issues/121678"
+}

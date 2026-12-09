@@ -1,0 +1,2123 @@
+﻿Kubernetes SIG Apps Meeting Minutes & Agenda
+
+
+SIG Apps is the Kubernetes Special Interest Group that focuses on running and managing applications on top of Kubernetes. This document contains the meeting minutes for SIG Apps. Meetings held on and prior to August 3, 2016 are available on GitHub.
+
+Meetings are held via Zoom at 9am PST on Mondays, are 1 hour long, and are recorded (SIG Apps meetings playlist). If you have a demo or discussion topic, feel free to fill out the upcoming meeting agenda with it. Please feel free to add minutes/notes during the meeting to this document. Items highlighted in green are calls to action.
+
+
+Zoom meeting passcode: 77777
+
+
+Meeting Agenda Template: 
+[Date] [recording]
+* Intro
+   * Led by Person
+* Announcements
+   * * Discussion
+   * 	[Dec 21, 2026] [recording]
+* Intro
+   * Led by Person
+* Announcements
+   * * Discussion
+   *  
+[Dec 7, 2026] [cancelled]
+[Nov 23, 2026] [recording]
+* Intro
+   * Led by Maciej Szulik
+* Announcements
+   * 1.38 upcoming docs freeze is on Dec 3rd, release planned on Dec 16th, see full schedule
+* Discussion
+   * Filip KřepinskýHow to make progress on the PodReplacementPolicy for Deployments feature
+   * [Omer] Scale down proposal https://github.com/kubernetes/enhancements/pull/6502 
+        
+[Nov 9, 2026] [cancelled] - KubeCon NA
+[Oct 26, 2026] [recording]
+* Intro
+   * Led by Janet Kuo
+* Announcements
+   * Code freeze happens after KubeCon NA - Nov 16th (Monday), see full schedule
+      * Tip: Get your reviews handled before KubeCon!
+* Discussion
+   * [omer] - Coordinating scaledown and disruption logic architecture doc(PodDeletionPreference API). Feedback:
+      * Impact on API server, Resource size
+      * RBAC?
+      * Interaction with pod-deletion-cost?
+      * UX/API simplification
+      * A dedicated controller?
+      * Overlapping selector?
+[Oct 12, 2026] [cancelled]
+[Sep 28, 2026] [recording]
+* Intro
+   * Led by Maciej Szulik
+* Announcements
+   * Enhancement freeze - Sep 29th
+   * Full v1.38 schedule
+* Discussion
+   * [Aprajita Arora] Workload Classes 
+[Public] A Workload Class Resource for Kubernetes
+   * WG Workload Conformance proposal 
+   * [Archana Anand] Requesting review for KEP-6262-Add Job pod replacement during node maintenance
+   * Uses the node condition introduced in KEP-5683 MaintenanceInProgress 
+   * 1.38 alpha scope: 
+KEP clarifies cluster administrator sets  the condition after making sure the node is unreachable/unschedulable, KEP doesn’t check the node status for kubelet health check. 
+KEP doesn’t do any force-delete, cleanup of pods. 
+   * Original Issue: https://github.com/kubernetes/kubernetes/issues/134038 
+[Sep 14, 2026] [recording]
+      * Intro
+      * Led by Janet Kuo
+      * Announcements
+      * KEP Readiness Deadline - Sep 22nd
+      * Enhancement freeze - Sep 29th
+      * Full v1.38 schedule
+      * Discussion
+      * [PannagaRao] Integration of WAS with Deployments
+      * Proposal KEP - https://github.com/kubernetes/enhancements/pull/6295
+      * [Ramkumar Nagaraj] PDB maxUnavailable broken when pod's direct owner lacks /scale but scalable ancestor exists
+      * Issue: https://github.com/kubernetes/kubernetes/issues/139582
+      * Seeking: triage/accepted + sig-apps sponsor for KEP
+      * [tallclair] Dynamic Containers KEP
+      * In-place update to pod containers
+      * [omer/Derek Frank] - Coordinating scaledown and disruption logic: Coordinating Scale Down and Disruption Signals
+Scalable Pod Deletion Ordering for Kubernetes Autoscalers
+[Aug 31, 2026] [cancelled]
+[Aug 17, 2026] [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * Release 1.37 is planned on Aug 26th (full schedule)
+         * KubeCon NA 2026 session - Nov 10, 5:30pm 
+         * Discussion
+         * [palnabarun] CNCF Kubernetes Workload Conformance
+         * Proposal: [Public] CNCF Kubernetes Workload Conformance
+         * [Mike Gee] Pre-KEP: Node-scaled / reserved capacity for DaemonSets
+         * [itsimrank/pradeepvrd] Devops-bench: https://github.com/kubernetes-sigs/devops-bench 
+         * Roadmap: https://github.com/kubernetes-sigs/devops-bench/pull/86
+[Aug 3, 2026] [cancelled]
+[Jul 20, 2026] [cancelled]
+[Jul 6, 2026] [cancelled]
+[Jun 22, 2026] [cancelled]
+[Jun 8, 2026] [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * 1.37 release:
+         * PRR freeze June 9th
+         * Enhancement freeze June 16th
+         * Full schedule: https://github.com/kubernetes/sig-release/tree/master/releases/release-1.37 
+         * Discussion
+         * [Ryan Hallisey US] Discuss several Node Lifecycle use cases around DaemonSets and Jobs
+         * [public] Node Lifecycle Use Cases
+         * DaemonSet controller and GNS kubelet disagree, rescheduling already drained pods
+         * Jobs can get stuck when a kubelet becomes unreachable
+         * DaemonSet rollout can lead to poor pod placement on broken nodes
+         * Node Lifecycle Conditions - https://github.com/kubernetes/enhancements/pull/6161
+         * [Pradeep] DevOps Bench subproject https://github.com/kubernetes-sigs/devops-bench 
+         * [Adrian] Plan for https://github.com/kubernetes-sigs/kube-agents and moving over from https://github.com/gke-labs/kube-agents 
+         *  Arnaud M.Revive KEP-4443
+         * target : 1.38
+         * Review the KEP to see if there any delta between 1.31 and now
+[May 25, 2026] [cancelled]
+[May 11, 2026] [recording]
+         * Intro
+         * Led by Janet Kuo
+         * Discussion
+         * [Janet] new subproject [Public] The Agentic DevOps Subproject
+[Apr 27, 2026] [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         *          * Discussion
+         * Follow up discussion and doc on autoscaling + replicaset controller from last time https://docs.google.com/document/d/193Fx7and-DitsGG1ly9-r1f26wmux5gMG8N3G-jPjZU/edit?tab=t.0#heading=h.74qckwo8350t (nathangeology, Nathaniel Jones AWS)
+[Apr 13, 2026] [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * Kubernetes 1.36 release is planned for April 22nd.
+         * Full release schedule available at https://github.com/kubernetes/sig-release/tree/master/releases/release-1.36 
+         * Discussion
+         * I would like to talk through this issue https://github.com/kubernetes/enhancements/issues/5982 and get some feedback on what to cover in the proposal/design I’m drafting up. The goal is to add some sort of node scoring that would allow the ReplicaSet controller to support node consolidation (e.g. Karpenter or KAS). There are probably some tie-ins to the HPA/VPA that I’ll discuss with the sig-autoscaling group April 2nd. (Nathaniel Jones)
+         * Alternative: https://github.com/kubernetes/enhancements/blob/master/keps/sig-node/4563-eviction-request-api/README.md#story-5 
+         * Karpenter short-term approach
+https://github.com/kubernetes-sigs/karpenter/pull/2935
+         * Jan 24, 2022 sig-apps call:
+         * https://github.com/kubernetes/kubernetes/issues/107598#issuecomment-1020662701
+         * https://youtu.be/8hs2jDfbXsw 
+         * Wg-serving comments: https://github.com/kubernetes/kubernetes/issues/123541#issuecomment-2127743851 
+         * [Mar 30, 2026] [cancelled]
+[Mar 16, 2026] [cancelled]
+[Mar 2, 2026] [cancelled]
+[Feb 16, 2026] [cancelled]
+         * Intro
+         * Led by 
+         * Announcements
+         *          * Discussion
+         * [Mrunal] MCP Lifecycle project proposal  [SIG-APPS] New Repository Request: MCP Lifecycle Manager
+Handled offline through ML: https://groups.google.com/a/kubernetes.io/g/sig-apps/c/kAzGInYYpLQ/m/lU2lR4TRAQAJ 
+         * [Filip] Integrating Workload APIs with Job controller
+         * https://github.com/kubernetes/enhancements/pull/5871
+Resolved in SIG Scheduling
+[Feb 2, 2026] [recording]
+         * Intro
+         * Led by Janet Kuo
+         * Announcements
+         * PRR Freeze - Feb 4th AoE
+Enhancement Freeze - Feb 11th AoE
+Code Freeze - Mar 18th AoE
+https://github.com/kubernetes/sig-release/tree/master/releases/release-1.36#summary 
+         * SIG Apps Annual Report 2025
+https://github.com/kubernetes/community/issues/8759 
+         * Agent Sandbox https://github.com/kubernetes-sigs/agent-sandbox - Alternative Mondays biweekly 9:30-10am PST / 12:30-1:00pm EST / 6:30-7:00pm CET
+         * Discussion
+         * [Sanjay] Grove Intro and Overview
+         * https://github.com/ai-dynamo/grove 
+         * Doc: (link)
+         * https://docs.google.com/document/d/1aU1v5qxBi12YdP5cAIZXMvbrf-3tN5SIQHPwPDcKhNM/edit?usp=sharing 
+         * [heba] love to see the contributions to upstream Workload APIWorkload-aware scheduling
+         * [PUBLIC] kube-scheduler topology-aware workload scheduling algorithm proposal
+         * [Public] Modeling Topology and Multi-Node Logical Devices
+         * [Mrunal] MCP Lifecycle project proposal  [SIG-APPS] New Repository Request: MCP Lifecycle Manager
+
+
+(AI-generated meeting notes; AI can make mistakes, so double-check it)
+Executive Summary
+         * Kubernetes Release Milestones: Key dates for the upcoming release were finalized, including the PRR freeze on February 4 and the Code freeze on March 18.
+         * Project Grove Introduction: NVIDIA presented "Project Grove," a declarative Kubernetes API designed to manage complex AI workloads, specifically addressing the needs of disaggregated inference systems.
+         * Subproject Updates: The Agent Sandbox subproject has established a recurring bi-weekly meeting schedule to discuss its roadmap and upcoming features.
+         * Community Alignment: Discussion emphasized the need to align Project Grove’s hierarchical gang scheduling and topology-aware placement with existing community efforts like the Workload API and JobSet.
+________________
+
+
+Discussion Items
+Kubernetes Release Cycle & Administration
+         * Context: Routine updates on the project's health and timelines.
+         * Discussion: 
+         * The 2025 SIG Apps Annual Report will be published shortly.
+         * Release Deadlines:
+         * PRR (Production Readiness Review) Freeze: February 4, 2026.
+         * Enhancements Freeze: February 11, 2026.
+         * Code Freeze: March 18, 2026.
+         * Relevant Links: Release Schedule (shared in chat).
+Agent Sandbox Subproject
+         * Context: Organizing the cadence for the new subproject.
+         * Discussion: Meetings are now scheduled for every other Monday from 9:30 AM to 10:00 AM PT. These sessions will focus on the subproject's roadmap and feature development.
+Project Grove: AI Workload Orchestration (NVIDIA)
+         * Context: NVIDIA introduced Project Grove (hosted on the AI Dynamo GitHub) to provide an automated orchestration layer for AI infrastructure.
+         * Technical Deep Dive:
+         * Disaggregated Inference: Traditional models are compute-bound (pre-fill stage) or memory-bound (decode stage). Grove enables co-locating these components on high-bandwidth networks to facilitate fast KV cache transfers.
+         * Core Primitives:
+         * PodClique: Represents a specific component or role (e.g., pre-fill leader vs. worker) within the AI system.
+         * PodCliqueScalingGroup: Orchestrates multiple PodCliques that must scale as a synchronized unit.
+         * PodCliqueSet: The top-level resource defining the entire AI workload.
+         * Scheduling: Grove introduces PodGang as an intent-expression layer for hierarchical gang scheduling, intended to prevent GPU deadlocks.
+         * Community Feedback:
+         * JobSet Overlap: Participants queried the overlap with JobSet. NVIDIA noted that while JobSet is powerful, Grove provides more composable primitives for heterogeneous AI systems that combine training, inference, and agentic pipelines.
+         * Upstream Integration: There is a strong desire to map Grove's requirements to the upstream Workload API and collaborate with SIG Scheduling on native gang scheduling support.
+         * Vendor Neutrality: NVIDIA confirmed Grove is designed to be vendor-neutral (not NVIDIA specific) and open for community adoption.
+         * Relevant Links: Project Grove GitHub.
+	
+
+[Jan 19, 2026] cancelled - US holiday 
+[Jan 5, 2026] cancelled
+[Dec 22, 2025] cancelled
+[Dec 8, 2025] cancelled
+[Nov 24, 2025] [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * Docs freeze - 2nd December 2025 AoE
+         * v1.35.0 release - 17th December 2025
+         * https://github.com/kubernetes/sig-release/tree/master/releases/release-1.35#summary 
+         * Discussion
+         * [Heba] Do we want to go with Recreate or extend RollingUpdate with progressDeadlineSeconds for Statefulset? [KEP discussion]
+         * Ref https://github.com/kubernetes/enhancements/pull/3562 
+         * [Marcus] PDBs for multipod replicas KEP
+         * Involve people who work on Workload API (scheduling) as well 
+         * Filip KřepinskýStatefulSet availability checks
+         * https://github.com/kubernetes/kubernetes/pull/135428 
+[Nov 10, 2025] cancelled - KubeCon NA
+[Oct 27, 2025] [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * 1.35 code freeze - Nov 6th (AoE) - https://github.com/kubernetes/sig-release/tree/master/releases/release-1.35#summary 
+         * Discussion
+         * [Marcus] PDB for multi-pod replicas (KEP draft)
+         * [Andrey - @andreyvelich] Stateful JobSet with VolumeClaimPolicies API: https://github.com/kubernetes-sigs/jobset/pull/1062
+         * [Kevin Hannon - kannon92] Request for review: https://github.com/kubernetes/kubernetes/pull/132441 
+ 
+[Oct 13, 2025] [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * Enhancement freeze this Thursday 16th October 2025 (AoE), see schedule
+         * Discussion
+         * [rst0git] - Overview of the Checkpoint/Restore WG use-cases 
+         * https://github.com/kubernetes/community/pull/8508
+         * https://docs.google.com/presentation/d/1kRnwHRL94t7yHFD43VaU8szAB7k2Ufpb/edit?usp=sharing&ouid=109608300285541751140&rtpof=true&sd=true
+[Sep 29, 2025] cancelled
+[Sep 15, 2025] [recording]
+         * Intro
+         * Led by Janet Kuo
+         * Discussion
+         * [erictune] - There is a proposal for a generic Workload object being discussed in sig-scheduling.  This is the doc:[External]  API Design for Gang and Workload-Aware Scheduling.  The main ideas are:  used by scheduler, does not actuate pods, paired with actual workload controller, aspire to have alpha in 1.35.  I will present these slides and answer questions.
+         * Problem:
+         * There are currently at least five different out-of-core gang scheduling implementations.
+         * Workload controllers like 
+         * Kueue and Volcano are forced to support multiple types of gang scheduling, signaling a strong need for a core-native solution.
+         * The scheduler currently lacks the context to group pods that belong to a single workload, processing them individually as they appear in the queue.
+         * Proposal:
+         * New Core API: Introduce a new core resource, tentatively Workload in a new scheduling.api.group.
+         * This is proposed as a core type instead of a CRD because the kube-scheduler needs to watch it, and it doesn't have the infrastructure to watch CRDs.
+         * It's a generic, abstract object to avoid kube-scheduler having to take on out-of-core dependencies or "privilege" specific workload types (like Job or StatefulSet).
+         * Pod Field: Add a new spec.workload object reference field to the Pod spec. This allows all pods created by a controller to point back to the abstract Workload object, which contains the collective scheduling requirements.
+         * Phased Goals:
+         * Alpha (1.35 Target): Implement "all-or-nothing" gang scheduling.
+         * Future: Add topology-aware scheduling capabilities.
+         * Key Discussion Points & Q&A:
+         * Immutability: Janet asked if the Workload object is immutable. Eric replied that, initially, it will be immutable after creation. Updatability will be relaxed in the future as the scheduler's ability to handle updates evolves, similar to the Pod API.
+         * Missing Workload Object: Janet asked what happens if a Pod references a Workload object that doesn't exist. Eric explained that the Pod will block in the early stages of the scheduler until its corresponding Workload object appears. This is analogous to a Pod with an unsatisfiable node selector.
+         * Alternative (Reservations/Allocs): Kenneth asked why not implement resource reservations (or "allocs") first.
+         * Eric confirmed this was debated for months.
+         * They decided that grouping pods via the Workload object is a necessary prerequisite before reservations can be implemented effectively.
+         * Reservations are still planned for the future to handle more complex cases, like workloads with variable pod shapes or reserving resources to run a series of jobs with high throughput.
+         * Use Case for StatefulSet: Kenneth asked about the use case for StatefulSet. Eric noted that they see high usage of StatefulSet for AI workloads, with customers "contorting" it to fit their needs, so they want to ensure it works.
+         * Next Steps & Action Items:
+         * Eric requested collaboration with SIG Apps to add "alpha awareness" of this new Workload resource to IndexedJob for the 1.35 release.
+         * This would likely involve a new KEP owned by SIG Apps to demonstrate a full end-to-end workflow.
+         * SIG Apps leads agreed and are happy to review the KEP.
+         * [Ayato] proposal of Node Level Pod GC
+         * Enhanced Pod Garbage Collection with Node-Level Awareness
+         * Extends terminated-pod-gc-threshold and manages the number of terminated pods per node
+         * Feedback & Discussion:
+         * [soltysh] suggested investigating Kubelet-level configuration options first (https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/#create-the-config-file), as they are already per-node. He mentioned the deprecated maximum-dead-containers flag and the current evictionHard/evictionSoft settings.
+         * [Kenneth] clarified that Kubelet eviction thresholds are for reclaiming resources from running pods, which is different from garbage collecting terminated pods. He noted the potential complexity of having two competing GC mechanisms (global vs. per-node).
+         * Next Steps:
+         * Ayato, who is also from SIG Node, will investigate the Kubelet options and incorporate the complexities of interacting GC mechanisms into the proposal.
+         * [soltysh] 1.35 sig-apps items:
+         * In-progress:
+         * maxUnavailable for StatefulSets (Heba & Edwin)
+         * enforcedRollingUpdate in StatefulSets (Heba)
+         * Terminating Pods in Deployments (Filip)
+         * Mutable Container Resources when Job is suspended (Kevin)
+         * Job API managed-by mechanism (Michał) 
+         * Uncertain
+         * Node Maintenance 
+         * Eviction API
+         * StatefulSet Support for Updating Volume Claim Template
+         * Need help:
+         * PodDeletionCost
+         * Granular failure reason for Job PodFailurePolicy
+         * Action Item:
+         * SIG Apps members were asked to review the items in the agenda and provide feedback or offer help to move the "Uncertain" and "Need help" items forward.
+[Sep 1, 2025] cancelled
+[Aug 18, 2025] [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * [Janet] new sandbox repo (use case: agentic workloads): https://github.com/kubernetes-sigs/agent-sandbox 
+         * Proposal: [Public] A Sandbox Resource for Kubernetes
+         * 1.34 release is planned Wed 27th - https://github.com/kubernetes/sig-release/tree/master/releases/release-1.34#summary 
+         * Discussion
+         * [heba] Discuss the proposed KEP 3541 to Add new update strategy enforcedRollingUpdate to StatefulSet [slides].
+         * [heba] Discuss MaxUnavailable metrics PR and the rest of missing items to get KEP 961 ready for Beta in v1.35
+[Aug 4, 2025] cancelled
+         * Chair travelling to KubeCon India
+[Jul 21, 2025] cancelled
+[Jul 7, 2025] [recording]
+         * Intro
+         * Led by Janet Kuo
+         * Announcements
+         * 1.34 code freeze is coming; call for exceptions 
+         * Discussion
+         * [Kevin] Relaxing Immutability of PodTemplates in jobs
+         * https://github.com/kubernetes/kubernetes/issues/132436
+         * POC: https://github.com/kubernetes/kubernetes/pull/132441
+         * KEP: https://github.com/kubernetes/enhancements/pull/5441
+         * More work needed for DRA
+         * Feedback: more use cases (focus on WHY of this change)
+         * [Illya] Deferred ResourceQuota Enforcement for Pods with PodSchedulingReadiness Gates
+         * Feedback: LGTM; create a KEP as the next step
+         * [Kevin] Kueue vs. ResourceQuota?
+[Jun 23, 2025] cancelled
+[Jun 9, 2025] [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * 1.34 key dates:
+Enhancement freeze - June 20th
+Code & test freeze - July 24th
+https://github.com/kubernetes/sig-release/tree/master/releases/release-1.34#summary 
+         * WG Node Lifecycle proposal https://github.com/kubernetes/community/pull/8396 
+         * Discussion
+         * [ajaysundark] Discuss Node Readiness Gates proposal from SIG-Node
+         * [huww98] Discuss KEP-4650 StatefulSet Support for Updating Volume Claim Template
+[May 26, 2025] cancelled - US holiday 
+[May 12, 2025] [recording]
+         * Intro
+         * Led by Janet Kuo
+         * Announcements
+         * [siyuanfoundation] Kubernetes Emulation Version Update
+         * Discussion
+         * [janet] ai-stacks subproject for AI reference manifests
+         * E2e solutions for running AI workloads
+         * This may lead to insights for improvements to the Workload API or suggest Kubernetes features where we see friction when deploying complex AI workloads.
+         * Acts as a voice for developers and operators in the AI/ML space on Kubernetes.
+         * Do not endorse one particular ecosystem tool (vendor neutral)
+         * [soltysh] cleanup https://github.com/kubernetes/examples/
+         * [Filip Krepinsky] update on Node Lifecycle WG, Node Maintenance and EvictionRequest KEPs
+
+
+Apr 28, 2025 [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * 1.33 is released https://kubernetes.io/releases/#release-v1-33 
+         * Discussion
+         * [Daniel Henkel, Ryan McNamara, Kaitlyn Lee] Disruption Probes proposal Discussion: How we could serve traffic but prevent disruptions https://github.com/kubernetes/kubernetes/issues/131167
+Apr 14, 2025 [recording]
+         * Intro
+         * Led by Janet Kuo
+         * Announcements
+         * 1.33 on schedule - https://github.com/kubernetes/sig-release/tree/master/releases/release-1.33#summary 
+         * Discussion
+         * [Filip Krepinsky, Ryan Hallisey] Node Lifecycle WG and SIG Apps as a stakeholder
+         * https://github.com/kubernetes/community/pull/8396 
+         * https://groups.google.com/a/kubernetes.io/g/dev/c/YI-lOna93RY/m/KXdcpzmWBAAJ 
+         * [Edwin Hernandez] PR to update maxUnavailable KEP for Beta Release: https://github.com/kubernetes/enhancements/pull/5228
+         * Bug Fix PR: https://github.com/kubernetes/kubernetes/pull/130909
+         * Adding metrics PR: https://github.com/kubernetes/kubernetes/pull/130951 
+         * Targeting 1.34, when is the code freeze for that? 
+         * New KEP template https://github.com/kubernetes/enhancements/tree/master/keps/NNNN-kep-template 
+Mar 31, 2025 cancelled
+Mar 17, 2025 [recording]
+         * Intro
+         * Led by Janet Kuo
+         * Announcements
+         * 1.33 Code freeze 20th March 2025: https://github.com/kubernetes/sig-release/tree/master/releases/release-1.33#summary 
+         * Discussion
+         * [Edwin Hernandez] MaxUnavailable StatefulSet Beta Graduation 
+         * Inactive PR to fix minReadySeconds bug with Parallel PodManagementPolicy
+         * Previous two KEP update PRs have been blocked by lack of consensus on metrics to add https://github.com/kubernetes/enhancements/pull/4474#discussion_r1478412256 
+         * https://github.com/kubernetes/enhancements/issues/961#issuecomment-2125025684 
+         * [Daniel Kłobuszewski / x13n] Time-based disruption control
+         * Can we extend PDB to prevent young pods from getting disrupted?
+         * https://github.com/kubernetes/enhancements/pull/4565 alternative KEP
+         * Can we adjust PDB based on time/day of the week? Would that make more sense as a standalone controller or as an extension to PDB?
+         * Suggestion: Custom controller or webhook 
+         * [Filip Krepinsky] add Backoff to Replicaset pods that are rejected by kubelet
+         * https://github.com/kubernetes/kubernetes/pull/130411
+         * Helps to alleviate the https://github.com/kubernetes/kubernetes/issues/72593 issue
+Mar 3, 2025 - cancelled
+Feb 17, 2025 - cancelled
+Feb 3, 2025 - cancelled
+Jan 20, 2025 [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * Feb 13, 2025 - Enhancements Freeze
+March 19, 2025 - Code Freeze and Test Freeze
+Full release schedule: https://github.com/kubernetes/sig-release/tree/master/releases/release-1.33 
+         * Discussion
+         * [Paul Miller] Informing controllers about failed evictions https://github.com/kubernetes/kubernetes/issues/128815 
+Jan 6, 2025 - canceled
+Dec 23, 2024 - canceled
+Dec 9, 2024 [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * ML migration to sig-apps@kubernetes.io: 
+         * All users will be automatically transferred. 
+         * We’ll use sig-apps@kubernetes.io and kubernetes-sig-apps@googlegroups.com until end of 2024
+         * Discussion
+         * [Filip Krepinsky] Follow-up on Evacuation API discussions
+         * KEP update:
+         * https://github.com/kubernetes/enhancements/pull/4565#issuecomment-2515536946
+         * Renamed to EvictionRequest and more
+         * Previous discussions:
+         * SIG Architecture from Sep 19, 2024: recording
+         * SIG Apps from Sep 16, 2024
+Nov 25, 2024 [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * K8s 1.32 on schedule
+         * Discussion
+         * [michalwozniak] Demo of kjobctl and discussion on transferring it to a dedicated sigs-project (https://github.com/kubernetes-sigs/kueue/issues/2778) (slides)
+         * kubectl plugin (https://github.com/kubernetes-sigs/kubectl-validate)
+Nov 11, 2024 - canceled
+Oct 28, 2024 - canceled
+Oct 14, 2024 - canceled
+Sep 30, 2024 - canceled
+Sep 16, 2024 [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * 1.32 important date:
+         * October 10th, 2024 - Enhancements Freeze
+         * November 7th, 2024 - Code Freeze and Test Freeze
+         * Full schedule: https://github.com/kubernetes/sig-release/tree/master/releases/release-1.32 
+         * Discussion
+         * [Filip Krepinsky, Ravi Gudimetla] Followup to the Evacuation API discussion from June 10, 2024 https://github.com/kubernetes/enhancements/pull/4565 
+Sep 2, 2024 - canceled
+Aug 19, 2024 [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * -
+         * Discussion
+         * [huww98,vie-serendipity] Followup “StatefulSet Support for Updating Volume Claim Template”
+         * PR: https://github.com/kubernetes/enhancements/pull/4651
+         * https://github.com/kubernetes/kubernetes/pull/126530 Do we add volumeClaimTemplate to ControllerRevisions?
+         * Demo of current implementation.
+Aug 5, 2024 - canceled
+Jul 22, 2024- canceled
+Jul 8, 2024 [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * Code freeze - July 23rd (https://github.com/kubernetes/sig-release/tree/master/releases/release-1.31#summary) 
+         * Discussion
+         * [huww98,vie-serendipity] Followup “StatefulSet Support for Updating Volume Claim Template”
+         * PR: https://github.com/kubernetes/enhancements/pull/4651
+         * [Kaitlyn Lee] “Check readinessGates when counting healthy pods for PDBs” 
+         * https://github.com/kubernetes/kubernetes/pull/125959 
+         * [Clayton] FYI: Considering a new condition and behavior for pods that are disrupted abnormally (during graceful shutdown or eviction) to eagerly remove them from endpoints to avoid traffic disruption
+         * working with mimiwo and bobbypage to identify whether we can extend PodFailurePolicy safely  - https://github.com/kubernetes/kubernetes/pull/125774 is a proof of concept but still being iterated on
+         * Feedback wanted on the concept of a condition on pods that indicates the pod will be disrupted, and the endpoint controller eagerly removing those from rotation (like a pod with deletionTimestamp != nil)
+
+
+Jun 24, 2024 - canceled
+Jun 10, 2024 [recording]
+         * Intro
+         * Led by Kenneth Owens 
+         * Announcements
+         * KEP freeze this Thursday - Jun 13th 
+https://github.com/kubernetes/sig-release/tree/master/releases/release-1.31#summary 
+         * Discussion
+         * StatefulSet Support for Updating Volume Claim Template #4650
+         * PR: https://github.com/kubernetes/enhancements/pull/4651 
+         * [Filip Krepinsky] Evacuation API discussion:
+         * PR: https://github.com/kubernetes/enhancements/pull/4565 
+May 27, 2024 - canceled
+May 13, 2024 [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * Enhancements Freeze: 13 Jun, 2024
+         * Code Freeze: 9 Jul, 2024
+         * Full schedule at https://github.com/kubernetes/sig-release/tree/master/releases/release-1.31
+         * Discussion
+         * [Michał Woźniak (mimowo)]: discuss next steps for graduations in 1.31 (slides):
+         * Pod Failure Policy to GA: https://github.com/kubernetes/enhancements/issues/3329
+         * ManagedBy mechanism:
+https://github.com/kubernetes/enhancements/issues/4368
+Solution to: https://github.com/kubernetes/kubernetes/issues/123775
+Apr 29, 2024 [recording]
+         * Intro
+         * Led by Janet Kuo
+         * Announcements
+         * Release 1.30 published (https://github.com/kubernetes/sig-release/tree/master/releases/release-1.30)  
+         * Discussion
+         * [Filip Krepinsky]: Updates on Declarative NodeMaintenance and Evacuation API KEPs:
+         * https://github.com/kubernetes/enhancements/pull/4213
+         * https://github.com/kubernetes/enhancements/pull/4565 
+         * [Alvaro Aleman]: Add support for in-place upgrade of images in workload apis
+         * https://github.com/kubernetes/kubernetes/issues/122926 
+April 15, 2024 [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * Release 1.30 on schedule (https://github.com/kubernetes/sig-release/tree/master/releases/release-1.30)  
+         * Discussion
+         * [Sergey Kanzhelev] WG Serving: https://groups.google.com/g/kubernetes-sig-apps/c/1v804vzmGHc 
+         * Notes: https://docs.google.com/document/d/1aExJFtaLnO-TM6_2uILgI8NI0IjOm7FcwLABBKEMEo0/edit#bookmark=id.c0k82l67kid1 
+April 1, 2024 - canceled
+March 18, 2024 - canceled due to KubeCon EU
+March 4, 2024 [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * Code freeze: Mar 5, 2024
+https://github.com/kubernetes/sig-release/tree/master/releases/release-1.30 
+         * Test freeze: Mar 19, 2024
+https://github.com/kubernetes/sig-release/tree/master/releases/release-1.30 
+         * Meeting on March 18th will be canceled due to KubeCon EU 
+         * Discussion
+         * [Eric Lin] PDB supports Jobs with int minAvailable. PDB needs to know "the expected total number of pods of a Job" to support maxUnavailable and % minAvailable too. 
+         * https://github.com/kubernetes/kubernetes/pull/121957
+         * Slack discussion: https://kubernetes.slack.com/archives/C18NZM5K9/p1702321181720639 
+         * [Filip Krepinsky] Adding a new annotation to ReplicaSets for the new upcoming DeploymentPodReplacementPolicy to support future Deployment rollbacks
+         * https://github.com/kubernetes/kubernetes/pull/123670 
+         * KEP: https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/3973-consider-terminating-pods-deployment/README.md 
+         *          * [​​Rupeng Liu] Add a new deployment API LeaderWorkerSet to k8s org: http://bit.ly/k8s-LWS 
+Feb 19, 2024 - canceled (US holiday)
+Feb 5, 2024 - canceled 
+Jan 22, 2024 [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * Enhancement freeze: Feb 8, 2024
+         * Code freeze: Mar 5, 2024
+         * https://github.com/kubernetes/sig-release/tree/master/releases/release-1.30 
+         * Discussion
+         * 1.30 KEP Planning
+         * Add Pod Index Label for StatefulSets and Indexed Jobs graduate to GA
+         * Elastic Indexed Jobs graduate to GA - might need to consider Job success/completion policy enhancement first
+         * PodHealthyPolicy for PodDisruptionBudget graduate to GA
+         * Auto remove PVCs created by StatefulSet KEP update (PR) but stays Beta
+         * Job API managed-by label new as Beta (PR)
+         * Job success/completion policy new as Alpha (PR)
+         * Consider Terminating Pods in Deployments new as Alpha (PR)
+         * Declarative Node Maintenance new as Alpha (PR)
+         * maxUnavailable for StatefulSets could graduate to Beta but inactive (PR)
+         * Add job creation timestamp to job annotations could graduate to GA
+         * Allow StatefulSet to control start replica ordinal numbering could graduate to GA but inactive
+         * [Filip Krepinsky] short update on the Declarative Node Maintenance: https://github.com/kubernetes/enhancements/pull/4213 
+         * [Alvaro Aleman] In-Place upgrades in StatefulSet
+https://github.com/kubernetes/kubernetes/issues/122926 
+Jan 8, 2023 - cancelled
+Dec 25, 2023 - cancelled
+Dec 11, 2023
+         * Intro
+         * Led by Janet Kuo
+         * Announcements
+         * - 
+         * Discussionf
+         * [adilGhaffarDev] We have a threshold for terminated pods terminated-pod-gc-threshold that can be used to control PodGC to some extent, but sometimes user want to delete the pods only with specific failure reason and keep others. I saw this comment: https://github.com/kubernetes/kubernetes/issues/99986#issuecomment-859943319 where Sergey Kanzhelev suggested having different thresholds for different failure reasons. I think this could be a good addition, can I create KEP for this? Here is slack discussion regarding this: https://kubernetes.slack.com/archives/C18NZM5K9/p1697640796369069 
+Example scenario where this feature will be useful:
+         * https://github.com/kubernetes/kubernetes/pull/116376
+         * https://github.com/kubernetes/kubernetes/issues/110755
+         * [Eric Lin] Add PDB support for pods controlled by Jobs
+         * [prototype] https://github.com/kubernetes/kubernetes/pull/121957
+         * [Daniel Henkel] https://github.com/kubernetes/kubernetes/pull/122056 
+Nov 27, 2023 [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * Release 1.29 on-schedule (https://github.com/kubernetes/sig-release/tree/master/releases/release-1.29) 
+         * Discussion
+         * [mimowo] Introduce support for “managed-by” label in Job controller
+         * [adilGhaffarDev] We have a threshold for terminated pods terminated-pod-gc-threshold that can be used to control PodGC to some extent, but sometimes user want to delete the pods only with specific failure reason and keep others. I saw this comment: https://github.com/kubernetes/kubernetes/issues/99986#issuecomment-859943319 where Sergey Kanzhelev suggested having different thresholds for different failure reasons. I think this could be a good addition, can I create KEP for this? Here is slack discussion regarding this: https://kubernetes.slack.com/archives/C18NZM5K9/p1697640796369069 (moved to next call) 
+         * [txomon] maxSurge on node drain for replicasets with 1 instance and current impact on service availability
+         * https://github.com/kubernetes/kubernetes/issues/114877 
+         * https://github.com/kubernetes/enhancements/pull/4213 (to be changed, also see recording from Oct 2.)
+Nov 13, 2023 - cancelled
+Oct 30, 2023 - cancelled
+         * [Mengjiao Liu] cronjob controller: reconsider log verbosity
+https://github.com/kubernetes/kubernetes/issues/115574#issuecomment-1720871805 replied in the issue
+Oct 16, 2023 - cancelled
+Oct 2, 2023 [recording]
+         * Intro
+         * Led by Kenneth Owens
+         * Announcements
+         *          * Discussion
+         * [Filip Krepinsky] Declarative Node Maintenance: discuss issues related to node drain and the solutions this KEP proposes
+         * https://github.com/kubernetes/enhancements/pull/4213 
+Sep 18, 2023 - cancelled
+Sep 4, 2023 - cancelled
+Aug 21, 2023 - cancelled
+Aug 7, 2023 - cancelled 
+July 24, 2023 [YT recording, Zoom recording]
+         * Intro
+         * Led by Janet Kuo
+         * Announcements
+         * - 
+         * Discussion
+         * [Geoffrey Beausire] Discuss how to move forward on https://github.com/kubernetes/kubernetes/issues/117693 
+         * [Geoffrey Beausire] Discuss service level healthiness and how to protect PVC (in the context of stateful application maintenance). 
+         * https://github.com/kubernetes/enhancements/pull/2840 
+July 10, 2023 - cancelled
+June 26, 2023 - cancelled
+June 12, 2023 [recording]
+         * Intro
+         * Led by Kenneth Owens
+         * Announcements
+         * -
+         * Discussion
+         * [mimowo on behalf of alculquicondor] Start a KEP for mutable scheduling directives when suspending a Job.
+         * Kueue needs to be able to mutate node selectors when suspending
+         * Today it’s only possible to mutable scheduling directives if a job has never started (startTime == nil)
+         * The worry is that a job could be quickly suspended and unsuspended, and we could have running pods with different templates.
+         * We can potentially avoid creating new pods if there are running pods with a different template (using expectations)
+         * It might be too late for 1.28 🙁
+         * Thread in kueue https://github.com/kubernetes-sigs/kueue/pull/834#discussion_r1224384737
+         * [mwielgus] KEP-4040 - Controller Name https://github.com/kubernetes/enhancements/pull/4073
+May 29, 2023 - cancelled
+May 15, 2023 - cancelled
+May 1, 2023 [recording]
+         * Intro
+         * Led by Janet Kuo
+         * Announcements
+         *          * Discussion
+         * [hys]Deployment name too long cause ReplicaSet creation fail
+         * https://github.com/kubernetes/kubernetes/issues/116447#issuecomment-1475040771
+         * https://github.com/kubernetes/kubernetes/pull/116830
+         * https://github.com/kubernetes/kubernetes/issues/64023#issuecomment-1521835790 - similar issue with StatefulSet
+         * [kannon92] Terminating Pods KEP
+         * https://github.com/kubernetes/enhancements/pull/3940
+         * Advice on naming API fields for deployments/Jobs
+April 17, 2023 - cancelled
+April 3, 2023 [recording]
+         * Intro
+         * Led by Janet Kuo
+         * Announcements
+         * 2022 annual report: https://github.com/kubernetes/community/pull/7210 
+         * April 17th meeting is cancelled due to KubeCon EU 
+         * KubeCon EU 2023 presentation https://sched.co/1HySc 
+         * Discussion
+         * [Filip Krepinsky, mimowo, alculquicondor] Followup for: Wait for pods to terminate before recreating (Job, Deployment, Daemonset)
+         * https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1473821168
+         * https://github.com/kubernetes/kubernetes/issues/107920
+         * Possible PR: https://github.com/kubernetes/kubernetes/pull/117015
+         * KEP For PodFailurePolicy API: https://github.com/kubernetes/enhancements/pull/3931
+         * Implementation via listing active pods can be applied to replicaset 
+         * [ahg-g] JobSet API: bit.ly/k8s-jobset
+         * [mimowo] https://github.com/kubernetes/kubernetes/issues/117018
+March 20, 2023 [recording]
+         * Intro
+         * Led by Kenneth Owens
+         * Announcements
+         *          * Discussion
+         * [Yuan Chen, Andrea Tosatto, Deep Debroy, Ravi Santosh Gudimetla]  KEP: Decoupling taint-manager from NodeLifecycleController https://github.com/kubernetes/enhancements/pull/3901
+         * corollary: ownership of the controller https://github.com/kubernetes/kubernetes/issues/116771
+         * [mimowo, alculquicondor] Wait for pods to terminate before recreating (Job, Deployment, Daemonset) https://github.com/kubernetes/kubernetes/issues/115844#issuecomment-1473821168
+         * Similar functionality could help with deployment issues: https://github.com/kubernetes/kubernetes/issues/107920 
+March 6, 2023 [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * 1.27 code freeze - March 14th https://github.com/kubernetes/sig-release/tree/master/releases/release-1.27#summary 
+         * Discussion
+         * [Rahul Rangith] Still looking for approver for https://github.com/kubernetes/kubernetes/pull/113270 (Automatically recreate PVC for pending STS pod) - already approved
+Followup in https://github.com/kubernetes/kubernetes/pull/116298 
+         * [Lucy Sweet] Thoughts on allowing end-users to control the scaleup/scaledown speed of Deployments? https://github.com/kubernetes/kubernetes/issues/116132 
+February 20, 2023 [recording]
+         * Intro
+         * Led by Maciej Szulik
+         * Announcements
+         * - 
+         * Discussion
+         * [alculquicondor, mimowo] Jobs create replacement Pods as soon as a Pod is marked for deletion
+https://github.com/kubernetes/kubernetes/issues/115844
+         * [Andrea, Yuan, Deep, Ravi] Decouple taint based evictions from NodeLifeCycle controller
+            * https://github.com/kubernetes/kubernetes/issues/115779
+February 6, 2023 [recording]
+            * Intro
+            * Led by Janet Kuo
+            * Announcements
+            * Enhancement freeze this Thursday/Friday, see https://github.com/kubernetes/sig-release/tree/master/releases/release-1.27#summary 
+            * Discussion
+            * Increase coverage for pkg/registry/batch/job
+            * Need help https://github.com/kubernetes/kubernetes/pull/115111 getting a final approval from a code owner in pkg/registry.
+            * [Kevin Hannon] Adding Kubernetes prefix labels to batch api
+            * https://github.com/kubernetes/kubernetes/issues/113714
+            * https://github.com/kubernetes/kubernetes/pull/114930
+            * [Filip Krepinsky]: Inform users about unsupported PDB options
+            * https://github.com/kubernetes/kubernetes/issues/115435 
+            * [Rahul Rangith] Looking for approver for https://github.com/kubernetes/kubernetes/pull/113270 (Automatically recreate PVC for pending STS pod)
+January 23, 2023 - canceled
+January 9, 2023 [recording]
+            * Intro
+            * Led by Maciej Szulik
+            * Announcements
+            * 1.27 schedule is out, tl;dr:
+            * Feb 10th - Enhancements Freeze
+            * March 15th - Code Freeze
+            * March 22nd - Test Freeze
+            * Discussion
+            * [ahg-g]: Allow creating Indexed Jobs with completions=nil #114862 
+            * [helayoty]: PRs review priority
+            * [QuentinN42] Add FileEnvSource and FileKeySelector to add environment generated on the fly #114674 
+December 26, 2022 - canceled
+December 12, 2022 - canceled
+November 28, 2022 [recording]
+            * Intro
+            * Led by Maciej Szulik
+            * Announcements
+            * 1.26 GA on schedule for Tuesday Dec 6th: https://github.com/kubernetes/sig-release/tree/master/releases/release-1.26 
+            * Discussion
+            * [Dhruv Jauhar and Peter Schuurman] Topology Aware Infrastructure Disruptions for Statefulsets
+            * AI: solidify API in the open (like https://github.com/aws/zone-aware-controllers-for-k8s) more input from Google (Peter) and Shopify (Dhruv).
+            * Previous work: https://github.com/kubernetes/community/pull/2045  
+            * [Rahul Rangith] Requesting review on PVC recreation needed when StatefulSet Pod stuck in pending: issue, PR. Discussed during last meeting
+            * [Illya Chekrygin] Requesting review on https://github.com/kubernetes/kubernetes/issues/113891
+November 14, 2022 [recording]
+            * Intro
+            * Led by Maciej Szulik
+            * Announcements
+            * Test freeze Nov 15th 5pm PDT https://github.com/kubernetes/sig-release/tree/master/releases/release-1.26 
+            * Discussion
+            * [Thomas Schuetz] Keptn Lifecycle Controller https://github.com/keptn-sandbox/lifecycle-controller 
+            * [Rahul Rangith] PVC recreation needed when StatefulSet Pod stuck in pending: issue, PR
+            * [Michelle Au] Data on Kubernetes involvement
+            * If you are interested, add your name to this doc
+
+
+October 31, 2022 - canceled
+October 17, 2022 [recording]
+            * Intro
+            * Led by Janet Kuo 
+            * Announcements
+            * KubeCon NA 2022 SIG Apps update session: https://sched.co/182N3 
+            * No sig-apps call after KubeCon on Oct 31st
+            * Code freeze Nov 8th 
+https://github.com/kubernetes/sig-release/tree/master/releases/release-1.26 
+            * Discussion
+            * [Illya Chekrygin] Discuss allowing support for multiple PDBs in Eviction API as per sig-apps thread.
+            * Relevant work: https://github.com/kubernetes/enhancements/issues/3017 and https://github.com/kubernetes/enhancements/pull/3546/ 
+            * [Filip Krepinsky] Followup discussion about Operational condition and a bug in a Deployment Available condition: https://github.com/kubernetes/enhancements/pull/3524#discussion_r980033615
+October 3, 2022 [recording]
+            * Intro
+            * Led by Ken Owens
+            * Announcements
+            * 1.26 enhancements freeze Oct 6th https://github.com/kubernetes/sig-release/tree/master/releases/release-1.26 
+            * Discussion
+            * [Riaan] Review and approval needed for Write e2e test for Read, Replace ReplicationController scale endpoints +2 Endpoints #112586
+            * Slack discussion 
+            * Merge! Will monitor the testgrid and be back with a Promotion PR 14 Oct 2022
+            * [Peter Schuurman] StatefulSet Slice https://github.com/kubernetes/enhancements/pull/3336 
+September 19, 2022 [recording]
+            * Intro
+            * Led by Maciej Szulik
+            * Announcements
+            * 1.26 enhancements freeze Oct 6th https://github.com/kubernetes/sig-release/tree/master/releases/release-1.26 
+            * Discussion (1.26 items):
+            * [mimowo, alculquicondor, ahg-g] Discuss Beta update for “Retriable and non-retriable Pod failures for Jobs”, KEP PR: https://github.com/kubernetes/enhancements/pull/3463. In particular, handling of Pod conditions for Kubelet initiated Pod eviction due to memory and disk constraints. How to handle pods terminated due to OOM killer? Discussion thread: https://github.com/kubernetes/enhancements/pull/3463#discussion_r971269743 
+            * [Filip Krepinsky] Request for reviews for KEP-2804: Consolidate workload controllers status - introduce Operational condition: https://github.com/kubernetes/enhancements/pull/3524 
+            * [Ravi.G] PDBs in multicluster world
+Workloads spanning multiple clusters, but PDBs apply currently per cluster. Do we want to solve the problem across clusters? 
+Given current limits, have PDBs per cluster. Alternatively, make it custom solution which matches your current operator/controller, which 
+            * [Ravi.G/Filip] PodHealth policy for PDB
+https://github.com/kubernetes/enhancements/issues/3017 
+            * [Matthew Cary] Auto remove PVCs created by StatefulSet to beta: https://github.com/kubernetes/enhancements/issues/1847 
+September 5, 2022 - canceled
+August 22, 2022 - canceled
+August 8th, 2022 [recording]
+            * Intro
+            * Led by Maciej Szulik
+            * Announcements
+            * Test freeze - Aug 9-10 https://github.com/kubernetes/sig-release/tree/master/releases/release-1.25#summary 
+            * Last call for Kubernetes Batch + HPC  Day
+https://events.linuxfoundation.org/kubernetes-batch-hpc-day-north-america/program/cfp/
+            * Discussion
+            * [alculquicondor, ahg-g] Graduate JobTrackingWithFinalizers to GA in 1.26, clean up code and do feature freeze (no new alphas)
+            * [Riaan] All Apps endpoints are now covered by Conformance tests!
+Thank you for all the support from the SIG.
+  
+            * [Purneswar] group mentoring cohort
+               * Selecting a kickoff date & time: 15 aug
+               * Kick off rules
+               * Bi weekly
+               * 30 mins after the Apps meeting(7 PM CET/1 PM EST/10 AM PST/10:30 PM IST)
+               * Hackmd schedule - next steps 
+               * Pick the subprojects you will deep dive and the sessions you’d like folks to hear- focusing only on controllers
+               * We (contribex coordinators) will book the “release” speaker etc
+               * https://hackmd.io/1aAIaMChR8Gfi31aOKBHlA
+
+
+
+July 25th, 2022 [recording]
+               * Intro
+               * Led by Maciej Szulik
+               * Announcements
+               * Code freeze - Aug 2nd/3rd see https://github.com/kubernetes/sig-release/tree/master/releases/release-1.25#summary 
+               * Test freeze - week later
+               * Discussion
+               * [Filip Krepinsky] Discuss adding new Available condition to ReplicaSet, StatefulSet, DaemonSet and a meaning/value of this condition in each of these workloads.  PRs for these #108863 (has a discussion on this topic), #111349, #111350 . Also other conditions might be up for a discussion. KEP: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/2804-consolidate-workload-controllers-status, ML thread: https://groups.google.com/g/kubernetes-sig-apps/c/Jb_WfNtmdKw/m/yYXDaxXkCQA 
+July 11th, 2022 - canceled
+June 27th, 2022 [recording]
+               * Intro
+               * Led by Janet Kuo
+               * Discussion
+               * [Mitch Connors] K8s Progressive Rollouts
+               * [Siyu Wang] Share some thoughts with KruiseRollout
+June 13th, 2022 [recording]
+               * Intro
+               * Led by Ken Owens
+               * Discussion
+               * [Riaan] Apps endpoint e2e test, to cover the last outstanding conformance tests for Apps. Thank you for the review Filip Křepinský!! , Can we please get a /LGTM & /Approve
+Write ControllerRevisionLifecycleTest +7 Endpoints #110122
+               * [Matthew Cary, Peter Schuurman] KEP: StatefulSet Slices
+               * [alculquicondor, mimowo] Retriable and non-retriable Pod failures for Jobs https://github.com/kubernetes/enhancements/pull/3374
+               * [paris] reviewer growth session: https://github.com/kubernetes/community/issues/6665
+                  * Who is mentoring this? Need at least 1 but no more than 3 current reviewers
+                  * Once we have commitment from 1 - 3 folks to mentor for no more than 10 mentees, we can start this as soon as next week with an approved schedule (already have a template for you). We will email your mailing list and the dev list to get more folks interested. 
+                  * https://docs.google.com/document/d/1AK1A5MmW-Em88d6zQhOFJRaua5i9QroKYqwKq_dbKro/edit?pli=1 
+May 30th, 2022 - canceled
+May 16th, 2022 - canceled
+May 2nd, 2022 [recording]
+                  * Intro
+                  * Led by Maciej Szulik
+                  * Announcements
+                  * SIG Apps updates at KubeCon EU 2022 - https://sched.co/ytsH 
+                  * Next SIG Apps call (May 16th) is canceled due to KubeCon EU 
+                  * Discussion
+                  * ReplicaSet controller continuously creating pods failing due to SysctlForbidden
+                  * https://github.com/kubernetes/kubernetes/issues/72593 
+                  * [249043822] The following pr has stayed for a long time, do you have any plan to promote this bug? Thx
+                  * https://github.com/kubernetes/kubernetes/pull/97101
+April 18th, 2022 - canceled
+April 4th, 2022 - canceled
+March 21st, 2022 - canceled
+March 7th, 2022 [recording]
+                  * Intro
+                  * Led by Maciej Szulik 
+                  * Announcements
+                  * -
+                  * Discussion
+                  * 2021 annual report: https://github.com/kubernetes/community/pull/6445 
+                  * Kubeflow is thinking of donating mpi-operator to kubernetes https://github.com/kubeflow/mpi-operator/issues/341 
+Could SIG Apps sponsor it as a subproject?
+                  * Conformance testing: 
+                  * Write Read, Replace, Patch BatchV1NamespacedJobStatus test - +3 endpoint coverage #108114 Stephen Heywood
+                  * WIP: ControllerRevision endpoints #107939 Stephen Heywood
+February 21st, 2022 - canceled
+February 7th, 2022 [recording]
+                  * Intro
+                  * Led by Janet Kuo
+                  * Announcements
+                  * - 
+                  * Discussion
+                  * [ahg-g] A proposal for job queueing: http://bit.ly/kueue-apis; planning to have a presentation.
+January 24th, 2022 [recording]
+                  * Intro
+                  * Led by Maciej Szulik
+                  * Announcements
+                  * Enhancement Freeze - Feb 3rd/4th
+https://github.com/kubernetes/sig-release/tree/master/releases/release-1.24#summary 
+                  * Discussion
+                  * [JamesL] Hello from the v1.24 release team 
+                  * [Mathew] configurable down-scaling behavior in ReplicaSets & Deployments
+                  * https://github.com/kubernetes/kubernetes/issues/107598#
+                  * (NOTE: the meeting is at 4am my time, so please forgive me if I am unable to attend)
+                  * [Filip] Terminating pods in rolling update
+                  * https://groups.google.com/g/kubernetes-sig-apps/c/BiFXV9FrAas 
+January 10th, 2022 - cancelled
+December 27th, 2021 - cancelled
+December 13th, 2021 [recording]
+                  * Intro
+                  * Led by Maciej Szulik
+                  * Announcements
+                  * Contributor celebration: https://www.kubernetes.dev/events/kcc2021/ 
+                  * SIG-Apps & SIG-CLI deep dive https://sched.co/sJC4 
+                  * Discussion
+                  * Kubernetes v1.24 planning
+                  * maxUnavailable for STS
+                  * KEP for workload controllers consolidate status
+                  * KEP to modify PDBs
+                  * Cronjob timezone support
+                  * Batch working group discussion: 
+                  * https://github.com/kubernetes/community/issues/6263 
+November 29th, 2021 - cancelled
+November 15th, 2021 [Recording]
+                  * Intro
+                  * Led by Maciej Szulik
+                  * Announcements
+                  * Code freeze: Nov 16th, 18:00 PST https://github.com/kubernetes/sig-release/tree/master/releases/release-1.23#tldr 
+                  * Discussion
+                  * [maszulik] CronJob Time Zone
+https://github.com/kubernetes/kubernetes/pull/104404 
+https://github.com/kubernetes/website/pull/30021 
+REQ: https://github.com/kubernetes/kubernetes/issues/47202 
+WIP: https://github.com/kubernetes/kubernetes/pull/102889 
+AI: update docs, blog post, warning in the controller 
+November 1st, 2021 [Recording]
+                  * Intro
+                  * Led by Ken Ownes
+                  * Announcements
+                  * SIG Apps updates - https://youtu.be/ZvFYvYiMeTs 
+                  * Discussion
+                  * [fkrepins] ProgressDeadlineSeconds: https://github.com/kubernetes/kubernetes/pull/93933 
+                  * [mortent] KEP for PodHealthyPolicy for PDBs: https://github.com/kubernetes/enhancements/pull/3018
+                  * [marianafranco] Consider PodDisruptionBudgets to allow zonal disruptions https://github.com/kubernetes/kubernetes/issues/104583 
+October 18th, 2021 - cancelled
+October 4th, 2021 [Recording]
+                  * Intro
+                  * Led by Maciej Szulik
+                  * Announcements
+                  * SIG Apps Updates during KubeCon NA 2021: https://sched.co/lV8F 
+                  * 1.23 dates -  https://github.com/kubernetes/sig-release/tree/master/releases/release-1.23 
+                  * Discussion
+                  * [liggitt] treatment of "not ready" pods by eviction / PDB
+                  * Bug about not being able to evict unhealthy pods: https://github.com/kubernetes/kubernetes/issues/72320 
+                  * Proposal to always allow evicting "not ready" pods: https://github.com/kubernetes/kubernetes/pull/105296
+                  * sig-apps thread: https://groups.google.com/g/kubernetes-sig-apps/c/_joO4swogKY 
+                  * discussion
+                  * jordan:
+                  * context of issue
+                  * mismatched expectations between PDB consumers (app/service-oriented consumers expect PDBs to ignore not-ready pods because they're already disrupted; backend-oriented consumers expect PDBs to prevent any change when minimum available numbers are not met, regardless of pod state); both sets of expectations are not being met today… PDBs can deadlock on not-ready pods, but are also racy in preventing eviction of not ready pods
+                  * maciej: we already have inconsistencies between controllers (e.g. statefulset controller blocks replacing a not-ready instance, replicaset controller will spin up replacements for not ready pods)
+                  * Morten: running not ready, which can’t be evicted, also similarly in between as described above
+                  * Jordan: KKJJ
+                  * the only question is who should own driving the change forward, sig-apps or sig-node?
+                  * API is GA, but has a couple really sharp edges
+                  * Outcome: there’s agreement that we need to change the behavior but with an explicit opt-in
+                  * Next step:
+                  * KEP proposing a solution, linking existing threads/meetings/issues/PRs.
+                  * AI: identify at least a couple people (ideally from a couple companies) to prep for initial solution in 1.24
+                  * [ravig/Filip] Workload controller status:
+                  * https://github.com/kubernetes/enhancements/pull/2833/files
+                  * September 20th, 2021 [Recording]
+                  * Intro
+                  * Led by Maciej Szulik
+                  * Announcements
+                  * SIG Apps Updates during KubeCon NA 2021: https://sched.co/lV8F 
+                  * Discussion
+                  * [Sydney Ko] Custom controller to deploy applications
+                  * Slides that would have been presented: https://drive.google.com/file/d/1vFR1ATRlhi4v1YctxwI8pbzaLLkvUkht/view 
+                  * Grouping sets of dependant deployments 
+                  * Manage versions dependencies 
+                  * Supports MaxUnavailable and MaxSurge for rolling
+                  * HorizontalPodAutoscaler compatible, VerticalPodAutoscaler in progress
+                  * Allowing rolling incompatible versions
+                  * Minimizing the required footprint unlike Blue-Green which requires 200% during rollout
+                  * [Maciej Szulik] Bug scrub
+September 6th, 2021 - cancelled (Labor Day in US)
+August 23rd, 2021 - cancelled
+August 9th, 2021 [Recording]
+                  * Intro
+                  * Led by Ken Owens
+                  * Announcements
+                  * -
+                  * Discussions
+                  * [Riaan] The 7 ControllerRevision Endpoints are the only remaining Apps endpoints without Conformance tests. ii plan to address these endpoints in 1.23.
+                  * Any ideas, input or support would be welcome. 
+                  * Create one test in ControllerRevision.go 
+July 26th, 2021 [Recording]
+                  * Intro
+                  * Led by Maciej Szulik
+                  * Announcements
+                  * none
+                  * Discussion
+                  * [soltysh] --delete-all-terminated-pods flag to KCM:
+https://github.com/kubernetes/kubernetes/pull/103486
+AI: Ken to request a KEP for this change
+                  * [alculquicondor] Job requirements for training https://github.com/kubeflow/tf-operator/issues/1303
+                  1. Change completions
+                  2. Exit codes, see https://github.com/kubernetes/kubernetes/issues/17244 
+                  3. Percentage no of completions 
+                AI: 1 and 2 are to be pursuit by alculquicondor, 3 is awaiting more information
+                  * [ravisantoshgudimetla] Consolidate workload controllers status
+https://github.com/kubernetes/enhancements/pull/2833
+                  1. All workloads
+                  2. All controllers in k8s
+                AI: ravisantoshgudimetla will cover 1 in KEP, 2 is to be discussed with sig-arch
+                  * [iterion] CronJob TimeZone:
+https://github.com/kubernetes/kubernetes/pull/102889 
+AI: get sig-arch approval, iterion
+                  * [sahilvv] GA TTL After Finished Controller
+https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/592-ttl-after-finish 
+AI: GA in 1.23, done by sahilvv
+July 12th, 2021 - cancelled
+June 28th, 2021 - cancelled
+June 14th, 2021 [Recording]
+                  * Intro
+                  * Led by Matt Farina
+                  * Announcements
+                  * Matt Farinais stepping down as lead
+                  * Discussion
+                  * Demo of the devfile 
+                  * https://github.com/devfile/api [Mario Loriedo, Ida Olsen, Andreas Resios]
+                  * Washing the Conformance testing dishes for SIG Apps & cleaning up more Apps endpoint technical debt. Can we please get `/Approve` to get these rolling through the testgrid before test freeze.
+Was already reviewed. Thank you @ravisantoshgudimetla [Riaan]
+                     * Write StatefulSet List, Patch & DeleteCollection Test +3 endpoints #102254
+                     * Write StatefulSet Patch, Read and Replace Status test +3 #102256
+                     * Write Patch, Read and Replace DeploymentStatus test +1 #102260
+
+
+May 31st - Cancelled
+                     * Cancelled due to Memorial Day
+May 17th
+                     * Cancelled
+May 3rd [Recording]
+                     * Intro
+                     * Led by Janet Kuo
+                     * Announcements
+                     * SIG Apps enhancements liaison: 1-2 enthusiastic contributors who agree to act as point person for communicating with the Release Team / Enhancements + Comms Teams during a release cycle about the status of KEPs going into the release.
+                     * Ravi is interested 
+                     * Discussion
+                     * Promote DaemonSet MaxSurge to beta. [Ravi]
+                     * https://github.com/kubernetes/enhancements/pull/2665
+                     * Mopping up the last Apps endpoint missing conformance tests can we please get `/LGTM` & `/Approve` to get them on the test grid [Riaan]:
+                     * Write AppsV1DaemonSetStatus test - +3 endpoints PR #100507
+                     * Write Read, Patch & Replace Replictest Status +3 endpoints #101260
+                     * Write ReplicaSet List and DeleteCollection test +2 endpoints #101261
+                     * StatefulSet MaxUnavailable [mayank]
+                     * https://github.com/kubernetes/kubernetes/pull/82162
+                     * https://github.com/kubernetes/enhancements/pull/1010
+April 19th
+                     * Intro
+                     * Led by Maciej Szulik
+                     * Announcements
+                     * - 
+                     * Discussion
+                     * Demo on Jib CLI [Mridula Peddada]
+                     * Metrics for Job controller [alculquicondor] https://github.com/kubernetes/kubernetes/issues/98434
+                     * https://github.com/kubernetes/enhancements/pull/2616
+                     * Indexed Jobs with stable hostnames [alculquicondor]
+https://github.com/kubernetes/kubernetes/issues/99497
+                        * https://github.com/kubernetes/enhancements/pull/2630
+                        * MinReadySeconds for StatefulSets[ravig]
+https://github.com/kubernetes/kubernetes/issues/65098 
+https://github.com/kubernetes/enhancements/pull/2607
+
+
+
+
+April 5th
+                        * Cancelled due to Easter Monday (holiday in many countries). 
+
+
+March 22nd - cancelled
+March 8th
+                        * Intro
+                        * Led by Ken Owens
+                        * Announcements
+                        * Contributor survey: https://www.surveymonkey.com/r/k8scommsurvey2021 
+                        * Discussion
+                        * Adding more to common labels [Farina]
+                        * Discussed labels vs annotations for the fields
+                        * Specifically discussed icon, owner, and repo
+                        * Matt Farina will take this to the mailing list and open an issue to add them
+                        * Lazy consensus was ok with all of this
+                        * https://github.com/cloud-ark/kubeplus [Devdatta Kulkarni]
+                        * Conformance progress: [Riaan kleinhans]
+                        * Update: StatefulSet Replica scaling to include Patch Scale +1 endpoint #98126 Merged to Conformance
+                        * This 2 PR will be ready to Merged to Conformance by 26 Feb - need /lgtm & /approve
+                        * Promote Read, Replace and Patch ReplicaSetScale test to Conformance +3 endpoints #99282 
+                        * Promote Read, Replace and Patch DeploymentScale test to Conformance +3 endpoints #99281 
+                        * This three PR’s moves Apps endpoint conformance cover from 48% in 1.20 to over 60% in 1.21.
+                        *                           * Thank you for all the support!
+                        * 12 CronJob endpoints were Graduated from Beta to GA with Conformance tests. Thank you Maciej.
+                           * Conformance lifecycle tests vs. smaller individual tests [Riaan kleinhans]
+                           * Having single test per resource would be the gold standard
+                           * It is not an easy task and is hardly ever achieved.
+                           * Some examples would be shared.
+                           * In the e2e test guide the service.go test is quoted as an example for good tests, containing 16 conformance test testing behaviours 
+
+
+February 22nd
+                           * Intro
+                           * Led by 
+                           * Announcements
+                           * Discussion
+                           * Conformance progress: [Riaankl]
+                           * Update: StatefulSet Replica scaling to include Patch Scale +1 endpoint #98126 Merged to Conformance
+                           * This 2 PR will be ready to Merged to Conformance by 26 Feb - need /lgtm & /approve
+                           * Promote Read, Replace and Patch ReplicaSetScale test to Conformance +3 endpoints #99282 
+                           * Promote Read, Replace and Patch DeploymentScale test to Conformance +3 endpoints #99281 
+                           * This three PR’s moves Apps endpoint conformance cover from 48% in 1.20 to over 60% in 1.21.
+                           *                              * Thank you for all the support!
+                              * February 8
+                              * Intro
+                              * Led by Adnan
+                              * Announcements
+                              * SIG Apps chairs update
+                              * Adnan to step down
+                              * Nominating Maciej (@soltysh) as new co-chair
+                              * Discussion
+                              * Where should new code contributors to the workload controllers get started?
+                              * Updates on work in flight
+                              * CronJob KEP
+                              * Graduate CronJob to stable 
+                              * PDB to GA in upcoming release
+                              * Needs review of PRs:
+                              * https://github.com/kubernetes/kubernetes/pull/98127
+                              * https://github.com/kubernetes/kubernetes/pull/98128
+                              * https://github.com/kubernetes/kubernetes/pull/98346
+                              * Any questions on Conformance progress? [Riaankl]
+                              * Umbrella Issue: Apps Endpoints without Conformance test #98640
+                              * Please reach out to ii.coop Riaankl on slack or Riaan@ii.coop
+                              * Triage
+January 25
+
+
+                              * Intro
+                              * Led by Matt Farina
+                              * Discussion
+                              * Annual Report - https://github.com/kubernetes/community/blob/master/committee-steering/governance/annual-reports.md 
+                              * Open KEPs (alculquicondor@, adtac@):
+                              * Stopped Job: https://github.com/kubernetes/enhancements/pull/2234
+                              * @maciej reviewing
+                              * Random Pod deletion on downscale: https://github.com/kubernetes/enhancements/pull/2233
+                              * @maciej reviewing
+                              * Adding Job controller Metrics (alculquicondor@)
+                              * @maciej wants metrics. Not added due to lack of time. On a growing todo list. Also relates to cronjob.
+                              * https://eng.lyft.com/improving-kubernetes-cronjobs-at-scale-part-1-cf1479df98d4
+                              * https://eng.lyft.com/how-we-learned-to-improve-kubernetes-cronjobs-at-scale-part-2-of-2-dad0c973ffca 
+                              * Writing as an enhancement would enable documentation
+                              * Start by opening issue
+                              * PDB to GA:
+                              * https://github.com/kubernetes/kubernetes/pull/98128
+                              * https://github.com/kubernetes/kubernetes/pull/98127
+                              * https://github.com/kubernetes/kubernetes/pull/98346
+                              * Conformance testing of Apps endpoints
+                              * @hh ( hh@ii.coop )& @riaankl (riaan@ii.coop)
+Apps Endpoints in GA
+Apps Endpoints without conformance tests
+Conformance test requirements
+
+
+
+
+January 11th
+                                 * Intro
+                                 * Led by Adnan Abdulhussein 
+                                 * Discussion
+                                 * (ahg-g, alculquicondor, adtac) Job API enhancements:
+                                 * Stopped flag in job api: https://github.com/kubernetes/kubernetes/issues/97170 
+                                 * KEP https://github.com/kubernetes/enhancements/pull/2234/files
+                                 * Array Job: https://github.com/kubernetes/kubernetes/issues/97169, https://github.com/kubernetes/kubernetes/pull/18260/files 
+                                 * KEP https://github.com/kubernetes/enhancements/pull/2245/files 
+                                 * Graduating job ttl to beta: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/592-ttl-after-finish 
+                                 * KEP https://github.com/kubernetes/enhancements/pull/2246/files 
+                                 * API Sts MaxUnavailable
+                                 * https://github.com/kubernetes/kubernetes/pull/82162
+                                 * PDB GA (holding for prod readiness?)
+                                 * https://github.com/kubernetes/enhancements/pull/2114
+                                 * Conformance testing of Apps endpoints (current progress, technical debt)
+                                 * December 14th
+                                 * Intro
+                                 * Led by Ken Owens
+                                 * Announcements
+                                 *                                  * Discussion
+                                 * (alculquicondor) delete priority (https://github.com/kubernetes/enhancements/pull/1828, https://github.com/kubernetes/enhancements/pull/1888, https://github.com/kubernetes/kubernetes/issues/96748)
+                                 * PDBs to GA KEP needs review: https://github.com/kubernetes/enhancements/pull/2114
+                                 * MaxUnavailable for StatefulSet is in progress, please review
+https://github.com/kubernetes/kubernetes/pull/82162 
+                                 * (ahg-g) Job API enhancements:
+                                 * bit.ly/k8s-job-orchestration
+                                 * Array Job: https://github.com/kubernetes/kubernetes/issues/97169, https://github.com/kubernetes/kubernetes/pull/18260/files 
+                                 * Conformance testing of Apps endpoints and current progress
+                                 * A look at Conformance technical debt
+                                 * Input and suggestions from SIG Apps on conformance testing would be appropriated. - Contact persons. @riaankl (riaan@ii.coop)
+                                 * Triage
+November 30th
+Canceled due to it following the US holiday week.
+November 2nd
+                                 * Intro
+                                 *                                  * Announcements
+                                 * 1.20.0-beta.1 released Tuesday
+                                 * Discussion
+                                 * Upcoming cancelations
+                                 * In 2 weeks (Nov 16th) due to KubeCon/CloudNativeCon
+                                 * Monday after US Thanksgiving - 30th Nov?
+                                 * December 28th (Holiday break for many)
+                                 * The notion of failed in controllers
+https://github.com/kubernetes/kubernetes/issues/88896 
+                                 * Kenneth to start a PR in docs repo for Workloads FAQ page
+
+
+                                 * Triage
+
+
+October 19th
+                                 * Intro
+                                 * Led by Adnan Abdulhussein
+                                 * Announcements
+                                 * 1.20.0-alpha.3 scheduled for tomorrow (see schedule)
+                                 * GCR Going away eventually…
+                                 * https://github.com/kubernetes/k8s.io/issues/1343
+                                 * https://cloud.google.com/artifact-registry/docs/transition/transition-from-gcr#compatibility 
+                                 * Discussion
+                                 * Beta APIs
+                                 * Starting in 1.20 beta APIs have 3 releases (or 9 months) to graduate or increment beta APIs.
+                                 * CronJob and PDBs: document the plan
+                                 * PDB open KEPs
+                                 * https://github.com/kubernetes/enhancements/pull/1501
+                                 * https://github.com/kubernetes/enhancements/pull/1502 
+                                 * targeting 1.21
+                                 * CronJob
+                                 * targeting 1.20 for alpha controller
+                                 * Targeting the new controller going beta in 1.21. It would be the default then. GA the resource at this point.
+                                 * Triage
+October 5th
+                                 * Intro
+                                 * Led by Matt Farina
+                                 * Announcements
+                                 * Introducing 2 new labels: needs-triage and triage/accepted labels  
+                                 * Discussion
+                                 * Enhancement slip… https://docs.google.com/spreadsheets/d/1fVWRlZ7y8DmA8ygIPoVtFMPQlKjM707c0qlQEHaqwnc/edit#gid=0
+                                 * PDBs to GA [mortent]
+                                 * Q: Do we need to change API?
+                                 * Q: What is the scope of the work?
+                                 * Project: https://github.com/orgs/kubernetes/projects/36
+                                 * KEPs:
+                                 * https://github.com/kubernetes/enhancements/pull/1501
+                                 * https://github.com/kubernetes/enhancements/pull/1502
+                                 * DS MaxSurge KEP https://github.com/kubernetes/enhancements/pull/1590
+                                 * CronJob KEP was merged and new controller impl is in development. This or next week they hope to merge new impl.I
+Sept 21st
+                                 * Intro 
+                                 * Led by: Ken Owens
+                                 * Discussion
+                                 * project OpenKruise(https://openkruise.io/en-us/) 
+From Liz Rice on the TOC, “OpenKruise is experimenting with a number of workload-related resource definitions, some of which are enhancements to existing core K8s resources. We're happy to see these experiments and want to support them, but we wondered if it makes more sense for them to belong within the purview of the Kubernetes project rather than as a standalone project? My understanding is that OpenKruise intends to eventually contribute successful experiments to upstream Kubernetes anyway.
+
+There's also a question about project scope. If the Kubernetes project would actually prefer these experiments to take place in a separate project, does that make OpenKruise the natural home for all workload-related CRD ideas, or some other scope?“
+                                 * CronJob to GA for review
+https://github.com/kubernetes/enhancements/pull/1996 replaces https://github.com/kubernetes/enhancements/pull/978 with minor changes discussed during earlier sig-apps calls (@soltysh)
+                                    * Requesting review of maxUnavailable for StatefulSets PR https://github.com/kubernetes/kubernetes/pull/82162 (@krmayankk)
+
+
+Sept 7th
+                                    * Cancelled due to US holiday (Labor Day)
+August 24th
+                                    * Intro
+                                    * Led by: Ken Owens
+                                    * Announcements
+                                    * Demo
+                                    * Discussion
+                                    * Failed pods handling https://github.com/kubernetes/kubernetes/issues/91672 (kubelet eviction, affinity, …) should we clean them with a delay? [tnozicka]
+                                    * Bug scrub
+                                    * [ant31] ApplicationCRD 
+                                    * Cost based scaling down of pods KEP [ingvagabund]
+                                    * KEP: https://github.com/kubernetes/enhancements/pull/1888
+                                    * Original issue https://github.com/kubernetes/kubernetes/issues/4301
+                                    * Open Discussion
+August 10th
+                                    * Intro
+                                    * Led by: Adnan Abdulhussein
+                                    * Announcements
+                                    * Demo
+                                    * Discussion
+                                    * Bug scrub
+                                    * Open Discussion
+July 27th [Recording]
+                                    * Intro
+                                    * Led by: Janet Kuo
+                                    * Announcements
+                                    * Demo
+                                    * Discussion
+                                    * Bug scrub
+                                    * Open Discussion
+July 13th [Recording]
+                                    * Intro
+                                    * Led by: Janet Kuo
+                                    * Announcements
+                                    * Meet Our Contributors gives you a monthly one-hour opportunity to ask questions about our upstream community, watch interviews with our contributors, and participate in peer code reviews. Ping @paris if you’re interested.
+                                    * Demo
+                                    * Discussion
+                                    * DaemonSets surge KEP [clayton]
+                                    * Deployment Blue/Green Strategy [karl]
+                                    * RFC: Blue/Green Deployment Strategy 
+                                    * Open Discussion
+June 29th [Recording]
+                                    * Intro
+                                    * Led by: Matt Farina
+                                    * Announcements
+                                    * Demo
+                                    * Chartcenter.io Central Helm charts  repository for community
+                                    * Use as one central helm repo with the helm client
+                                    * In the UI you can check chart dependencies as docker images and subcharts, vulnerability analysis of docker images
+                                    * Discussion
+                                    * CronJob control rewrite work has begun. Will not be ready for 1.19.
+                                    * Open Discussion
+                                    * June 15th
+                                    * Intro
+                                    * Led by: Adnan Abdulhussein
+                                    * Announcements
+                                    * Demo
+                                    * Discussion
+                                    * Delete priority annotations KEP
+                                    * PVC created by statefulset will not be auto removed · Issue #55045 [Matthew, KK]
+                                    * Also the scale up/down use case 
+                                    * Community meeting this week (SIG Apps is on the agenda)
+                                    * StatefulSet deletion 
+                                    * CronJob 
+                                    * Open Discussion
+                                    * Bug scrub next time?
+                                    * Less than 2 weeks from code freeze (25th June), call out any PRs that need attention
+June 1st
+                                    * Intro
+                                    * Led by: Kenneth Owens
+                                    * Bug scrub
+                                    * https://github.com/kubernetes/enhancements/tree/master/keps/sig-multicluster/1645-multi-cluster-services-api
+May 18th
+                                    * Intro
+                                    * Led by: Kenneth Owens
+                                    * Co-hosts(s): Adnan Abdulhussein
+                                    * Announcements
+                                    *                                     * Demo
+                                    *                                     * Discussion
+                                    * May 4th [Recording]
+                                    * Intro
+                                    * Led by: Janet Kuo
+                                    * Co-hosts(s): Adnan Abdulhussein
+                                    * Announcements
+                                    * Working with KK from SIG Storage on StatefulSet Volume resizing
+                                    * Demo
+                                    * kpt [pwittrock, mortent]
+                                    * Discussion
+April 20th
+                                    * Intro
+                                    * Led by: Matt Farina 
+                                    * Co-hosts(s):
+                                    * Announcements
+                                    *                                     * Discussion
+                                    * April 6th
+                                    * Intro
+                                    * Led by: Adnan Abdulhussein
+                                    * Co-hosts(s):
+                                    * Announcements
+                                    *                                     * Discussion
+                                    * 
+
+March 23rd
+                                    * Intro
+                                    * Led by: Ken Owens
+                                    * Co-hosts(s):
+                                    * Announcements
+                                    * CNCF Operator WG [mattfarina]
+                                    * CNCF Air Gapped WG [mattfarina]
+                                    * Both meetings can be found on the CNCF calendar
+                                    * Discussion
+                                    * KEP to extend supported Kubernetes versions for a year https://github.com/kubernetes/enhancements/pull/1497 
+                                    * StatefulSet volume resizing [Ken]
+                                    * Sidecars delayed [Ken] - https://github.com/kubernetes/enhancements/issues/753#issue comment-597372056 
+March 9th
+                                    * Intro/Agenda
+                                    * Led by: Matt
+                                    * Co-hosts(s):
+                                    * Announcements:
+                                    * KubeCon/CloudNativeCon EU postponed to July/August
+                                    * Housekeeping: 2018 meeting minutes moved to a separate doc (linked at bottom below)
+                                    * Discussion
+                                    * Sidecar implementation delayed to 1.19 - https://github.com/kubernetes/kubernetes/pull/80744 
+                                    * CronJob to GA… how are we going to proceed?
+                                    * StatefulSet volume resizing. Who is the owner and how should we proceed?
+                                    * Upgrade your API versions. Issues can arise when upgrading to 1.17.
+
+
+February 24th [Recording]
+                                    * Intro/Agenda
+                                    * Led by: Janet Kuo
+                                    * Co-hosts(s): Matt Farina
+                                    * Announcements:
+                                    * Discussion
+                                    * implement job allocation completions index enhancement https://github.com/kubernetes/enhancements/pull/1072 
+                                    * Previous effort https://github.com/kubernetes/kubernetes/issues/14188
+                                    * Pod Disruption Budget [Morten]
+                                    * https://github.com/kubernetes/enhancements/pull/1501
+                                    * https://github.com/kubernetes/enhancements/pull/1502
+                                    * StatefulSet feature - volume resizing [Ken]
+                                    * Reconcile PVC
+                                    * Previously https://github.com/kubernetes/enhancements/pull/660 and https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!msg/kubernetes-sig-apps/ffClkRzptdA/DH36i9J2GwAJ - KEP needs some cleanup
+                                    * CronJob GA (doesn’t seem like there is motion - is there interest?)
+                                    * Barni: https://github.com/kubernetes/enhancements/pull/978 Addressed all review comments. Waiting for LGTM approval. 
+                                    * Demo
+                                    * GKE Application Manager [Janet] - 10 mins 
+February 10th
+                                    * Intro/Agenda
+                                    * Led by: Kenneth Owens
+                                    * Co-hosts(s):
+                                    * Announcements:
+                                    * Discussion
+                                    * January 27th
+                                    * Intro/Agenda
+                                    * Led by: Adnan Abdulhussein
+                                    * Co-hosts(s):
+                                    * Announcements:
+                                    * Discussion
+                                    * New KEP: Add kep of inplace-update-pods-for-apps https://github.com/kubernetes/enhancements/pull/1462 
+                                    * Inputs/reviewer from sig-apps for: “Support Volume Expansion Through StatefulSets” https://github.com/kubernetes/enhancements/issues/661
+                                    * SIG Apps interest in https://github.com/kubernetes/kubernetes/issues/55045 - PVC created by statefulset will not be auto removed
+                                    * Follow up on PDBs. Need review of updates to KEP:
+                                    * https://github.com/kubernetes/enhancements/pull/1501
+                                    * https://github.com/kubernetes/enhancements/pull/1502
+January 13th
+                                    * Intro/Agenda
+                                    * Led by: Matt Farina
+                                    * Co-hosts(s):
+                                    * Announcements:
+                                    * Discussion
+                                    * CronJob GA KEP
+                                    * Feedback from Sig APPS review
+                                    * [soltysh, liggit] Dual controllers (old and new coexist). Feature flag for new controller. alpha (disabled), beta(enabled, can be disabled), ga(enabled)
+                                    * [MattFarina, liggit] API will track the controller since GAing the API implies GAing scalable implementation
+                                    * [liggit] More tests around scheduling guarantees (skew, latency etc)
+                                    * [liggit] Metrics to measure controller performance: latency
+                                    * [barni] Add a .spec.enableJitter  (allow say 10% jitter)
+                                    * PDB issues and PRs that need review (PDB to GA project) (mortent@)
+                                    * Feedback needed
+                                    * several "what should the behavior be?" type issues that go back to the original design/intent
+                                    * are there docs from the original design?
+                                    * resources: ken, matt liggett, davidopp
+                                    * update KEP with table defining behavior (can start in a doc/spreadsheet then graft into KEP)
+                                    * API inputs (min/max, absolute/percent)
+                                    * Types of pods encountered (controlled/uncontrolled, opending/running/crashlooping/terminating, etc)
+                                    * Types of parents encountered (absent, error, no /scale, etc)
+                                    * CrashLoopBackoff Pod cannot be evicted because of PDB
+                                    * Allow deletion of pending pods when using PDBs
+                                    * Check if resources implement scale in disruption controller
+                                    * Handle errors better in the disruption controller
+                                    *  Add more tests for the pod disruption budget endpoints
+                                    * Add conditions to status for PDBs
+                                    * [ashish] ExecutionHooks
+                                    * KEP: https://github.com/kubernetes/enhancements/blob/master/keps/sig-storage/20190120-execution-hook-design.md#proposal 
+                                    * PR https://github.com/kubernetes-sigs/execution-hook/pull/4
+December 30th
+                                    * Cancelled due to holiday period
+December 16th [Recording]
+                                    * Intro/Agenda
+                                    * Led by: Matt Farina
+                                    * Co-hosts(s): Janet Kuo, Adnan Abdulhussein
+                                    * Announcements:
+                                    * Discussion
+                                    * Application Navigator - https://github.com/kappnav - Chris Vignola
+                                    * Built their own controller to work on the Application CRD. Started prior to our controller development
+                                    * Their controller has a top level status (Red/yellow/green) to know the status of the full application
+                                    * The status and actions (can have custom actions) are specified via configmaps. If they were to do it over again they would look at CRDs instead. The status is calculated via JS code.
+                                    * Have the ability to create an application from metadata on deployments and statefulsets. Creates an App CR
+                                    * Requires cluster admin to install but can install as many instances as you like. Support as a namespaced deployment where different teams can have their own app navigator
+                                    * Soft relationship with Kabanero (which requires OpenShift). This works on vanilla Kubernetes.
+                                    * [ecordell/nhale] Addon Discovery 
+                                    * https://github.com/njhale/addon-discovery
+                                    * Test flakes… https://github.com/kubernetes/kubernetes/issues/86179#issuecomment-566133712 
+                                    * A design doc to move cronjob to GA is being developed by folks at Google
+December 2nd [Recording]
+                                    * Intro/Agenda
+                                    * Led by: Adnan Abdulhussein
+                                    * Co-hosts(s): Janet Kuo
+                                    * Announcements:
+                                    * Discussion
+                                    * Data Protection Working Group - Xing Yang and Dave Smith-Uchida
+                                    * https://docs.google.com/presentation/d/1qwsu82cDNJ06NvXJ5yDl9fPn8Ub9Sf7n9QIvabTOYh0/edit?usp=sharing
+                                    * Pod Disruption Budgets / PDBs (mortent@)
+                                    * Configurable defaults for PDBs: https://github.com/kubernetes/kubernetes/issues/35318
+                                    * When is it safe to terminate a pod without considering PDBs: https://github.com/kubernetes/kubernetes/pull/83906
+                                    * [michaelgugino] Draining without eviction:
+                                    * https://github.com/kubernetes/kubernetes/pull/85571
+                                    * https://github.com/kubernetes/kubernetes/pull/83906
+                                    * [michaelgugino] Considering healthy replicas rather than allowedDisruptions: https://github.com/kubernetes/kubernetes/pull/81175
+                                    *                                     * Were there changes to sidecar containers that should be noted in 1.17 release notes?
+November 18th
+                                    * Cancelled due to KubeCon
+November 4th
+                                    * Intro/Agenda
+                                    * Led by: Kenneth Owens
+                                    * Co-hosts(s): Adnan Abdulhussein, Janet Kuo, Matt Farina
+                                    * Announcements:
+                                    * KubeCon intro and deep-dives
+                                    * Intro: Tues 19th 4:25pm
+                                    * Deep Dive: Wed 20th 3:20pm
+                                    * Code freeze Nov 14th
+                                    * Does anyone need anything?
+                                    * MaxUnavailable PR review for api , implementation PR coming in by Monday 
+                                    * Demo (10-15 mins)
+                                    * Discussion 
+                                    * Recommended labels for apps: how to track contributions made by multiple automation tools in the full toolchain? (@janetkuo)
+                                    * e.g. I want to understand which combination of tools are being used
+                                    * Idea (hacky) - array-valued labels: .../toolchain.1, .../toolchain.2, etc. 
+                                    * Open Discussion
+                                    * Steve Pousty wanted to talk onboarding experience for developers
+                                    * Considers the experience terrible
+                                    * October 21st
+                                    * Intro/Agenda
+                                    * Led by: Matt Farina
+                                    * Co-hosts(s): Kenneth Owens
+                                    * Announcements:
+                                    * Demo (10-15 mins)
+                                    *                                     * Discussion
+                                    * KEP for resource types for common applications - https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/0032-portable-service-definitions.md 
+                                    * Agenda for KubeCon Deep Dive
+                                    * Cluster-scoped Application CRD https://github.com/kubernetes-sigs/application/issues/111 [@barney-s]
+                                    * Open Discussion
+                                    * OAM spec 
+                                    * Not everyone needs to know on Yaml. Useful in enterprise where there are a large no of developers. 
+                                    * Instead of N k8s yamls/apis each developer needs to learn, they learn M OAM specs. The idea is M << N, lighter weight.
+                                    * A Deployable Specification
+                                    * Platform neutral => oam spec translated to k8s spec or azure fn spec 
+                                    * Constructs
+                                    * Components Schematics (types: server, function etc + parameters) - developer
+                                    * Scopes - horizontal component and configs (health, iam, network) cluster operator
+                                    * Traits - dev/operator concerns like scale that applies to component types 
+                                    * ApplicationConfig - (component + traits)[] + scopes[]
+                                    * Generalized and open take on AWS SAM which is focussed on AWS Serverless
+                                    * App CRD
+                                    * Grouping construct, not a deployable object
+                                    * Operator concerns are built as separate CRDs by referring to App CRD (example ADM CRDs, SLO crds etc)
+October 7th
+                                    * Intro/Agenda
+                                    * Led by: Adnan Abdulhussein
+                                    * Co-hosts(s): Kenneth Owens
+                                    * Announcements:
+                                    * Cheryl, CNCF - would anyone like to present Application CRDs to CNCF End User Community on October 17th at 9AM-10AM PT?
+                                    * Looking for 15 mins presentation + 15 mins Q&A
+                                    * Cheryl to send invitation to Kenneth - Done
+                                    * 1.17 Release team intro (@jeefy)
+                                    * 3 weeks into the release schedule
+                                    * Enhancements freeze next Tues (Oct 15th)
+                                    * Code freeze Nov 14th
+                                    * Release Dec 9th
+                                    * Demo (10-15 mins)
+                                    *                                     * Discussion
+                                    * Cluster-scoped Application CRD https://github.com/kubernetes-sigs/application/issues/111 [@barney-s]
+                                    * Review for RS expectations bug fix https://github.com/kubernetes/kubernetes/pull/82572 [tnozicka]
+                                    * Open Discussion
+                                    * StatefulSet MaxUnavailable
+                                    * Do we want an alpha feature gate around it?
+ Anonimowy: dynia 
+
+
+
+September 23rd [Recording]
+                                    * Intro/Agenda
+                                    * Led by: Janet Kuo
+                                    * Co-hosts(s): Kenneth Owens
+                                    * Announcements:
+                                    * Steering committee elections are happening now. See your email for a ballot. If you didn’t get one but should have see the announcement at https://groups.google.com/forum/#!topic/kubernetes-dev/kHt8BbN6MQA 
+                                    * App CRD released https://github.com/kubernetes-sigs/application/releases
+                                    * Demo (10-15 mins)
+                                    *                                     * Discussion
+                                    * Status Standardization KEP -  https://github.com/kubernetes/enhancements/pull/1246 [@barney-s]
+                                    * Replicat Set replacement - https://github.com/kubernetes/kubernetes/pull/80004
+                                    * Stateful Set Volume Resizing https://github.com/kubernetes/enhancements/issues/661
+                                    * ReplicaSet expectations https://github.com/kubernetes/kubernetes/pull/82572 , state of expectations in general, status updating
+                                    * CronJob GA - KEP
+
+
+September 9th
+                                    * Intro/Agenda
+                                    * Led by: Matt Farina
+                                    * Co-hosts(s): 
+                                    * Announcements:
+                                    *                                     * Demo (10-15 mins)
+                                    *                                     * Discussion
+                                    * Discuss .status standardization
+                                    * CronJob GA status
+                                    * PDB GA status
+                                    * Kubernetes 1.14 CronJob heads up. Once you pass 501 jobs in the cluster CronJobs stop scheduling.
+                                    * PRs needing cherry picking… https://github.com/kubernetes/kubernetes/pulls?utf8=%E2%9C%93&q=is%3Apr+is%3Aopen+label%3Asig%2Fapps+cherry+pick 
+                                    * Updating “[sig-cli] Kubectl client [k8s.io] Guestbook application should create and stop a working application [Conformance]” to remove Linux-specific redis dependency. Can anyone from SIG-Apps review, or decline since there’s existing coverage available for apps/deployment?  [@patricklang]
+                                    * Ref: Aug 14 SIG-CLI meeting
+                                    * Issue: 80534
+                                    * Source: test/e2e/kubectl/kubectl.go
+                                    * Proposal (preferred) 1. If the goal is to verify basic kubectl create usage (and not end to end app behavior), then reuse something from the OS-agnostic test image (agnhost)
+                                    * Kubernetes is covered in other areas already, so this could be simplified down.
+                                    * Feedback from Tomas: check service IP / port / … env var injection coverage
+                                    * Use sig-apps-pr-reviews alias to get an ACK
+                                    * Proposal 2. If this is seen as a broad end to end test signal that represents behaviors outside of CLI (services, load balancers), then find an alternative that doesn’t depend on redis or build a new one in agnhost
+                                    * Review for e2e watch fixes https://github.com/kubernetes/kubernetes/pull/75111
+                                    * https://github.com/kubernetes/enhancements/pull/1010 (maxUnavailable Proposal needs an lgtm) (@Tomas Nozicka to review)
+August 26th
+                                    * Intro/Agenda
+                                    * Led by: Matt Farina
+                                    * Co-hosts(s): 
+                                    * Announcements:
+                                    *                                     * Demo (10-15 mins)
+                                    *                                     * Discussion
+                                    * App CRD release
+
+
+August 12th [Recording]
+                                    * Intro/Agenda
+                                    * Led by: Kenneth Owens 
+                                    * Co-hosts(s): Janet, Adnan
+                                    * Announcements:
+                                    * First week doing bi-weekly meetings
+                                    * Apps CRD release
+                                    * Demo (10-15 mins)
+                                    * Octant - Bryan Liles
+                                    * Discussion
+                                    * PDB GA
+                                    * https://github.com/kubernetes/kubernetes/issues/66811 (1.16 target)
+                                    * CronJob potential changes
+                                    * https://github.com/kubernetes/enhancements/pull/1145 (Lets add comments)
+                                    * Check In on sidecar (1.16 alpha target)
+                                    * https://github.com/kubernetes/kubernetes/pull/79649
+                                    * https://github.com/kubernetes/kubernetes/pull/80744
+                                    * TTLAfterFinished controller for Pods (1.16 alpha target)
+                                    * https://github.com/kubernetes/kubernetes/pull/80957
+                                    * StatefulSet MaxUnavailable (1.16 alpha)
+                                    * https://github.com/kubernetes/enhancements/pull/1010
+                                    * Long term fix for spurious rollouts due to mutating admission controller
+                                    * leverage server side apply maybe?
+
+
+July 29th
+                                    * Intro/Agenda
+                                    * Led by Adnan Abdulhussein
+                                    * Co-hosts(s): Matt Farina
+                                    * Demo
+                                    *                                     * Discussion Topic
+                                    * New CronJob concurrency policy: CatchUp (https://github.com/kubernetes/enhancements/pull/1145) - (Kewei @kolorful)
+                                    * Should SIG Apps move to biweekly calls?
+                                    * Everyone agreed that bi-weekly works for now given the level of content
+                                    * TODO(mattfarina):
+                                    * Email the list on the change
+                                    * If no push back move to bi-weekly immediately (no meeting next Monday)
+                                    * Then calendar and community repos need update
+                                    * KubeCon San Diego: intro and deep-dive
+                                    * Code walkthrough for deep dive?
+                                    * Tomas volunteered to do a code walkthrough
+                                    * TODO(janet): Email the list to get topics for deep-dive
+                                    * Intro ideas:
+                                    * Where to contribute and how
+                                    * Show the workload controllers we have and provide an overview
+                                    * We could/should have a face to face at the contributor summit
+                                    * Good first issue / help wanted… missing this for apps related issues
+July 22nd
+                                    * Intro/Agenda
+                                    * Led by Kenneth Owens
+                                    * Co-hosts(s): 
+                                    * Demo
+                                    *                                     * Discussion Topic
+                                    * Some changes to domain names used in CRD definitions. The k8s.io/kubernetes.io domains are only for “core” APIs. For this case “core” will be defined. SIG sponsored projects will have x-k8s.io. There will be a grandfathering. Explicit guidance in the works. If it’s not a Kubernetes project it shouldn’t use the k8s.io or kubernetes.io domains.
+                                    * Waiting on review for maxUnavailable for statefulsets proposal https://github.com/kubernetes/enhancements/pull/1010 
+                                    * Bug scrub
+July 15th
+                                    * Intro/Agenda
+                                    * Led by Matt Farina
+                                    * Co-hosts(s): Kenneth Owens, Adnan, Janet 
+                                    * Demo
+                                    *                                     * Discussion Topic
+                                    * Long term fix for spurious rollouts due to mutating admission controller [Tomas] https://docs.google.com/document/d/10LFy30JTfTD3qgCsBZ2S8ZpuWao9mqT_xqkcbvPzVf4/edit
+                                    * Tomas to turn discussed proposal into KEP
+                                    * Waiting on review for maxUnavailable for statefulsets proposal https://github.com/kubernetes/enhancements/pull/1010 
+                                    * Bug scrub
+July 1st
+                                    * Intro/Agenda
+                                    * Led by Adnan Abdulhussein
+                                    * Co-hosts(s): Janet, Matt Farina
+                                    * Announcements
+                                    * Should we cancel next Monday (8th July) due to long weekend over July 4th?
+                                    * We should cancel next week
+                                    * Demo
+                                    * Discussion Topic
+                                    * CRD management - when an operator is installed more than once, two namespaces that do not relate to each other. How do we manage that? [Matt Farina]
+                                    * work with API machinery to document some of this
+                                    * Kubernetes 1.15 features
+                                    * PDB (Pod Disruption Budget) support for custom resources implementation
+                                    * PDB mutability implementation
+                                    * Fixed incorrect procMount defaulting (introduced in 1.12) which causes spurious rollouts
+                                    * TTLController to beta proposal [Janet] https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/0026-ttl-after-finish.md
+                                    * Open Discussion
+
+
+June 24th [Recording]
+                                    * Intro/Agendahttps://youtu.be/sa1N90ppJZs
+                                    * Led by Janet
+                                    * Co-hosts(s): Adnan
+                                    * Announcements
+                                    * Kubernetes 1.15 is out. Supported versions of Kubernetes are 1.13 - 1.15
+                                    * New Subproject: https://github.com/kubernetes-sigs/execution-hook
+                                    * Demo
+                                    * Discussion Topic
+                                    * [Stateful Application Data Management API KEP] https://github.com/kubernetes/enhancements/pull/1051 (@liyinan926)
+                                    * Sidecars KEP implementable? https://github.com/kubernetes/enhancements/pull/1109
+                                    * Open Discussion
+June 17th [Recording]
+                                    * Intro/Agenda
+                                    * Led by Adnan Abdulhussein
+                                    * Co-hosts(s): Matt Farina
+                                    * Announcements
+                                    * Today is 1.15.0 planned release date. That means 1.13 - 1.15 will be only supported versions by community
+                                    * Demo
+                                    * Discussion Topic
+                                    * [Statefulset Volume Expansion Kep] https://github.com/kubernetes/enhancements/pull/660
+                                    * This was originally scheduled for the 10th. Ken/Janet needs to take a look at it and we were unsure if they would be in attendance. Emailed them with request to look at it. Follow-up on the 17 for this. (Janet: I reviewed the PR and need to look at the google doc proposal)
+                                    * StatefulSets getting stuck
+                                    * https://github.com/kubernetes/kubernetes/issues/67250 
+                                    * https://github.com/kubernetes/kubernetes/issues/78007 
+                                    * https://github.com/kubernetes/kubernetes/pull/78709 
+                                    * https://github.com/kubernetes/kubernetes/pull/78182
+                                    * Controller walkthroughs?
+                                    * SIG Usability
+                                    * Could be accessibility, UX, a WG, etc. Discussion on mailing lists
+                                    * https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!msg/kubernetes-sig-apps/RD-yeLhG6fE/8uZJ7RR1AgAJ
+                                    * https://github.com/kubernetes/community/pull/3801 
+                                    * CNCF SIG App Delivery - https://lists.cncf.io/g/cncf-toc/topic/cncf_sig_app_delivery/31927976?p=,,,20,0,0,0::recentpostdate%2Fsticky,,,20,2,0,31927976 
+                                    * Sidecar KEP - need approval on API design https://github.com/kubernetes/enhancements/pull/919
+                                    * Waiting for MaxUnavailable for statefulset kep review[mayank]
+                                    * https://github.com/kubernetes/enhancements/pull/1010 
+                                    * Open Discussion
+                                    * June 10th
+                                    * Canceled due to lack of agenda items
+June 3rd [Recording]
+                                    * Intro/Agenda
+                                    * Led by Matt Farina
+                                    * Co-hosts(s): 
+                                    * Announcements
+                                    * Demo
+                                    * kuberig - https://github.com/teyckmans/kuberig - @Tom Eyckmans
+                                    * Discussion Topic
+                                    * KubeCon Update
+                                    * Operators, application card holder, people interested in getting started with SIG Apps
+                                    * How do we want to handle the next one? Need to refinancing the format
+                                    * If the discussion is not there maybe have prepared topics
+                                    * Maybe a walk through of writing a controller
+                                    * Discussion on describing applications and generating infra declarations instead of describing/declaring infra [matt farina]
+                                    * Waiting for MaxUnavailable for statefulset kep review[mayank]
+                                    * https://github.com/kubernetes/enhancements/pull/1010 
+                                    * Sidecars:
+                                    * API pr needs approval https://github.com/kubernetes/enhancements/pull/919, has had thumbs up by Tricking
+                                    * Waiting for review https://github.com/kubernetes/enhancements/pull/951
+                                    * Open Discussion
+
+
+May 27th
+                                    * Canceled due to Memorial Day (US/UK Holiday)
+May 20th
+                                    * Canceled due to KubeCon EU
+May 13th
+                                    * Intro/Agenda
+                                    * Led by Matt Farina
+                                    * Co-hosts(s): Ken Owens, Adnan Abdulhussein
+                                    * Announcements
+                                    * Janet Kuo new co-chair
+                                    * Next two SIG Apps meetings are canceled
+                                    * May 28th - 1.15.0-beta.1 released
+                                    * May 30th - Code Freeze
+                                    * May 31st - Docs Deadline - Open placeholder Prs
+                                    * KubeCon EU - 11am Thursday 23rd
+                                    * Discussion Topic
+                                    * Discuss tight loops / cascading failure impacting a cluster
+                                    * Recent bugs causing replicasets/schedulers placing pods on nodes that can’t run them.
+                                    * This behavior can lead to cluster instability
+                                    * As a longer term plan, a cross-SIG group needs to meet to figure this out
+                                    * Ken wants to keep the work needed for custom controllers to be at a minimum.
+                                    * https://github.com/kubernetes/kubernetes/issues/61886 
+                                    * Intersection of Deployment & Mutating Admission Controllers
+                                    * Bug triage
+                                    * When should we triage bugs as a group? In the SIG Apps meetings or in a separate situation?
+                                    * We are going to try fitting it into the normal meetings. If we outgrow that we will add additional time
+                                    * Triaging
+                                    * Walked through triaging some issues as a group
+                                    * Q: Is there a consensus on when we should close issues?
+A: If the issue no longer serves a purpose we can close it. Ken prefers to have people close their own issues or let the stale bot handle it.
+                                    *                                        * MaxUnavailable for statefulset kep review
+                                       * https://github.com/kubernetes/enhancements/pull/1010 
+                                       * Open Discussion
+                                       * Q: Has SIG Apps talked about doing code walkthroughs of code owned by SIG Apps to expand the reviewer/approver pool?
+A: Ken is interested in shadowing people who are interested in reviewing and making contributions. Not opposed to walkthroughs of a controller.
+                                       * May 6th
+                                          * Intro/Agenda
+                                          * Led by Matt Farina
+                                          * Co-hosts(s): 
+                                          * Announcements
+                                          * CronJob GA KEP (PTAL)
+                                          * Discussion Topic
+                                          * Examples repo discussion
+                                          * The examples repo is mostly unmaintained and is out of date
+                                          * Examples are scattered through different repos. The example repo isn’t all examples… just a limited subset
+                                          * After numerous discussions the goal is:
+                                          * Deprecate and then archive the examples repo
+                                          * Update the docs that reference the examples to not reference the repo and be up to date.
+                                          * Issue/PR triage discussion (Ken)
+                                          * Talked about using part of this meeting to triage issues
+                                          * What about people in different TZs?
+                                          * Plan on doing this starting next week. Ken will help prep for this
+                                          * Open Discussion
+April 29th
+                                          * Canceled
+April 22nd
+                                          * Intro/Agenda
+                                          * Led by Adnan Abdulhussein
+                                          * Co-hosts(s): Matt Farina
+                                          * Announcements
+                                          * Demo
+                                          * kapp - https://get-kapp.io - Dmitriy Kalinin
+                                          * Discussion Topic
+                                          * Kube-batch changes including a queue/job
+                                          * Voting/Discussing thread 
+                                          * Introduction/Background 
+                                          * Do we want a triage team role
+                                          * Open Action Items
+                                          * Update Workloads API/Controller OWNERS files to reflect current state (Ken)
+                                          * PR Merged
+                                          * Update SIG Apps contributing guide after OWNERS files updated (Ken)
+                                          * PR coming
+                                          * Come up with person to suggest list of improvements for examples repo (Ken)
+                                          * Touch base with steering committee, sig arch and docs
+                                          * Open Discussion
+April 15th
+                                          * Intro/Agenda
+                                          * Led by Matt Farina
+                                          * Co-hosts(s): 
+                                          * Announcements
+                                          * Demo
+                                          *                                           * Discussion Topic
+                                          * 1.15 and KEPS
+                                          * All features for 1.15 need to be KEPs. Same as 1.14
+                                          * The v1.15 Milestone list. All KEP changes landing in 1.15 need a tracking issue in the milestone
+                                          * Release team. https://github.com/kubernetes/sig-release/blob/master/releases/release-1.15/release_team.md
+                                          * Timeline - https://github.com/kubernetes/sig-release/tree/master/releases/release-1.15
+                                          * Looking to get StatefulSet maxUnavailable and sidecar KEP into 1.15
+                                          * Housekeeping
+                                          * Contributing guide is entirely out of date
+                                          * Still includes Helm
+                                          * What should be in there for the workloads api?
+                                          * https://github.com/kubernetes/community/blob/master/sig-apps/CONTRIBUTING.md 
+                                          * Does anyone want to take on a task to update?
+                                          * Ken will take a shot at this after workloads APIs OWNERS files are in better shape
+                                          * Should we do anything more with examples?
+                                          * I need to come up with a list of changes that need to happen. Ken to hunt someone down to do this
+                                          * Many of these are linked into the docs
+                                          * Open Discussion
+                                          * Sidecar API (needs discussion/approval) Test Plan (could do with feedback)
+April 8th
+                                          * Intro/Agenda
+                                          * Led by Kenneth Owens
+                                          * Co-hosts(s): 
+                                          * Announcements
+                                          * Discussion Topic
+                                          * OWNERS 
+                                          * Approvers and Reviewers
+                                          * Workloads
+                                          * Stateful Set Max Unavailable Merged
+                                          * Still needs work
+                                          * Sidecars PR open WIP (API pr needs comments, grad criteria pr need approval)
+                                          * Graceful Pod Termination under consideration
+                                          * StatefulSet Volume Expansion still open
+                                          * PDB GA still open 
+                                          * CronJob GA KEP still in progress
+                                          * Demo (~10 mins each)
+                                          * [free slot]
+                                          * Open Discussion
+April 1st
+                                          * Intro/Agenda
+                                          * Led by Kenneth Owens
+                                          * Co-hosts(s): 
+                                          * Announcements
+                                          * Discussion Topic
+                                          * Paris on Mentoring
+                                          * https://docs.google.com/presentation/d/1yh_9Cr5_61imLGVzLkDKpZONTDPnkdak3E64k9NOtdo/edit?usp=sharing
+                                          *                                           * Workloads Discussion
+                                          * Pod Disruption Budget
+                                          * Graceful Pod Replacement KEP
+                                          * Demo (~10 mins each)
+                                          * [free slot]
+                                          * Open Discussion
+March 25th
+                                          * Intro/Agenda
+                                          * Led by Adnan Abdulhussein
+                                          * Co-hosts(s): Matt Farina
+                                          * Announcements
+                                          * Discussion Topic
+                                          * API review process [Matt Farina / as suggested by Paris]
+                                          * Merging provisional KEPs and next steps
+                                          * Sidecar
+                                          * PR to add to KEP to merge (merged)
+                                          * StatefulSet volume expansion
+                                          * Waiting on sig/storage
+                                          * StatefulSet maxUnavailable
+                                          *                                           * Demo (~10 mins each)
+                                          *                                           * Open Discussion
+                                          * Sidecar KEP
+                                          * SIG node have it on that 1.15 roadmap
+                                          * They're looking for reviewers on their side
+                                          * Still not sure about the API implementation
+                                          * Boolean vs enum style - we seem decided on the enum style
+                                          * Graduation criteria
+                                          * Adoption, Visitor
+                                          * Alpha -> beta bar can be lower
+March 18th
+                                          * Intro/Agenda
+                                          * Led by Kenneth Owens
+                                          * Co-hosts(s): Adnan Abdulhussein
+                                          * Announcements
+                                          * Discussion Topic
+                                          * StatefulSet Volume Resize
+                                          * Max Unavailable for StatefulSet 
+                                          * Sidecars (Implementation PR, POC branch)
+                                          * Demo (~10 mins each)
+                                          * Crossplane - open source multicloud control plane focusing on workload portability across cloud providers and on-premises
+                                          * https://crossplane.io/
+                                          * https://github.com/crossplaneio/crossplane 
+                                          * Slide deck
+March 11th
+                                          * Cancelled
+March 4th
+                                          * Intro/Agenda
+                                          * Led by Matt Farina
+                                          * Co-hosts(s):
+                                          * Announcements
+                                          * extensions/v1beta1 removal plans (1.16) - #43214, @liggitt
+                                          * Thursday is Code Freeze
+                                          * Demo (~10 mins each)
+                                          * Foremast is a cloud native application health manager for Kubernetes. Foremast leverages observability signals from platforms such as Prometheus, Fluentd and Jaeger and provides timely application health alerts.
+                                          * foremast.io - project overview
+                                          * Code - https://github.com/intuit/foremast and https://github.com/intuit/foremast-brain)
+                                          * Presentation slides: https://docs.google.com/presentation/d/1T_3hQLqLdwYzWxY_-m1gChdcvkcxBd8J2XHZu8uiDrU/edit?usp=sharing
+                                          * Shared by Dave Masselink and Ping Zou
+                                          * Discussion Topic
+                                          * Kustomize generator plugins KEP - https://github.com/kubernetes/enhancements/pull/811 
+                                          * Open Discussion
+February 25th
+                                          * Intro/Agenda
+                                          * Led by Adnan Abdulhussein
+                                          * Co-hosts(s): Kenneth Owens and Matt Farina
+                                          * Announcements
+                                          * SIG Arch changes - You can see the meeting at https://www.youtube.com/watch?v=78EKp6fAsqE&t=1s&index=2&list=PL69nYSiGNLP2m6198LaLN6YahX7EEac5g 
+                                          * Workloads API discussion
+                                          * kubectl apply prune KEP (will start with 5-minute slide presentation)
+                                          * Demo (~10 mins each)
+                                          * KAtlas - collect, discover, explore and relate multi-cluster Kubernetes resources and metadata (https://github.com/intuit/katlas) 
+                                          * Discussion Topic
+                                          * CNCF End User Forums - https://docs.google.com/document/d/1kKK7F12FjxHYOWB4b5y3yngfQXF8pfoNal5A3z0itCM/edit# 
+                                          * Online resizing - https://github.com/kubernetes/enhancements/pull/737
+                                          * Stateful sets resizing - https://github.com/kubernetes/enhancements/pull/660
+                                          * February 18th
+                                          * Canceling due to US holiday
+February 11th
+                                          * Intro/Agenda
+                                          * Led by Kenneth Owens
+                                          * Co-hosts(s): Adnan Abdulhussein, Matt Farina
+                                          * Announcements
+                                          * Kubecon - Joint Session
+                                          * Workloads API discussion
+                                          * Sidecars
+                                          * https://github.com/kubernetes/enhancements/blob/c7ab5663d31b6e3ce848d3929f33a9d6df2eebd1/keps/sig-apps/sidecarcontainers.md
+                                          * https://github.com/kubernetes/enhancements/issues/753 
+                                          * A simple, sidecar=true, approach seems ok while a systemd style dependency graph is complex without a current use case. Not looking into the systemd approach.
+                                          * maxUnavailable for StatefulSet
+                                          * https://github.com/kubernetes/enhancements/pull/678
+                                          *                                           * CronJob GA
+                                          * Demo (~10 mins each)
+                                          * KUDO - @runyontr - https://github.com/kudobuilder/kudo - Application Operations with Operators
+                                          * Slides: https://docs.google.com/presentation/d/1ZoepKFbv7HTBbwww2DGufJhxLbCif4xv9jYyg_oJ54k/edit#slide=id.g4405f086ab_0_10 
+                                          * Discussion Topic
+                                          * Volume resizing - online vs offline
+                                          * https://github.com/kubernetes/enhancements/pull/737 
+
+
+
+
+February 4th
+                                          * Intro/Agenda
+                                          * Led by Matt Farina
+                                          * Co-hosts(s): Adnan Abdulhussein
+                                          * Announcements
+                                          * Feature freeze
+                                          * Demo (~10 mins each)
+                                          * Namespace configuration controller (Raffaele Spazzoli -- Red Hat)
+                                          * git-repo
+                                          * Discussion Topic
+                                          * SIG Apps sessions at KubeCon EU
+                                          * CNCF SIGs coming
+                                          * CRD version lifecycle management workflows (mattfarina)
+                                          * Deletion is not really an option right now. Will delete all artifacts using them
+                                          * Now is a good time to get involved. Specifically with API machinery
+                                          * SDK sub-project is trying to come up with machinery on this
+                                          * Not a great idea to update a CRD at same version
+                                          * Adding a feature should work
+                                          * Changing validation in a way that doesn’t break any existing validations should work
+                                          * Needs to be strict backwards compatibility
+                                          * Protocol buffers does something where they make a copy of a field and deprecate the old one
+                                          * CRDs are cluster wide and don’t work for all orgs
+                                          * 
+
+
+
+January 28th
+                                          * Intro/Agenda
+                                          * Led by Adnan Abdulhussein
+                                          * Co-hosts(s):
+                                          * Announcements
+                                          * Workloads API discussion
+                                          * CronJob Update
+                                          * Do we have a KEP yet?
+                                          * Hope to get something out by the end of this week
+                                          * Barney is authoring it
+                                          * Demo (~10 mins each)
+                                          * [proposed-pwittrock] SIG-CLI /SIG-DOCS: Kubectl Q1 Documentation Proposal / EAP
+                                          * The kubectl docs are out of date and don’t accurately represent our current thinking - let us rethink our documentation more holistically
+                                          * https://github.com/kubernetes/kubectl/tree/master/docs/book 
+                                          * [pierreozoux] KEP Portable Resource Definition
+                                          * I want to show you a possible solution to solve that
+                                          *                                           * Other Discussion Topic
+                                          * [proposed-pwittrock] X-SIG-CLI: Kubernetes Vision 2019
+                                          * Better Version Skew Support
+                                          * Moving from kubernetes/kubernetes to kubernetes/kubectl
+                                          * Technical Debt and Code Structure
+                                          * Extension Mechanisms to support CRDs
+                                          * Data Driven Commands
+                                          * How can we integrate better with the machinery for API extensions?
+                                          * Extension Mechanisms for other stuff
+                                          * What do folks want to do with plugins?
+January 21st
+                                          * Canceled due to holiday
+
+
+January 14th
+                                          * Intro/Agenda
+                                          * Led by Matt Farina
+                                          * Co-hosts(s): Ken Owens, Adnan Abdulhussein
+                                          * Announcements
+                                          * Demo (~10 mins each)
+                                          * Kamus - Secret encryption/decryption solution for Kubernetes (https://github.com/Soluto/kamus) - @omerlh Slides 
+                                          * Discussion Topic
+                                          * Release 1.14 planning - [@claurence]
+                                          * See discussion below in the enhancements freeze section
+                                          * Currently, SIG Apps has no planned changes or 1.14 outside of bug fixes
+                                          * https://github.com/kubernetes/kubernetes/issues/72593 (@krmayankk, @surajd)
+                                          * Pod should not be placed on the node that cannot run it.
+                                          * Scheduler should know about what node allows specific sysctl
+                                          * No node should be allocated to a pod in such a case
+                                          * Sig-Scheduler or Sig-node is right place to discuss this issue
+                                          * Planning for deprecated APIs being turned off [@mattfarina]
+                                          * We need to make sure 1.14 still takes beta APIs. They may not
+                                          * Need to make sure everything is documented
+                                          * If removing beta has not happened we need a KEP for this change
+                                          * Separating workloads and developer discussions/demos - https://groups.google.com/forum/#!topic/kubernetes-sig-apps/NDMj729Ry_4 
+                                          * Bi-weekly workloads up front and spare time for demos afterwards
+                                          * Notes:
+                                          * Enhancement Freeze
+                                          * Claire Laurence (@claurence) is the enhancements lead for 1.14 release
+                                          * Need to have KEP in by End of Month (January)
+                                          * KEP must be linked to issue that is targeted to 1.14
+                                          * KEP should have checklist for:
+                                          * Test plan
+                                          * Upgrade / Downgrade Plan
+                                          * Graduation Criteria for Alpha, Beta, GA
+                                          * Demonstrate that you thought through this, but it is not a contract.  The KEP is a living document.
+                                          * SIG Release needs this to be able to sanity check that the work was complete before it goes into the release
+                                          * Want to get consensus about what the graduation criteria - don’t want people to feel like goal posts are moved at the last minute - discussing early and often helps facilitate agreement
+                                          * Open Discussion
+                                          * Ken on CronJob
+                                          * Janet, Ken, and others working on a KEP with a design in the next week
+January 7th [Recording]
+                                          * Intro/Agenda
+                                          * Led by Adnan Abdulhussein
+                                          * Co-host(s): Matt Farina
+                                          * Announcements
+                                          * Happy New Year!
+                                          * Demo (~10 mins each)
+                                          * BKPR/Kubeprod - Felipe (@falfaro) https://kubeprod.io/
+                                          * Cloud Native Development (CND) - Ramiro (@rberrelleza) 
+https://github.com/okteto/cnd
+                                          * Discussion Topic
+                                          * Should we meet on Martin Luther King, Jr. day (in two weeks)?
+                                          * Discussed and we will cancel the meeting that day.
+                                          * KEP for Cron Horizontal Pod Autoscaler(CronHPA)
+                                          * SIG Node should look at this as well. This would be great to autoscale nodes and the workloads on them.
+                                          * Kenneth Owens said he would comment about this on the issue
+                                          * Workloads API Discussion
+                                          * CronJobs to GA
+                                          * KEP needs to be written down:
+                                          * The new controller will be alpha along the current one
+                                          * Promote to beta and replace the current controller
+                                          * Only then promote to GA
+                                          * The API is GA ready. The issue is scaling the controller.
+                                          * CronJob controller should use shared informers https://github.com/kubernetes/kubernetes/issues/17130
+                                          * Action Items:
+                                          * Talk to sig-scalability to know the limits of various controllers
+                                          * Write the KEP for rewrite of CronJob controller @ken @maciej
+                                          * Read the code of the CronJob controller and write tests, so code update passes those tests. Know all the edge cases so that while writing the re-implementation it will help.
+                                          * @ken took action to reach out to those interested in CronJob to help them understand the code
+
+
+
+
+                                          * Open Discussion
+                                          *                                           * 
+
+Meeting Minutes Archive from 2018
+
+
+Meeting Minutes Archive from 2017
+
+
+Meeting Minutes Archive from 2016

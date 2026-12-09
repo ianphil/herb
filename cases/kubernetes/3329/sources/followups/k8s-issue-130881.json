@@ -1,0 +1,247 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjI1NTk2OTcx",
+    "is_bot": false,
+    "login": "norbertcyran",
+    "name": "Norbert Cyran"
+  },
+  "body": "### What happened?\n\nWith the following pod failure policy:\n```yaml\n  podFailurePolicy:\n    rules:\n      - action: Ignore\n        onPodConditions:\n        - type: DisruptionTarget\n```\nWhen evicting a pod, such pod won't be counted towards the backoff limit, which is expected, but backoff delay will be increased, so a new pod will be created according to the exponential backoff rules. If we drain a node with 3 job pods running on it, they will get terminated, and then new pods will be created after 40 seconds.\n\n### What did you expect to happen?\n\nConfigured `podFailurePolicy` suggests that pod disruption won't be treated as a job failure, so besides not counting it towards the backoff limit, pod disruption also shouldn't increase the backoff delay. In the above example, new pods should be recreated on other nodes right away.\n\nIf this is WAI, is there an option to bypass the backoff in case of an expected pod disruption?\n\n### How can we reproduce it (as minimally and precisely as possible)?\n\nExample job:\n```yaml\napiVersion: batch/v1\nkind: Job\nmetadata:\n  name: test-job\nspec:\n  parallelism: 10\n  completions: 10\n  podFailurePolicy:\n    rules:\n      - action: Ignore\n        onPodConditions:\n        - type: DisruptionTarget\n  template:\n    spec:\n      containers:\n      - name: pause\n        image: gcr.io/google_containers/pause\n        resources:\n          requests:\n            cpu: 500m\n      restartPolicy: Never\n  backoffLimit: 4\n```\n\nApply this job, wait for pods to be running. Evict some pods, either via kubectl drain or the eviction API. Pods should get recreated after the backoff delay.\n\n### Anything else we need to know?\n\n_No response_\n\n### Kubernetes version\n\n<details>\n\n```console\n$ kubectl version\nClient Version: v1.31.6-dispatcher\nKustomize Version: v5.4.2\nServer Version: v1.31.5-gke.1023000\n```\n\n</details>\n\n\n### Cloud provider\n\n<details>\nGKE\n</details>\n\n\n### OS version\n\n<details>\n\n```console\n# On Linux:\n$ cat /etc/os-release\n# paste output here\n$ uname -a\n# paste output here\n\n# On Windows:\nC:\\> wmic os get Caption, Version, BuildNumber, OSArchitecture\n# paste output here\n```\n\n</details>\n\n\n### Install tools\n\n<details>\n\n</details>\n\n\n### Container runtime (CRI) and version (if applicable)\n\n<details>\n\n</details>\n\n\n### Related plugins (CNI, CSI, ...) and versions (if applicable)\n\n<details>\n\n</details>\n",
+  "closedAt": "2025-08-23T23:35:05Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks6i0V-c",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2025-03-18T04:51:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/130881#issuecomment-2731630492",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6i4JJ-",
+      "author": {
+        "login": "norbertcyran"
+      },
+      "authorAssociation": "NONE",
+      "body": "/wg batch",
+      "createdAt": "2025-03-18T10:41:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/130881#issuecomment-2732626558",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6i5ZgG",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-kind bug\n/kind feature\n\nI don’t think this feature ever took in account extending backOffDelays on restarts.\n\nClassifying this as a feature rather than a bug.\n\ncc @mimowo ",
+      "createdAt": "2025-03-18T11:56:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/130881#issuecomment-2732955654",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6i5gAx",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Thank you for reporting the issue!\n\nActually, indeed, this wasn't considered in the feature, but I agree this would be a bug to me.\n\nAlso, iirc for backoffLimitPerIndex we exclude the Ignored pods from calculation of the remainingTime. I think basically we should apply `nonIgnoredFailedPodsCount(newFailedPods)` (or rather just `nonIgnoredFailedPods`) when calling [newBackoffRecord](https://github.com/kubernetes/kubernetes/blob/bce5886c975c933c02583213f72ea9a27c9e2296/pkg/controller/job/job_controller.go#L901)\n\nI think this is an omission, and I'm fine handling it as a bug, also for consistency with `backoffLimitPerIndex`",
+      "createdAt": "2025-03-18T12:07:01Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/130881#issuecomment-2732982321",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6i5x0t",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Sorry to jump the gun!\n\n/remove-kind feature\n/kind bug",
+      "createdAt": "2025-03-18T12:31:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/130881#issuecomment-2733055277",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6i7W81",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Well, that is my reasoning for why I consider it a bug - due to omission. \n\nHowever, getting more feedback from @atiratree or @soltysh would be great here.",
+      "createdAt": "2025-03-18T14:30:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/130881#issuecomment-2733469493",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6i7v-o",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> However, getting more feedback from [@atiratree](https://github.com/atiratree) or [@soltysh](https://github.com/soltysh) would be great here.\n\nI went re-reading portions of [the design doc](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures#design-details) and we clearly state that:\n```\nWhen evaluating Failed Pods against the podFailurePolicy, it is only the first rule with matching requirements which is applied as the rules are evaluated in order. If the pod failure does not match any of the specified rules, then default handling of failed pods applies.\n```\n\nConsidering potential problems if we add this functionality I can't think of any that would affect this in negative way. So I'm fine with this being treated as a bug that we should fix. ",
+      "createdAt": "2025-03-18T14:59:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/130881#issuecomment-2733572008",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6jD_vT",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Sorry, I'm not sure if my memory served me well regarding JobBackoffLimitPerIndex. \n\nNow reading the code it seems we count the ignored failures as failures when computing the \"backoff delay\". See [here](https://github.com/kubernetes/kubernetes/blob/07a275437f304456b2a32159ec6550a71d020a64/pkg/controller/job/indexed_job_utils.go#L424-L426), which is used [here](https://github.com/kubernetes/kubernetes/blob/07a275437f304456b2a32159ec6550a71d020a64/pkg/controller/job/backoff_utils.go#L248-L256).\n\nThis would mean that both backoffs handle the delay consistently. So maybe this is not a bug in the end?\n",
+      "createdAt": "2025-03-19T08:34:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/130881#issuecomment-2735733715",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6jFy2X",
+      "author": {
+        "login": "norbertcyran"
+      },
+      "authorAssociation": "NONE",
+      "body": "Thanks for checking that @mimowo!\n\nThen it seems it's by design.\n\nFrom the user perspective, to me it seems a bit counterintuitive, esp. when it comes to disruptions. I'd risk a statement that in case of an expected disruption, I'd like my evicted pods to get recreated as soon as possible most of the times, if not all. Currently, in worst case I'll have to wait 6 minutes before pods get recreated. That's even more problematic when using cluster autoscaler, as the disruptions will be more frequent (e.g. because of scale downs).\n\nProbably the safest option to keep the old behavior and support the case I described would be to add a new pod failure policy action, for example `IgnoreNoBackoff`. That action besides not counting the failure towards the backoff limit, would additionally not influence the current backoff delay. In such case, this issue is indeed a feature, not a bug,\n\nAs discussed offline with @mimowo, I'll add this topic to the agenda of one of the next apps SIG meeting. However, any additional input would be much appreciated.",
+      "createdAt": "2025-03-19T10:57:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 2
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/130881#issuecomment-2736205207",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6j2mb5",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Btw, it is useful to have at least some delay/backoff when introducing a new behavior. To prevent scenarios similar to https://github.com/kubernetes/kubernetes/issues/72593",
+      "createdAt": "2025-03-24T18:05:28Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/130881#issuecomment-2748999417",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6y8KFg",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle stale`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2025-06-24T23:07:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/130881#issuecomment-3002114400",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks65r9YX",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle rotten`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle rotten\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2025-07-24T23:21:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/130881#issuecomment-3115308567",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6_xtEu",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Reopen this issue with `/reopen`\n- Mark this issue as fresh with `/remove-lifecycle rotten`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/close not-planned\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2025-08-23T23:35:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/130881#issuecomment-3217477934",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6_xtFl",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@k8s-triage-robot: Closing this issue, marking it as \"Not Planned\".\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/130881#issuecomment-3217477934):\n\n>The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.\n>\n>This bot triages issues according to the following rules:\n>- After 90d of inactivity, `lifecycle/stale` is applied\n>- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n>- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n>\n>You can:\n>- Reopen this issue with `/reopen`\n>- Mark this issue as fresh with `/remove-lifecycle rotten`\n>- Offer to help out with [Issue Triage][1]\n>\n>Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n>\n>/close not-planned\n>\n>[1]: https://www.kubernetes.dev/docs/guide/issue-triage/\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2025-08-23T23:35:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/130881#issuecomment-3217477989",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2025-03-18T04:51:23Z",
+  "number": 130881,
+  "title": "Job backoff delay increases despite ignore action in pod failure policy",
+  "url": "https://github.com/kubernetes/kubernetes/issues/130881"
+}

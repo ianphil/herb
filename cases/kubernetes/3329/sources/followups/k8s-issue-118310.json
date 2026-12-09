@@ -1,0 +1,726 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers. This was discovered in the context of preemption while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the phase transitions when the pod container exits with 0 (when restartPolicy=Always):\r\n| scenario                                         | 1.26             |  1.27 \r\n| -----------                                          | -----------       |  -----------\r\n|  preemption                                  |  Failed         | Succeeded\r\n|  eviction due to node pressure                      |  Failed         | Succeeded\r\n| node shutdown                            | Failed | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n\r\nNote that eviction due to exceeding storage limits isn't affected because it uses grace period=0. In that case, SIGKILL is sent directly, and the containers end with 137. \r\n\r\nAre the changed phases a bug?\r\n- if a bug, how to approach fixing it?\r\n- if not a bug, we should clean up the setting of the phase as Failed in the component status updates, like here: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n\r\nNote: The change of phase for \"node shutdown\" was discovered earlier and uncovered a DaemonSet issue that was fixed: https://github.com/kubernetes/kubernetes/issues/117018",
+  "closedAt": "2023-11-27T15:04:12Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5dYnrV",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-05-29T08:10:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1566735061",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5dYoN2",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "FYI @smarterclayton @bobbypage @SergeyKanzhelev ",
+      "createdAt": "2023-05-29T08:12:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1566737270",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5dghQy",
+      "author": {
+        "login": "dchen1107"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "This changed the semantics of the pod phase. The question is if we know how the controllers would act upon the change? At least we should take care all controllers offered by K8s out-of-box. ",
+      "createdAt": "2023-05-30T17:27:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1568805938",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5dgjYc",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "One k8s controller is DaemonSet. It is fixed already under: https://github.com/kubernetes/kubernetes/pull/117073",
+      "createdAt": "2023-05-30T17:33:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1568814620",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5dgm0O",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/cc @alculquicondor ",
+      "createdAt": "2023-05-30T17:44:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1568828686",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5dgp53",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I remember that when we looked at #117018 we verified that this was the only controller that was affected.",
+      "createdAt": "2023-05-30T17:54:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1568841335",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5dlpzJ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "An update: I've checked in [WIP PR](https://github.com/kubernetes/kubernetes/pull/118345) if we just remove the explicit setting of phase=Failed in the evicting Kubelet components, then the reason & message fields aren't set. So we need to either make a bigger change or keep it as is.",
+      "createdAt": "2023-05-31T12:33:50Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1570151625",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5jhEpe",
+      "author": {
+        "login": "HaveFun83"
+      },
+      "authorAssociation": "NONE",
+      "body": "any news here? We run 1.27.4 and statefulsets are still affected",
+      "createdAt": "2023-08-08T13:26:36Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1669614174",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5jjApk",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Can you provide more details? Maybe even some repro steps?",
+      "createdAt": "2023-08-08T18:46:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1670122084",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5j02an",
+      "author": {
+        "login": "HaveFun83"
+      },
+      "authorAssociation": "NONE",
+      "body": "> Can you provide more details? Maybe even some repro steps?\r\n\r\nReboot on node with a statefulset on k8s v1.27.4\r\n```\r\nNAME             READY   STATUS      RESTARTS   AGE\r\nloki-0           0/1     Completed   0          6d23h\r\nloki-1           0/1     Completed   0          6d23h\r\nloki-2           0/1     Completed   0          6d23h\r\nminio-0          0/1     Completed   0          6d23h\r\nminio-1          0/1     Completed   0          6d23h\r\nminio-2          0/1     Completed   0          6d23h\r\n```\r\n```\r\n k describe pod -n loki-system minio-2\r\n...\r\nContainers:\r\n  minio:\r\n    ...\r\n    Ports:          9000/TCP, 9001/TCP\r\n    Host Ports:     0/TCP, 0/TCP\r\n    State:          Terminated\r\n      Reason:       Completed\r\n      Exit Code:    0\r\n      Started:      Fri, 04 Aug 2023 15:55:19 +0200\r\n      Finished:     Fri, 11 Aug 2023 14:53:59 +0200\r\n    Ready:          False\r\n    Restart Count:  0\r\n \r\nEvents:\r\n  Type    Reason   Age   From     Message\r\n  ----    ------   ----  ----     -------\r\n  Normal  Killing  30m   kubelet  Stopping container minio\r\n```\r\n",
+      "createdAt": "2023-08-11T13:30:12Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1674798759",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5j1XKQ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Could you share the yaml for the stateful set? Best if you could open a dedicated issue with the minimal reproducible scenario. I suppose your containers intercept SIGTERM and exit with status 0, right?",
+      "createdAt": "2023-08-11T15:02:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1674932880",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5kXg7k",
+      "author": {
+        "login": "HaveFun83"
+      },
+      "authorAssociation": "NONE",
+      "body": "> Could you share the yaml for the stateful set? Best if you could open a dedicated issue with the minimal reproducible scenario. I suppose your containers intercept SIGTERM and exit with status 0, right?\r\n\r\nWe have GracefulNodeShutdown enabled\r\n```\r\nshutdownGracePeriod: 5m0s\r\nshutdownGracePeriodCriticalPods: 1m40s\r\n ```\r\n Both statefulsets are managed by the offical helmcharts loki / minio\r\n and this happens after all controlplane nodes reboot near simultaneously\r\n \r\n<details>\r\n<summary>loki statefulset</summary>\r\n\r\n```\r\napiVersion: apps/v1\r\nkind: StatefulSet\r\nmetadata:\r\n  labels:\r\n    app.kubernetes.io/instance: loki-system\r\n    app.kubernetes.io/name: loki\r\n    kustomize.toolkit.fluxcd.io/name: loki\r\n    kustomize.toolkit.fluxcd.io/namespace: flux-system\r\n  name: loki\r\n  namespace: loki-system\r\nspec:\r\n  persistentVolumeClaimRetentionPolicy:\r\n    whenDeleted: Retain\r\n    whenScaled: Retain\r\n  podManagementPolicy: OrderedReady\r\n  replicas: 3\r\n  revisionHistoryLimit: 10\r\n  selector:\r\n    matchLabels:\r\n      app.kubernetes.io/instance: loki-system\r\n      app.kubernetes.io/name: loki\r\n  serviceName: loki-headless\r\n  template:\r\n    metadata:\r\n      creationTimestamp: null\r\n      labels:\r\n        app.kubernetes.io/instance: loki-system\r\n        app.kubernetes.io/name: loki\r\n    spec:\r\n      affinity:\r\n        podAntiAffinity:\r\n          requiredDuringSchedulingIgnoredDuringExecution:\r\n          - labelSelector:\r\n              matchLabels:\r\n                app.kubernetes.io/instance: loki-system\r\n                app.kubernetes.io/name: loki\r\n            namespaces:\r\n            - loki-system\r\n            topologyKey: kubernetes.io/hostname\r\n      containers:\r\n      - args:\r\n        - -config.file=/etc/loki/config.yaml\r\n        - -config.expand-env\r\n        env:\r\n        - name: S3_ACCESS_KEY_ID\r\n          valueFrom:\r\n            secretKeyRef:\r\n              key: root-user\r\n              name: minio-admin\r\n        - name: S3_SECRET_ACCESS_KEY\r\n          valueFrom:\r\n            secretKeyRef:\r\n              key: root-password\r\n              name: minio-admin\r\n        image: grafana/loki:2.8.3\r\n        imagePullPolicy: IfNotPresent\r\n        livenessProbe:\r\n          failureThreshold: 3\r\n          httpGet:\r\n            path: /ready\r\n            port: http\r\n            scheme: HTTP\r\n          initialDelaySeconds: 45\r\n          periodSeconds: 10\r\n          successThreshold: 1\r\n          timeoutSeconds: 1\r\n        name: loki\r\n        ports:\r\n        - containerPort: 3100\r\n          name: http\r\n          protocol: TCP\r\n        readinessProbe:\r\n          failureThreshold: 3\r\n          httpGet:\r\n            path: /ready\r\n            port: http\r\n            scheme: HTTP\r\n          initialDelaySeconds: 45\r\n          periodSeconds: 10\r\n          successThreshold: 1\r\n          timeoutSeconds: 1\r\n        securityContext:\r\n          readOnlyRootFilesystem: true\r\n        terminationMessagePath: /dev/termination-log\r\n        terminationMessagePolicy: File\r\n        volumeMounts:\r\n        - mountPath: /tmp\r\n          name: tmp\r\n        - mountPath: /etc/loki\r\n          name: config\r\n        - mountPath: /loki\r\n          name: storage\r\n        - mountPath: /loki/rules-temp\r\n          name: rules-temp\r\n      dnsPolicy: ClusterFirst\r\n      nodeSelector:\r\n        node-role.kubernetes.io/control-plane: \"\"\r\n      restartPolicy: Always\r\n      schedulerName: default-scheduler\r\n      securityContext:\r\n        fsGroup: 10001\r\n        runAsGroup: 10001\r\n        runAsNonRoot: true\r\n        runAsUser: 10001\r\n      serviceAccount: loki\r\n      serviceAccountName: loki\r\n      terminationGracePeriodSeconds: 4800\r\n      tolerations:\r\n      - effect: NoSchedule\r\n        key: node-role.kubernetes.io/control-plane\r\n      - effect: NoSchedule\r\n        key: node-role.kubernetes.io/master\r\n      volumes:\r\n      - emptyDir:\r\n          medium: Memory\r\n          sizeLimit: 64Mi\r\n        name: rules-temp\r\n      - emptyDir:\r\n          medium: Memory\r\n        name: tmp\r\n      - configMap:\r\n          defaultMode: 420\r\n          items:\r\n          - key: config.yaml\r\n            path: config.yaml\r\n          name: loki-config-87t5k474m9\r\n        name: config\r\n  updateStrategy:\r\n    type: RollingUpdate\r\n  volumeClaimTemplates:\r\n  - apiVersion: v1\r\n    kind: PersistentVolumeClaim\r\n    metadata:\r\n      creationTimestamp: null\r\n      labels:\r\n        app.kubernetes.io/instance: loki-system\r\n        app.kubernetes.io/name: loki\r\n      name: storage\r\n    spec:\r\n      accessModes:\r\n      - ReadWriteOnce\r\n      resources:\r\n        requests:\r\n          storage: 2Gi\r\n      storageClassName: local-controlplane-ssd\r\n      volumeMode: Filesystem\r\n    status:\r\n      phase: Pending\r\n```\r\n\r\n</details>",
+      "createdAt": "2023-08-18T13:00:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1683885796",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5lQf0k",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@HaveFun83 thanks, I have some additional questions: what is the reason for reboot of the node? Does it get replaced with a new node, but the same UID? It would also be helpful if you create a dedicated issue xreferencing this one and describe the minimal reproducible scenario. \r\n\r\nIn the meanwhile I can reproduce it now as a minimal scenario using the following yaml on the Kind cluster:\r\n```yaml\r\napiVersion: apps/v1\r\nkind: StatefulSet\r\nmetadata:\r\n  name: example\r\nspec:\r\n  selector:\r\n    matchLabels:\r\n      app: example\r\n  serviceName: \"example-svc\"\r\n  replicas: 3\r\n  template:\r\n    metadata:\r\n      labels:\r\n        app: example\r\n    spec:\r\n      containers:\r\n        - name: busybox\r\n          image: busybox\r\n          command: [\"sh\"]\r\n          args:\r\n          - \"-c\"\r\n          - |\r\n            sleep 9999999 &\r\n            PID=$!\r\n            echo \"Hello world!\"\r\n            _term () {\r\n                kill $PID\r\n                echo \"Caught SIGTERM!\"\r\n            }\r\n            trap _term SIGTERM\r\n            wait $PID\r\n            trap - TERM\r\n            # Wait for the long running sleep to exit\r\n            wait $PID\r\n            exit 0\r\n```\r\nThen, I simulate the node shutdown, and all the pods get into the `Completed` phase, and are not deleted. As a consequences they are not recreated by the StatefulSet controller as it only recreates the Failed pods: https://github.com/kubernetes/kubernetes/blob/370c85f5ab0b0bfc3b30f235ddb040c246b0e1ff/pkg/controller/statefulset/stateful_set_control.go#L379. \r\n\r\nI can see a few options for solving this, but all might have tricky consequences:\r\n1. Adjust the eviction procedure in the kubelet node shutdown manger to set the `deletionTimestamp`. IIUC this was also proposed as a solution in https://github.com/kubernetes/kubernetes/issues/116965#issuecomment-1667506435. Since GracefulNodeShutdown is still beta, so compatibility should not be a problem.\r\n2. Ask to adjust the external controller (Issue / slack) to delete such pods during the node maintenance procedure. For example, if the nodes are recreated with different names, PodGC would clean up the completed nodes. If the pods are recreated but with different UIDs, then GCP controller manger (on GKE) would clean up the pods on the recreated nodes: https://github.com/kubernetes/cloud-provider-gcp/blob/master/cmd/gcp-controller-manager/node_csr_approver.go. Alternatively, ask to adjust the yaml or images of the external projects to make sure they don't end with exit code 0 when meant to run permanently\r\n3. Mark pods as Failed when shutting down a node, even if the exit code is 0 (as before https://github.com/kubernetes/kubernetes/pull/115331)\r\n4. Adjust StatefulSet controller to recreate also Succeeded pods\r\n\r\nThese are in the order of my preference. It seems clean to reflect the termination by setting the `deletionTimestamp`. I suspect the decision was to save QPS in kubelet, but this was increased in 1.27 (https://kubernetes.io/blog/2023/05/15/speed-up-pod-startup/), so I suspect we could revisit that. \r\n\r\nFYI / WDYT @bobbypage @smarterclayton @alculquicondor @aojea ?",
+      "createdAt": "2023-08-30T09:32:33Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1698823460",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5lRZFb",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Comments on the proposals:\r\n\r\n1. How would the deletionTimestamp help? Would the statefulset controller replace pods that are Succeeded but have a deletionTimestamp?\r\n2. IIUC, this is not a problem in GKE, given the existing GCP controller manager behavior. @bobbypage? In any case, I agree that Statefulsets should not return exit code 0, since they are meant to run indefinitely.\r\n3. No, we already agreed that 0 should be treated as success.\r\n4. Yes, this should be done, regardless of whatever else we do.",
+      "createdAt": "2023-08-30T12:18:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1699058011",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5lRd0s",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> How would the deletionTimestamp help? Would the statefulset controller replace pods that are Succeeded but have a deletionTimestamp?\r\n\r\nThe deletionTimestamp would make the API server delete the pod once terminal. Then, stateful set would recreate it, because it would recognize there are not enough pods.\r\n\r\nEDIT: actually, another DELETE force delete by Kubelet might be needed at the end. ",
+      "createdAt": "2023-08-30T12:29:04Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1699077420",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5lR3fD",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> 4\\. Yes, this should be done, regardless of whatever else we do.\r\n\r\nAfter the second thought I like it, I was concerned about backwards compatibility. However, the StatefulSet requires `restartPolicy: Always`, so it makes sense to restart also Succeeded pods, since succeeded containers are already restarted at the kubelet level.",
+      "createdAt": "2023-08-30T13:30:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1699182531",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5lSZHJ",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "For anyone thinking of submitting a PR to fix Statefulset, here's the fix we did for Daemonset https://github.com/kubernetes/kubernetes/pull/118716",
+      "createdAt": "2023-08-30T14:43:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1699320265",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5loRWe",
+      "author": {
+        "login": "Kavantix"
+      },
+      "authorAssociation": "NONE",
+      "body": "I've also observed this for both Deployments and Statefulsets on 1.27.\r\n\r\nBoth had pods with status `Completed` while they were killed because the node was out of memory. After being killed they never started again even when there was memory available again.\r\nBoth also have a restart policy of 'Always'\r\n\r\nIn the status field of the completed pod of the statefulset there is the following:\r\n```yaml\r\nstatus:\r\n  conditions:\r\n  - lastProbeTime: null\r\n    lastTransitionTime: \"2023-08-31T19:50:01Z\"\r\n    message: 'The node was low on resource: memory. Threshold quantity: 750Mi, available:\r\n      756864Ki. Container *redacted* was using 10256Ki, request is 0, has\r\n      larger consumption of memory. '\r\n    reason: TerminationByKubelet\r\n    status: \"True\"\r\n    type: DisruptionTarget\r\n  - lastProbeTime: null\r\n    lastTransitionTime: \"2023-08-22T14:53:41Z\"\r\n    reason: PodCompleted\r\n    status: \"True\"\r\n    type: Initialized\r\n  - lastProbeTime: null\r\n    lastTransitionTime: \"2023-08-31T19:50:01Z\"\r\n    reason: PodCompleted\r\n    status: \"False\"\r\n    type: Ready\r\n  - lastProbeTime: null\r\n    lastTransitionTime: \"2023-08-31T19:50:01Z\"\r\n    reason: PodCompleted\r\n    status: \"False\"\r\n    type: ContainersReady\r\n  - lastProbeTime: null\r\n    lastTransitionTime: \"2023-08-22T14:53:41Z\"\r\n    status: \"True\"\r\n    type: PodScheduled\r\n  containerStatuses:\r\n  - *redacted*\r\n    lastState:\r\n      terminated:\r\n        containerID: *redacted*\r\n        exitCode: 137\r\n        finishedAt: \"2023-08-22T15:00:16Z\"\r\n        reason: Error\r\n        startedAt: \"2023-08-22T14:59:16Z\"\r\n    name: *redacted*\r\n    ready: false\r\n    restartCount: 6\r\n    started: false\r\n    state:\r\n      terminated:\r\n        containerID: *redacted*\r\n        exitCode: 0\r\n        finishedAt: \"2023-08-31T19:50:00Z\"\r\n        reason: Completed\r\n        startedAt: \"2023-08-22T15:01:44Z\"\r\n\r\n```",
+      "createdAt": "2023-09-04T10:55:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 2
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1705055646",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5lo4_q",
+      "author": {
+        "login": "Kavantix"
+      },
+      "authorAssociation": "NONE",
+      "body": "After looking some more into it Deployment pods seem to be recreated but the `Completed` pods remain.\r\n\r\nAlso, it used to be that pods got the state of `Evicted` in this case instead of `Completed`",
+      "createdAt": "2023-09-04T12:49:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1705218026",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5lpE2l",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@Kavantix thanks for reporting the change impacts Deployments too. For statefulsets we already have a PR fixing them under review: https://github.com/kubernetes/kubernetes/pull/120398",
+      "createdAt": "2023-09-04T13:21:37Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1705266597",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5lthgH",
+      "author": {
+        "login": "Kavantix"
+      },
+      "authorAssociation": "NONE",
+      "body": "@mimowo I was taking a look at the PR, and although it would restart the pods that are in the succeeded state I believe there is another problem that this would not fix.\r\n\r\nPods that got evicted got an `Evicted` state before, is getting back that state also part of this issue?",
+      "createdAt": "2023-09-05T11:22:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1706432519",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5luBTh",
+      "author": {
+        "login": "Kavantix"
+      },
+      "authorAssociation": "NONE",
+      "body": "I've also identified a similar issue in a DaemonSet.\r\nThe pod is not set to `Completed` but it is set to `Error` when it is evicted because of memory issues.\r\n\r\nThe status field again has the same thing but the pod in this case did not exit with a statuscode of 0.\r\nAnd again the pod is not restarted when memory pressure went away\r\n\r\n```yaml\r\nstatus:\r\n  conditions:\r\n  - lastProbeTime: null\r\n    lastTransitionTime: \"2023-09-05T12:28:11Z\"\r\n    message: 'The node was low on resource: memory. Threshold quantity: 750Mi, available:\r\n      766004Ki. '\r\n    reason: TerminationByKubelet\r\n    status: \"True\"\r\n    type: DisruptionTarget\r\n```\r\n\r\nI am using kubernetes 1.27.3 (AKS) so I believe the fix for the daemon set should already be in there",
+      "createdAt": "2023-09-05T12:51:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1706562785",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5luPUC",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> After looking some more into it Deployment pods seem to be recreated but the Completed pods remain.\r\n\r\nTerminated pods will be deleted eventually by the garbage collector (based on the configured threshold for terminated pods).\r\n\r\n> I've also identified a similar issue in a DaemonSet.\r\nThe pod is not set to Completed but it is set to Error when it is evicted because of memory issues.\r\n>\r\n> The status field again has the same thing but the pod in this case did not exit with a statuscode of 0.\r\n> And again the pod is not restarted when memory pressure went away\r\n\r\nWhat is the `.status.phase`?",
+      "createdAt": "2023-09-05T13:26:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1706620162",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5luSWJ",
+      "author": {
+        "login": "Kavantix"
+      },
+      "authorAssociation": "NONE",
+      "body": "> What is the `.status.phase`?\r\n\r\nThe phase was `Failed` if I recall correclty. (Cannot check anymore)",
+      "createdAt": "2023-09-05T13:33:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1706632585",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5luerT",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Could you open a separate issue with repro steps? preferably using a kind cluster.",
+      "createdAt": "2023-09-05T14:00:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1706683091",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5l2sUs",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/kind feature\r\n\r\n(for now unless we decide it is a bug)",
+      "createdAt": "2023-09-06T17:49:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1708836140",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ncxwZ",
+      "author": {
+        "login": "rouke-broersma"
+      },
+      "authorAssociation": "NONE",
+      "body": "> /kind feature\r\n> \r\n> (for now unless we decide it is a bug)\r\n\r\nThis change causes pods to not be rescheduled when evicted due to \r\n\r\n> @Kavantix thanks for reporting the change impacts Deployments too. For statefulsets we already have a PR fixing them under review: #120398\r\n\r\nI see the fix for statefulsets is listed for 1.29, any way we can have this backported as a bugfix since this is currently causing statefulset pods to not be recreated when evicted due to node pressure in our environments?",
+      "createdAt": "2023-09-26T13:57:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1735597081",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5nc0p5",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> I see the fix for statefulsets is listed for 1.29, any way we can have this backported as a bugfix since this is currently causing statefulset pods to not be recreated when evicted due to node pressure in our environments?\r\n\r\nThis is the idea. We want to backport the fix down to 1.27. However, it is currently reverted: https://github.com/kubernetes/kubernetes/pull/120755 due to flakes that were exposed by the PR. FYI @aleksandra-malinowska ",
+      "createdAt": "2023-09-26T14:03:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "HEART",
+          "users": {
+            "totalCount": 2
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1735608953",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5pBHWH",
+      "author": {
+        "login": "comminutus"
+      },
+      "authorAssociation": "NONE",
+      "body": "@mimowo It looks like the triggered test failure has been fixed. Can this be back-ported to 1.27 now? ",
+      "createdAt": "2023-10-13T17:30:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 2
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1761899911",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5pBJld",
+      "author": {
+        "login": "mmontes11"
+      },
+      "authorAssociation": "NONE",
+      "body": "> It looks like the triggered test failure has been fixed. Can this be back-ported to 1.27 now?\r\n\r\nThis fix is quite important for the database operators space, as we heavily rely on the `StatefulSet` construct. See the following issue:\r\n- https://github.com/mariadb-operator/mariadb-operator/issues/253\r\n\r\nCould we please get it backported to 1.27? 🙏🏻 ",
+      "createdAt": "2023-10-13T17:37:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1761909085",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5pBNNQ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> > It looks like the triggered test failure has been fixed. Can this be back-ported to 1.27 now?\r\n> \r\n> This fix is quite important for the database operators space, as we heavily rely on the `StatefulSet` construct. See the following issue:\r\n> \r\n> * [StatefulSet instances exit with exit code 0 when the `GracefulNodeShutdown` feature gate is used mariadb-operator/mariadb-operator#253](https://github.com/mariadb-operator/mariadb-operator/issues/253)\r\n> \r\n> Could we please get it backported to 1.27? 🙏🏻\r\n\r\nYes, we want to cherry-pick, but first we need to revert the fix revert https://github.com/kubernetes/kubernetes/pull/120755 :), because the fix exposed another bug and caused test flakes.\r\n\r\nWe are working on fixing the bug here: https://github.com/kubernetes/kubernetes/pull/120731. Once this is done, we will re-revert the fix and backport to 1.27. FYI: @soltysh @aleksandra-malinowska @adilGhaffarDev ",
+      "createdAt": "2023-10-13T17:42:30Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 3
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1761923920",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5sI_z_",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Could we please get it backported to 1.27? 🙏🏻\r\n\r\nWe have the cherry-picks pending approval, here for 1.27: https://github.com/kubernetes/kubernetes/pull/121921",
+      "createdAt": "2023-11-16T11:53:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "LAUGH",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1814297855",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5sJJtp",
+      "author": {
+        "login": "Chaunceyctx"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mimowo  maybe another problem scenario ?\r\n1. create job with 1 pod(with nodeselector like: key1: value1) and wait until pod becomes running\r\n2. stop kubelet and change node label: `key1:value1 -> key1:value2` \r\n3. start kubelet, pod will be admitError because nodelabel doesn't satisfy pod affinity\r\n4. \r\n  - before https://github.com/kubernetes/kubernetes/pull/115331 merged, pod phase will be Failed and JobController will create new pod to another node. \r\n  - After https://github.com/kubernetes/kubernetes/pull/115331 merged, pod phase may change to be Succeeded and jobController will never create new pod.\r\n",
+      "createdAt": "2023-11-16T12:22:26Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1814338409",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5sJQLK",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> @mimowo maybe another problem scenario ?\r\n> \r\n> 1. create job with 1 pod(use GPU or other device) and wait until pod becomes running\r\n\r\nI'm not sure I'm following. I don't think https://github.com/kubernetes/kubernetes/pull/115331 changed the behavior for Job pods, because Jobs don't use `restartPolicy: Always` (see description in this issue). Previously Job pods would end up `Failed` or `Succeeded` (based on the container exit code). \r\n\r\nAlso, in case of kubelet admission errors the phase is set `Failed` unconditionally: https://github.com/kubernetes/kubernetes/blob/c3ff08250eb434b9a4a51b0b23f9c3db91d5d1f5/pkg/kubelet/kubelet.go#L2273",
+      "createdAt": "2023-11-16T12:41:07Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1814364874",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5sJV77",
+      "author": {
+        "login": "Chaunceyctx"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mimowo  LoL. so quick answer! I am not sure. Aforesaid scenario is just my guess, I am finding code to prove it\r\n",
+      "createdAt": "2023-11-16T12:57:05Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1814388475",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5s8BS0",
+      "author": {
+        "login": "Chaunceyctx"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mimowo so this issue is not a bug we need to fix?",
+      "createdAt": "2023-11-27T11:44:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1827673268",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5s8Gy9",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> @mimowo so this issue is not a bug we need to fix?\r\n\r\nThe issue is an umbrella to discuss potential bugs caused by the change in 1.27. So far we had two fixes: https://github.com/kubernetes/kubernetes/pull/117073, and https://github.com/kubernetes/kubernetes/pull/121389. I'm not aware of more bugs. \r\n\r\nPotentially there is still a small issue with Deployments, because the pods are not deleted (we may consider creating a follow up issue): https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1705055646 (they are deleted by StatefulSet for comparison). However, IMHO the priority is low as they are recreated (see https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1705218026) and gc-ed , (see https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1706620162).",
+      "createdAt": "2023-11-27T11:59:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1827695805",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5s8KGW",
+      "author": {
+        "login": "Chaunceyctx"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "thanks!\r\n\r\n> > @mimowo so this issue is not a bug we need to fix?\r\n> \r\n> The issue is an umbrella to discuss potential bugs caused by the change in 1.27. So far we had two fixes: #117073, and #121389. I'm not aware of more bugs.\r\n> \r\n> Potentially there is still a small issue with Deployments, because the pods are not deleted (we may consider creating a follow up issue): [#118310 (comment)](https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1705055646) (they are deleted by StatefulSet for comparison). However, IMHO the priority is low as they are recreated (see [#118310 (comment)](https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1705218026)) and gc-ed , (see [#118310 (comment)](https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1706620162)).\r\n\r\n",
+      "createdAt": "2023-11-27T12:08:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1827709334",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5s9TiX",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/close\r\n\r\nLet's reopen if we find another issue.",
+      "createdAt": "2023-11-27T15:04:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1828010135",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5s9TmA",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor: Closing this issue.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1828010135):\n\n>/close\r\n>\r\n>Let's reopen if we find another issue.\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2023-11-27T15:04:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1828010368",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5tQFPJ",
+      "author": {
+        "login": "buroa"
+      },
+      "authorAssociation": "NONE",
+      "body": "Currently seeing this on my Talos nodes with K8s v1.28.4. Seeing it happen on both Deployments and StatefulSets... maybe others. It happens during a graceful drain where pods get stuck in either a Failed or a Completed state. I am seeing Failed pods with exit code 143 and Completed pods with exit code 0.\r\n\r\nI'm not sure this bug is fixed, either way.",
+      "createdAt": "2023-11-30T00:52:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1832932297",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5tQacz",
+      "author": {
+        "login": "JJGadgets"
+      },
+      "authorAssociation": "NONE",
+      "body": "I’m seeing the same behaviour as @buroa on Talos 1.5.4 running Kubernetes 1.28.2 where a graceful node drain causes Deployment pods (I don’t currently have StatefulSets to test) to be stuck as Completed even after the drained node finishes starting up and is Ready status.\r\n\r\nIn addition to a 1 node graceful drain and reboot causing this behaviour, I did a full graceful reboot of my 3 node Talos cluster at the same time (knowing all pods will be down), and the same thing happens: when all nodes were back to Ready status, my 3 replicas Kyverno admission controller Deployment (with topologySpreadConstraints set to maxSkew 1, topologyKey hostname, and DoNotSchedule) were all stuck in Completed with no new pods being created by the Deployment, causing the mutating and validating webhooks from Kyverno to fail until I cleared the Completed pods manually.",
+      "createdAt": "2023-11-30T02:44:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1833019187",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5tRirL",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Currently seeing this on my Talos nodes with K8s v1.28.4. Seeing it happen on both Deployments and StatefulSets... maybe others. It happens during a graceful drain where pods get stuck in either a Failed or a Completed state. I am seeing Failed pods with exit code 143 and Completed pods with exit code 0.\r\n\r\nThe bug for the recreation of Succeeded pods in StatefulSet is fixed in master https://github.com/kubernetes/kubernetes/pull/121389, is cherry-picked and it will be included in the next point releases, that is 1.27.9 and 1.28.5. The pods which are Failed (143) should have been recreated even before the fix.\r\n\r\n> I’m seeing the same behaviour as @buroa on Talos 1.5.4 running Kubernetes 1.28.2 where a graceful node drain causes Deployment pods (I don’t currently have StatefulSets to test) to be stuck as Completed even after the drained node finishes starting up and is Ready status.\r\n\r\nCould you please create a dedicated issue with the scenario described as precisely as possible, so that it is easy to reproduce? This will be very helpful for solving the issue.\r\n\r\n\r\n\r\n\r\n",
+      "createdAt": "2023-11-30T08:32:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1833315019",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5tSsLC",
+      "author": {
+        "login": "buroa"
+      },
+      "authorAssociation": "NONE",
+      "body": "> > Currently seeing this on my Talos nodes with K8s v1.28.4. Seeing it happen on both Deployments and StatefulSets... maybe others. It happens during a graceful drain where pods get stuck in either a Failed or a Completed state. I am seeing Failed pods with exit code 143 and Completed pods with exit code 0.\r\n> \r\n> The bug for the recreation of Succeeded pods in StatefulSet is fixed in master #121389, is cherry-picked and it will be included in the next point releases, that is 1.27.9 and 1.28.5. The pods which are Failed (143) should have been recreated even before the fix.\r\n> \r\n> > I’m seeing the same behaviour as @buroa on Talos 1.5.4 running Kubernetes 1.28.2 where a graceful node drain causes Deployment pods (I don’t currently have StatefulSets to test) to be stuck as Completed even after the drained node finishes starting up and is Ready status.\r\n> \r\n> Could you please create a dedicated issue with the scenario described as precisely as possible, so that it is easy to reproduce? This will be very helpful for solving the issue.\r\n\r\n@mimowo Here you go: https://github.com/kubernetes/kubernetes/issues/122122",
+      "createdAt": "2023-11-30T11:50:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1833616066",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5tdFio",
+      "author": {
+        "login": "JJGadgets"
+      },
+      "authorAssociation": "NONE",
+      "body": "> Could you please create a dedicated issue with the scenario described as precisely as possible, so that it is easy to reproduce? This will be very helpful for solving the issue.\r\n\r\nWill comment on #122122.",
+      "createdAt": "2023-12-01T15:50:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/118310#issuecomment-1836341416",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2023-05-29T08:10:34Z",
+  "number": 118310,
+  "title": "Pod phase changed when container exits with 0 in 1.27",
+  "url": "https://github.com/kubernetes/kubernetes/issues/118310"
+}

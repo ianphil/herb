@@ -1,0 +1,187 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: Update the KEP with testgrid links for e2e tests\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments:\r\n  - included typo fixes as a separate commit",
+  "closedAt": "2023-01-31T11:30:49Z",
+  "comments": [
+    {
+      "id": "IC_kwDOA3OuhM5T0mNc",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @soltysh ",
+      "createdAt": "2023-01-27T10:17:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3769#issuecomment-1406296924",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5T2G_j",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor included typos in this PR, please take a look to renew LGTM",
+      "createdAt": "2023-01-27T15:57:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3769#issuecomment-1406693347",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5T2M9A",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "createdAt": "2023-01-27T16:16:07Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3769#issuecomment-1406717760",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UDcpt",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/enhancements/pull/3769#pullrequestreview-1272997481\" title=\"Approved\">alculquicondor</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3769#\" title=\"Author self-approved\">mimowo</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3769#pullrequestreview-1276990340\" title=\"Approved\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fenhancements).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[keps/sig-apps/OWNERS](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/OWNERS)~~ [soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2023-01-31T11:27:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3769#issuecomment-1410189933",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2023-01-23T11:03:17Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2023-01-27T15:55:33Z",
+      "messageBody": "",
+      "messageHeadline": "Provide testgrid links to the e2e tests",
+      "oid": "becd62cca8ab1668848f56b6582fcc2f88d73763"
+    },
+    {
+      "authoredDate": "2023-01-19T14:42:09Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2023-01-27T15:55:33Z",
+      "messageBody": "",
+      "messageHeadline": "Fix typos",
+      "oid": "17d8ed04a1bd932b000900e638eb725a8157135a"
+    }
+  ],
+  "createdAt": "2023-01-23T11:04:45Z",
+  "files": [
+    {
+      "path": "keps/sig-apps/3329-retriable-and-non-retriable-failures/README.md",
+      "additions": 30,
+      "deletions": 16,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2023-01-31T11:30:49Z",
+  "number": 3769,
+  "reviews": [
+    {
+      "id": "PRR_kwDOA3OuhM5L3LkH",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "submittedAt": "2023-01-27T14:09:52Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "60642ab72a554798c8c8a0a688617bee6f3e07f8"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5L4GP2",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-01-27T16:15:33Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "17d8ed04a1bd932b000900e638eb725a8157135a"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5L4GZp",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2023-01-27T16:15:49Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "17d8ed04a1bd932b000900e638eb725a8157135a"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5MHVOE",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/approve",
+      "submittedAt": "2023-01-31T11:27:09Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "HEART",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "17d8ed04a1bd932b000900e638eb725a8157135a"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Testgrid links to e2e tests for \"KEP-3329: Retriable and non-retriable Pod failures for Jobs\"",
+  "url": "https://github.com/kubernetes/enhancements/pull/3769"
+}

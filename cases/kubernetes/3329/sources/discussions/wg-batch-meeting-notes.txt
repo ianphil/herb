@@ -1,0 +1,1279 @@
+﻿Kubernetes Batch Working Group
+Discuss and enhance the support for Batch (eg. HPC, AI/ML, data analytics, CI) workloads in core Kubernetes. We want to unify the way users deploy batch workloads to improve portability and to simplify supportability for Kubernetes providers.
+
+
+The charter defines the scope and governance of the Batch Working Group.
+Meeting Schedule
+We use the Zoom video conferencing software. You can download it at http://zoom.us/
+* Every other week on Thursday:
+   * zoom link
+   * Calendar
+   * Recordings
+
+
+If you have a topic, please propose it with a specific date by leaving a comment on the next page of this document.
+
+
+Please join wg-batch@kubernetes.io group to receive updates and meeting invites.
+Social
+We are using the Kubernetes Slack team for online chat: #wg-batch on kubernetes.slack.com, contact organizers for an invite. 
+Organizers
+See https://github.com/kubernetes/community/tree/main/wg-batch#organizers 
+________________
+Future Agenda Items:
+[dmitsh] Topograph - generic tool for topology aware scheduling        
+[kannon92] OperatorHub Published operators for JobSet/Kueue
+* [Charles Zheng] Discussion on best practices for managing large workloads across multiple clusters using Kueue.
+* [Rajashree] Partial preemption for Spark
+
+
+[CANCELLED] December 31th, 2026 4pm CET (moderator: TODO) - Kueue Prioritized
+* Cancelled due to New Year Eve
+ [CANCELLED] December 24th, 2026 4pm CET (moderator: TODO) - Kueue Prioritized
+* Cancelled due to Christmas holiday
+December 18th, 2026 4pm CET (moderator: TODO) - Non-Kueue Prioritized
+* December 11th, 2026 4pm CET (moderator: TODO) - Kueue Prioritized
+* [Andrey] Checkpoint-Aware Preemption of TrainJobs: https://github.com/kubernetes-sigs/kueue/issues/18825
+* [ArangoGutierrez/dmtish] Why labels are not enough (post WAS Summit)
+[EXTERNAL] Why Node Labels Are Not Enough to Describe Cluster Topology
+December 4th, 2026 4pm CET (moderator: amy) - Non-Kueue Prioritized
+* [michalwozniak] Kueue deprecation policy and graduation to v1
+   * Moving a subset of apis to v1? Would potentially cause slowness in api changes.
+   * Change deprecation policy? Propose to relax k8s deprecation policy for beta-ish apis.
+   * Differentiate user facing (CQ, LQ, etc.) vs. Workload API for v1 graduation
+   * Proposal should describe what v1 means
+      * Define maturity per field: ex add alpha field under graduated api
+* [yindia] Gang of gangs CompositePodGroup design and feature gate
+https://github.com/kubernetes-sigs/jobset/pull/1367
+
+
+[CANCELD] November 26th, 2026 4pm CET (moderator: TODO) - Kueue Prioritized
+* November 19th, 2026 4pm CET (moderator: amy) - Non-Kueue Prioritized 
+* [Rajashree] Kueue native support for ReplicaSet/Deployment 
+   * https://github.com/kubernetes-sigs/kueue/issues/6334
+* [Rajashree] Partial preemption for Spark
+   * https://github.com/kubernetes-sigs/kueue/pull/14589
+* [Amy] Kubecon EU Booth? WAS/Kueue booth
+* [Michal] Kueue summit
+* [Kaushik] Admission ratelimiting. https://github.com/kubernetes-sigs/kueue/issues/16885
+
+
+ [CANCELLED] November 12th, 2026 4pm CET (moderator: TODO) - Kueue Prioritized
+* Cancelled due to kubecon NA
+
+
+November 5th, 2026 4pm CET (moderator: tenzen-y) - Non-Kueue Prioritized
+* [amy] please take a look at kubecon NA booth duty assignments
+* [Jigisha] Kueue capacity buffer integration PR - https://github.com/kubernetes-sigs/kueue/pull/17781 
+
+
+October 29th, 2026 4pm CET (moderator:tenzen-y) - Kueue Prioritized
+* [Jigisha] Kueue capacity buffer integration PR - https://github.com/kubernetes-sigs/kueue/pull/17781
+   * The next item is Autoscaling Meeting
+      * https://github.com/kubernetes/community/blob/main/sig-autoscaling/README.md 
+      * https://zoom.us/j/96548204174
+* [Kevin Hannon] Scheduling Summit for KubeCon Workload Aware Scheduling Summit Nov’2026 Agenda
+* [florent-p] Different clusters have different requirements for attributes on pods (for instance: nodeSelector may need to differ depending whether the target cluster is GKE or on prem). Are there best practices to support these heterogenous requirement, ideally that still allows to race between heterogenous clusters
+   * MultiKueue story
+   * Dispatcher API
+   * DeviceClass also might resolve this problem
+   * JobFramework: https://kueue.sigs.k8s.io/docs/tasks/dev/integrate_a_custom_job/
+* [Rajashree] Partial preemption for Spark
+   * https://github.com/kubernetes-sigs/kueue/pull/14589
+
+
+October 22th, 2026 4pm CET (moderator: amy) - Non-Kueue Prioritized
+* [Yuki] Proposing to cancel November 12th meeting due to KubeCon NA
+* [Amy] Will start kubecon na booth duty assignments this week. Will ping folks to confirm.
+* [Kevin] 0.21 planning
+   * End of November 0.21 target release
+* [Jigisha] Capped buffer proposal is out and will be discussed during sig-autoscaling working group https://docs.google.com/document/d/1XSci12JQrGjjytJ-C7b3gueZwpP59atfAcZWEvWv4Pg/edit?usp=sharing. Folks who are interested can join the sig-autoscaling WG - https://zoom.us/j/96548204174
+   * What does this mean for Karpenter integration with Kueue? -> merge capped buffer proposal first to address race conditions
+   * Two node autoscaling options: Cluster autoscaler (Provisioning Request) + karpenter
+   * Capacity Buffer is intended mechanism for both karpenter and cluster autoscaler
+* [Alay] Support for Preferred and Required constraints for different topology levels in 0.21?
+   * https://github.com/kubernetes-sigs/kueue/issues/9361 
+   * https://github.com/kubernetes-sigs/kueue/pull/12274 
+   * Grove from Dynamo Inference platform integration: Grove has hierarchical podsets (ie tiered topological requirements like disaggregated serving (prefill + decode independent scaling). Podset stays in a rack, workload stays in a zone)
+   * Share sample yaml for hierarchical topology for disaggregated serving
+   * Why just required at one tier doesn’t work:
+      * 2 podsets: prefill, decode
+      * Required at the zone level and rack level -> then you can have unbalanced placement on individual prefill decode level each. Ie, prefill independently spread across two racks and same for decode.
+      * Podset slices? -> we don’t support elastic slices and slices are within a single podset. So required isn’t across podsets.
+   * Grove Kueue integration at alpha today, waiting on release cut (integration is on the dynamo side)
+   * Alay will followup to share workloads Grove supports and scheduling patterns
+   * Specific callout for podset group and explain why it won’t allow hierarchical podsets
+* [MichalWysokinski] Would folks be interested in a Kueue summit during KubeCon EU?
+* [Sumukha] Local Capacity Provider for DQO KEP
+   * Target for 0.21?
+   * Michal - One of the first options for possible providers. Shoot to review this week. 
+   * Separate from autoscaler, adding capacity to nodepools is manual. This kep would target node selector to figure out which nodes to include into nominal quota dynamically.
+   * autoscaler, nodes come and go
+   * Multikueue - add or remove worker clusters, you dont want to go throught the toil of update quotas manually
+* [zhengchenyu] WorkloadResize
+https://github.com/zhengchenyu/kueue/blob/70d7254ea3d9d2a05adf7a36ebab9190c621cbb4/keps/5897-workload-resize/README.md
+Can we add workloadresize to next release? (0.21)
+* Conclusion: consider contributing to finer grained workload cleanup if there’s scaling issues. Problem you may face is related to lineage problems (so we may need finer grained toggles for this).
+* Also please come to next meeting/followup on slack/github. Ran out of time. 
+* 
+
+October 15th, 2026 4pm CET (moderator: amy) - Kueue Prioritized
+* [dkaluza] PreemptionLimits KEP proposal for v0.21 (KEP-16925)
+* [Sydney] Partial preemption follow-up (KEP-975)
+   * Is it prioritized for v0.21?
+   * What can we do on our end (contribution, review, etc. to help get it in)
+   * https://github.com/zhengchenyu/kueue/tree/ed874fc5abca4a7dd139ff264e9cb9c73e7ea024/keps/975-partial-preemption
+   * https://github.com/kubernetes-sigs/kueue/pull/14589
+* [Peter] Kueue × WAS: Job-level integration (KEP-13715 / PR #14091)
+   * Brief overview and discussion of the proposed direction for v0.21 One-pager for discussion
+* [mykysha] Reviewer suggestions via CodeRabbit
+* [amy] run:ai got open sourced with a suite of tools on top of kai. Interesting to look at.
+
+
+October 8th, 2026 4pm CET (moderator: amy) - Non-Kueue Prioritized
+* [Shristi, Andrey] OptimizationJob support in Kueue, the design doc: Kueue Integration for OptimizationJob Controller CRD (kubeflow/trainer)
+   * [Kevin] He wants to avoid introducing alpha level API as in-tree integrations since Kueue is now a more production-grade, mature project.
+   * [Kevin] Indeed, KServe started to develop KServe-owned integration controller instead of Kueue in-tree controller.
+   * [Andrey] The correspondence between OptimizationJob and Kueue is the same as Kubernetes and Kueue from Go module API dependencies.
+   * [Kevin] It’s very hard to maintain the alpha third-party (CNCF community) dependencies in Kueue side.
+   * [Michal] Kubeflow Trainer v1 was Kueue-first level support historically. So, supporting Trainer v2 (encouraging migration from v1 to v2) was reasonable regardless of the alpha API.
+   * [Michal & Sohan] Supporting the alpha OptimizationJob sounds good since both communities (Kueue and Kubeflow) have benefits.
+   * [Kevin] It sounds tricky to figure out which Kueue version supports which integration Job version is supported from user PoV if we support Alpha-level community Job API as Kueue in-tree integration.
+   * [Andrey] There are similar cases inside of Kueue since Kueue also provides both Alpha and Beta APIs. Do Kueue users really fall into a tricky situation?
+   * [Michal & Amy] Even if Kueue side operates an integration policy, Kueue side wants to make it flexible since industries are moving too fast and Kueue (or CNCF communities) should adapt to that.
+   * [Kevin] This is common problem in OSS projects like Apache Airflow. The grandfather project provides only the interface, and the integrations are built on top of the interface in separate projects (repositories). Kueue probably can follow such patterns.
+   * [Michal] From Kueue integration interface PoV, having various in-tree integration frameworks is beneficial since Kueue side also can evolve the interface based on new community Job integrations adoption.
+* [Kaushik] Is there any progress on CapacityBuffer (Karpenter) support in Kueue project?
+   * [Derek] Karpenter team is working on that. It is tracked in the next Kueue versions (v0.21 / end of Nov 2026)
+
+
+October 1st, 2026 4pm CET (moderator: tenzen-y) - Kueue Prioritized
+* [zhengchenyu][Kueue] Spark dyanamic allocation integration support:
+   * WorkloadResize: https://github.com/kubernetes-sigs/kueue/pull/13646
+      * [Yuki & Michal] 
+         * The contributor should represent the value of introducing WorkloadResize even though we pay lots of migration and maintenance costs.
+         * Justify prioritizing this feature development.
+      * [Michal] The WorkloadResize should be an orthogonal mechanism with WorkloadSlices for all of Kueue Job integrations.
+   * Partial Preemp: https://github.com/kubernetes-sigs/kueue/pull/14589
+      * minCount might be used instead of a dedicated field
+
+
+
+
+September 24th, 2026 4pm CET (moderator: amy) - Non-Kueue Prioritized
+* Kubecon NA Booth Volunteering: Kueue/WAS Booth Volunteer
+* [Kevin Hannon] [JobSet] Gang JobSet
+   * https://github.com/kubernetes-sigs/jobset/pull/1250
+* [Jon H] [Kueue] Gathering feedback on MultiKueue to help inform possible features or design changes: Maximizing MultiKueue Utilization
+
+
+September 17th, 2026 4pm CET (moderator: amy) - Kueue Prioritized
+* [Jigisha] Understand next steps in getting this KEP merged - https://github.com/kubernetes-sigs/kueue/pull/14700. 
+   * Can I target implementation to be included in the next release? What would be the process for it?
+   * [Yuki] Release cycle
+      * v0.20 release timeline
+         * We have already reached KEP freeze
+         * https://github.com/kubernetes-sigs/kueue/blob/main/release-timelines/v0.20.md
+      * v0.21 release timeline
+         * https://github.com/kubernetes-sigs/kueue/blob/main/release-timelines/v0.21.md
+         * 5 - 11 October is the planning (which PR should be prioritized in this release cycle) wave for v0.21
+         * Release will be out at the end of Nov
+* [Michal / Yuki / Kevin] Kueue KEP tracking improvement
+   * https://github.com/kubernetes-sigs/kueue/issues/14716
+   * [Michal] We will improve KEP tracking mechanism in the next release cycle (0.21)
+* [Vaishnav] Pre-Submission Admission Simulator
+   * https://github.com/kubernetes-sigs/kueue/pull/15615
+   * [Yuki / Michal] For now, exposing live-data is challenging due to a scheduling performance problem
+   * [Michal] Alternatively, users can submit probe workloads and directly simulate feasibility instead of simulation command.
+   * [Daniel] Another replica of the Kueue API server w/ kueue scheduling code might mitigate this problem.
+   * [Yuki] Recently, UnadmittedWorkloadsObservability improved the unadmitted workload reason under the QuotaReserved condition
+   * [Amy] There’s enough information via metrics to look at chunk sizes respective of topology to size the workload to have the highest chance of being admitted. (ie users dont necessary want point in time, just higher likelihood of admission)
+
+
+September 10th, 2026 4pm CET - [CANCELLED]
+September 3rd, 2026 4pm CET (moderator: amy) - Kueue Prioritized
+Quick Logistics:
+* [Amy] Kubecon NA Booth Signup Kueue/WAS Booth Volunteer
+* [44past4] WAS + Kueue integration design sessions - weekly meeting: WG Workload-aware Scheduling Meeting Note & Agenda
+Meeting:
+* [Andrey] JobSet v1 GA API after WAS integration APIs?
+   * Need contributor for v1
+   * Needs conversion webhook for api upgrade to v1 
+* [Yuki] Collecting feedback about MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster: Track GA graduation for MultiKueue worker Job TTL clearing · Issue #14826 · kubernetes-sigs/kueue · GitHub
+   * Potentially use finalizer approach rather than TTL (don’t remove finalizer until MultiKueue manager is done syncing status)
+   * [kai-hsun] Revert back to alpha in main branch
+* [Jon H] https://github.com/kubernetes-sigs/kueue/pull/13349 (Centralized TAS KEP)
+   * Seeking maintainer input on the feasibility of the current approach or if we should more seriously consider other options
+* [Jigisha] Discussion & Demo of https://github.com/kubernetes-sigs/kueue/pull/14700 which intends to add an admission check for capacity buffer to enable integration with Karpenter.
+   * Karpenter doesn’t plan to support ProvisioningRequest & needs declarative API via CapacityBuffer
+   * Add as admissionCheck
+* General discussion on strategies to prevent AI slop
+   * Kevin linked this: per user PR/Issue limits How pull request limits are cutting down the noise - The GitHub Blog -> on for non-draft PRs
+   * Other issues: people fixing mythical bugs that aren’t realistic in production but clearly just derived from unreviewed AI greps of the codebase.
+   * [amy] Also quality of PR description bodies / comments / scope creep for PRs. We need to emphasize that with AI usage, your job as human is to make what is generated understandable to humans. Probably provide resources similar to “code smells” but for descriptions.
+
+
+August 27th, 2026 4pm CET (moderator: amy) - Non-Kueue Prioritized
+* Kubecon booth volunteer signup: Kueue/WAS Booth Volunteer
+* [Yuki] JobSet: PriorityClass w/ a negative value is not possible in any case: Pods with negative-priority PriorityClass can never be created: injected jobset.sigs.k8s.io/priority label value "-N" is invalid · Issue #1280 · kubernetes-sigs/jobset
+* [Yuki & Olek & Sohan] Kueue KEP Review flow
+* [Jigisha] Discuss https://github.com/kubernetes-sigs/kueue/pull/14700 which intends to add an admission check for capacity buffer to enable integration with Karpenter.
+   * @Jigisha, please demo solution at the next meeting for live discussion
+* [Vivek] KServe Integration
+   * [Public] KServe RFC: Kueue Integration for InferenceService and LLMInferenceService 
+* [44past4] WAS + Kueue integration design sessions - weekly meeting: WG Workload-aware Scheduling Meeting Note & Agenda
+* [Andrey] JobSet v1 GA API after WAS integration APIs?
+
+
+August 20th, 2026 4pm CET (moderator:amy) - Kueue Prioritized
+* [Maysa] Any recommendation on what max and minimum values makes sense for waitForPodsReady’s Timeout, backoffLimitCount, backoffBaseSeconds and backoffMaxSeconds?
+* [Kai-Hsun] MultiKueue: let users restrict nominated clusters via annotation
+   * https://github.com/kubernetes-sigs/kueue/pull/14539
+   * [Amy] Composable MK Dispatcher [MultiKueue] Composable dispatcher KEP · Issue #10766 · kubernetes-sigs/kueue
+* [Amy] 0.20 Release Planning (move to bottom if people have topics)
+
+
+
+
+August 13th, 2026 4pm CET (moderator: amy)
+* [Vivek] KServe Integration
+   * [Public] KServe RFC: Kueue Integration for InferenceService and LLMInferenceService 
+* ↓ NEW TOPIC ↓ 
+* [Amy] Kubecon NA WAS + Kueue project booth volunteer signup: Kueue/WAS Booth Volunteer
+   * Requirements: just be an active community member and go to Kubecon NA, that’s it!
+   * We need enough volunteers to justify keeping the booth for the full conference
+* [Utkarsh] Alpha Release of Kueue plugin to headlamp[a]
+   * https://github.com/headlamp-k8s/plugins/issues/1109
+* [Amy] New Release planning project board for 0.20
+* [Yuki] Weekly WG-Batch meeting with the same timeslot
+   * No limitations for topic, but some prioritizations are applied
+      * Bi-weekly Kueue prioritized meeting
+      * Bi-weekly non-Kueue prioritized meeting
+* [Daniel Kaluza] Configurable preemptions - milestones & high level plan revisited[b]
+   * [Yuki] Consider partial preemption (Kueue TAS PodSetSlice / PodSetGroup) in the future
+      * https://github.com/kubernetes-sigs/kueue/issues/975
+   * [Amy] Consider preemption cost in the future (ex: prioritize preemption of topologies that are the most fragmented)
+* [Kai-Hsun] Ray autoscaling support in MultiKueue KEP and Demo
+   * Kep: https://github.com/kubernetes-sigs/kueue/pull/13494
+   * Slide Deck Please
+      * WG-Batch: Ray Autoscaling slides / demo
+* [Raghav] WorkloadResize for elastic batch/v1 Jobs
+   * https://github.com/kubernetes-sigs/kueue/issues/5897
+   * https://github.com/kubernetes-sigs/kueue/pull/13646#issuecomment-5244385195
+   * Followup in slack
+
+
+July 30th, 2026 4 PM CET (moderator:amy)
+* [Mukund] Supporting global fair sharing and simplified quota management in MultiKueue. https://github.com/kubernetes-sigs/kueue/issues/13345
+* [Karol Szuster, Paweł Kępka] Kueue-WAS integration sync
+   * [Public] Unified Workload Scheduling: Kueue and WAS Integration
+
+
+July 16th, 2026 4 PM CET (moderator:amy)
+* [Kevin Hannon] WAS next steps
+   * PodGroup WAS
+   * Controller integration
+   * WAS Preemption interaction with Workload Priority Class
+   * [Conclusion]: Please ask Pawel to join next batch meeting and to co-own umbrella kueue integration github issue with Kevin
+* [Marcin Wielgus] New Preemption API[c]
+
+
+July 2nd, 2026 4 PM CET (moderator: amy)
+* [Andrea Fehrman and Tara Tufano] Discuss creating a KEP for extending borrowWithinCohort.maxPriorityThreshold to reclaim via a reclaimWithinCohortConfig additive field. https://github.com/kubernetes-sigs/kueue/issues/12046
+   * Ask: Have Uber ClusterQueues exhaust quota in hierarchical cohort tree order (take from your own CQ, then neighboring CQs from nearest cohort, then cohort parent)
+* [kannon92] WAS + Controller Integration + Kueue 
+   * WAS And Controller Integration
+* [Marlow] CNCF Scheduling capabilities suite paper
+   * https://www.youtube.com/watch?v=uBWCWWYuGBQ
+   * Workboard for capabilities paper: https://trello.com/b/2RcGNWmI/cncf-ml-benchmarking-whitepaper
+* [michalwozniak] Dynamic Quota Orchestrations: ☂️ Dynamic Quota Orchestration · Issue #12382 · kubernetes-sigs/kueue
+   * Dynamic Quota Orchestration
+   * Related? [Public] Workload Aware-Scheduler Cluster Autoscaling
+* [Andrew] KEP-10270: Automatic ClusterQueue
+* [Andrew] kueue_admission_cycle_preemption_skips counter
+
+
+June 18th, 2026 4 PM CET (moderator: tenzen-y) 
+* [Amy] 🎉Kueue used for frontier scale model: https://microsoft.ai/wp-content/uploads/2026/06/main_20260602_2.pdf
+* [Andrew] AllAtOnce MultiKueue dispatcher status and what to do next on issue#10937
+* [Kevin Hannon] ClusterQueue Workload Defaults: https://github.com/kubernetes-sigs/kueue/pull/10596
+* [Kevin Hannon] Safer way to use Kubeconfg paths for multikueue
+   * https://github.com/kubernetes-sigs/kueue/issues/12144
+* [Michal Wozniak] Kueue contributors in last 12months https://docs.google.com/spreadsheets/d/11IiaCM3ljL7-w6NioawNfeU2jNTbemQ0LRFKC1OlSOs; 214 contribtors with at least 1PR
+* [Andrea Fehrman & Tara Tufano] Discuss use cases behind adding maxPriorityThreshold to reclaimWithinCohort.
+   * https://github.com/kubernetes-sigs/kueue/issues/12046
+   * [Amy] Uber ClusterQueue (Hero Workloads): https://github.com/kubernetes-sigs/kueue/issues/8826
+* [Jose Blanquicet] kueueViz: would a single-pod layout be acceptable as an opt-in chart alternative?
+   * https://github.com/kubernetes-sigs/kueue/issues/12141 
+* [Kevin Hannon] (if time) Kueue Headlamp Plugin LFX Mentorship
+   * https://github.com/headlamp-k8s/plugins/pull/832
+
+
+
+
+June 4th, 2026 4 PM CET (CANCELLED)
+* [Amy] 🎉Kueue used for frontier scale model: https://microsoft.ai/wp-content/uploads/2026/06/main_20260602_2.pdf
+* [Andrew] AllAtOnce MultiKueue dispatcher status and what to do next on issue#10937
+
+
+
+
+May 21th, 2026 4 PM CET (moderator:tenzen-y)
+* [dkaluza] Kueue - kube-system namespace exclusion in webhook rules - issue
+* [Kevin Hannon] - Proper support for Kubeflow notebooks, InferenceService, and LLMInferenceService?
+   * Downstream interest in this. Curious if we should push these in-tree for Kueue?
+   * [Yuki] Opened issues
+      * KF Notebook: https://github.com/kubernetes-sigs/kueue/issues/3352
+      * KServe: https://github.com/kubernetes-sigs/kueue/issues/1603
+      * KF Pipeline: https://github.com/kubernetes-sigs/kueue/issues/1602
+   * [Yuki] Prepare mechanism to bring experimental integrations to in-tree one.
+* [amy] - Are y’all seeing people asking for SLA/SLOs for Kueue workload scheduling? So semantics like “we want this job to start at around X o’clock”. People coming from Slurm world get confused by Kueue. Or even if we offer something like: here’s how to reason roughly when your job will start running. 
+   * Is there a demand for a backfill scheduler for Kueue?
+   * [marcin] potential benefit better binpacking if you add time estimation[d]
+   * [Yuki] Workload level time estimation: https://kueue.sigs.k8s.io/docs/reference/labels-and-annotations/#kueuex-k8siomax-exec-time-seconds
+* [Andrew Seif] Fair Sharing API consolidation (#7710 / PR #10244 / KEP-7710): decide whether to unify AFS under spec.fairSharing or keep it separate under spec.admissionScope
+
+
+* [Mostafa Hussein]   MultiKueue Metrics Observability (Issue #11132)
+Discussion: Adding 18 new Prometheus metrics across 4 categories to remove the "black box" issue and reach GA readiness.
+Link: https://github.com/kubernetes-sigs/kueue/issues/11132#issuecomment-4489012565
+             
+May 7th, 2026 4 PM CET (moderator:mwielgus)
+* [amy]: Grove/Kueue integration: FYI, Joining grove design meeting for May 11th. Just want Kueue to be one of the scheduler options for Grove.
+* [amy]: new cmd/experimental/agent/skills 
+   * Operational skills: Workload lineage
+   * WIP Code Review skills: please contribute here when the PR lands
+   * [Yuki] Kueue AI tool usage documentation: https://github.com/kubernetes-sigs/kueue/blob/main/CONTRIBUTING.md#getting-started
+* [j-skiba] Inadmissible workloads metrics - Inadmissible Workloads Observability in Kueue
+* [mwysokinski] How to deal with Approver/Review burn out. We need more!
+
+
+
+
+Apr 23th, 2026 4 PM CET (moderator:kannon92) 
+* [mukund-wayve] Flavor Aware Dominant Resource Sharing
+   * https://github.com/kubernetes-sigs/kueue/pull/9251
+   * Waiting for reviews. Potential 0.19 candidate
+* [amy] Uber ClusterQueue -> Can we agree that a Lease CRD is required as a prerequisite for Uber CQ? We need a queryable user interface that’s the source of truth of what leases are out there. The proposed metric that only updates a new preemption reason is insufficient for scheduling instrumentation.
+   * Priority is going down for 0.18. A presentation to wg-batch should be next steps for Lease / Uber ClusterQueue https://github.com/kubernetes-sigs/kueue/pull/8864
+* [mwysokin] AI Generated Code in the Kueue repo
+   * [VassilisVassiliadis] CNCF is conducting a survey on the use of AI tools, would be worth filling in the form: https://forms.gle/FWJQsp4ocinhXzqx6 (details in https://github.com/cncf/toc/issues/1966)
+   * Maybe standardize way AI is disclosed
+      * Add ai-assisted label?
+   * Action item for Kevin Hannon: 
+      * steering committee conversation on how to disclose AI usage on PR and if we want to gather data on it
+* [amy] Approach for node level metrics:
+   * https://github.com/kubernetes-sigs/kueue/issues/10505
+   * “How many GPUs are used on node-123”
+   * Checking with SIG-instrumentation tomorrow, but it's potentially too complicated for KSM custom metrics 
+Goal: Something like 
+foo_gpu_allocation{domain="node-1", domain_id="hostname"} 10 (10 times whatever gpu requests is for podset)
+foo_gpu_allocation{domain="node-2", domain_id="hostname"} 160
+levels:
+- cloud.provider/region   # highest level
+- kubernetes.io/hostname  # lowest level
+domains:
+- values: ["us-east-1", "node-1"]
+  count: 10
+- values: ["us-east-1", "node-2"]
+  count: 20
+   * [amy] Pending workload resource metric: https://github.com/kubernetes-sigs/kueue/pull/10485
+   * [kevin hannon] DRA behavior if feature gate is disabled
+   * https://github.com/kubernetes-sigs/kueue/issues/10504
+   * [kevin hannon] ClusterQueue defaults for timelimits
+   * https://github.com/kubernetes-sigs/kueue/pull/10596#discussion_r3110741482
+
+
+   * Apr 9th, 2026 3 PM CET (moderator:tenzen-y) 
+   * Skipped: [mukund-wayve] Flavor Aware Dominant Resource Sharing
+   * https://github.com/kubernetes-sigs/kueue/pull/9251
+   * [Khurram Baig [gh: khrm] MultiKueue: Manager Cluster as one of the Workers]
+   * https://github.com/kubernetes-sigs/kueue/issues/5704
+   * [Kevin Hannon] Admission Fair Sharing and DRA
+   * https://github.com/kubernetes-sigs/kueue/issues/10343#issuecomment-4214331592
+   * [Yuki Iwai] New meeting slot
+   * https://doodle.com/meeting/organize/id/bDZZ9DBe
+
+
+[Cancelled] Mar 26th, 2026 3 PM CET (moderator:TODO) 
+   * KubeCon EU 2026 Amsterdam
+
+
+Mar 12th, 2026 3 PM CET (moderator:tenzen-y) 
+   * [Fabio Graetz] Question about potential contribution to autoscaler’s ProvisioningRequest controller (https://kubernetes.slack.com/archives/C032ZE66A2X/p1771337060893149)
+   * MultiKueue can create ProvisioningRequests in multiple worker clusters to chase resources where they are which works really well.
+
+There are three ProvisioningRequests controller classes, one GKE specific one called “queued-provisioning”, two open-source ones called “check-capacity” and “best-effort-atomic-scaleup”. The latter two either won’t cause a scale up or don’t guarantee resource availability even if the ProvisioningRequest is set to provisioned=true.
+I’d like to discuss the possibility of a 3rd open source controller class (or modification of the existing ones) that scales up and “guarantees” availability of the desired nodes.[e]
+   * WAS Autoscaling integration
+      * https://docs.google.com/document/d/1ergKWH28EpGyYVISZbqPqIBS1wN7VNhjNa_Sl1pAFI8/edit?usp=sharing
+      * https://github.com/kubernetes-sigs/kueue/issues/9662
+      * [ehashman] Meeting time - 3PM CET is 7am PT; is it possible to add a meeting time for people in North America/West Coast?
+      * Try to move the current WG Batch meeting to 1 or 2 hours later
+      * Checkpoint wg meeting is 10 am PST
+      * [VassilisVassiliadis] Couple of quick questions for Implementation of KEP-6915 in #9792
+      * [Andrey] Any interest in supporting multiple API versions in JobSet after v1 graduation?
+      * https://kubernetes.io/docs/reference/using-api/deprecation-policy/
+
+
+Feb 26th, 2026 3 PM CET (moderator:tenzen-y) 
+      * [Hector Martinez] KubeArchive
+      * Demo repository: https://github.com/rh-hemartin/kubearchive-kueue
+      * Slide location: https://groups.google.com/g/kubearchive-developers/c/BG_sl61YQUs
+      * [Michal Wozniak & Yuki Iwai] Kueue PrioritySortingWithinCohort GA graduation
+      * https://github.com/kubernetes-sigs/kueue/pull/9259
+      * Revisiting here in Kueue v0.18.
+      * [Pawel Kepka/44past4] Workload Aware Scheduling and Kueue integration - [Public] WAS and Kueue integration strategy
+
+
+Feb 12th, 2026 3 PM CET (moderator:kannon92) 
+      * [Tim Killian] Supporting parallel preemption by releasing quota immediately upon preemption (PR)
+      * [Wei Huang] TAS: Support Multi-Layer Topology Constraints #9046
+      * [V. Vassiliadis] KEP-6915: Support configuring Kueue to suspend a Job till told otherwise on a per-job basis #6915
+      * [Yuki Iwai]: WG Batch annual report: https://github.com/kubernetes/community/pull/8836
+
+
+Jan 29th, 2026 3 PM CET (moderator:tenzen-y) 
+      * [Illya Chekrygin] KEP-Add support for Workload Admission-Time Constraints for Preemption and Borrowing: follow-up and demo.
+      * [Andrey] Quick question about backoffLimit in Job and restartPolicy in Pod spec
+      * Validation: https://github.com/kubernetes/kubernetes/blob/10f1b287121ef078a0f74d1c148a1cad89cd6926/pkg/apis/batch/validation/validation.go#L278-L283
+      * [Andrey] JobSet v1 graduation of APIs
+      * https://github.com/kubernetes-sigs/jobset/issues/380
+
+
+January 15th, 2026 3 PM CET (moderator:tenzen-y)
+      * [Ravi.G Support  for long-running workloads:
+      * https://kubernetes.slack.com/archives/C032ZE66A2X/p1762193858665609
+      * https://github.com/kubernetes-sigs/kueue/issues/8526
+      * [M. Wysokiński & D. Marciński] Proposal for joint booth for Kueue and Workload Aware-Scheduler
+      * [Andrey] Quick question about backoffLimit in Job and restartPolicy in Pod spec
+
+
+[Cancelled] January 1st, 2026 3 PM CET (moderator:TODO)
+      * Canceling
+
+
+December 18th, 2025 3 PM CET (moderator: mwielgus)
+      * [Kevin Hannon] Wall Time Limits
+      * https://github.com/kubernetes-sigs/kueue/issues/6587
+      * [M. Woźniak & M. Wysokiński] Preemption cost collecting early feedback: Add a mechanism to consider preemption cost when finding preemption candidates · Issue #7990 · kubernetes-sigs/kueue
+      * [M. Wysokiński] Should we cancel the sync scheduled for Jan 1st?
+      * [Andrey] VolumeClaimPolicies API in JobSet
+      * https://github.com/kubernetes-sigs/jobset/pull/1098
+
+
+December 4th, 2025 3 PM CET (moderator: mwielgus)
+      * [Michal Wozniak] MultiKueue: ClusterProfile configuration options with vendor-specific bits:
+      * Documentation: https://github.com/kubernetes-sigs/kueue/issues/7873
+      * Plugins: https://github.com/kubernetes-sigs/kueue/issues/8042
+      * [Michal Wozniak] Enabling the Pod-based integrations by default in the configMap: https://github.com/kubernetes-sigs/kueue/issues/8050
+
+
+November 20th, 2025 3 PM CET (moderator: mwielgus)
+      * [Michal Wozniak] v1beta2 progress update for Kueue
+      * [Shingo Omura(@everpeace)] Demo: Kubeflow SparkApplication integration for Kueue(kueue#7268)
+      * [Jakub Skiba] Architectural Scope: Default LocalQueue Creation and Cluster Configuration Management in Kueue - https://github.com/kubernetes-sigs/kueue/pull/7611#discussion_r2529375727
+      * Which SIG/WG will participate in the TAS discussions[f][g]: [Public]  Topology-aware Scheduling in 1.36, f.k.a WAS TAS 1.36 
+
+
+November 6th, 2025 3 PM CET (moderator: tenzen-y)
+      * [Michal Wozniak] v1beta2 progress update for Kueue
+      * [Michal Wozniak] Kueue v0.15.0 release planning
+      * [Michal Wysokinski] We would like to standardize the node topology labels across cloud providers. Specifically, Kueue TAS balanced placement for NVIDIA GB200.
+
+
+October 23th, 2025 3 PM CET (moderator:mwielgus&tenzen-y)
+      * Project Update
+      * Kueue
+      * JobSet
+      * KEP to use gang scheduling in tree solution: https://github.com/kubernetes-sigs/jobset/pull/1068
+      * KEP-572: VolumeClaimPolicies API for Stateful JobSet
+      * Job
+      * ManagedJob promotion to GA
+      *       * Mutable Job Resources
+      * https://github.com/kubernetes/enhancements/issues/5440
+      * …
+      * [Tim Killian] Improving preemption performance (issue)
+      * [MIchal Wozniak(mimowo)] v1beta2 migration progress and questions
+      * [Yuki Iwai(tenzen-y)] YAML difference views: Kueue API graduation YAML views between  v1beta1 and v1beta2
+      * Progress:
+      * Main branch contains conversion webhooks already
+      * Tentative v1: https://github.com/kubernetes-sigs/kueue/pull/7282
+      * Open questions:
+      * Should we migrate visibility API even though it doesn’t change?
+      * Should we support reading config API in v1beta1 in 0.15?
+      * Can we stop Flavors in LocalQueue status (already deprecated)?
+      * -> We would recommend migrating to VisibilityOnDemand
+      * Next steps:
+      * Migrate the logic and tests to v1beta2
+      * Remaining conversions
+      * Apply API linter findings by kannon92
+      * Migrate the config API & visibility API (optionally)
+      * Meeting conclusions:
+      * Try to support v1beta1 and v1beta for visibility
+      * For the PR for API review only CRDs
+      *       * October 9th, 2025 3 PM CET (moderator: mwielgus) 
+
+
+      * Project Update
+      * Kueue
+      * JobSet
+      * Job
+      * …
+      * [Andrey] Stateful JobSet via VolumeClaimPolicies API
+      * https://github.com/kubernetes-sigs/jobset/pull/1053
+      * [Michal Wozniak] V1beta2 update plans (doc)
+      * [Michal Wysokinski] Kueue KubeCon NA 25 Booth signup: [Public] Kueue Booth Duty - KubeCon NA 26
+      * [Michal Wysokinski] Kueue Slides during SIG Scheduling presentation
+      * [Yuki Iwai] DRA API version in Kueue: https://github.com/kubernetes-sigs/kueue/pull/7212
+
+
+
+
+September 25th, 2025 3 PM CET (moderator: mwielgus) 
+      * Project Update
+      * Kueue
+      * JobSet
+      * [Giuseppe] JobSet v0.9.1 has been released https://github.com/kubernetes-sigs/jobset/releases/tag/v0.9.1
+      * Job
+      * …
+      * [Michal Wysokinski] Kubecon NA 2025
+      * Slots: 
+      * Tuesday - Thursday
+      * Full Showcase Hours        19B
+      * https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/features-add-ons/project-engagement/?ajs_aid=e794c325-d757-439d-bcd4-31bc8ca53348#project-pavilion
+      * [Amy] Can we clarify this: https://github.com/kubernetes-sigs/kueue/pull/6925#discussion_r2368303389
+      * [Giuseppe] In place restart
+      * https://github.com/kubernetes-sigs/jobset/issues/467
+      * [PUBLIC] In place restart
+      * [Michal Wozniak, mimowo] Plan for Graduations: TAS, v1beta2, v1 (proposal doc)
+      * [Wojtek Tyczynski (will be 20 minutes late for the meeting)] Workload and Gang-Scheduling proposal:
+      * https://github.com/kubernetes/enhancements/pull/5558
+      * https://tiny.cc/hvhs001
+      * APAC/PST friendly meeting for JobSet / Job contributors?
+
+
+September 11th, 2025 3 PM CET (moderator: tenzen-y)  
+      * Project Update
+      * Kueue
+      * v0.14 release will come in this month.
+      * Higher Priority
+      * @mimowo
+      * DRA
+      * MulitiKueue for external 
+      * KF Trainer v2 
+      * AdmissionCheck retry mechanism
+      * ClsuterProfile 
+      * JobSet
+      * V0.9.0 has been released in this week.
+      * Release Notes: https://github.com/kubernetes-sigs/jobset/releases/tag/v0.9.0
+      * Collecting feedback for V1 API
+      * Inplace restarts for ReplicatedJobs: https://github.com/kubernetes-sigs/jobset/issues/467#issuecomment-3275471252
+      * [Alay] Kueue DRA KEP Update
+      * Cluster scoped DRAConfig vs NS scoped DRAConfig vs KueueConfig ConfigMap
+      * ConfigMap should be selected in the first cycle.
+      * DRAConfig and KueueConfig have potentially same fields
+      * In the future release, revisiting DRAConfig and KueueConfig correspondings.
+      * The first DRA support does not aim to support ResourceClaim per Pods
+      * This need to have significant internal cache mechanism refactoring
+      * This should be supported in the future release.
+      * [Amy] - Kubecon NA meetup? 😃
+      * [Amy] - Problem: Pods that take a long time (or indefinitely) to terminate causes Kueue scheduling slowness both vertically down 1 CQ and horizontally across CQ heads.
+      * Vertical scheduling problems - [Out of Scope for now but still a problem I’d like fixed] (ie serialized preemption problem)
+      * Ie You set termination grace period 15min. If you have a sudden influx of pods coming into 1 CQ that all need preemption, and each preemption takes 15min, for 4 workloads it takes 1 hour to admit. This violates a reasonable amount of time for scheduling for nominalQuota reclamation.
+      * The reason I was tackling the horizontal Kueue scheduling issue first was so that slow to terminate pods would only affect 1 CQ instead of across downstream CQs that also select the terminating pod as a preemption target.
+      * Horizontal scheduling problem - we see skipped due to overlapping preemption targets logs and overall scheduling gets clogged up across CQs
+      * How should we solve this?
+      * Transition pod from Terminating to Failed after configurable timeout in Kueue?
+      * https://github.com/kubernetes-sigs/kueue/issues/6757
+      * Change scheduling algorithm to find non-overlapping preemption targets?
+      * refreshAssignmentsDuringSchedulingCycle KEP: https://github.com/kubernetes-sigs/kueue/pull/6776/files
+      * Reasons it takes pods a long time (or indefinitely) to terminate:
+      * Node health
+      * Pod scoped issues like…
+      * Long grace period termination
+      * Kubernetes bug where pod gets stuck in termination if it was pulling a docker image when termination was triggered: https://github.com/kubernetes/kubernetes/issues/113211
+      * Wait for pods ready?
+      * RecoveryTimeout: https://github.com/kubernetes-sigs/kueue/blob/16fca759336f241cdeecd0a0bde4f17903c2f39c/site/content/en/docs/tasks/manage/setup_wait_for_pods_ready.md?plain=1#L68-L83
+      * Consider solving this outside of Kueue? 
+      * Non Graceful Shutdown https://kubernetes.io/docs/concepts/cluster-administration/node-shutdown/#non-graceful-node-shutdown
+      * IBM has built autopilot as a mechanism for detecting platform issues and then labeling nodes so that Kueue/AppWrapper can account for nodes that are not usable  in their scheduling https://github.com/IBM/autopilot 
+
+
+      * [Andrey] JobSet v0.9.0 has been released
+      * https://github.com/kubernetes-sigs/jobset/releases/tag/v0.9.0
+      * [Khurram Baig] Is there any ongoing work/solution for Kueue that synchronizes resources like Secrets and ConfigMaps from the manager to worker clusters for MultiKueue workloads? For instance, when the MultiKueue adapter schedules a Job on a spoke, this addon would automatically propagate any required Secrets or ConfigMaps that exist on the manager to that worker.
+      * ClusterProfile: https://github.com/kubernetes-sigs/kueue/pull/6786
+
+
+August 28th, 2025 3 PM CET (CANCELED)  
+
+
+August 14th, 2025 3 PM CET (moderator: swsehgal) 
+      * [Amy] Tour of Kueue Release Tracking board: 
+      * https://github.com/orgs/kubernetes-sigs/projects/105
+      * Get clarification on 0.14 candidates with no assignees:
+      * (Couldn’t find relevant PRs for these when searching)
+      * https://github.com/kubernetes-sigs/kueue/issues/6454
+      * https://github.com/kubernetes-sigs/kueue/issues/6184
+      * Do we want to add bug fixes / metrics that require release notes into this board?
+      * Discuss how we can incorporate this overall into Kueue’s workflow
+      * [Amy] Curious about how these issues in sig-scheduling intersect with wg-batch efforts:
+      * make native scheduling workload-aware - https://github.com/kubernetes/kubernetes/issues/132192
+      * Specifically interested in how we can collaborate more with sig-scheduling to take Kueue’s learnings. I do see engagement from wg-batch members in the related design docs and github issues. Is there tighter collaboration we could set up? The end users here could be useful to influence workload/reservation efforts.
+      * [Andrey] It would be nice to get Batch WG review these docs
+      * Workload-aware scheduling
+      * Revised Gang Scheduling KEP
+      * [Yuki] Kueue TAS Gangs of Gang
+      * PodSet Slice (a.k.a. PodSet chunks): https://github.com/kubernetes-sigs/kueue/tree/main/keps/2724-topology-aware-scheduling#two-level-topology-aware-scheduling
+      * PodSet Group: https://github.com/kubernetes-sigs/kueue/tree/main/keps/2724-topology-aware-scheduling#leaderworkerset
+      * Entire KEP: https://github.com/kubernetes-sigs/kueue/tree/main/keps/2724-topology-aware-scheduling
+      * https://slurm.schedmd.com/SLUG24/NVIDIA-Craig_Tierney.pdf
+      * https://github.com/NVIDIA/grove
+
+
+July 31st, 2025 3 PM CET (moderator: kannon92)
+      * Kueue Update
+      * https://github.com/kubernetes-sigs/kueue/releases/tag/v0.13.0
+      * [alaypatel07] https://github.com/kubernetes-sigs/kueue/pull/5873#discussion_r2223241244
+      * TAS Beta
+      * https://github.com/kubernetes-sigs/kueue/tree/main/keps/2724-topology-aware-scheduling#beta
+      * 2 Level scheduling (PodSet Slice & PodSet Group)
+      * Node Failure Controllers
+      * TAS modes: https://github.com/kubernetes-sigs/kueue/tree/main/keps/2724-topology-aware-scheduling#computing-the-assignment
+      * Node Failure Controller Mode: https://github.com/kubernetes-sigs/kueue/tree/main/keps/2724-topology-aware-scheduling#node-failures
+      * JobSet Update
+      * Please provide feedback on V1 promotion: https://github.com/kubernetes-sigs/jobset/pull/947
+      * [Khurram Baig]: [KEP] Add MultiKueue support for external custom Job
+      * [Amy] Propose issue triage meeting: It would be useful to community members to know where they could be useful and reduce effort duplication. As well as a more holistic view of the project from Kueue’s project owners’ perspectives.
+      * For stale issues, I’m a fan of closing them, then reopening them when they’re relevant again or actively being worked on (but don’t feel strongly and would defer to project norms).
+      * https://www.kubernetes.dev/docs/guide/issue-triage/
+      * Perhaps consider adding labels where community members can help triage, and they just need project owners to approve proposed label
+      * Queries: 
+      * is:issue state:open sort:created-asc (label:lifecycle/frozen OR label:lifecycle/rotten OR label:lifecycle/stale)
+      * is:issue state:open sort:comments-asc  -label:lifecycle/frozen -label:lifecycle/rotten -label:lifecycle/stale 
+      * [Daniel Henkel] [KEP] Add delayed admission check retries
+      * WaitForPodsReady: https://kueue.sigs.k8s.io/docs/tasks/manage/setup_wait_for_pods_ready/
+
+
+July 17th, 2025 3 PM CET (moderator: kannon92)
+      * Kueue Update
+      * DRA Integration update
+      * JobSet Update
+      * 0.8.2 released
+      * Working on 0.9
+      * Maybe KJob update?
+      * Other agenda items:
+      * Maybe introduce Openshift Kueue?
+July 3rd, 2025 3 PM CET (moderator: kannon92)
+      *  [kevin hannon] MCP and wg-batch stuff
+      * [kevin hannon] https://github.com/kubernetes/kubernetes/issues/132436
+      * [michalwozniak] sync update of major initiatives (DRA & DynamicallySizedJobs)
+
+
+June 19th, 2025 3 PM CET (CANCELED)
+
+
+June 5th, 2025 3 PM CET (moderator: soltysh)
+      * [Illya] Follow up on KEP: 77-dynamically-sized-jobs 
+      * [DRAFT]https://github.com/kubernetes-sigs/kueue/pull/5510
+      * [Alay Patel] Kueue KEP-2941 Supporting DRA devices in Kueue
+      * Next Steps?
+
+
+May 22nd, 2025 3 PM CET (moderator: soltysh)
+      * [Alay Patel] Follow up on feedback from initial design review
+      * https://github.com/kubernetes-sigs/kueue/pull/5149  
+      * Challenges with moving the device class mapping to resource flavor API
+
+
+May 8th, 2025 3 PM CET (moderator: soltysh)
+      * [Kevin Hannon] Make this meeting biweekly now that PST call is cancelled?
+      * [Giuseppe Tinti Tomio & Anu Reddy & Abdullah Gharaibeh] Improve goodput with in place pod restart in JobSet
+      * [PUBLIC] In Place Restarts Proposal
+      * https://github.com/kubernetes-sigs/jobset/issues/876
+      * [Alay Patel] Kueue KEP-2941 Supporting DRA devices in Kueue
+      * KEP: https://github.com/kubernetes-sigs/kueue/pull/5149 
+      * POC: https://github.com/kubernetes-sigs/kueue/pull/5151
+
+
+Apr 24th, 2025 6 PM EST (CANCELED)
+
+
+Apr 10th, 2025 3 PM CET (CANCELED)
+
+
+Mar 27th, 2025 6 PM EST (CANCELED)
+
+
+Mar 13th, 2025 3 PM CET (moderator: swsehgal)
+      * [Jian Qiu, Qing Hao] Scheduling AI workload among multiple clusters - Demo the OCM.io integration with Multikueue.
+      * https://github.com/open-cluster-management-io/ocm/issues/369 
+      * https://github.com/open-cluster-management-io/ocm/tree/main/solutions/kueue-admission-check 
+      * https://asciinema.org/~h222q 
+
+
+Feb 27th, 2025 6 PM EST (CANCELED)
+
+
+Feb 13th, 2025 9 AM EST (moderator: soltysh)
+      * [kpostoffice] Extending RBAC with ClusterQueueBindings (15ish minutes)
+      * Adding Tekton PipelineRun and TaskRun - Discussion on what approach to take.
+      * https://docs.google.com/presentation/d/1SG2K75_PPEEzToe16DR5zdyyr73qj3pgz1JbbV7idlQ/edit#slide=id.gb1c270d25f_0_1 
+      * Feature gate promotion discussion
+      * ProvisingACC beta
+
+
+Jan 30th, 2025 6 PM EST  (CANCELED)
+
+
+Jan 16th, 2025 9AM EST (moderator: soltysh)
+      * [atantawi] Present Sakkara: A Hierarchical Cluster Topology Group Scheduler Plugin (sakkara) (sakkara+kueue)
+Dec 19th, 2024 9AM EST (moderator: mwielgus)
+      * [mimowo and tenzen-y] Kueue 0.10 release and roadmap for 2025 (slides)
+
+
+Dec 5th, 2024 6 PM EST (moderator: kannon92)
+      * [Andrey]: Finalize the API design for Serial Job execution
+      * JobSet Serial Job Execution API Designs
+      * https://github.com/kubernetes-sigs/jobset/pull/680
+      * Option 1 seems to be the path forward for the API
+
+
+
+
+Nov 21st, 2024 9AM EST (moderator: soltysh)
+      * [akram] Kueue-Viz: A Kueue Dashboard presentation and demo
+      * [kannon92] Kueue Release Policy 
+      * [Andrey] Followup on Serial JobSet Execution KEP
+      * https://github.com/kubernetes-sigs/jobset/pull/680 
+
+
+Nov 7th, 2024 3PM PT (CANCELED)
+
+
+Oct 24th, 2024 6AM PT (CANCELED)
+
+
+Oct 10th, 2024 3PM PT (moderator: kannon92)
+      * [alculquicondor] FYI leadership change announcement: https://groups.google.com/a/kubernetes.io/g/wg-batch/c/bmGJuLH9Bhc 
+      * [Andrey] KEP-672: Serial Job Execution with StartupPolicy API in JobSet
+      * https://github.com/kubernetes-sigs/jobset/pull/680
+
+
+Sept 26th, 2024 6AM PT (moderator: soltysh)
+      * [Michal Wozniak] Topology Aware Scheduling in Kueue (slides), KEP-2724
+      * [Dave Grove] - Quick status update on KEP-2937 Configurable Resource Transformers
+
+
+Sep 12th, 2024 3PM PT (CANCELED)
+
+
+Aug 29th, 2024 6AM PT (moderator: alculquicondor)
+      * [Kevin Hannon, Dave Grove] Multi Instance GPU and Kueue support with device plugins
+      * https://github.com/user-attachments/files/16818545/BatchWG-MIGResourceAbstraction.pdf
+      * [Andrey] Followup on JobSet’s StartupPolicy capability
+      * https://github.com/kubernetes-sigs/jobset/tree/main/keps/104-StartupPolicy
+      * https://kubernetes.slack.com/archives/C032ZE66A2X/p1724259944523069?thread_ts=1724242704.951969&cid=C032ZE66A2X\
+      * Kubeflow Training V2 work: https://github.com/orgs/kubeflow/projects/64
+
+
+Aug 15th, 2024 3PM PT (CANCELED)
+
+
+
+
+Aug 1st, 2024 6AM PT (moderator: TBD)
+      * [Andrey] Finalized API for K[h]ubeflow Training V2
+      * https://github.com/kubeflow/training-operator/pull/2171
+      * Kubeflow Training v2
+      * AppWrapper controller update: fault-tolerance and dynamic lending limits (https://github.com/project-codeflare/appwrapper) [grove,tardieu]
+      * MLBatch (https://github.com/project-codeflare/mlbatch) [grove,tardieu]
+      * 
+
+Jul 18th, 2024 3PM PT (CANCELED)
+
+
+Jul 4th, 2024 6AM PT  (CANCELED)
+
+
+Jun 20th, 2024 3PM PT (moderator: acondor)
+      * [Eduardo] KFoundry a proposal for Cloud Native Slurm
+      * NO SHOW
+      * [Romil Bhardwaj] - SkyPilot and Kueue
+      * [Andrey] - Kubeflow TrainJob updates
+      * Kubeflow Training v2
+
+
+Jun 6th, 2024 6AM PT (moderator: soltysh)
+      * [mwielgus] kjobctl: CLI to create jobs, compatible with Kueue
+      * [acondor] Kueue v0.7 is released [PUBLIC] Kueue v0.7.0
+      * [tenzen-y] Beta Graduation of Job SuccessPolicy (KEP3998) 
+
+
+May 23rd, 2024 3PM PT (moderator: alculquicondor)
+      * [vsoch] if we have time, demo of Ensemble Operator looking for feedback!
+      * [Andrey] JobSet V1 https://github.com/kubernetes-sigs/jobset/issues/380
+      * Initial discussion: Kubeflow Training v2
+      * [Amy] Is there existing discussion of Visibility API at the cohort level? 
+      * See Slack for context: https://kubernetes.slack.com/archives/C032ZE66A2X/p1716408612766869?thread_ts=1716407847.755779&cid=C032ZE66A2X
+
+
+May 9th, 2024 6AM PT (moderator: mwielgus)
+      * [Amy] Revisit the granularity of all-or-nothing scheduling: https://github.com/kubernetes-sigs/kueue/blob/main/keps/349-all-or-nothing/README.md#more-granular-configuration-to-enable-the-mechanism
+      * [Amy] Discuss the context around the kep for dynamically sized jobs and the gaps needed for Spark support.
+      * Spark context: https://spark.apache.org/docs/latest/job-scheduling.html#dynamic-resource-allocation
+      * [Amy] Discuss the context around partial preemption
+      * [alculquicondor] Gauging interest or concerns in a stateful Indexed Job (aka, volumeClaimTemplates) https://github.com/kubernetes/kubernetes/issues/115066 
+      * [Andrey] JobSet V1 https://github.com/kubernetes-sigs/jobset/issues/380
+      * Kubernetes JobSet and Kubeflow Training Operator
+      * AutoML and Training Community Call -- 2024-05-01- JobSet + Kubeflow Discussion
+
+
+Apr 25th, 2024 3PM PT (moderator: alculquicondor)
+      * [alculquicondor] FYI: Annual WG Batch report for review https://github.com/kubernetes/community/pull/7844 
+      * [vsoch] Converged Computing terminology discussion [link]. Please review/comment before the meeting
+      * [Andrey] Consolidate JobSet and Kubeflow Training Operator efforts
+      * Kubernetes JobSet and Kubeflow Training Operator
+
+
+Apr 11th, 2024 7am PT (moderator: soltysh)
+      * [tardieu] AppWrapper controller for Kueue. https://github.com/project-codeflare/appwrapper AppWrappers for Kueue
+      * [tardieu] Admission of subresources (stable API support for subresources in JobSets, AppWrappers, and others to be admitted as soon as parent job is admitted).
+      * [Andrey] Consolidate JobSet and Kubeflow Training Operator efforts
+      * Kubernetes JobSet and Kubeflow Training Operator
+
+
+Mar 28th, 2024 3PM PT (CANCELED)
+
+
+Mar 14th, 2024 7am PT (moderator: swsehgal)
+      * [alculquicondor, mimowo] Finalize jobs only when all pods have terminated https://github.com/kubernetes/kubernetes/issues/123775
+      * [fillzpp] Discuss the Koordinator CNCF Sandbox request
+      * https://github.com/cncf/sandbox/issues/51TAG Runtime Koordinator
+      * [Kevin Hannon] Update on https://github.com/kubernetes/kubernetes/issues/122300
+
+
+Feb 29th, 2024 3PM PT (moderator: soltysh)
+      * Discuss KEP for Configurable Job Failure Reason field in PodFailurePolicyRule 
+      * ManagedBy KEP: https://github.com/kubernetes/enhancements/issues/4368 
+      * [vsoch] Snakemake Workflows with Kueue
+
+
+[Cancelled] Feb 15th, 2024 3PM CET
+
+
+Feb 1st, 2024 3PM PT (moderator: alculquicondor)
+      * [vsoch] Request for new batch-wg meeting attendees to quickly review how meetings are run, how to contribute topics for conversation, etc.
+      * [danielvegamyhre] [ahg-g] Proposal: Publish finer grained failure reasons for PodFailurePolicy: https://github.com/kubernetes/kubernetes/issues/122972 
+
+
+Jan 18th, 2024 7am PDT (moderator: alculquicondor)
+      * [mimowo] Heads up about managed-by label KEP
+      * (https://github.com/kubernetes/enhancements/pull/4370), and discuss outstanding questions:
+      * the idea of the condition: https://github.com/kubernetes/enhancements/pull/4370#discussion_r1453688327
+      * CronJob support
+
+
+Jan 4th, 2024 7am PDT (moderator: soltysh)
+      * [fromani] proposal to allow the kubelet to trigger the rescheduling of pods. spinoff from DRA conversations; beneficial to improve UX with kubelet admission failures. Looking for early feedback/possible concerns.
+      * Slides
+      * Design doc
+      * [alculquicondor] Monthly meeting for West-NA and APAC
+      * https://github.com/kubernetes/community/issues/7659
+
+
+Dec 7th, 2023 7am PDT (moderator: swsehgal)
+      * [alculquicondor] Job readiness gates vs “queuing” subresource (5min) https://github.com/kubernetes/kubernetes/issues/121681
+      * [kklues] Dynamic Resource Allocation (DRA) (30 min total)
+      * Overview of what DRA is [5 min]
+      * NVIDIA use cases [5 min]
+      * Challenges with moving DRA to beta (and beyond) [10 min]
+      * Proposal for next steps / open discussion [10 min]
+      * Aldo: ability of scheduler / autoscaler ability to understand numeric resources (for performance and simulation purposes) is important to have in place before DRA goes to beta (+1 liggitt)
+      * Liggitt: can resources express node selection in ways the scheduler can understand?
+      * Patrick: yes, that's included in ResourceClass (SuitableNodes)
+      * Aldo: is the node selector in ResourceClass sufficiently powerful? should it be expanded in ways that would allow scheduler / autoscaler to understand common things like selecting a specific driver version?[i][j]
+      * Liggitt: being able to combine non-opaque selector + numeric info as a first stage with a second optional stage of an opaque driver callout seems like a good balance
+      * Liggitt: rather than promoting DRA and then later adding opt-in capabilities to allow integrations to avoid opaque callouts (for performance and simulation), having the numeric / selector aspects in place and encouraged/preferred, with opt-in to secondary opaque callout if needed would help ensure drivers that have pieces that could be represented via selection / numeric scheduling was in place in more drivers from the start (CSI had issues adding opt-in improvements iteratively and having slow driver uptake)
+      * Liggitt: ensuring the failure / visibility / recovery path when the opaque callout doesn't complete or doesn't succeed is as reasonable as it can be is also important to have in place
+      * Patrick: agreed, need to decide what level to bubble up to, likely pod level
+      * Kevin: need to be able to distinguish between terminal errors and transient errors (+1 liggitt)
+      * [pbundyra] Demo: on-demand visibility in Kueue (7min)[k]
+
+
+[Cancelled] Nov 23rd, 2023 7am PDT 
+
+
+[Cancelled] Nov 9th, 2023 7am PDT 
+See you at Kubecon!
+
+
+Oct 26th, 2023 7am PDT (moderator: swsehgal)
+      * [alculquicondor] Kueue release 0.5 highlights
+
+
+[Cancelled] Oct 12th, 2023 7am PDT 
+
+
+[Cancelled] Sep 28th, 2023 7am PDT
+
+
+Sep 14th, 2023 7am PDT (moderator: soltysh)
+      * [ffromani] NUMA-aware scheduling in kubernetes, status update  - roughly 15m
+      * https://github.com/kubernetes/kubernetes/issues/119423
+      * https://github.com/kubernetes-sigs/scheduler-plugins/issues/598 
+      * [Sharpz7 (Adam McArthur)] Overview of K8s-Batch Interfacing Summary 
+
+
+[Cancelled] Aug 31th, 2023 7am PDT
+
+
+Aug 17th, 2023 7am PDT (moderator: swsehgal)
+      * [mwielgus] Multicluster Job dispatching with Kueue[l][m]
+      * [alculquicondor] Enhancements for Kueue 0.5 https://github.com/kubernetes-sigs/kueue/issues/974
+
+
+Aug 3th, 2023 7am PDT (moderator: swsehgal)
+      * [kannon92] Comment on Adding a new condition for Job Ready - https://github.com/kubernetes/kubernetes/issues/117758
+      * ActiveDeadline For Job When Ready (https://github.com/kubernetes/kubernetes/issues/111948)
+      * Outcome: JobSet can use ready field from Job. Leave issue open for other usecases.
+      * FYI: CFP for AI+HPC Day closes on Sunday Aug 6th https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/co-located-events/cfp-colocated-events/#submit-your-talk 
+
+
+[Cancelled] July 20th, 2023 7am PDT
+
+
+[Cancelled] July 6th, 2023 7am PDT
+
+
+June 22th, 2023 7am PDT (moderator: soltysh)
+      * Announcement: Kubernetes AI + HPC Day CFP is due Aug 6th, see: https://events.linuxfoundation.org/kubecon-cloudnativecon-north-america/co-located-events/kubernetes-ai-hpc-day/ 
+      * [kisieland | mwielgus] Provisioning Request - https://github.com/kubernetes/autoscaler/pull/5848 
+Slides
+
+
+[Cancelled] June 8th, 2023 7am PDT
+
+
+May 25, 2023 7am PDT (moderator: ahg-g)
+         * [danielvegamyhre, ahg] JobSet API v0.1.0 - presentation/demo
+May 11, 2023 7am PDT (moderator: soltysh)
+         * [alculquicondor] Job API roadmap WG Batch Recommendations
+         * [mimowo] Backoff limit per index KEP - heads up - https://github.com/kubernetes/enhancements/pull/3967 
+
+
+April 27, 2023 7am PDT (moderator: ahg-g)
+         * [alculquicondor] kueue release 0.3 
+         * [mwielgus] kueue roadmap for 0.4
+         * [Diana Arroyo] WG Recommendations Tracking (Proposal)
+         * [alculquicondor, tenzen-y] FYI Job success/completion policy https://github.com/kubernetes/kubernetes/issues/117600
+         * [alculquicondor,vsoch] Can we have a PDT/APAC friendly meeting? Survey
+
+
+[Cancelled] April 13, 2023 7am PDT
+
+
+March 30, 2023 7am PDT (moderator: soltysh)
+         * [Albin, G-Research] The Armada scheduler (fairness, bin-packing, gang-scheduling, and preemption)
+         * Slides: Armada WG batch scheduler 230330.pdf
+         * [ahg-g] JobSet repo https://bit.ly/k8s-jobset 
+         * [mwielgus] Spark-on-k8s-operator is looking for contributors, ping @mwielgus 
+
+
+March 16, 2023 7am PDT (moderator: soltysh)
+         * [Jacob Tomlinson] Dask and Kubernetes
+
+
+March 2nd, 2023 7am PDT (moderator: ahg-g)
+         * [Paolo Di Tommaso] Data pipelines on Kubernetes with Nextflow 
+
+
+February 16, 2023 7am PDT (moderator: soltysh)
+         * [alculquicondor, mwielgus, kerthcet] What’s coming for Kueue 0.3 https://github.com/kubernetes-sigs/kueue/issues/360
+         * Preemption support merged https://github.com/kubernetes-sigs/kueue/tree/main/keps/83-workload-preemption
+https://github.com/kubernetes-sigs/kueue/pull/514
+         * API updates for v1beta1 [PUBLIC] Kueue API: Improvements for beta
+         * New website https://kueue.sigs.k8s.io
+         * Scalability results
+         * Kueue 0.3 progress
+
+
+February 2, 2023 7am PDT (moderator: swsehgal)
+            * [ahg-g] JobSet: An API for multi-template jobs
+            * feedback:
+            * all-or-nothing scheduling
+            * completion sequence (in addition to startup)
+
+
+January 19, 2023 7am PDT (moderator: ahg-g)
+            * [Albin, G-Research] State of Armada: what we're doing and where we're going
+            * Slides: armada_wg_batch_230119.pdf
+            * [mimowo] Heads up for “KEP-3329: Retriable and non-retriable Pod failures for Jobs” in Beta in 1.26  and start discussion on GA criteria
+            * [ahg-g] Indexed Job with nil completions https://github.com/kubernetes/enhancements/pull/3724 
+
+
+[Cancelled] January 5, 2023 7am PDT
+
+
+December 22, 2022 7am PDT (moderator: ahg-g)
+            *  [Kante Yin] Feedback collections about Kueue Roadmap for 2023 or more longer
+            * https://docs.google.com/presentation/d/1x8-OWE7_Ec1aHicxqx0UR0eE9bFUOA-e-o5n7k6L3kw/edit?resourcekey=0-RNOPpy27knW9szMLtGYClw#slide=id.g13c909e8fd3_0_64 
+
+
+December 8, 2022 7am PDT (moderator: swsehgal)
+            * [wilfred-s] YuniKorn scheduler: gang scheduling (i.e.all-or-nothing scheduling)
+            * presentation
+            * [kannon92] Discussion about Pending Pods (https://github.com/kubernetes/kubernetes/issues/113211)
+            * https://github.com/kannon92/PendingPodChecks/blob/main/README.md
+
+
+[Cancelled] November 24, 2022 7am PDT
+ThanksGiving USA public holiday
+
+
+November 10, 2022 7am PDT (moderator: soltysh)
+            * [Diana Arroyo] Working Group  Phase II Recommendations - Discussion
+            * doc link TBD
+
+
+[Cancelled] October 27, 2022 7am PDT 
+Due to kubecon
+
+
+October 13, 2022 7am PDT (moderator: ahg-g)
+            * [Kevin Hannon] Interactive jobs with Armada
+            * Interactive Jobs in Kubernetes
+            * [alculquicondor] Preemption API in kueue https://github.com/kubernetes-sigs/kueue/pull/410
+
+
+September 29, 2022 7am PDT (moderator: ahg-g)
+            * [Mweston/Atanas] resource plugin changes to kubelet:. https://docs.google.com/presentation/d/1uIHF_t97WZzIJgvyD75PYu46PRPi62i2/ 
+            * [Michał Woźniak] Heads-up on the KEP "Retriable and non-retriable Pod failures for Jobs" update for Beta (https://github.com/kubernetes/enhancements/pull/3463) 
+            * [ahg-g] Pod scheduling readiness https://github.com/kubernetes/enhancements/pull/3522 
+            * [asm582] Cluster autoscaler improvements for AI workloads
+            * https://github.com/kubernetes/autoscaler/issues/5170
+
+
+Shoutout: https://events.linuxfoundation.org/kubernetes-batch-hpc-day-north-america/
+
+
+[Cancelled] September 15, 2022 7am PDT
+
+
+[Cancelled] September 1, 2022 7am PDT
+
+
+August 18, 2022 7am PDT (moderator: soltysh)
+            * [Aldo, Abdullah] Kueue overview
+
+
+August 4, 2022 7am PDT (moderator: ahg-g)
+            * [Claudia Misale] KubeFlux Overview
+            * Slides 
+
+July 21st, 2022 7am PDT (moderator: swsehgal)
+               * [Albin Severinson]  Armada Overview 
+
+
+July 7th, 2022 7am PDT (moderator: ahg-g)
+               * [Atanas Atanasov] Slurm overview
+
+
+June 23rd, 2022 7am PDT (moderator: soltysh)
+               * [William Wang] Volcano Overview
+
+
+June 9th, 2022 7am PDT (moderator: swsehgal)
+               * [Diana Arroyo] MCAD Overview
+               * https://github.com/IBM/multi-cluster-app-dispatcher 
+               * [alculquicondor, mimowo] Retriable and non-retriable Pod failures for Jobs https://github.com/kubernetes/enhancements/pull/3374
+
+
+[Cancelled] May 26th, 2022 7am PDT
+
+
+[Cancelled] May 12th, 2022 7am PDT
+
+
+April 28th, 2022 7am PDT (moderator: ahg-g)
+               * [mweston] Kubelet Resource Plugin RFC 
+               * [ahg-g] An Indexed Job mode that allows every index to execute. Related: https://github.com/kubernetes/kubernetes/issues/107891
+               * [alculquicondor] Highlights for the WG Batch first presentation in kubecon?
+               * https://sched.co/ytqX 
+               * History and charter of the WG
+               * Themes: Job API, device support, kueue, topology-aware-scheduling, scheduler plugins
+               * How people can get involved and how the wg has been operating so far
+
+
+April 14th, 2022 7am PDT (moderator: soltysh)
+               * [Aldo, Abdullah] Kueue 0.1.0 released: https://github.com/kubernetes-sigs/kueue/releases/tag/v0.1.0  
+               * [Abdullah] Pod Resource Reservation: bit.ly/k8s-reservations  
+               * [Abdullah, Aldo] Run selected indices in indexJob mode: 
+               * https://github.com/kubernetes/kubernetes/issues/109131 
+
+
+[Cancelled] April 7th, 2022 3pm PDT
+
+
+March 31st, 2022 7am PDT (moderator: swsehgal)
+
+
+               * [Huang-Wei & Denkensk] Native PodGroup API - link
+               * Previously proposed 2 years ago when scheduler plugins did not exist
+               * Motivation:
+               * Kubernetes lacks the API to be able to run a group of pods or none
+               * Don’t want pods to get partially scheduled
+               * Goals:
+               * Top level pod group APIs to enforce podgroup as a scheduler plugin and acts as a building block like other building blocks like node affinity etc.
+               * Some use cases like tensor flow are forced to deploy one by one using pod affinity to overcome the current problem but we should be able to deploy them together and have a better workflow
+               * Have a clear picture for the users on a unified way to use an API like this
+               * Other projects like volcano etc can use the same API but have different implementation
+               * Have a clear understanding of lifecycle of podgroup is managed
+               * PodGroup API
+               * Existing definitions
+               * Scheduler plugin
+               * Volcano (predecessor was kube-batch)
+               * Yunicorn
+               * In scheduler plugin, API is composed of PodGroupSpec (define minMember, MinResources and SchedulerTimeout)
+               * Do we only have minmeber and no affinity related fields: This is primitive
+               * In Volcano, we have priority class (we don’t want to propose that in the native API)
+               * Queue enables support for multiple queue (should keep)
+               * MinTaskMember (introduce with a slight modification)
+               * Mapping between roles and members
+               * Similar fields in Yunicorn
+               * Proposal
+               * Composed of spec and status
+               * Spec
+               * QueueName
+               * MinResources (to be discussed with other vendors how this should look like)
+               * Subset/SubPodGroup: in scheduler plugin one pod group is linked to a job and hence is too simplified and hence want to introduce a leveled group 
+               * ScheduleTimeout (a hard threshold to abort)
+               * Is minmember mandatory? Is it the size of the job
+               * Theoretically, most jobs need this
+               * Ideally we should be only be creating pods if the resources are available
+               * Queue API seems similar, should we try to reuse the workload API there
+               * It might be possible but might require us to create some redundant fields
+               * And we want to propose this API in k/k as a top level API
+               * Current design is only targeting the scheduler pods and seems to be decoupled from the pod API itself. What about embedding the podGroup in the pod itself as an optional field.
+               * Some fields are organized for different roles and and some fields like Queue but might require some duplication and would entail some redundancy
+               * [Maciej] if this is strictly scheduling, I'd probably put it in scheduling.k8s.io rather than core, in that case
+               * Might be hard to get accepted in the core but if it is embedded will provide more control on how pods are getting created
+               * This will need a tighter coupling with the existing API and API reviewers might reject this
+               * We need to be able to indicate arbitrary workloads rather than just as a job
+               * This could be applicable to workloads other than batch workloads
+               * Another idea to have the scheduler work at reservation level rather than scheduling of individual pods
+               * Concept implemented inslurm https://docs.iceberg.shef.ac.uk/en/latest/referenceinfo/scheduler/SLURM/Common-commands/salloc.html
+
+
+
+
+[Cancelled] March 24th, 2022 3pm PDT / 6pm EDT
+
+
+March 17th, 2022 7am PDT (moderator: ahg-g)
+               * Maintainer presentation template Maintainer Presentation Template for wg-batch
+               * Tekton presentation (Jason Hall) 
+               * CI/CD engine on top of k8s (templatting, builds, etc. ) 
+               * Not focused on raw throughput.
+               * One pod per step, not reused.
+               * Many products built on top of tekton: Jenkins, Shipwright, OpenShift Pipelines, Cloud Build Hybrid Worker Pools, Kubeflow
+               * Architecture:
+               * TaskRun execute steps sequentially
+               * PipelineRun is a collection of TaskRuns executed in DAG
+               * Tasks and Pipelines are parameterized TaskRuns and PipelineRuns
+               * Steps are translated to Pods, status is exposed in TaskRun status. 
+               * Steps can’t be modified during TaskRun execution.
+               * Tekton doesn’t come with a custom scheduler :)
+               * Results are surfaced using terminationMessagePath, which is very limited in size.
+               * Tekton has its own CLI (tkn) and UI to manage the work. Kubectl can also be used. 
+               * Operational
+               * Controller Deployment (manage resources, eg. TaskRuns, PipelineRuns, etc)
+               * Webhook (validation, defaulting, conversions)
+               * Tekton-supporting containers run as sidecars in workload Pods
+               * Kubernetes gaps:
+               * Sequential containers (to be able to manage the ordering of work)
+               * Result collection (terminationMessagePath is very limited)
+               * Resource pruning 
+               * https://tekton.dev 
+               * Why not Jobs?
+               * They didn’t give us a lot. No queue. More objects in etcd.
+               * Maybe sequential steps?
+               * Do you create Pods in TaskRun until the previous completes?
+               * 1 TaskRun == 1 pod
+               * 1 Step == 1 container
+               * 1 Pipeline == N TaskRuns => N Pods
+               * Did you consider each step to be a separate pod?
+               * Spinning Pod brings overhead
+               * Share resources between containers is easier
+               * Can we suspend TaskRun or PipelineRun?
+               * PipelineRun has that capability, but not widely used.
+               * TaskRun similarly.
+               * Results storage alternatives?
+               * terminationMessagePath is easy to use (kubelet writes to the apiserver), but is limiting
+               * BlobStorage (S3, GCP cloud) was limited due to latency.
+               * Extension points are currently being considered. 
+               * Do you have requests for queueing? What should be the unit of scheduling?
+               * Not Tekton responsibility, ResourceQuotas, LimitRange, but there are limitations
+
+
+Recording: https://youtu.be/Cf1EKKTUpeM 
+March 10th, 2022 3pm PDT / 6pm EDT (moderator: ahg-g)
+               * Discuss bit.ly/wg-batch-roadmap
+
+
+Recording: https://youtu.be/AQq0zl8_Fbw 
+March 3rd, 2022 7am PDT (moderator: ahg-g)
+               * Welcome and introductions
+               * How we operate
+               * Discuss roadmap and focus areas; suggestions based on the charter
+               * Classify batch workloads and build a roadmap for each category in scope; 
+               * What types of batch workloads? ETL? HPC? Long-running? Short-running? Sequential? Parallel? GPU workloads?
+               * Sequential, tightly-coupled parallel jobs (MPI), loosely-coupled parallel jobs (Spark, reinforcement learning) and embarrassingly parallel jobs (stock market analysis, image frames processing).
+               * Job API: a roadmap of enhancements to make it the core api for building batch workloads such as MPI, TF training, Spark etc.
+               * Job management, queueing, provisioning and autoscaling (kueue.sh)
+               * Remove frictions to using special hardware (accelerators, NUMA) for batch
+
+
+Recording: https://youtu.be/90H-Bdl_v_I 
+
+
+
+
+
+
+
+
+Old items: On Hold/To Be Confirmed:
+[X] Overview of Nvidia GPU operator
+[sarabala1979,terrytangyuan] Workflows in Argo[n][o][p]
+[lipovsek] How to apply lessons from Slurm and PyTorch distributed to k8s[q][r][s]
+[vsoch] Comparison of scheduling algorithm needs between HPC / Kueue
+[vsoch] (Depending on success or not) - Flux integration into skypilot
+
+
+[a]1 total reaction
+Yuki Iwai reacted with 🎉 at 08/13/2026, 2:06 PM UTC
+[b]https://docs.google.com/presentation/d/1PE86_Ag-COmP6_97OfmfFuygkSwsTm9f0YiGa6SdV2M/edit?usp=drivesdk slides
+[c]I think you need to share access publicly @michalwozniak@google.com @mwielgus@google.com
+[d]For me both estimate and upper limit give us information here and some "planning" possibility. 
+If we know a job is reaching its maximum limit we will know that resources will be free one way or another (whether it timeouts or finishes).
+[e]Just a heads up, this is probably a better discussion for sig-autoscaling. I have no issue with you presenting but I am not sure if the right people to decide this will be on this call or not.
+1 total reaction
+Fabio Grätz reacted with 👍 at 03/12/2026, 2:35 PM UTC
+[f]Right now, I believe its going to fall under wg-device-management.
+[g]kube-scheduler is owned by sig-scheduling so in-tree sig-scheduling would be the final approver.
+[h]This was originally scheduled for a 3pm slot - is it possible we could maintain that? I'd really like to participate but cannot make this time.
+[i]@acondor@google.com do you have specific examples of the use cases you think should be able to be expressed, and / or example of other places we have selector-like things in the API that would enable that?
+_Assigned to acondor@google.com_
+[j]I remember seen an example from Kevin where one of the parameters in the ResourceClaim was a driver version.
+[k]Sorry for not being able to get to this topic. As we are heading close to end of year (and if you are okay with it ) it would be great if you can share a demo recording. Otherwise, please move the item to the next meeting in two weeks. Thanks!
+[l]Hello, Can we please share Multicluster Job dispatching with Kueue slides?
+[m]@mwielgus@google.com
+[n]@terrytangyuan@gmail.com could you pick a date below?
+_Assigned to terrytangyuan@gmail.com_
+[o]@Saravanan_Balasubramanian@intuit.com
+[p]Created a dedicated issue to track https://github.com/argoproj/argo-workflows/issues/12363
+[q]Waiting on Uros Lipovasek to confirm his availability, tentatively August.
+[r]_Marked as resolved_
+[s]_Re-opened_

@@ -1,0 +1,1299 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "#### What type of PR is this?\r\n\r\n/kind feature\r\n\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n#### What this PR does / why we need it:\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\nFixes #123775\r\n\r\n#### Special notes for your reviewer:\r\n\r\nExperiments to measure the Job termination times in the e2e test: https://github.com/kubernetes/kubernetes/pull/125816\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nDelay setting terminal Job conditions until all pods are terminal.\r\n\r\nAdditionally, the FailureTarget condition is also added to the Job object in the first Job\r\nstatus update as soon as the failure conditions are met (backoffLimit is exceeded, maxFailedIndexes, \r\nor activeDeadlineSeconds is exceeded).\r\n\r\nSimilarly, the SuccessCriteriaMet condition is added in the first update as soon as the expected number\r\nof pod completions is reached.\r\n\r\nAlso, introduce the following validation rules for Job status when JobManagedBy is enabled:\r\n1. the count of ready pods is less or equal than active\r\n2. when transitioning to terminal phase for Job, the number of terminating pods is 0\r\n3. terminal Job conditions (Failed and Complete) should be preceded by adding the corresponding interim conditions: FailureTarget and SuccessCriteriaMet\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\nhttps://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/4368-support-managed-by-for-batch-jobs\r\n```\r\n",
+  "closedAt": "2024-07-12T15:12:47Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks6B84Gl",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-node-e2e-containerd\r\nTicketed already: https://github.com/kubernetes/kubernetes/issues/122132",
+      "createdAt": "2024-06-20T09:22:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2180219301",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6DGLR3",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-integration",
+      "createdAt": "2024-07-01T07:29:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2199434359",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6DZhur",
+      "author": {
+        "login": "dejanzele"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2024-07-02T21:45:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2204507051",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Db4z7",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "The `pull-kubernetes-conformance-kind-ga-only-parallel` failed because I tried to test that the interim failure conditions are set in the helper functions for e2e tests. However, the conformance tests also use these functions, and they would fail, because they only run on the GA features enabled (so this fix is disabled in GA).",
+      "createdAt": "2024-07-03T05:26:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2205125883",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6DcVhf",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@dejanzele @atiratree @alculquicondor I believe all the comments are addressed. PTAL. \r\n\r\nI also opened the follow up for validation: https://github.com/kubernetes/kubernetes/pull/125849. Let me know if you prefer these changes as one PR.",
+      "createdAt": "2024-07-03T07:04:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2205243487",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6DcoXy",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2024-07-03T07:46:54Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2205320690",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6DpuYP",
+      "author": {
+        "login": "dejanzele"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "createdAt": "2024-07-04T11:37:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2208753167",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6DpubA",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: b242ae3aea99fda72c4f72c45ac9e97b73019409</details>",
+      "createdAt": "2024-07-04T11:38:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2208753344",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6DsoVW",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve\r\n/hold for last suggestions",
+      "createdAt": "2024-07-04T20:03:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2209514838",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6DxaH9",
+      "author": {
+        "login": "dejanzele"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "createdAt": "2024-07-05T12:12:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2210767357",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6DxaJ_",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 23df03d450cf30baf1eebe17648d088c3ab8f31c</details>",
+      "createdAt": "2024-07-05T12:12:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2210767487",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6D-FXs",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/triage accepted\r\n/priority important-longterm",
+      "createdAt": "2024-07-08T13:32:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2214090220",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EYc7L",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Rebased after https://github.com/kubernetes/kubernetes/pull/125985.\r\n\r\nUpdate: The rebase was quite straightfoward in job_controller and job_controller_tests, I also had to adjust the order of returned values from `setJobPodsPhase` after https://github.com/kubernetes/kubernetes/pull/125914/ in job_test.",
+      "createdAt": "2024-07-10T16:46:07Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2221002443",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EZAAZ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2024-07-10T18:10:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2221146137",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EZ6bb",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-integration\r\n/test pull-kubernetes-verify \r\n/test pull-kubernetes-verify-lint\r\nFailures due to overloaded infra",
+      "createdAt": "2024-07-10T20:29:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2221385435",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Ei4vA",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/retest",
+      "createdAt": "2024-07-11T19:40:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2223737792",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EobYp",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-node-e2e-containerd\r\n/test pull-kubernetes-e2e-kind-ipv6\r\n/test pull-kubernetes-conformance-kind-ga-only-parallel \r\noverloaded infra",
+      "createdAt": "2024-07-12T09:30:46Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2225190441",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Eoz9H",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-gce \r\n[Unrelated failure](https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/125510/pull-kubernetes-e2e-gce/1811692936509788160)",
+      "createdAt": "2024-07-12T10:31:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2225291079",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EpqEO",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "The validation and strategy changes lgtm.  I have not reviewed the controller changes.  Let me know on slack when the controller changes are lgtm/approved, I don't want to accidentally mark them.",
+      "createdAt": "2024-07-12T12:50:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2225512718",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EpxZq",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> The validation and strategy changes lgtm. I have not reviewed the controller changes. Let me know on slack when the controller changes are lgtm/approved, I don't want to accidentally mark them.\r\n\r\n@alculquicondor @soltysh could you renew your lgtm after the recent changes (including cherry-picking of the validation onto this branch)",
+      "createdAt": "2024-07-12T13:03:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2225542762",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Ep7kG",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 7a5e9b674266178def27fd6b0f9624b108004595</details>",
+      "createdAt": "2024-07-12T13:23:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2225584390",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EqCbA",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "The validation and strategy changes lgtm\r\n\r\n/approve",
+      "createdAt": "2024-07-12T13:38:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2225612480",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EqCjx",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2209514838\" title=\"Approved\">alculquicondor</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2225612480\" title=\"Approved\">deads2k</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/125510#\" title=\"Author self-approved\">mimowo</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/125510#pullrequestreview-2174770853\" title=\"LGTM\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[pkg/apis/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/apis/OWNERS)~~ [deads2k]\n- ~~[pkg/controller/job/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/controller/job/OWNERS)~~ [alculquicondor,deads2k,soltysh]\n- ~~[pkg/registry/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/registry/OWNERS)~~ [deads2k]\n- ~~[test/e2e/apps/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/e2e/apps/OWNERS)~~ [deads2k,soltysh]\n- ~~[test/e2e/framework/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/e2e/framework/OWNERS)~~ [deads2k,soltysh]\n- ~~[test/integration/job/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/integration/job/OWNERS)~~ [alculquicondor,deads2k,soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2024-07-12T13:39:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125510#issuecomment-2225613041",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2024-07-11T18:54:09Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-07-11T18:54:09Z",
+      "messageBody": "Fix the integration test typecheck\n\nFix after rebase\n\n# Conflicts:\n#\tpkg/controller/job/job_controller_test.go",
+      "messageHeadline": "Delay setting terminal Job conditions until all pods are terminal",
+      "oid": "fb7704ba038ce825c64fe5313cb6addbc7a7e3d6"
+    },
+    {
+      "authoredDate": "2024-07-11T15:17:42Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-07-11T18:54:15Z",
+      "messageBody": "Signed-off-by: Michal Wozniak <michalwozniak@google.com>",
+      "messageHeadline": "Verify the Job status active, ready and terminating are 0",
+      "oid": "f999dd04905a42c5917957f9822c4468b28953d1"
+    },
+    {
+      "authoredDate": "2024-07-11T18:57:26Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-07-11T19:00:58Z",
+      "messageBody": "",
+      "messageHeadline": "do not assert in e2e tests",
+      "oid": "1b13b55945f6b473e506dfb2d255e63277888447"
+    },
+    {
+      "authoredDate": "2024-07-12T09:16:21Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-07-12T09:16:21Z",
+      "messageBody": "",
+      "messageHeadline": "Extend the e2e tests",
+      "oid": "0acffd6f2cfb668b031c0ca49c7ada892da17115"
+    },
+    {
+      "authoredDate": "2024-07-05T10:56:34Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-07-12T09:22:26Z",
+      "messageBody": "Cleanup error messages in the new code\n\nAdd validation for the Job controller fields",
+      "messageHeadline": "Add more test cases for SuccessCriteriaMet",
+      "oid": "70c49652704b3dba47b77888f53d34f20cbfcf0b"
+    }
+  ],
+  "createdAt": "2024-06-14T13:23:22Z",
+  "files": [
+    {
+      "path": "pkg/apis/batch/validation/validation.go",
+      "additions": 27,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/job/job_controller.go",
+      "additions": 41,
+      "deletions": 9,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/job/job_controller_test.go",
+      "additions": 676,
+      "deletions": 33,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/job/success_policy.go",
+      "additions": 2,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/batch/job/strategy.go",
+      "additions": 16,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/batch/job/strategy_test.go",
+      "additions": 280,
+      "deletions": 4,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e/apps/job.go",
+      "additions": 37,
+      "deletions": 24,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e/framework/job/wait.go",
+      "additions": 27,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/integration/job/job_test.go",
+      "additions": 318,
+      "deletions": 5,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2024-07-12T15:12:47Z",
+  "number": 125510,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks5_Jm1l",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @alculquicondor @atiratree \r\nI think it is ready for early feedback. PTAL",
+      "submittedAt": "2024-06-21T18:33:21Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "97638770c26f5a2c9d252ddc11e68360af921112"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5_NnHu",
+      "author": {
+        "login": "dejanzele"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-23T13:02:21Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5_N-mk",
+      "author": {
+        "login": "dejanzele"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-23T17:34:06Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5_N-oX",
+      "author": {
+        "login": "dejanzele"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-23T17:34:56Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5_WlZv",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-06-24T20:12:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5_8VuR",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-06-27T22:22:34Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AOJFU",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-01T11:56:58Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AOJ2G",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-01T11:58:30Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AOKzz",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-01T12:00:25Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AVXjl",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-02T08:25:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AVlff",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-02T08:50:15Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AVmsF",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-02T08:52:13Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AWaaJ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-02T10:07:45Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "c58770023177902481597aa09703b02922e1bc7e"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AWhHg",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-02T10:19:38Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AWmLu",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-02T10:29:54Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AaKSi",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-02T16:30:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "4d46b52f996f1307e87089191b2a3bf9827d8c52"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6Aa7IF",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-02T18:10:37Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AbAd9",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-02T18:22:43Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AhFv_",
+      "author": {
+        "login": "dejanzele"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-03T11:08:18Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "a71f9b59b2d677c1709fb48ea5a4b772773bdf61"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AhGOe",
+      "author": {
+        "login": "dejanzele"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-03T11:09:17Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "a71f9b59b2d677c1709fb48ea5a4b772773bdf61"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AhHZL",
+      "author": {
+        "login": "dejanzele"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-03T11:11:58Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "a71f9b59b2d677c1709fb48ea5a4b772773bdf61"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AorPo",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-04T07:09:45Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "a71f9b59b2d677c1709fb48ea5a4b772773bdf61"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6Aorx9",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-04T07:10:54Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "a71f9b59b2d677c1709fb48ea5a4b772773bdf61"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AosHn",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-04T07:11:39Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "a71f9b59b2d677c1709fb48ea5a4b772773bdf61"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AtfJ1",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-07-04T20:02:45Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7660911bc95eede32570827fc50d87ff1a2720f0"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6AxQ3B",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-05T10:02:06Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6Axmsc",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-05T10:57:56Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "7660911bc95eede32570827fc50d87ff1a2720f0"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6Ax66A",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-05T11:53:51Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "a71f9b59b2d677c1709fb48ea5a4b772773bdf61"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6Ayi-f",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-07-05T13:30:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b54689089b67a1eec5b41a4102b0ec1579b6edeb"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6A6hn4",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-08T09:50:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6A8dnS",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n/approve\r\n\r\n/hold cancel\r\n",
+      "submittedAt": "2024-07-08T13:32:27Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "HOORAY",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "763d6dce53fcb6518065268cdaa41fcb74d57801"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6A_JAJ",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-07-08T18:11:30Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BKVnN",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-07-09T17:30:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "763d6dce53fcb6518065268cdaa41fcb74d57801"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BKXLN",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-07-09T17:34:00Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "763d6dce53fcb6518065268cdaa41fcb74d57801"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BTJsz",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-10T14:15:19Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "763d6dce53fcb6518065268cdaa41fcb74d57801"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BTebJ",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-10T14:34:16Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "763d6dce53fcb6518065268cdaa41fcb74d57801"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BULpr",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-10T15:40:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "53da86977813fe76158c5e383d70158c84e9fb37"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BUWpm",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-10T15:53:34Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "763d6dce53fcb6518065268cdaa41fcb74d57801"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BdvZ6",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-11T14:24:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "035c6ccfcad09cb5a7bc9d77c6b183f3c5ea72a8"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6Bd_QH",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-11T14:48:31Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "763d6dce53fcb6518065268cdaa41fcb74d57801"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BeiGg",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-11T15:20:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "763d6dce53fcb6518065268cdaa41fcb74d57801"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6Be7gx",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-11T16:00:00Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2da2618ca8d52b453f06415fec4774e7df924431"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BfY14",
+      "author": {
+        "login": "smarterclayton"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-11T16:56:10Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2da2618ca8d52b453f06415fec4774e7df924431"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BglK5",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-11T19:06:59Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "763d6dce53fcb6518065268cdaa41fcb74d57801"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BgzZy",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-07-11T19:44:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1b13b55945f6b473e506dfb2d255e63277888447"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6Bhdbz",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-11T20:56:34Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1b13b55945f6b473e506dfb2d255e63277888447"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BmLzZ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-12T09:17:11Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1b13b55945f6b473e506dfb2d255e63277888447"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BmPsO",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-12T09:25:41Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1b13b55945f6b473e506dfb2d255e63277888447"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6Bm0cZ",
+      "author": {
+        "login": "tenzen-y"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-07-12T10:45:18Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "70c49652704b3dba47b77888f53d34f20cbfcf0b"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6Bm58n",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-12T10:59:30Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "70c49652704b3dba47b77888f53d34f20cbfcf0b"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BoF6l",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\ncontroller changes",
+      "submittedAt": "2024-07-12T13:23:30Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "70c49652704b3dba47b77888f53d34f20cbfcf0b"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6BpQmf",
+      "author": {
+        "login": "tenzen-y"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-07-12T14:40:40Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "70c49652704b3dba47b77888f53d34f20cbfcf0b"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Delay setting terminal Job conditions until all pods are terminal",
+  "url": "https://github.com/kubernetes/kubernetes/pull/125510"
+}

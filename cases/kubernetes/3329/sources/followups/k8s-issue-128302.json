@@ -1,0 +1,180 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjE3NDk2NDE4",
+    "is_bot": false,
+    "login": "tico88612",
+    "name": "ChengHao Yang"
+  },
+  "body": "### Which jobs are failing?\n\n- master-informing\n  - capz-windows-master\n\n### Which tests are failing?\n\n[sig-apps] Job should allow to use a pod failure policy to ignore failure matching on exit code [Conformance]\n\n### Since when has it been failing?\n\n10/23 10:18 PDT\n\n### Testgrid link\n\nhttps://testgrid.k8s.io/sig-release-master-informing#capz-windows-master\n\n### Reason for failure (if possible)\n\n```\n{ failed [FAILED] failed to ensure job completion in namespace: job-7044: Told to stop trying after 0.097s.\nUnexpected final error while getting *v1.Job: job failed while waiting for its completion\nIn [It] at: k8s.io/kubernetes/test/e2e/apps/job.go:217 @ 10/24/24 02:46:54.003\n\nThere were additional failures detected after the initial failure. These are visible in the timeline\n}\n```\n\n### Anything else we need to know?\n\n_No response_\n\n### Relevant SIG(s)\n\n/sig windows\n/sig apps\n@kubernetes/release-team-release-signal ",
+  "closedAt": "2024-10-30T11:21:26Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks6RF38D",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2024-10-24T04:10:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/128302#issuecomment-2434236163",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6RHM3-",
+      "author": {
+        "login": "pacoxu"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "This test is promoted to conformance in https://github.com/kubernetes/kubernetes/pull/128264. \r\n/cc @mimowo @soltysh ",
+      "createdAt": "2024-10-24T08:07:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/128302#issuecomment-2434584062",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6RHRIN",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I see the sibling test \"Job should allow to use a pod failure policy to ignore failure matching on DisruptionTarget condition\" passes consistently, so the feature is enabled, and the mechanism works. I think what is likely the issue that the exit code is not 137 as assumed in this test. ",
+      "createdAt": "2024-10-24T08:16:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/128302#issuecomment-2434601485",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6RHUSF",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Looked at the log: https://storage.googleapis.com/kubernetes-ci-logs/logs/ci-kubernetes-e2e-capz-master-windows/1849320095990419456/artifacts/clusters/capz-conf-3s8gfv/machines/capz-conf-3s8gfv-md-win-7j6dz-nmpvs/kubelet.log.\r\nIt seems the exit code is weird indeed (-1073741510):\r\n`cat kubelet.log | grep -e eb5aa0cf-a039-4a37-b92e-40bcc2fb9649 -e evicted-pod-ignore-on-exit-code-2-6qssl | grep exitCode`\r\nreturns:\r\n`I1024 05:59:37.405944    4412 generic.go:338] \"Generic (PLEG): container finished\" podID=\"eb5aa0cf-a039-4a37-b92e-40bcc2fb9649\" containerID=\"85587795c6ba502cd3fe5c3c56d9e025fb518a501df5da5704c0544d80024dca\" exitCode=-1073741510`",
+      "createdAt": "2024-10-24T08:22:37Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/128302#issuecomment-2434614405",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6RHXGT",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Surprisingly I didn't see any failures when looking at: https://storage.googleapis.com/k8s-triage/index.html?test=should%20allow%20to%20use%20a%20pod%20failure%20policy%20to%20ignore%20failure%20matching%20on%20exit%20code%7Cshould%20allow%20to%20use%20a%20pod%20failure%20policy%20to%20ignore%20failure%20matching%20on%20DisruptionTarget%20condition, so I'm not sure this is issue with the test or the testing job.\r\n\r\nIn any case I'm ok to rollback this test. I will open a PR.",
+      "createdAt": "2024-10-24T08:27:48Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/128302#issuecomment-2434625939",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6RHbck",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Looking at the exit codes for other pods from that log:\r\n```\r\n> cat kubelet.log | grep exitCode | grep -v exitCode=0\r\nI1024 05:40:12.965496    4412 generic.go:338] \"Generic (PLEG): container finished\" podID=\"031ffa2c-9450-4bb4-aab2-74f65603975b\" containerID=\"020e32ee03984489e2f541b55c3b5001c79430fb7bb071c6a13f36cee4dcd8db\" exitCode=1\r\nI1024 05:40:12.969558    4412 generic.go:338] \"Generic (PLEG): container finished\" podID=\"c35996bd-42c2-48b3-98a8-0f738bb43bdb\" containerID=\"aa1786eba8dd46df6a78fa972a54ab99666dc3b955e29e403769081a61bee2a1\" exitCode=1\r\nI1024 05:40:29.110568    4412 generic.go:338] \"Generic (PLEG): container finished\" podID=\"21753c3f-a861-4bf4-a07b-22e786c1b615\" containerID=\"fd030e435821431dd4ccb23b4bd7e021a68b68b5d5698d1214d7c2020f611d42\" exitCode=1\r\nI1024 05:40:30.126769    4412 generic.go:338] \"Generic (PLEG): container finished\" podID=\"99099e84-5d59-42a6-9939-675d865b92c3\" containerID=\"57d0d0048aa1860b5452421b07a5dc1ebe8f3240e8df3d51eb7d9c86de0cb227\" exitCode=1\r\nI1024 05:40:34.252384    4412 generic.go:338] \"Generic (PLEG): container finished\" podID=\"ec6f9d0e-8b27-4849-bbd0-4f06db62d753\" containerID=\"04786900d8de632f278f4670ed2dbb48441892944b1692cec6918c995711b295\" exitCode=1067\r\nI1024 05:40:42.391141    4412 generic.go:338] \"Generic (PLEG): container finished\" podID=\"04842cf1-a5c5-438b-90f9-dd2cf92ae582\" containerID=\"1f7a2684cd755b6370f0ca00c837e4984e0ef63ec55c16b9b748e05d123e41c6\" exitCode=2\r\nI1024 05:41:04.676198    4412 generic.go:338] \"Generic (PLEG): container finished\" podID=\"6b61f850-9101-4cb3-b19b-0175b650f4e2\" containerID=\"a1604f79887a36d0e6dc3f906d0842820f906e661ca0ff941e5e2df484324767\" exitCode=-1073741510\r\nI1024 05:41:12.763063    4412 generic.go:338] \"Generic (PLEG): container finished\" podID=\"503f0257-6621-442a-8f83-aa06c954449b\" containerID=\"55ac89b746d83de7239c8ed0103809aa024a7b8121525f52527cd71cdabf9983\" exitCode=-1073741510\r\nI1024 05:41:12.778106    4412 generic.go:338] \"Generic (PLEG): container finished\" podID=\"14fb9594-26e3-47b2-bb8a-0444f1bdc09f\" containerID=\"e67c3d77a4b9a13063e0aa48ff3c9d46814cf629a85593ec059830edcd90e4e8\" exitCode=-1073741510\r\nI1024 05:41:12.778106    4412 generic.go:338] \"Generic (PLEG): container finished\" podID=\"14fb9594-26e3-47b2-bb8a-0444f1bdc09f\" containerID=\"6985245a457624621e33f1f841ff969dc7bd439fc2a978b8cbc26f91bce5af5e\" exitCode=-1073741510\r\nI1024 05:41:13.789744    4412 generic.go:338] \"Generic (PLEG): container finished\" podID=\"14fb9594-26e3-47b2-bb8a-0444f1bdc09f\" containerID=\"91120592a10c59f164dffd3226e025387b22c3566e7a72216bf9e968e38cb15a\" exitCode=-1073741510\r\nI1024 05:41:24.881884    4412 generic.go:338] \"Generic (PLEG): container finished\" podID=\"b92f2fd0-ebae-4d03-ba67-b96e7eb89899\" containerID=\"001b37e34897e1ebb1d0533a89bc308a692ce0f41ca79a8dfc76dd4bd85cb5dc\" exitCode=-1073741510\r\n```\r\nI think it is better to take a step back and rollback now, and re-promote if we establish a proper fix for the code or test.\r\n\r\nPR opened: https://github.com/kubernetes/kubernetes/pull/128309",
+      "createdAt": "2024-10-24T08:36:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 2
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/128302#issuecomment-2434643748",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6RIfoX",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@kubernetes/sig-windows-misc  is this expected to get the `-1073741510` exit code on Windows for an evicted pod, or it could be considered a bug? \r\n\r\nEDIT: also asked on slack: https://kubernetes.slack.com/archives/C0SJ4AFB7/p1729766789726509.",
+      "createdAt": "2024-10-24T10:41:48Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/128302#issuecomment-2434923031",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6RIrp1",
+      "author": {
+        "login": "wendy-ha18"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/reopen\r\ncc @knabben can you help to have a look",
+      "createdAt": "2024-10-24T11:06:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/128302#issuecomment-2434972277",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6RIrsk",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@wendy-ha18: Reopened this issue.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/128302#issuecomment-2434972277):\n\n>/reopen\r\n>cc @knabben can you help to have a look\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2024-10-24T11:06:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/128302#issuecomment-2434972452",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6RRvtN",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Opened a PR to investigate a bit more: https://github.com/kubernetes/kubernetes/pull/128334.\r\nI think if the exit code `-1073741510` is returned reliably on Windows, then we can simply add this value to the list of ignored exit codes, but still testing.",
+      "createdAt": "2024-10-25T09:42:08Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/128302#issuecomment-2437348173",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2024-10-24T04:10:36Z",
+  "number": 128302,
+  "title": "[Failing Test] [sig-apps] Job should allow to use a pod failure policy to ignore failure matching on exit code [Conformance]",
+  "url": "https://github.com/kubernetes/kubernetes/issues/128302"
+}

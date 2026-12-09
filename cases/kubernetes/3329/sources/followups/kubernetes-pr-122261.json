@@ -1,0 +1,193 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n/sig apps\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n#### What type of PR is this?\r\n\r\n/kind cleanup\r\n\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n#### What this PR does / why we need it:\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\nPart of https://github.com/kubernetes/kubernetes/issues/122235\r\n\r\n#### Special notes for your reviewer:\r\n\r\nThis PR demonstrates the scenario which is problematic on 1.28, which does not contain the fix yet: https://github.com/kubernetes/kubernetes/pull/121147. \r\n\r\nThis PR tests on github CI the new test when the fix is reverted: https://github.com/kubernetes/kubernetes/pull/122262\r\nHere is the failure: https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/122262/pull-kubernetes-unit/1734157708581408768\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nNONE\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\n\r\n```\r\n",
+  "closedAt": "2023-12-14T06:27:48Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5uQLSR",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Please note that we're already in [Test Freeze](https://github.com/kubernetes/sig-release/blob/master/releases/release_phases.md#test-freeze) for the `release-1.29` branch. This means every merged PR will be automatically fast-forwarded via the periodic [ci-fast-forward](https://testgrid.k8s.io/sig-release-releng-blocking#git-repo-kubernetes-fast-forward) job to the release branch of the upcoming v1.29.0 release.\n\nFast forwards are scheduled to happen every 6 hours, whereas the most recent run was: Mon Dec 11 04:18:32 UTC 2023.\n",
+      "createdAt": "2023-12-11T10:11:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/122261#issuecomment-1849734289",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uQPov",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @kannon92 \r\n/cc @alculquicondor ",
+      "createdAt": "2023-12-11T10:21:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/122261#issuecomment-1849752111",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uRL97",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/triage accepted\r\n/priority important-soon\r\n\r\n/lgtm\r\n\r\n",
+      "createdAt": "2023-12-11T12:38:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/122261#issuecomment-1849999227",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uRMA4",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 3319d034e2f5355537e416c7bb8250e62e3d77a8</details>",
+      "createdAt": "2023-12-11T12:39:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/122261#issuecomment-1849999416",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uR1nP",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve",
+      "createdAt": "2023-12-11T14:16:48Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/122261#issuecomment-1850169807",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uR1rp",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/122261#issuecomment-1850169807\" title=\"Approved\">alculquicondor</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/122261#\" title=\"Author self-approved\">mimowo</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[pkg/controller/job/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/controller/job/OWNERS)~~ [alculquicondor]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2023-12-11T14:16:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/122261#issuecomment-1850170089",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uSA-T",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@soltysh can we get the 1.29 milestone for it, so that it can merge and be cherry-picked along with https://github.com/kubernetes/kubernetes/pull/122267",
+      "createdAt": "2023-12-11T14:41:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/122261#issuecomment-1850216339",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uSHGw",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> @soltysh can we get the 1.29 milestone for it, so that it can merge and be cherry-picked along with #122267\r\n\r\nWe're only hours before the final release, so I think it can't land. Let's merge this into master as soon as it opens up. ",
+      "createdAt": "2023-12-11T14:55:07Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/122261#issuecomment-1850241456",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5uSHRX",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "If necessary we can just backport afterwards ",
+      "createdAt": "2023-12-11T14:55:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/122261#issuecomment-1850242135",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2023-12-11T10:08:17Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2023-12-11T10:08:46Z",
+      "messageBody": "…sed on 1.28",
+      "messageHeadline": "Add unit test for Job Controller for panic when PodFailurePolicy is u…",
+      "oid": "34bc590418a8f37b00602a4ae07b552f272d0920"
+    }
+  ],
+  "createdAt": "2023-12-11T10:11:29Z",
+  "files": [
+    {
+      "path": "pkg/controller/job/job_controller_test.go",
+      "additions": 22,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2023-12-14T06:27:48Z",
+  "number": 122261,
+  "reviews": [],
+  "state": "MERGED",
+  "title": "Add unit test for Job Controller for panic when PodFailurePolicy is used on 1.28",
+  "url": "https://github.com/kubernetes/kubernetes/pull/122261"
+}

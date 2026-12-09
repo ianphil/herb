@@ -26,9 +26,10 @@ changelog_keys: []      # gate, field, PR numbers
 test_snapshots: {}      # label: {pr: owner/repo#N, files: [path, ...]}
 
 meeting_docs: {}        # name: google-doc-id
+community_files: []     # kubernetes/community paths (e.g. sig-node/archive/meeting-notes-2023.md)
 meetings: []            # {at: "YYYY-MM-DD", source: sources/discussions/<name>.txt, locator: line N, title: ...}
 
-covered_by: {}          # "sources/<glob>": parent file or description
+covered_by: {}          # "sources/<glob>": parent file or description (test snapshots are automatic)
 
 baseline:
   repo: kubernetes/kubernetes

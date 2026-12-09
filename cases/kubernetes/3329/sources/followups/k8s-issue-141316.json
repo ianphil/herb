@@ -1,0 +1,128 @@
+{
+  "author": {
+    "id": "U_kgDODbU2Gw",
+    "is_bot": false,
+    "login": "adamwaabi",
+    "name": "Adam"
+  },
+  "body": "The `DisruptionTarget` [condition](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/#pod-disruption-conditions) is not set when a pod is deleted by a raw delete call, only by mechanisms such as the eviction API. Some controllers need to delete pods while enforcing a hard node termination deadline, overriding PDBs, which the eviction API does not do.\n\nKarpenter does this when a node reaches its `terminationGracePeriod` deadline or is terminated by a node auto repair health issue. Those pods die without a `DisruptionTarget`, so a Job `podFailurePolicy`, for example, matching on it never fires and the failure is counted as an application level failure. Karpenter issue for more details and reproduction steps: https://github.com/kubernetes-sigs/karpenter/issues/3218\n\nThe Karpenter maintainers don't necessarily want to stamp a condition on the pod that they don't own, so we are asking:\n\n- Should out of tree controllers set `DisruptionTarget` themselves?   \n- If not, what is the recommended way for deletions overriding PDBs to put some kind of stamp on pods so other controllers can distinguish node level failures from application failures?",
+  "closedAt": "2026-08-18T18:22:08Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks8AAAABOSaxDw",
+      "author": {
+        "login": "kubernetes-prow"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2026-08-11T13:27:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/141316#issuecomment-5253804303",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABOSbJFg",
+      "author": {
+        "login": "adamwaabi"
+      },
+      "authorAssociation": "NONE",
+      "body": "/sig apps",
+      "createdAt": "2026-08-11T13:28:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/141316#issuecomment-5253810454",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABOU51LA",
+      "author": {
+        "login": "AndrewSirenko"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Drew here from Karpenter! Thanks @adamwaabi for eloquently cross posting this here.\n\nHappy to discuss this at the SIG APPs WG on the 17th. ",
+      "createdAt": "2026-08-11T17:13:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/issues/141316#issuecomment-5256410412",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABPPrHNw",
+      "author": {
+        "login": "AndrewSirenko"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Didn't expect SIG APPs to have a full agenda this week, so I cross-posted to their slack here: https://kubernetes.slack.com/archives/C18NZM5K9/p1786986164710869  My apologies.",
+      "createdAt": "2026-08-17T17:05:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/141316#issuecomment-5318035255",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABPdSnMg",
+      "author": {
+        "login": "janetkuo"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Yes, out-of-tree controllers can set the `DisruptionTarget` condition, or they can use a custom Pod condition.\n\nWhen setting `DisruptionTarget` condition, always use a unique, controller-specific `Reason` (e.g. `DisruptedByKarpenter`). Make sure to trigger the pod deletion right after updating the condition so the `DeletionTimestamp` is populated. This prevents the in-tree disruption controller from clearing the condition as stale.\n\nAlternatively, `PodFailurePolicy` supports matching `onPodConditions`, such as:\n\n```yaml\npodFailurePolicy:\n  rules:\n  - action: Ignore\n    onPodConditions:\n    - type: karpenter.sh/DisruptionTarget\n      status: \"True\"\n```\n\nUse a custom condition for clear ownership and to avoid state conflicts. Use `DisruptionTarget` with a unique `Reason` only if backward compatibility with existing Job definitions is required.\n\n/close \nas this isn't an issue, but a question ",
+      "createdAt": "2026-08-18T18:22:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/141316#issuecomment-5332313906",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABPdSsNA",
+      "author": {
+        "login": "kubernetes-prow"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@janetkuo: Closing this issue.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/141316#issuecomment-5332313906):\n\n>Yes, out-of-tree controllers can set the `DisruptionTarget` condition, or they can use a custom Pod condition.\n>\n>When setting `DisruptionTarget` condition, always use a unique, controller-specific `Reason` (e.g. `DisruptedByKarpenter`). Make sure to trigger the pod deletion right after updating the condition so the `DeletionTimestamp` is populated. This prevents the in-tree disruption controller from clearing the condition as stale.\n>\n>Alternatively, `PodFailurePolicy` supports matching `onPodConditions`, such as:\n>\n>```yaml\n>podFailurePolicy:\n>  rules:\n>  - action: Ignore\n>    onPodConditions:\n>    - type: karpenter.sh/DisruptionTarget\n>      status: \"True\"\n>```\n>\n>Use a custom condition for clear ownership and to avoid state conflicts. Use `DisruptionTarget` with a unique `Reason` only if backward compatibility with existing Job definitions is required.\n>\n>/close \n>as this isn't an issue, but a question \n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2026-08-18T18:22:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/141316#issuecomment-5332315188",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks8AAAABPmN9sw",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "There's also [EvictionRequest API](https://github.com/kubernetes/enhancements/issues/4563) effort being discussed, which is focusing on better expressing how and when disruptions are orchestrated. This is being worked on under the auspices of [wg-node-lifecycle](https://github.com/kubernetes/community/blob/main/wg-node-lifecycle/README.md), so I'd suggest syncing with them as well. ",
+      "createdAt": "2026-08-19T11:47:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/141316#issuecomment-5341674931",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2026-08-11T13:27:49Z",
+  "number": 141316,
+  "title": "Who should set the `DisruptionTarget` condition for pods that must be deleted outside the eviction API?",
+  "url": "https://github.com/kubernetes/kubernetes/issues/141316"
+}

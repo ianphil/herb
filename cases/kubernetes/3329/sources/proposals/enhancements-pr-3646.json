@@ -1,0 +1,141 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: Update to reflect decisions taken during the implementation phase\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\nThe changes compared to the initial plan for Beta:\r\n- do not introduce the `ResourceExhausted` condition (it was planned to be used for pods killed due to OOM killer or exceeding ephemeral storage limits)\r\n- do not add `DisruptionTarget` condition in case of admission failures\r\n- reason for the `DisruptionTarget` added by Kubelet is renamed from `DeletionByKubelet` to `TerminationByKubelet` \r\n- introduce a new metric called `terminated_pods_tracking_finalizer_total` instead of extending the existing one `job_pods_finished_total`\r\n- do not implement the logic to avoid `DisruptionTarget` override in case the `status=True` for the pre-existing condition, because in a scenario when two components add the condition the choice of the condition is arbitrary and without a difference for the job controller. This also eliminates the need to commonize of the logic to avoiding the pod condition update",
+  "closedAt": "2022-11-08T16:00:23Z",
+  "comments": [
+    {
+      "id": "IC_kwDOA3OuhM5N7gCR",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/enhancements/pull/3646#\" title=\"Author self-approved\">mimowo</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/3646#pullrequestreview-1172408495\" title=\"Approved\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fenhancements).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[keps/sig-apps/OWNERS](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/OWNERS)~~ [soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2022-11-08T15:58:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/3646#issuecomment-1307443345",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2022-11-04T15:52:50Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2022-11-08T09:54:59Z",
+      "messageBody": "…ion phase",
+      "messageHeadline": "Update on changes for Beta for decisions taken during the implementat…",
+      "oid": "77d24ee26af64ceb842b964cebc8f7844aadc526"
+    },
+    {
+      "authoredDate": "2022-11-08T10:18:38Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        },
+        {
+          "email": "soltysh@gmail.com",
+          "id": "MDQ6VXNlcjU3NjM0MQ==",
+          "login": "soltysh",
+          "name": "Maciej Szulik"
+        }
+      ],
+      "committedDate": "2022-11-08T10:32:55Z",
+      "messageBody": "Co-authored-by: Maciej Szulik <soltysh@gmail.com>",
+      "messageHeadline": "Cleanup the document by applying the CR remarks",
+      "oid": "e3f3faeb899e5739db4bbbd60a56715f6a4e8b45"
+    }
+  ],
+  "createdAt": "2022-11-04T15:56:44Z",
+  "files": [
+    {
+      "path": "keps/sig-apps/3329-retriable-and-non-retriable-failures/README.md",
+      "additions": 118,
+      "deletions": 193,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2022-11-08T16:00:23Z",
+  "number": 3646,
+  "reviews": [
+    {
+      "id": "PRR_kwDOA3OuhM5Fxg6j",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "submittedAt": "2022-11-07T15:28:26Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b4c3029b0cc43abfbdea8719dbd2f84804220906"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5F109W",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-11-08T09:50:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b4c3029b0cc43abfbdea8719dbd2f84804220906"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5F2NPk",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-11-08T10:25:00Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "b4c3029b0cc43abfbdea8719dbd2f84804220906"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM5F4Yiv",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n/approve",
+      "submittedAt": "2022-11-08T15:58:25Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "e3f3faeb899e5739db4bbbd60a56715f6a4e8b45"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Update for \"Retriable and non-retriable Pod failures for Jobs\"",
+  "url": "https://github.com/kubernetes/enhancements/pull/3646"
+}

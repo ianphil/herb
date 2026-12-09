@@ -18,7 +18,7 @@ explicitly in moments.yaml when the team learned of it later.
 import pathlib, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from herb_common import MOMENT_KINDS, case_dir, die, load_yaml, read_jsonl, write_jsonl  # noqa: E402
+from herb_common import GAP_KINDS, MOMENT_KINDS, case_dir, die, load_yaml, read_jsonl, write_jsonl  # noqa: E402
 
 REQUIRED = ("id", "moment", "class", "design_dependent", "basis", "summary", "anchors")
 CLASSES = ("external", "decision", "evidence", "outcome")
@@ -36,8 +36,14 @@ def main(argv):
     spec = load_yaml(root / "moments.yaml")
     errors, out, ids = [], [], set()
 
+    sources = sorted({e["source"] for e in events})
+    warnings = []
+
     def find(a):
         at = str(a["at"])
+        hits = {s for s in sources if a["source"] in s}
+        if len(hits) > 1 and not a.get("kind") and not a.get("actor"):
+            warnings.append(f"anchor source '{a['source']}' matches {len(hits)} files; add kind/actor or a longer substring")
         for e in events:
             if (a["source"] in e["source"] and e["at"].startswith(at)
                     and a.get("actor") in (None, e["actor"]) and a.get("kind") in (None, e["kind"])):
@@ -71,9 +77,13 @@ def main(argv):
         if x.get("id") in ids:
             errors.append(f"{x.get('id')}: duplicate id")
         ids.add(x.get("id"))
+        if x.get("missing_kind") not in MOMENT_KINDS + GAP_KINDS:
+            errors.append(f"{x.get('id')}: missing_kind '{x.get('missing_kind')}' not a moment kind or one of {GAP_KINDS}")
         out.append(dict(id=x["id"], moment="missing", missing_kind=x["missing_kind"],
                         summary=x["summary"], searched=x["searched"]))
 
+    for w in sorted(set(warnings)):
+        print(f"warning: {w}")
     if errors:
         die("moments.yaml has problems:\n  " + "\n  ".join(errors))
     out.sort(key=lambda o: (o.get("occurred_at") or "~", o["id"]))

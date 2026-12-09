@@ -1,0 +1,120 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\nOne-line PR description: Update the KEP after the graduation to GA\r\n\r\n<!-- link to the k/enhancements issue -->\r\nIssue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\nChanges:\r\n- Move \"Modify the code to ignore the PodDisruptionConditions and JobPodFailurePolicy feature gates\" to reflect the actual state\"\r\n- Update the implementation history",
+  "closedAt": "2024-09-11T00:04:02Z",
+  "comments": [
+    {
+      "id": "IC_kwDOA3OuhM6LUE4h",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/cc @alculquicondor @atiratree ",
+      "createdAt": "2024-09-09T07:06:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/4835#issuecomment-2337295905",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6LX-LW",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @soltysh ",
+      "createdAt": "2024-09-09T14:41:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/4835#issuecomment-2338317014",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6LnYNu",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/enhancements/pull/4835#\" title=\"Author self-approved\">mimowo</a>*, *<a href=\"https://github.com/kubernetes/enhancements/pull/4835#pullrequestreview-2294388690\" title=\"Approved\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fenhancements).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[keps/sig-apps/OWNERS](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/OWNERS)~~ [soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2024-09-10T23:55:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/pull/4835#issuecomment-2342355822",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2024-09-09T07:04:30Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-09-09T07:04:30Z",
+      "messageBody": "",
+      "messageHeadline": "KEP-3329: Update the Job Pod Failure Policy KEP after GA",
+      "oid": "2328ce93bcc17438b140ef0df4dd8e1e906a018c"
+    }
+  ],
+  "createdAt": "2024-09-09T07:06:27Z",
+  "files": [
+    {
+      "path": "keps/sig-apps/3329-retriable-and-non-retriable-failures/README.md",
+      "additions": 9,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2024-09-11T00:04:02Z",
+  "number": 4835,
+  "reviews": [
+    {
+      "id": "PRR_kwDOA3OuhM6IgCUw",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "submittedAt": "2024-09-09T14:27:02Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2328ce93bcc17438b140ef0df4dd8e1e906a018c"
+      }
+    },
+    {
+      "id": "PRR_kwDOA3OuhM6IwZfS",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/approve",
+      "submittedAt": "2024-09-10T23:55:13Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "2328ce93bcc17438b140ef0df4dd8e1e906a018c"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "KEP-3329: Update the Job Pod Failure Policy KEP after GA",
+  "url": "https://github.com/kubernetes/enhancements/pull/4835"
+}

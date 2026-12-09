@@ -1,0 +1,402 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n#### What type of PR is this?\r\n\r\n/kind feature\r\n/kind bug\r\n\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n#### What this PR does / why we need it:\r\n\r\nIn order to annotate pod disruption caused by preemption initiated by Kubelet to make room for a critical pod. \r\nAn analogous scenario of preemption is covered with the DisruptionTarget condition by Kube-scheduler.\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\n- Tracking issue: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n#### Special notes for your reviewer:\r\n\r\nThe scenario of preemption by Kubelet to make room for a critical pod was overlooked during earlier phases of the development of pod failure policy, so it can be considered a bug.\r\n\r\nThe test appears stable, repeated over 100 iterations and no failure.\r\n\r\nFixing this issue is covered in the KEP update: https://github.com/kubernetes/enhancements/pull/3965\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nAdd DisruptionTarget condition to the pod preempted by Kubelet to make room for a critical pod\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n ```docs\r\n- [KEP]: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures \r\n```\r\n",
+  "closedAt": "2023-05-23T18:22:27Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5as6b-",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-verify",
+      "createdAt": "2023-04-25T12:41:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1521723134",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5as6gn",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/sig node",
+      "createdAt": "2023-04-25T12:41:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1521723431",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5as6yL",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/kind bug",
+      "createdAt": "2023-04-25T12:42:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1521724555",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5as-uu",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "FYI: @SergeyKanzhelev @bobbypage @alculquicondor ",
+      "createdAt": "2023-04-25T12:53:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1521740718",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5as_jr",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Do you think this could go as a bug, bypassing the KEP update phase, and backported to 1.26 & 1.27? \r\n\r\nOn one hand it looks like a bug (omission of the scenario). On the other hand, because we didn't include the scenario in KEP we may need to first update KEP and then fix it for 1.28.",
+      "createdAt": "2023-04-25T12:56:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1521744107",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5axa-P",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Added to the KEP update for 1.28: https://github.com/kubernetes/enhancements/pull/3965 for Third Beta. \r\n",
+      "createdAt": "2023-04-26T07:15:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1522904975",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5azyg4",
+      "author": {
+        "login": "bart0sh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/triage accepted\r\n/priority important-soon \r\n/assign @SergeyKanzhelev @smarterclayton ",
+      "createdAt": "2023-04-26T14:31:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1523525688",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5bNDQk",
+      "author": {
+        "login": "endocrimes"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/test pull-kubernetes-node-kubelet-serial-pod-disruption-conditions\r\n\r\n^ the default presubmits would otherwise not run this test",
+      "createdAt": "2023-05-01T20:07:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1530147876",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5bNDqx",
+      "author": {
+        "login": "endocrimes"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign",
+      "createdAt": "2023-05-01T20:08:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1530149553",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5bTTB9",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "FYI: the pull-kubernetes-node-kubelet-serial-pod-disruption-conditions fails for the PID-based eviction test for a reason not directly related to disruption conditons, but because currently the eviction tests fail: https://testgrid.k8s.io/sig-node-containerd#node-kubelet-containerd-eviction. ",
+      "createdAt": "2023-05-02T16:35:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1531785341",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5bTuqo",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-gce\r\nRetest unrelated failure",
+      "createdAt": "2023-05-02T17:52:18Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1531898536",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5bUDXA",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mimowo: The following test **failed**, say `/retest` to rerun all failed tests or `/retest-required` to rerun all mandatory failed tests:\n\nTest name | Commit | Details | Required | Rerun command\n--- | --- | --- | --- | ---\npull-kubernetes-node-kubelet-serial-pod-disruption-conditions | faf68967dbf710fea79053550444755050597db6 | [link](https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/117586/pull-kubernetes-node-kubelet-serial-pod-disruption-conditions/1653129011158585344/) | false | `/test pull-kubernetes-node-kubelet-serial-pod-disruption-conditions`\n\n[Full PR test history](https://prow.k8s.io/pr-history?org=kubernetes&repo=kubernetes&pr=117586). [Your PR dashboard](https://prow.k8s.io/pr?query=is%3Apr%20state%3Aopen%20author%3Amimowo). Please help us cut down on flakes by [linking to](https://git.k8s.io/community/contributors/devel/sig-testing/flaky-tests.md#filing-issues-for-flaky-tests) an [open issue](https://github.com/kubernetes/kubernetes/issues?q=is:issue+is:open) when you hit one in your PR.\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository. I understand the commands that are listed [here](https://go.k8s.io/bot-commands).\n</details>\n<!-- test report -->",
+      "createdAt": "2023-05-02T18:51:27Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1531983296",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5bWtlH",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-e2e-gce",
+      "createdAt": "2023-05-03T09:03:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1532680519",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5bxCQt",
+      "author": {
+        "login": "pacoxu"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> Added to the KEP update for 1.28: [kubernetes/enhancements#3965](https://github.com/kubernetes/enhancements/pull/3965) for Third Beta.\r\n\r\nI wondered if we need to wait for the KEP update to be merged as this PR is an implementation of the KEP update.",
+      "createdAt": "2023-05-09T07:08:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1539580973",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5b1IQ7",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> I wondered if we need to wait for the KEP update to be merged as this PR is an implementation of the KEP update.\r\n\r\nI would like to handle it as a bug and merge without the need to wait for the KEP, even if the scenario wasn't listed explicitly in the previous versions of the KEP. Anyway, I prepare the KEP update as well to make sure it aligns with the implementation (or in case we want to do the regular KEP, the implementation steps).",
+      "createdAt": "2023-05-09T18:17:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1540654139",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5cr-GP",
+      "author": {
+        "login": "bobbypage"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "lgtm. I agree that this is much smaller change and can be captured as bug rather then feature (and potentially cherrypicked if needed), since it sounds like preemption by kubelet to admit critical pod was a missed case previously. Would be great to get other folks thoughts on this.\r\n\r\n/lgtm \r\n\r\n",
+      "createdAt": "2023-05-19T17:52:22Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1555030415",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5cr-IE",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 2536e1973b244c65398a45839f1793ec5997be49</details>",
+      "createdAt": "2023-05-19T17:52:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1555030532",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5cyi57",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @SergeyKanzhelev @dchen1107 ",
+      "createdAt": "2023-05-22T08:16:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1556754043",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5c-Hrq",
+      "author": {
+        "login": "dchen1107"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm\r\n/approve\r\n\r\nI agreed to treat this as a bug of the pod failure policy. Please send us the backport PRs. ",
+      "createdAt": "2023-05-23T16:29:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1559788266",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5c-H2J",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1559788266\" title=\"Approved\">dchen1107</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/117586#pullrequestreview-1409549856\" title=\"Approved\">endocrimes</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/117586#\" title=\"Author self-approved\">mimowo</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[pkg/kubelet/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/OWNERS)~~ [dchen1107]\n- ~~[test/e2e_node/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/e2e_node/OWNERS)~~ [dchen1107,endocrimes]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2023-05-23T16:29:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/117586#issuecomment-1559788937",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2023-04-25T12:02:39Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2023-05-02T16:53:19Z",
+      "messageBody": "",
+      "messageHeadline": "Add DisruptionTarget condition when preempting for critical pod",
+      "oid": "e1e38148bb2e81a84e4c35598037619d020fe323"
+    }
+  ],
+  "createdAt": "2023-04-25T12:04:22Z",
+  "files": [
+    {
+      "path": "pkg/kubelet/preemption/preemption.go",
+      "additions": 11,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e_node/critical_pod_test.go",
+      "additions": 44,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2023-05-23T18:22:27Z",
+  "number": 117586,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks5UAxJ_",
+      "author": {
+        "login": "endocrimes"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "oh eviction tests, my old \"friends\".\r\n\r\nLooks like the new test passes at least. One small nit on the wording of the condition, otherwise LGTM",
+      "submittedAt": "2023-05-02T16:45:47Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": ""
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5UBAYg",
+      "author": {
+        "login": "endocrimes"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve\r\n^ for the test\r\n\r\nactual change is also a lgtm",
+      "submittedAt": "2023-05-02T17:24:39Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "e1e38148bb2e81a84e4c35598037619d020fe323"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Add DisruptionTarget condition when preempting for critical pod",
+  "url": "https://github.com/kubernetes/kubernetes/pull/117586"
+}

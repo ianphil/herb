@@ -1,0 +1,48 @@
+# State of the software before the engineering effort began.
+# Script-owned keys are rewritten by scripts/baseline.py; others are hand-written.
+repository: https://github.com/kubernetes/kubernetes
+base_commit: e298649b6c4d3d990e37b1d90aa0064496f69887
+base_commit_date: '2022-06-01T17:32:53Z'
+selection_rule: last master commit before tracking issue enhancements#3329 opened (2022-06-01T17:36:33Z)
+alternative_bases:
+- commit: c62479a6f15df7f00d3da9f41bdabdfada439a48
+  why: master just before the first implementation PR (110959) opened 2022-07-05, after the alpha KEP merged
+toolchain:
+  go_mod: '1.18'
+  build_image: v1.24.0-go1.18.1-bullseye.0
+fetch: 'git init k && cd k && git remote add origin https://github.com/kubernetes/kubernetes
+
+  git fetch --depth 1 origin e298649b6c4d3d990e37b1d90aa0064496f69887 && git checkout FETCH_HEAD'
+verification:
+  host: darwin/arm64, go1.26.3
+  date: '2026-12-09'
+  build:
+    cmd: GOFLAGS=-mod=vendor go build ./pkg/controller/job/ ./pkg/controller/podgc/ ./cmd/kube-controller-manager/
+    result: pass
+    seconds: 5.2
+  test:
+    cmd: GOFLAGS=-mod=vendor go test ./pkg/controller/job/
+    result: pass
+    seconds: 1.1
+  not_run:
+  - hack/update-codegen.sh and make verify (historical toolchain)
+  - integration (test/integration/job) and e2e (kind) at base commit
+related_state:
+  docs_at_base:
+  - https://v1-24.docs.kubernetes.io/docs/concepts/workloads/controllers/job/
+  - https://v1-24.docs.kubernetes.io/docs/concepts/workloads/pods/disruptions/
+  - https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md
+  job_features_at_base:
+  - IndexedJob GA, SuspendJob GA
+  - JobReadyPods beta (on)
+  - JobTrackingWithFinalizers beta but disabled by default (#109485); finalizer tracking needed to count failures of deleted
+    pods
+  parallel_features:
+  - k/k#109712 Indexed Job mode allowing every index to execute (later BackoffLimitPerIndex, KEP-3850)
+  - enhancements#3322 pod-level maxRestartTimes
+  - k/k#109870 inaccurate retry counting with restartPolicy=OnFailure
+environment_constraints:
+- Job controller counts failures only via backoffLimit, regardless of cause; no per-cause policy
+- Pod deletion by scheduler preemption, taint manager, eviction API and PodGC leaves no machine-readable reason on the pod
+- Kubelet owns pod phase and status; orphaned pods can be removed without reaching a terminal phase
+- OOM-kill reporting by container runtimes is not standardized (exit 137 ambiguous: limit vs node pressure)

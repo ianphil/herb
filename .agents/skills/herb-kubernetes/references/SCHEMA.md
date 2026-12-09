@@ -6,8 +6,8 @@
 |---|---|---|
 | `case.yaml` | hand | Collection inputs: issues/PRs per folder, search keys, meeting docs and dated agenda items, `covered_by` rules, baseline spec |
 | `moments.yaml` | hand | Annotated moments and missing entries (below) |
-| `manifest.yaml` | hand | Case ID, KEP links, SIGs, boundary dates, key commits |
-| `baseline.yaml` | hand, from `baseline.verify.yaml` | Base commit, selection rule and alternatives, toolchain, fetch, `verification.{build,test}.result`, not-run checks, docs and environment at base |
+| `manifest.yaml` | hand, from `assets/manifest.yaml` | Case ID, KEP links, SIGs, boundary dates, key commits |
+| `baseline.yaml` | `baseline.py` + hand | Script-owned: base commit, toolchain, fetch, `verification.{build,test}`. Hand: selection rule wording, alternative bases, `verification.not_run`, docs, parallel features, environment constraints |
 | `narrative.md` | hand | Problem, design evolution, implementation, delivery, outcomes; cites `T##` |
 | `case-report.md` | hand + `validate.py` tables | Coverage, validation, missing, limitations, friction |
 | `sources/` | `collect.py` | Raw artifacts, one folder per artifact type |
@@ -63,7 +63,14 @@ missing:
   - {id: M01, missing_kind: discussion, summary: ..., searched: ...}
 ```
 
+`missing_kind` is either a moment kind (a moment of that kind is known to exist but is not recoverable; this satisfies `validate.py moment_kinds`) or a gap kind: `discussion` (offline, Slack, unexportable notes), `recording` (meeting video), `revision` (force-pushed or edited history), `ci_history` (testgrid, GCS), `adoption` (usage, customer feedback), `delay_rationale` (why a slip happened), `validation` (customer or field validation), `other` (explain in summary).
+
 Anchor fields: `source` = substring of event source path; `at` = timestamp prefix; `actor`, `kind` optional filters.
+
+Anchor pitfalls:
+- `kubernetes-pr-110959` also matches `kubernetes-pr-110959-inline.json`; use `kubernetes-pr-110959.json` or add `kind`/`actor`. `timeline.py` warns on ambiguous anchors.
+- Copy `at` from the event (e.g. from `digest.py` output); a guessed prefix like `2025-01` fails when the merge landed later.
+- Every source file whose name includes `-pr-N` carries `pr_opened`/`pr_merged`; prefer those for releases and decisions.
 
 ### Moment kinds
 

@@ -1,0 +1,451 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEyOTkwNjQ=",
+    "is_bot": false,
+    "login": "alculquicondor",
+    "name": "Aldo Culquicondor"
+  },
+  "body": "#### What type of PR is this?\r\n\r\n/kind bug\r\n\r\n#### What this PR does / why we need it:\r\n\r\nWait for Pods to finish before considering them failed, provided that the features gates `PodDisruptionConditions` and `JobPodFailurePolicy`, and the Job has a podFailurePolicy.\r\n\r\nThe behavior shouldn't be limited to pods with podFailurePolicy, but we do so to make the feature opt-in while PodDisruptionConditions graduates to stable.\r\n\r\nWait for Pods to finish before considering Failed\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\nPart of #113855\r\n\r\nThe next step would be to lift the restriction to Jobs with podFailurePolicy, possibly in v1.28.\r\n\r\n#### Special notes for your reviewer:\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nWhen the feature gates `PodDisruptionConditions` and `JobPodFailurePolicy` are both enabled,\r\nthe Job controller now does not consider a terminating Pod (a pod that has a `.metadata.deletionTimestamp`)\r\nas a failure until that Pod is terminal (its `.status.phase` is `Failed` or `Succeeded`).\r\n\r\nHowever, the Job controller creates a replacement Pod as soon as the termination becomes apparent.\r\nOnce the pod terminates, the Job controller evaluates `.backoffLimit` and `.podFailurePolicy` for the\r\nrelevant Job, taking this now-terminated Pod into consideration.\r\n\r\nThis behavior is limited to Jobs with `.spec.podFailurePolicy` set, and only when those two feature\r\ngates are both enabled.\r\nIf either of these requirements is not satisfied, the Job controller counts a terminating Pod as an immediate\r\nfailure, even if that Pod later terminates with `phase: \"Succeeded\"`.\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\n\r\n```\r\n",
+  "closedAt": "2022-11-15T17:44:53Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks5OMxAV",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @liggitt ",
+      "createdAt": "2022-11-11T17:23:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1311969301",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ONexO",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @mimowo ",
+      "createdAt": "2022-11-11T20:12:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1312156750",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ONf3N",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/priority important-background",
+      "createdAt": "2022-11-11T20:19:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1312161229",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ONf3g",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor: The label(s) `priority/important-background` cannot be applied, because the repository doesn't have them.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1312161229):\n\n>/priority important-background\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes/test-infra](https://github.com/kubernetes/test-infra/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2022-11-11T20:19:08Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1312161248",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5ONgBS",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/priority important-longterm",
+      "createdAt": "2022-11-11T20:19:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1312161874",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OT007",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> 1. I suggest adding an e2e test for the main issue, it could be similar to the already existing e2e test where we evict a running pod, but instead of checking for the DisruptionTarget condition we could check for the 137 exit code. On master such podFailurePolicy would not work properly as the pod would be running at the moment of checking (or at least is very likely to be still running).\r\n\r\nGood idea. Will do.\r\n\r\n> 2. is the change to look for never scheduled terminating pods required? There is already code in PodGC to move unscheduled terminating pods to Failed phase.\r\n\r\nAh great, I'll revert that bit\r\n\r\n> 3. similarly, is the change to consider all pods as terminated when `finishedCond != nil` required?\r\n> \r\n> If changes 2. and 3. are performance optimizations then I would suggest extracting them into a dedicated PR.\r\n\r\nWhen the job is terminated we don't care much anymore. We should clean the running pods ASAP.",
+      "createdAt": "2022-11-14T14:25:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1313819963",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OT8Kq",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> When the job is terminated we don't care much anymore. We should clean the running pods ASAP.\r\n\r\nI see, still the question remains if it's better to do this in a separate PR.\rI suggest to make the PR minimal to fix the issue so that it gets cherry picked for 1.26 and ticket the other improvement independently as its not a recent regression.",
+      "createdAt": "2022-11-14T14:36:17Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1313850026",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OZraK",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign @soltysh \r\nWDYT about including this in 1.26.0? We could also wait for 1.26.1.",
+      "createdAt": "2022-11-15T14:04:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1315354250",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5OacDq",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "generally lgtm, two comments:\r\n- left a one note about possibly dropping of the unnecessary condition `podutil.IsPodTerminal(pod)` inside the if, please consider\r\n- please add an e2e test, alternatively I could take it over in a follow up PR",
+      "createdAt": "2022-11-15T16:22:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1315553514",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Oafb4",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/triage accepted\r\n/priority important-longterm \r\n/label tide/merge-method-squash ",
+      "createdAt": "2022-11-15T16:31:57Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1315567352",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Oafdd",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/113860#\" title=\"Author self-approved\">alculquicondor</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/113860#pullrequestreview-1181196652\" title=\"Approved\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[pkg/controller/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/controller/OWNERS)~~ [soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2022-11-15T16:32:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1315567453",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5Oajaw",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/priority important-soon",
+      "createdAt": "2022-11-15T16:43:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1315583664",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5PAwRH",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "My suggestion for a tweaked changelog entry:\r\n```diff\r\n-The job controller does not consider a terminating Pod (A pod with a .metadata.deletionTimestamp) until it is terminal (not scheduled or .status.phase=Failed/Succeeded).\r\n+When the feature gates `PodDisruptionConditions` and `JobPodFailurePolicy` are both enabled, the Job controller now does not consider a terminating Pod (a pod that has a `.metadata.deletionTimestamp`) as a failure until that Pod is terminal (either the Pod was never scheduled to a node, or its `.status.phase` is `Failed` or `Succeeded`).\r\n-However, a replacement Pod is immediately created. Once the pod terminates, the job controller evaluates .backoffLimit and .podFailurePolicy considering this Pod.\r\n+However, the Job controller creates a replacement Pod as soon as the termination becomes apparent. Once the pod terminates, the Job controller evaluates `.backoffLimit` and `.podFailurePolicy` for the relevant Job, taking this now-terminated Pod into consideration.\r\n-This behavior is limited to Jobs with .spec.podFailurePolicy and when the feature gates PodDisruptionConditions and JobPodFailurePolicy are enabled.\r\n+This behavior is limited to Jobs with `.spec.podFailurePolicy` set, and only when those two feature gates are both enabled.\r\n-If either of these requirements is not satisfied, the job controller counts a terminating Pod as an immediate failure, regardless if the Pod later terminates with phase=Succeeded.\r\n+If either of these requirements is not satisfied, the Job controller counts a terminating Pod as an immediate failure, even if that Pod later terminates with `phase: Succeeded`.\r\n```\r\n\r\nThe same text as Markdown:\r\n```markdown\r\nWhen the feature gates `PodDisruptionConditions` and `JobPodFailurePolicy` are both enabled, the Job controller now does not consider a terminating Pod (a pod that has a `.metadata.deletionTimestamp`) as a failure until that Pod is terminal (either the Pod was never scheduled to a node, or its `.status.phase` is `Failed` or `Succeeded`).\r\nHowever, the Job controller creates a replacement Pod as soon as the termination becomes apparent. Once the pod terminates, the Job controller evaluates `.backoffLimit` and `.podFailurePolicy` for the relevant Job, taking this now-terminated Pod into consideration.\r\nThis behavior is limited to Jobs with `.spec.podFailurePolicy` set, and only when those two feature gates are both enabled.\r\nIf either of these requirements is not satisfied, the Job controller counts a terminating Pod as an immediate failure, even if that Pod later terminates with `phase: Succeeded`.\r\n```\r\n\r\nI have rewritten it based on my understanding of the intended meaning. I'm not sure I 100% understood what was meant. If making changes, please check that what I have put is right.\r\n\r\nIs there a k/website PR to update the docs in light of this change?",
+      "createdAt": "2022-11-23T20:04:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1325597767",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5PA0Yb",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "It looks like it wasn't included as part of https://github.com/kubernetes/website/pull/37242.\r\n@mimowo can you send a PR?",
+      "createdAt": "2022-11-23T20:21:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1325614619",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5PA1cJ",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Release note updated, with a tweak",
+      "createdAt": "2022-11-23T20:25:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1325618953",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5PBBs3",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Oops. One more change I recommend\r\n```diff\r\n- `phase: Succeeded`\r\n+ `phase: \"Succeeded\"`\r\n```",
+      "createdAt": "2022-11-23T21:21:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1325669175",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks5PCsBE",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> It looks like it wasn't included as part of [kubernetes/website#37242](https://github.com/kubernetes/website/pull/37242). @mimowo can you send a PR?\r\n\r\nHere: https://github.com/kubernetes/website/pull/38040, @alculquicondor, @sftim  please review",
+      "createdAt": "2022-11-24T08:22:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/113860#issuecomment-1326104644",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2022-11-11T17:14:50Z",
+      "authors": [
+        {
+          "email": "acondor@google.com",
+          "id": "MDQ6VXNlcjEyOTkwNjQ=",
+          "login": "alculquicondor",
+          "name": "Aldo Culquicondor"
+        }
+      ],
+      "committedDate": "2022-11-11T21:17:10Z",
+      "messageBody": "Limit behavior to feature gates PodDisruptionConditions and\nJobPodFailurePolicy and jobs with a podFailurePolicy.\n\nChange-Id: I926391cc2521b389c8e52962afb0d4a6a845ab8f",
+      "messageHeadline": "Wait for Pods to finish before considering Failed",
+      "oid": "2ed15ef95fa11fce991caa28fc5e8083dd76deb9"
+    },
+    {
+      "authoredDate": "2022-11-15T14:02:38Z",
+      "authors": [
+        {
+          "email": "acondor@google.com",
+          "id": "MDQ6VXNlcjEyOTkwNjQ=",
+          "login": "alculquicondor",
+          "name": "Aldo Culquicondor"
+        }
+      ],
+      "committedDate": "2022-11-15T14:02:38Z",
+      "messageBody": "Change-Id: I3dc05bb4ea3738604f01bf8cb5fc8cc0f6ea54ec",
+      "messageHeadline": "Remove check for unsheduled terminating pod",
+      "oid": "720bf3dd4a00c27e794e3048a03c01e2c153c23c"
+    }
+  ],
+  "createdAt": "2022-11-11T17:23:08Z",
+  "files": [
+    {
+      "path": "pkg/controller/job/job_controller.go",
+      "additions": 27,
+      "deletions": 8,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/job/job_controller_test.go",
+      "additions": 295,
+      "deletions": 173,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/job/pod_failure_policy.go",
+      "additions": 0,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/testutil/test_utils.go",
+      "additions": 1,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2022-11-15T17:44:53Z",
+  "number": 113860,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks5GQncX",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Thanks for fixing. I have three main comments:\r\n1. I suggest adding an e2e test for the main issue, it could be similar to the already existing e2e test where we evict a running pod, but instead of checking for the DisruptionTarget condition we could check for the 137 exit code. On master such podFailurePolicy would not work properly as the pod would be running at the moment of checking (or at least is very likely to be still running).\r\n2. is the change to look for never scheduled terminating pods required? There is already code in PodGC to move unscheduled terminating pods to Failed phase (code path under: https://github.com/kubernetes/kubernetes/blob/8e48df135318026d5f8a972a96a2ff665889568a/pkg/controller/podgc/gc_controller.go#L294)\r\n3. similarly, is the change to consider all pods as terminated when `finishedCond != nil` required?  \r\n\r\nIf changes 2. and 3. are performance optimizations then I would suggest extracting them into a dedicated PR.",
+      "submittedAt": "2022-11-14T12:25:02Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2ed15ef95fa11fce991caa28fc5e8083dd76deb9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5GYxuu",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-11-15T14:03:15Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "720bf3dd4a00c27e794e3048a03c01e2c153c23c"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5GZ0zG",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-11-15T16:18:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "2ed15ef95fa11fce991caa28fc5e8083dd76deb9"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5GZ6Fs",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I spoke with Aldo on slack in length about it, let's land it as is\r\n/lgtm\r\n/approve\r\n/milestone v1.26",
+      "submittedAt": "2022-11-15T16:31:30Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "720bf3dd4a00c27e794e3048a03c01e2c153c23c"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5GZ6L6",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-11-15T16:31:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "720bf3dd4a00c27e794e3048a03c01e2c153c23c"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5GZ9CM",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2022-11-15T16:38:55Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "720bf3dd4a00c27e794e3048a03c01e2c153c23c"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Wait for Pods to finish before considering Failed in Job",
+  "url": "https://github.com/kubernetes/kubernetes/pull/113860"
+}

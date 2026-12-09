@@ -1,0 +1,35 @@
+case_id: kubernetes/3329
+title: Retriable and non-retriable Pod failures for Jobs (Job Pod Failure Policy)
+kep: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures
+tracking_issue: https://github.com/kubernetes/enhancements/issues/3329
+origin_issue: https://github.com/kubernetes/kubernetes/issues/17244
+sigs: [sig-apps, sig-node, sig-scheduling, sig-api-machinery, wg-batch]
+feature_gates: [JobPodFailurePolicy, PodDisruptionConditions]
+status: replay-v1
+boundaries:
+  problem_known: 2015-11-13T21:35:18Z      # T01
+  effort_start: 2022-06-01T17:36:33Z       # T10
+  implementation_start: 2022-07-05T13:11:00Z  # T17
+  alpha: 2022-08-04                        # T21, v1.25
+  beta: 2022-11-09                         # T29, v1.26 (on by default)
+  beta_2: 2023-03-16                       # T38, v1.27
+  ga: 2024-07-17                           # T45, v1.31
+  history_cutoff: 2026-12-05               # latest collected follow-up (kubernetes#144696)
+repositories:
+  kubernetes/kubernetes:
+    base: e298649b6c4d3d990e37b1d90aa0064496f69887
+    alpha_merge: eefcf6aa801c5db48b564d0464470d623b8bfb79   # #111113
+    beta_merge: 7e0e0c8ec3a6f68db0a9c259836a9ad8792fa67b    # #113360
+    ga_merge: de00a3c894f17936b66bbd88ae1471f222826629      # #125442
+  kubernetes/enhancements:
+    kep_first_merged: aa8af127   # 2022-06-23, enhancements#3374
+files:
+  config: case.yaml
+  moments: moments.yaml
+  baseline: baseline.yaml
+  events: events.jsonl
+  timeline: timeline.jsonl
+  narrative: narrative.md
+  report: case-report.md
+  sources: sources/sources.jsonl
+regenerate: see .agents/skills/herb-kubernetes/SKILL.md (scripts/events.py, timeline.py, validate.py)

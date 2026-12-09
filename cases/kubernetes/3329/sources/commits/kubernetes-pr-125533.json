@@ -1,0 +1,247 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjQyMDk1NDA=",
+    "is_bot": false,
+    "login": "kaisoz",
+    "name": "Tomas Tormo"
+  },
+  "body": "#### What type of PR is this?\r\n\r\n/kind cleanup\r\n\r\n#### What this PR does / why we need it:\r\nThis PR extends the `TestPreempt` test to ensure that the `DisruptionTarget` condition is added to the preempted pod. This is necessary to graduate [KEP-3329](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures#ga) to GA.\r\n\r\n#### Which issue(s) this PR fixes:\r\nTracking issue: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n#### Special notes for your reviewer:\r\n\r\nThe `DisruptionTarget` condition presence check was inspired by a [similar test in the GC controller](https://github.com/kubernetes/kubernetes/blob/6ac60160c5729ade462b041b170ec8ac0f1eb3bc/pkg/controller/podgc/gc_controller_test.go#L662)\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nNONE\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n```docs\r\n- [KEP]: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures\r\n```\r\n",
+  "closedAt": "2024-06-18T08:14:28Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks6BbnEm",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2024-06-16T12:22:07Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125533#issuecomment-2171498790",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6BbqMX",
+      "author": {
+        "login": "kaisoz"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @mimowo \r\n\r\nThanks for having a look 😊 \r\n\r\ncc @alculquicondor ",
+      "createdAt": "2024-06-16T12:29:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125533#issuecomment-2171511575",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6BfvRA",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n",
+      "createdAt": "2024-06-17T08:07:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125533#issuecomment-2172580928",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6BfvUJ",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 45333b2fd0c586ec2ce011d1f3454f2074a61216</details>",
+      "createdAt": "2024-06-17T08:07:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125533#issuecomment-2172581129",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6BkIF7",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/125533#pullrequestreview-2123237125\" title=\"Approved\">alculquicondor</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/125533#\" title=\"Author self-approved\">kaisoz</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[pkg/scheduler/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/scheduler/OWNERS)~~ [alculquicondor]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2024-06-17T15:34:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125533#issuecomment-2173731195",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Bp6fc",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\nSince the remaining nit is addressed:\r\n/hold cancel",
+      "createdAt": "2024-06-18T06:44:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125533#issuecomment-2175248348",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Bp6kT",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 3ef69048d8d7e2ecf8da2ccd166fe1efc76c42e5</details>",
+      "createdAt": "2024-06-18T06:44:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125533#issuecomment-2175248659",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6BqlYw",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@kaisoz: The following test **failed**, say `/retest` to rerun all failed tests or `/retest-required` to rerun all mandatory failed tests:\n\nTest name | Commit | Details | Required | Rerun command\n--- | --- | --- | --- | ---\npull-kubernetes-integration | 8d7c11343407aadee8e24d3553f2c81f3f86cc08 | [link](https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/125533/pull-kubernetes-integration/1802956294382948352) | unknown | `/test pull-kubernetes-integration`\n\n[Full PR test history](https://prow.k8s.io/pr-history?org=kubernetes&repo=kubernetes&pr=125533). [Your PR dashboard](https://prow.k8s.io/pr?query=is%3Apr%20state%3Aopen%20author%3Akaisoz). Please help us cut down on flakes by [linking to](https://git.k8s.io/community/contributors/devel/sig-testing/flaky-tests.md#filing-issues-for-flaky-tests) an [open issue](https://github.com/kubernetes/kubernetes/issues?q=is:issue+is:open) when you hit one in your PR.\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository. I understand the commands that are listed [here](https://go.k8s.io/bot-commands).\n</details>\n<!-- test report -->",
+      "createdAt": "2024-06-18T07:45:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125533#issuecomment-2175424048",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6BqxH8",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-integration\r\nUnrelated flake in kubectl tests: https://prow.k8s.io/view/gs/kubernetes-jenkins/pr-logs/pull/125533/pull-kubernetes-integration/1802956294382948352",
+      "createdAt": "2024-06-18T08:08:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125533#issuecomment-2175472124",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2024-06-16T12:11:33Z",
+      "authors": [
+        {
+          "email": "tomas.tormo@nearform.com",
+          "id": "MDQ6VXNlcjQyMDk1NDA=",
+          "login": "kaisoz",
+          "name": "Tomas Tormo"
+        }
+      ],
+      "committedDate": "2024-06-17T16:59:52Z",
+      "messageBody": "",
+      "messageHeadline": "Test that the DisruptionTarget condition is added at preemption",
+      "oid": "8d7c11343407aadee8e24d3553f2c81f3f86cc08"
+    }
+  ],
+  "createdAt": "2024-06-16T12:21:58Z",
+  "files": [
+    {
+      "path": "pkg/scheduler/framework/plugins/defaultpreemption/default_preemption_test.go",
+      "additions": 43,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2024-06-18T08:14:28Z",
+  "number": 125533,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks5-fIR1",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM, just one nit",
+      "submittedAt": "2024-06-17T07:30:16Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "45996b1d0c26e3f5508f2c7884455476fb7744b3"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5-fSz_",
+      "author": {
+        "login": "kaisoz"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-06-17T07:44:13Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "45996b1d0c26e3f5508f2c7884455476fb7744b3"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5-jgVi",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-06-17T15:34:15Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "963fb4db4ef5b6e1a72b2dcd987c76943aeed3ab"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks5-jgcF",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve\r\n/hold for nit",
+      "submittedAt": "2024-06-17T15:34:26Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "963fb4db4ef5b6e1a72b2dcd987c76943aeed3ab"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "scheduler: Test that the DisruptionTarget condition is added at preemption time",
+  "url": "https://github.com/kubernetes/kubernetes/pull/125533"
+}

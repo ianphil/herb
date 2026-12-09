@@ -1,0 +1,232 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!--\r\n Hello!\r\n\r\n PLEASE title the FIRST commit appropriately, so that if you squash all\r\n your commits into one, the combined commit message makes sense.\r\n For overall help on editing and submitting pull requests, visit:\r\n  https://kubernetes.io/docs/contribute/suggesting-improvements/\r\n\r\n Use the default base branch, “main”, if you're documenting existing\r\n features in the English localization.\r\n\r\n If you're working on a different localization (not English), see\r\n https://kubernetes.io/docs/contribute/new-content/overview/#choose-which-git-branch-to-use\r\n for advice.\r\n\r\n If you're documenting a feature that will be part of a future release, see\r\n https://kubernetes.io/docs/contribute/new-content/new-features/ for advice.\r\n-->\r\n### Description\r\n\r\nAdd a note to clarify that the scenarios for the DisruptionTarget condition\r\nneed to be retriable.\r\n<!--\r\n Remember to ADD A DESCRIPTION and delete this note before submitting\r\n your pull request. The description should explain what will change,\r\n and why.\r\n-->\r\n\r\n### Issue\r\n\r\nTo improve clarity on the DisruptionTarget semantics.\r\n\r\nThis was proposed in the thread on the blogpost; https://github.com/kubernetes/website/pull/46896#discussion_r1705973212\r\n\r\n<!--\r\n If this pull request resolves an open issue, please link the issue in the PR\r\n description so it will automatically close when the PR is merged.\r\n\r\n See the GitHub documentation for more details and other options:\r\n\r\n https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword\r\n-->\r\n\r\nCloses: #",
+  "closedAt": "2024-08-09T21:18:07Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAxF--s6HeBVz",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">✅</span> Pull request preview available for checking\nBuilt [without sensitive environment variables](https://docs.netlify.com/configure-builds/environment-variables/#sensitive-variable-policy)\n\n|  Name | Link |\n|:-:|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | a68cedeceed6aa8e06cbbc42e2be6a28f7a5ee96 |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-main-staging/deploys/66b35544f78ca70008edfd41 |\n|<span aria-hidden=\"true\">😎</span> Deploy Preview | [https://deploy-preview-47378--kubernetes-io-main-staging.netlify.app](https://deploy-preview-47378--kubernetes-io-main-staging.netlify.app) |\n|<span aria-hidden=\"true\">📱</span> Preview on mobile | <details><summary> Toggle QR Code... </summary><br /><br />![QR Code](https://app.netlify.com/qr-code/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1cmwiOiJodHRwczovL2RlcGxveS1wcmV2aWV3LTQ3Mzc4LS1rdWJlcm5ldGVzLWlvLW1haW4tc3RhZ2luZy5uZXRsaWZ5LmFwcCJ9.87ALwAnDkoNXqQSXmkygRCwjnbLr4Zxrrk-Y49xxLZI)<br /><br />_Use your smartphone camera to open QR code link._</details> |\n---\n\n_To edit notification comments on pull requests, go to your [Netlify site configuration](https://app.netlify.com/sites/kubernetes-io-main-staging/configuration/deploys#deploy-notifications)._",
+      "createdAt": "2024-08-07T07:20:58Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/47378#issuecomment-2272793971",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6HfHpM",
+      "author": {
+        "login": "T-Lakshmi"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[Preview page](https://deploy-preview-47378--kubernetes-io-main-staging.netlify.app/docs/concepts/workloads/pods/disruptions/#pod-disruption-conditions) | [Original page](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/#pod-disruption-conditions)\r\n\r\nThanks @mimowo ",
+      "createdAt": "2024-08-07T09:54:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/website/pull/47378#issuecomment-2273081932",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6Hfw22",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 06f2a12eb0364eab84fd2b124f2367635d8a41ef</details>",
+      "createdAt": "2024-08-07T11:29:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/47378#issuecomment-2273250742",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6Hj-e-",
+      "author": {
+        "login": "shannonxtreme"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM as well, thanks for doing this so quickly ",
+      "createdAt": "2024-08-07T21:11:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/47378#issuecomment-2274355134",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6H0zQy",
+      "author": {
+        "login": "reylejano"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve",
+      "createdAt": "2024-08-09T21:14:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/47378#issuecomment-2278765618",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s6H0zVL",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/website/pull/47378#issuecomment-2278765618\" title=\"Approved\">reylejano</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fwebsite).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[content/en/docs/OWNERS](https://github.com/kubernetes/website/blob/main/content/en/docs/OWNERS)~~ [reylejano]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2024-08-09T21:14:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/47378#issuecomment-2278765899",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2024-08-07T07:11:03Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-08-07T11:06:37Z",
+      "messageBody": "",
+      "messageHeadline": "Add note that scenarios for DisruptionTarget must be retriable",
+      "oid": "a68cedeceed6aa8e06cbbc42e2be6a28f7a5ee96"
+    }
+  ],
+  "createdAt": "2024-08-07T07:13:03Z",
+  "files": [
+    {
+      "path": "content/en/docs/concepts/workloads/pods/disruptions.md",
+      "additions": 5,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2024-08-09T21:18:07Z",
+  "number": 47378,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAxF--s6EjTzd",
+      "author": {
+        "login": "T-Lakshmi"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-08-07T09:59:46Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "CHANGES_REQUESTED",
+      "commit": {
+        "oid": "df7e50312d8acf75e38cda7fc8103885941adeae"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6EkXl-",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-08-07T10:45:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "df7e50312d8acf75e38cda7fc8103885941adeae"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6Ek1Xd",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-08-07T11:07:35Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "df7e50312d8acf75e38cda7fc8103885941adeae"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6ElMxt",
+      "author": {
+        "login": "T-Lakshmi"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-08-07T11:24:27Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "df7e50312d8acf75e38cda7fc8103885941adeae"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6ElR9A",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-08-07T11:28:15Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "a68cedeceed6aa8e06cbbc42e2be6a28f7a5ee96"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s6ElTLj",
+      "author": {
+        "login": "T-Lakshmi"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Changes looks good to me.\r\n/lgtm",
+      "submittedAt": "2024-08-07T11:29:04Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "a68cedeceed6aa8e06cbbc42e2be6a28f7a5ee96"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Add note that scenarios for DisruptionTarget must be retriable",
+  "url": "https://github.com/kubernetes/website/pull/47378"
+}

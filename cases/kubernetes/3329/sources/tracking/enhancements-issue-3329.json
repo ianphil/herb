@@ -1,0 +1,1864 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEyOTkwNjQ=",
+    "is_bot": false,
+    "login": "alculquicondor",
+    "name": "Aldo Culquicondor"
+  },
+  "body": "### Enhancement Description\r\n\r\n- One-line enhancement description (can be used as a release note): An API to influence retries based on exit codes and/or pod deletion reasons.\r\n- Kubernetes Enhancement Proposal: https://git.k8s.io/enhancements/keps/sig-apps/3329-retriable-and-non-retriable-failures\r\n- Discussion Link: https://github.com/kubernetes/kubernetes/issues/17244\r\n- Primary contact (assignee): @alculquicondor \r\n- Responsible SIGs: apps, api-machinery, scheduling\r\n- Enhancement target (which target equals to which milestone):\r\n  - Alpha release target (x.y): 1.25\r\n  - Beta release target (x.y): 1.26\r\n  - Stable release target (x.y): 1.31\r\n- [x] Alpha\r\n  - [x] KEP (`k/enhancements`) update PR(s):\r\n    - #3374\r\n    - #3438\r\n    - #3447 \r\n    - #3452 \r\n  - [x] Code (`k/k`) update PR(s):\r\n    - kubernetes/kubernetes#111070\r\n    - kubernetes/kubernetes#111084\r\n    - kubernetes/kubernetes#111091\r\n    - kubernetes/kubernetes#110959\r\n    - kubernetes/kubernetes#111113\r\n    - kubernetes/kubernetes#111475\r\n  - [x] Docs (`k/website`) update PR(s): kubernetes/website#35219\r\n\r\n- [x] Beta\r\n  - [x] KEP (`k/enhancements`) update PR(s):\r\n    - #3463\r\n    - #3646\r\n    - #3769\r\n    -  #3757\r\n    - v1.28\r\n      - https://github.com/kubernetes/enhancements/pull/3965\r\n      - https://github.com/kubernetes/enhancements/pull/3940\r\n    - v1.30\r\n      - https://github.com/kubernetes/enhancements/pull/4442\r\n  - [x] Code (`k/k`) update PR(s):\r\n    - https://github.com/kubernetes/kubernetes/pull/112360\r\n    - https://github.com/kubernetes/kubernetes/pull/113324\r\n    - https://github.com/kubernetes/kubernetes/pull/113304\r\n    - https://github.com/kubernetes/kubernetes/pull/113360\r\n    - https://github.com/kubernetes/kubernetes/pull/113812\r\n    - https://github.com/kubernetes/kubernetes/pull/113580\r\n    - https://github.com/kubernetes/kubernetes/pull/113856\r\n    - https://github.com/kubernetes/kubernetes/pull/113860\r\n    - https://github.com/kubernetes/kubernetes/pull/113927\r\n    - kubernetes/kubernetes#114770\r\n    - kubernetes/kubernetes#114914\r\n    - kubernetes/kubernetes#115056\r\n    - https://github.com/kubernetes/kubernetes/pull/115331\r\n    - https://github.com/kubernetes/kubernetes/pull/116554\r\n    - https://github.com/kubernetes/kubernetes/pull/117586\r\n    - https://github.com/kubernetes/kubernetes/pull/117015\r\n    - https://github.com/kubernetes/kubernetes/pull/121103\r\n  - [x] Docs (`k/website`) update(s):\r\n    - https://github.com/kubernetes/website/pull/37242\r\n    - https://github.com/kubernetes/website/pull/38040\r\n    - https://github.com/kubernetes/website/pull/38042\r\n    - https://github.com/kubernetes/website/pull/39809\r\n    - https://github.com/kubernetes/website/pull/41745\r\n\r\n- [x] Stable\r\n  - [x] KEP (`k/enhancements`) update PR(s): #4661\r\n  - [x] Code (`k/k`) update PR(s):\r\n    - https://github.com/kubernetes/kubernetes/pull/125533\r\n    - https://github.com/kubernetes/kubernetes/pull/125442\r\n    - https://github.com/kubernetes/kubernetes/pull/125461\r\n    - https://github.com/kubernetes/kubernetes/pull/125482\r\n    - https://github.com/kubernetes/kubernetes/pull/126046\r\n    - https://github.com/kubernetes/kubernetes/pull/126644\r\n    - https://github.com/kubernetes/kubernetes/pull/125994\r\n    - https://github.com/kubernetes/kubernetes/pull/126102\r\n  - [x] Docs (`k/website`) update(s):\r\n    - https://github.com/kubernetes/website/pull/46807\r\n    - https://github.com/kubernetes/website/pull/47378\r\n    - https://github.com/kubernetes/website/pull/46896",
+  "closedAt": "2024-09-09T15:00:34Z",
+  "comments": [
+    {
+      "id": "IC_kwDOA3OuhM5ELxiF",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig apps\r\n/wg batch",
+      "createdAt": "2022-06-01T17:37:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1143937157",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5ELye7",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/assign",
+      "createdAt": "2022-06-01T17:41:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1143941051",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5EOJkD",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign",
+      "createdAt": "2022-06-02T07:52:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1144559875",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5EnzU7",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig scheduling\r\n/sig api-machinery",
+      "createdAt": "2022-06-09T15:31:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1151284539",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5FTIYQ",
+      "author": {
+        "login": "Priyankasaggu11929"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Hello @alculquicondor  👋, 1.25 Enhancements team here.\r\n\r\nJust checking in as we approach **enhancements freeze on 18:00 PT on Thursday June 23, 2022**, which is just over 2 days from now.\r\n\r\nFor note, This enhancement is targeting for stage `alpha` for 1.25 (correct me, if otherwise)\r\n\r\nHere's where this enhancement currently stands:\r\n\r\n- [ ] KEP file using the [latest template](https://github.com/kubernetes/enhancements/tree/master/keps/NNNN-kep-template) has been merged into the k/enhancements repo.\r\n- [ ] KEP status is marked as `implementable`\r\n- [ ] KEP has a [updated detailed test plan section](https://github.com/kubernetes/enhancements/blob/master/keps/NNNN-kep-template/README.md?plain=1#L257-L328) filled out\r\n- [ ] KEP has up to date graduation criteria\r\n- [ ] KEP has a production readiness review that has been completed and merged into k/enhancements.\r\n\r\nThe open PR https://github.com/kubernetes/enhancements/pull/3374 is addressing all the listed criteria above. We would just require getting it merged by the Enhancements Freeze.\r\n\r\nFor note, the status of this enhancement is marked as `at risk`. Please keep the issue description up-to-date with appropriate stages as well. Thank you!",
+      "createdAt": "2022-06-22T05:01:07Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1162642960",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5FajVa",
+      "author": {
+        "login": "Priyankasaggu11929"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "With KEP PR #3374 merged, the enhancement is ready for the 1.25 Enhancements Freeze.\r\n\r\nFor note, the status is now marked as `tracked`. Thank you so much!",
+      "createdAt": "2022-06-23T15:53:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1164588378",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5GfScP",
+      "author": {
+        "login": "kcmartin"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hello @alculquicondor  👋, 1.25 Release Docs Lead here.\r\nThis enhancement is marked as ‘Needs Docs’ for 1.25 release.\r\n\r\nPlease [follow the steps detailed in the documentation ](https://kubernetes.io/docs/contribute/new-content/new-features/#open-a-placeholder-pr)to open a PR against `dev-1.25` branch in the `k/website` repo. This PR can be just a placeholder at this time, and must be created by **August 4**.  Also, take a look at [Documenting for a release](https://kubernetes.io/docs/contribute/new-content/new-features/#for-developers-or-other-sig-members) to familiarize yourself with the docs requirement for the release.\r\n Thank you!",
+      "createdAt": "2022-07-12T23:55:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1182607119",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5HLxQQ",
+      "author": {
+        "login": "Atharva-Shinde"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hi @alculquicondor @mimowo, Enhancements team here again 👋\r\n\r\nChecking in as we approach **Code Freeze at 01:00 UTC on Wednesday, 3rd August 2022.**\r\n\r\nPlease ensure that the following items are completed before the code-freeze:\r\n- [X]  All PRs to the Kubernetes repo that are related to your enhancement are linked in the above issue description (for tracking purposes).\r\n       https://github.com/kubernetes/kubernetes/pull/111070\r\nhttps://github.com/kubernetes/kubernetes/pull/111084\r\nhttps://github.com/kubernetes/kubernetes/pull/111091\r\nhttps://github.com/kubernetes/kubernetes/pull/110959\r\nhttps://github.com/kubernetes/kubernetes/pull/111113\r\nhttps://github.com/kubernetes/kubernetes/pull/111475\r\n- [ ] All PRs are fully merged by the code freeze deadline.\r\nhttps://github.com/kubernetes/kubernetes/pull/110959\r\nhttps://github.com/kubernetes/kubernetes/pull/111113\r\nhttps://github.com/kubernetes/kubernetes/pull/111475\r\n\r\nLet me know if there are any additional k/k PRs besides the ones listed above\r\n\r\nCurrently, the status of the enhancement is marked as `at-risk`\r\n\r\nThanks :)",
+      "createdAt": "2022-07-25T15:54:30Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 2
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1194267664",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5HffNy",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@Atharva-Shinde @alculquicondor  there is one more PR that should be included before the code freeze: https://github.com/kubernetes/kubernetes/pull/111475\r\n",
+      "createdAt": "2022-07-29T14:45:56Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1199436658",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5Hgoph",
+      "author": {
+        "login": "Atharva-Shinde"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "thank you @mimowo,\r\nI have updated [my comment](https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1194267664) with the [PR](https://github.com/kubernetes/kubernetes/pull/111475) and have also tagged you for future reference :)",
+      "createdAt": "2022-07-29T16:52:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1199737441",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5Hm6Zp",
+      "author": {
+        "login": "Atharva-Shinde"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hey @alculquicondor @mimowo, reaching out again as we approach Code Freeze at 01:00 UTC on **this Wednesday** i.e 3rd August 2022.\r\nTry to get all the open Code(`k/k`) PRs mentioned in the [Issue Description](https://github.com/kubernetes/enhancements/issues/3329#issue-1256613368) merged before the code-freeze :)\r\nhttps://github.com/kubernetes/kubernetes/pull/110959\r\nhttps://github.com/kubernetes/kubernetes/pull/111113\r\nhttps://github.com/kubernetes/kubernetes/pull/111475\r\n\r\nThe status of the enhancement is still marked as `at-risk`",
+      "createdAt": "2022-08-01T15:51:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1201383017",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5HuiDF",
+      "author": {
+        "login": "Priyankasaggu11929"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Hello :wave:, 1.25 Enhancements Lead here.\r\n\r\nFollowing discussion in Slack the release team is APPROVING this exception request. Your updated deadline to make any changes to your PR is **9:30 AM PST Monday 8th August 2022**\r\n\r\n https://groups.google.com/u/0/g/kubernetes-sig-release/c/EBdL_-Jhv_s\r\n\r\nThank you!",
+      "createdAt": "2022-08-03T01:28:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1203380421",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5H3nSW",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "All the implementation PRs are merged :smiley: \r\n\r\nIIUC, we are still making it to the beta release?",
+      "createdAt": "2022-08-04T20:58:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1205761174",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5H4jOw",
+      "author": {
+        "login": "Priyankasaggu11929"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Yes, the enhancement is marked as `tracked` for 1.25 release cycle. Thank you so much! 🙂 ",
+      "createdAt": "2022-08-05T03:37:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "HOORAY",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1206006704",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5KqeW6",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig node",
+      "createdAt": "2022-09-20T17:06:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1252648378",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5Ky0xQ",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/milestone v1.26\r\n/stage beta\r\n/label lead-opted-in",
+      "createdAt": "2022-09-22T10:33:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1254837328",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5K0W1T",
+      "author": {
+        "login": "rhockenbury"
+      },
+      "authorAssociation": "NONE",
+      "body": "/label tracked/yes\r\n/remove-label tracked/no",
+      "createdAt": "2022-09-22T16:03:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1255238995",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5K6-GI",
+      "author": {
+        "login": "Atharva-Shinde"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hey @alculquicondor @mimowo  👋, 1.26 Enhancements team here!\r\n\r\nJust checking in as we approach **Enhancements Freeze on 18:00 PDT on Thursday 6th October 2022**.\r\n\r\nThis enhancement is targeting for stage `beta` for 1.26\r\n\r\nHere's where this enhancement currently stands:\r\n\r\n- [X] KEP file using the [latest template](https://github.com/kubernetes/enhancements/tree/master/keps/NNNN-kep-template) has been merged into the k/enhancements repo.\r\n- [X] KEP status is marked as `implementable`\r\n- [X] KEP has an [updated detailed test plan section](https://github.com/kubernetes/enhancements/blob/master/keps/NNNN-kep-template/README.md?plain=1#L257-L328) filled out\r\n- [X] KEP has up to date graduation criteria\r\n- [ ] KEP has a production readiness review that has been completed and merged into k/enhancements.\r\n\r\nFor this KEP, we would need to:\r\n- Update the [kep.yaml](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/3329-retriable-and-non-retriable-failures/kep.yaml#L19-L24) to reflect the current milestone information\r\n- Update the [production readiness review](https://github.com/kubernetes/enhancements/blob/master/keps/prod-readiness/sig-apps/3329.yaml) with latest stage information\r\n- Include the new updated PR of this KEP in the Issue Description and get it merged before Enhancements Freeze to make this enhancement eligible for 1.26 release.\r\n\r\nThe status of this enhancement is marked as `at risk`. Please keep the issue description up-to-date with appropriate stages as well. \r\nThank you :)\r\n",
+      "createdAt": "2022-09-24T13:44:30Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1256972680",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5K9rkf",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@Atharva-Shinde the enhancement is targeting **Beta** for 1.26. This is the KEP update which is currently under review: https://github.com/kubernetes/enhancements/pull/3463.",
+      "createdAt": "2022-09-26T08:31:32Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1257683231",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5K-YV9",
+      "author": {
+        "login": "Atharva-Shinde"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Thanks @mimowo I've updated my comment :)",
+      "createdAt": "2022-09-26T11:09:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1257866621",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5LdRgL",
+      "author": {
+        "login": "derekwaynecarr"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/milestone v1.26\r\n/label lead-opted-in\r\n\r\n(For sig-node, we see this is not attempting to derive any intelligence from kubelet/runtime initiated conditions)",
+      "createdAt": "2022-10-03T20:02:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1265965067",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5Lniu8",
+      "author": {
+        "login": "Atharva-Shinde"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hello @alculquicondor @mimowo 👋, just a quick check-in again, as we approach the 1.26 Enhancements freeze.\n\nPlease plan to get the action items mentioned in [my comment](https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1256972680) above done before Enhancements freeze on **18:00 PDT on Thursday 6th October 2022** i.e **tomorrow**\n\nFor note, the current status of the enhancement is marked `at-risk` :)",
+      "createdAt": "2022-10-05T16:24:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1268657084",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5Lno6J",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@Atharva-Shinde the PRR has been approved at the correct beta level in https://github.com/kubernetes/enhancements/pull/3463/files so not quite sure what else do you expect? ",
+      "createdAt": "2022-10-05T16:48:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1268682377",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5Lnxxk",
+      "author": {
+        "login": "Atharva-Shinde"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Thanks @soltysh for bringing this to my notice (not sure how I missed this sorry for the error), everything is up-to-date! I've updated the KEP status to `tracked` for 1.26 release cycle :)",
+      "createdAt": "2022-10-05T17:23:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1268718692",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5NZo_s",
+      "author": {
+        "login": "parul5sahoo"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hi @alculquicondor and @mimowo  👋,\r\n\r\nChecking in once more as we approach 1.26 code freeze at 17:00 PDT on Tuesday 8th November 2022.\r\n\r\nPlease ensure the following items are completed:\r\n\r\n- [ ] All PRs to the [Kubernetes repo](https://github.com/kubernetes/kubernetes) that are related to your enhancement are linked in the above issue description (for tracking purposes).\r\n- [ ]  All PRs are fully merged by the code freeze deadline.\r\n\r\n\r\nFor this enhancement, please plan to get PRs out for all k/k code so it can be merged up by code freeze. If you do have k/k PRs open, please link them to this issue. Let me know if there aren't any further PRs that need to be created or merged for this enhancements, so that I can mark it as `tracked` for code freeze.\r\n    \r\nAs always, we are here to help should questions come up. Thanks!",
+      "createdAt": "2022-11-01T14:09:19Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1298567148",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5NdSJK",
+      "author": {
+        "login": "cathchu"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hello @alculquicondor and @mimowo  👋  1.26 Release Docs shadow here!\n\nThis enhancement is marked as ‘Needs Docs’ for 1.26 release.\nPlease [follow the steps detailed in the documentation](https://kubernetes.io/docs/contribute/new-content/new-features/#open-a-placeholder-pr) to open a PR against dev-1.26 branch in the k/website repo. This PR can be just a placeholder at this time, and must be created by *November 9*. Also, take a look at [Documenting for a release](https://kubernetes.io/docs/contribute/new-content/new-features/#for-developers-or-other-sig-members) to familiarize yourself with the docs requirement for the release.\n\n\nThank you!",
+      "createdAt": "2022-11-02T03:39:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1299522122",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5NeQK-",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "The placeholder PR is prepared: https://github.com/kubernetes/website/pull/37242. @alculquicondor  please reference it in the Issue description.",
+      "createdAt": "2022-11-02T08:15:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1299776190",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5NynWf",
+      "author": {
+        "login": "parul5sahoo"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hey @mimowo and @alculquicondor ,\r\n\r\nAs the Code freeze is just a day away, just wanted to confirm that there are no open PRs in the K/K repo or any repo in general for this enhancement other than the ones outlined in the issue description? Please get the open PRs merged before the code freeze, so that the enhancement can be marked `tracked`.",
+      "createdAt": "2022-11-07T05:44:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1305114015",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5NzjeJ",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "There is one more k/e [PR](https://github.com/kubernetes/enhancements/pull/3646) with a purpose to align the KEP with the decisions taken during the implementation phase. Not sure if it should be blocking for the Code Freeze. Anyway, could you @alculquicondor please add the KEP update\r\nto the list of PRs and review / approve.\r\n\r\n> Hey @mimowo and @alculquicondor ,\r\n> \r\n> As the Code freeze is just a day away, just wanted to confirm that there are no open PRs in the K/K repo or any repo in general for this enhancement other than the ones outlined in the issue description? Please get the open PRs merged before the code freeze, so that the enhancement can be marked `tracked`.\r\n\r\n",
+      "createdAt": "2022-11-07T09:56:21Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1305360265",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5N9sxT",
+      "author": {
+        "login": "rhockenbury"
+      },
+      "authorAssociation": "NONE",
+      "body": "We have this marked as `tracked` for code freeze.",
+      "createdAt": "2022-11-09T00:23:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1308019795",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5QldPT",
+      "author": {
+        "login": "marosset"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-label lead-opted-in\r\n/remove-label tracked/yes\r\n/label tracked/no\r\n/milestone clear",
+      "createdAt": "2022-12-14T19:05:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1351996371",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5T4Ubg",
+      "author": {
+        "login": "thockin"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Hi, I was reading over KEPs and found this one.  I don't fundamentally object, but I didn't really understand why NOT put at least the restart logic in Pod?  It seems like you could define restartable exit codes and only restartOnFailure for those codes.\r\n\r\nAlso, do you lump signals into exit codes?  Should that not be called out separately?  E.g. OOM -> SIGKILL.  That happens to be exit 136, but that isn't the most natural expression. ",
+      "createdAt": "2023-01-28T03:24:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1407272672",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5T9HXh",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hi Tim, thank you for looking at the KEP and the questions.\r\n\r\n> Hi, I was reading over KEPs and found this one. I don't fundamentally object, but I didn't really understand why NOT put at least the restart logic in Pod? It seems like you could define restartable exit codes and only restartOnFailure for those codes.\r\n\r\nWe have considered placing the API at the pod level, and discuss it here: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures#job-level-vs-pod-level-spec. \r\nIn summary, these are the arguments for making it Job-level:\r\n- We want to be able to terminate the entire Job in case of software bugs (which can be matched by exit codes). In the KEP this can be expressed by `FailJob` action. We wanted to avoid extending the Pod API to know about Jobs. In the future we consider also extending the list of actions by `FailIndex` action.\r\n- This is a natural extension of the currently present API in Job of controlling Pod restarts, by `.spec.backoffLimit`.\r\n- We support pod disruptions (such as preemption, API triggered eviction, node graceful shutdown, etc., scenarios are documented here: https://kubernetes.io/docs/concepts/workloads/pods/disruptions/#pod-disruption-conditions). In these cases we do not want to restart the pod (and its containers). In that case we want to give users the ability to configure handling of pod failures to: 1. do not count the pod failure towards the `backoffLimit` in Job; 2. delete the pod and a replacement pod to be created (for example in case of node graceful shutdown on a new node).\r\n\r\nFinally, we consider restarting a pod as a potential future work and we believe that the mechanisms could coexist.\r\n\r\n> Also, do you lump signals into exit codes? Should that not be called out separately? E.g. OOM -> SIGKILL. That happens to be exit 136, but that isn't the most natural expression.\r\n\r\nWe support expressing pod failure policies both based on exit codes and the reasons for failure (signals).  For this purpose we annotate disrupted pods with a dedicated `DisruptionTarget` condition. Currently, we don’t support adding a dedicated pod failure condition for OOM kill due to issues:\r\n- It is not standardized, we’ve started some effort on the standardization though https://github.com/kubernetes/kubernetes/pull/112977\r\n- It is not currently working on CRI-O with cgroupv2 the same way as for containerd or CRI-O with cgroupv1.\r\n\r\nHowever, handling OOM failures is considered as a potential future work, which fits into the framework of pod failure conditions. In particular, we considered introducing a new pod condition, called `ResourceExhausted` to indicate the reason. We discuss it more here: https://github.com/kubernetes/enhancements/blob/9aa33b83c3fbaa73e4fa2b96335b5c7e613a2b51/keps/sig-apps/3329-retriable-and-non-retriable-failures/README.md#resource-limits-exceeded.",
+      "createdAt": "2023-01-30T12:27:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1408529889",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UBBHr",
+      "author": {
+        "login": "thockin"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> We wanted to avoid extending the Pod API to know about Jobs.\r\n\r\nOh, I didn't mean that.  I meant that you can configure this in a Job and have that populate a pod spec stanza.  For example, the KEP shows a case of FailJob if exitcode notIn 40-42.  You could inform the kubelet to the effect of RestartOnFailure but only if exit code is 40-42.\r\n\r\nIt seems to me that it would be unfortunate to set _all_ Job Pods to never restart.  Maybe I am barking up the wrong tree.\r\n\r\n> we annotate disrupted pods with a dedicated DisruptionTarget condition\r\n\r\nCan I suggest \"DisruptionVictim\" or even just \"Disrupted\" ?  \"Target\" sounds like an objective, rather than a result.\r\n\r\n> We support expressing pod failure policies both based on exit codes and the reasons for failure (signals)\r\n\r\nThe word \"signal\" appears in the KEP one time, and not for this.  What I meant is that you have an API to say \"Fail this job  except case of exit code X\" but not \"fail this job except signal Y\".   This forces a user who wants to handle a signal to encode the signal number and do math (which may not be obvious to them) rather than express it naturally.  Why not have an `OnExitSignal` or:\r\n\r\n```\r\nonExit:\r\n    operator: NotIn\r\n        statuses: [40,41,42]\r\n        signals: [SIGTERM]\r\n```\r\n\r\nMeaning \"if I die of SIGTERM, don't fail\"\r\n\r\nThis is what I meant about OOM - if I get OOM killed (SIGKILL) it's not a software bug, per se.  The KEP says \"All remaining exit codes indicate a software bug\" - which just isn't true.\r\n\r\nRegarding the API in this KEP:\r\n\r\n> One of OnExitCodes and onPodConditions, but not both, can be used in each rule\r\n\r\nYou should structure one-of blocks in their own struct.  This means something like:\r\n\r\n```\r\ntype PodFailurePolicyRule struct {\r\n\tAction PodFailurePolicyAction\r\n\r\n        When PodFailurePolicyRuleWhen\r\n}\r\n\r\ntype PodFailurePolicyRuleWhen struct {\r\n\tOnExitCodes *PodFailurePolicyOnExitCodesRequirement\r\n\r\n\tOnPodConditions []PodFailurePolicyOnPodConditionsPattern\r\n}\r\n```",
+      "createdAt": "2023-01-31T00:11:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1409552875",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UDGAV",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> I meant that you can configure this in a Job and have that populate a pod spec stanza. For example, the KEP shows a case of FailJob if exitcode notIn 40-42. You could inform the kubelet to the effect of RestartOnFailure but only if exit code is 40-42.\r\n\r\nI see, but continuing on the example, if the exit code was 43, then Kubelet would not restart the pod. However, this would not fail the entire Job (when FailJob action is used), as it typically uses backoffLimit (6 by default), so the pod would be recreated by the Job controller. \r\n\r\nA similar consideration is when adding the FailIndex action as it was requested in the community: https://github.com/kubernetes/kubernetes/issues/109712#issuecomment-1387204137.\r\n\r\n> It seems to me that it would be unfortunate to set all Job Pods to never restart. Maybe I am barking up the wrong tree.\r\n\r\nIn some cases users may want to fail a Job as soon as a pod fails due to a reason indicating a software bug (to save costs). For example, the TensorFlow framework defines the list of exit codes indicating a permanent error (see, https://www.kubeflow.org/docs/components/training/tftraining/ under “The following exit codes indicate a permanent error and the container will not be restarted”). \r\n\r\n> Can I suggest \"DisruptionVictim\" or even just \"Disrupted\" ? \"Target\" sounds like an objective, rather than a result.\r\n\r\nThe `Disrupted` was proposed and discussed here: https://github.com/kubernetes/enhancements/pull/3463/files#r968840656. The idea for adding `Target` is to emphasize that the pod may not have actually been disrupted (as the condition is added before the actual Delete request). \r\n\r\nIn some situations, the controller which added the condition may crash before performing the actual deletion, see: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures#failing-delete-after-a-condition-is-added. After restart. it may not re-attempt the deletion, leaving the condition stale, which we discuss here: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures#stale-disruptiontarget-condition-which-is-not-cleaned-up.\r\n\r\n> The word \"signal\" appears in the KEP one time, and not for this. What I meant is that you have an API to say \"Fail this job except case of exit code X\" but not \"fail this job except signal Y\". This forces a user who wants to handle a signal to encode the signal number and do math (which may not be obvious to them) rather than express it naturally.\r\n\r\nFrom the user / API point of view exit codes can be inspected in the pod status, so it is easier to debug them. Exit codes are also supported on Windows, which makes them more general.\r\n\r\nIf we go for a restart policy for signals, then the alternatives I see to consider:\r\n1. Surface the received signal like exit codes, in status for terminated containers (could be matched by a new `onSignals`)\r\n2. Surface the received signal in a pod condition (could be matched by existing `onPodCondiitons`)\r\n3. Move the responsibility to Kubelet (IIUC this is similar to what you suggest)\r\n\r\nIf we go for 3, then, I think we could have a mechanism that is based on signals and exit codes restarts the pod. Here, if Kubelet restarts the pod without transitioning the pod to `Failed` phase, then the interim restarts could be transparent to the job controller. I think such a mechanism could coexist with what is proposed in KEP. I consider it more as a possible future extension (we may relax `restartPolicy` to `OnFailure`), rather than a replacement.\r\n\r\n> This is what I meant about OOM - if I get OOM killed (SIGKILL) it's not a software bug, per se. The KEP says \"All remaining exit codes indicate a software bug\" - which just isn't true.\r\n\r\nYes, the sentence comes for a user story which simplifies the real world, probably too much. We could make it more realistic if we followed the convention of TensorFlow.\r\n\r\n> > One of OnExitCodes and onPodConditions, but not both, can be used in each rule\r\n> \r\n> You should structure one-of blocks in their own struct.\r\n\r\nI see, we started by allowing to set them both, connected with the AND semantics. Then, the outer API of rules could play a role of OR. However, for now, we dropped the idea for simplicity as there was no clear use case for the AND semantics, but it is something we may consider to relax in the future. \r\n\r\nCurrently the API is in Beta, so I guess we fall under: https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api_changes.md#incompatible-api-changes.",
+      "createdAt": "2023-01-31T10:17:32Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1410097173",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UEZc7",
+      "author": {
+        "login": "jensentanlo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> However, handling OOM failures is considered as a potential future work, which fits into the framework of pod failure conditions. In particular, we considered introducing a new pod condition, called `ResourceExhausted` to indicate the reason. We discuss it more here: https://github.com/kubernetes/enhancements/blob/9aa33b83c3fbaa73e4fa2b96335b5c7e613a2b51/keps/sig-apps/3329-retriable-and-non-retriable-failures/README.md#resource-limits-exceeded.\r\n\r\n+1 for handling OOM failures in a direct way. First, let me say that the current feature already works great, especially for situations when the team that is running the job also controls the container (since we can programmatically return certain exit codes). However, for the situation where they are different (say you have a separate infra team), it would be great to be able to specify to not retry any OOM failures.\r\n\r\n",
+      "createdAt": "2023-01-31T14:17:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1410438971",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UEbU5",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "We choose `DisruptionTarget` instead of `Disrupted` because the condition should describe the current state https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#typical-status-properties\r\n\r\nAt the time we add the condition, the Pod has been chosen for disruption, but it's not disrupted yet.\r\n\r\n> You should structure one-of blocks in their own struct.\r\n\r\nThe current conventions don't state a mandatory way of doing it. Should it be updated?\r\nStill, the API went through several rounds of API reviews.\r\nhttps://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#unions\r\n\r\n> but I didn't really understand why NOT put at least the restart logic in Pod?\r\n\r\nIt's partially technical debt and partially consistency.\r\n1. The job controller already handles a backoffLimit that the kubelet doesn't know about.\r\n2. The failure policy needs to consider pod conditions which are not added by kubelet. There are cases when a pod fails, but there is no exit code (for example, when a node fully disappears, or the pod was not scheduled or when the kubelet didn't have a chance to even start the containers). So we needed a level of control in the job API.\r\n\r\nWe could potentially add exit code control in the PodSpec and kubelet in the future, but at the time the usefulness of it outside of jobs was not clear. If we ever decide to do it, we could have some validation rules for the Job API that you can only set the failure policy in the PodSpec or the higher-level Job field, but not both.\r\n\r\n> However, for the situation where they are different (say you have a separate infra team), it would be great to be able to specify to not retry any OOM failures.\r\n\r\nThe infra team can do it through a webhook that adds the rule for every job, using the exit code 137.\r\n\r\nBut in general, to better handle OOM in kubernetes, we need to standardize the behavior in the container runtimes, and we are not there yet https://github.com/kubernetes/kubernetes/issues/112910\r\n\r\n> This is what I meant about OOM - if I get OOM killed (SIGKILL) it's not a software bug, per se. The KEP says \"All remaining exit codes indicate a software bug\" - which just isn't true.\r\n\r\nThat was just one story. The API gives users the flexibility to react to 137 as they wish. The problem with OOM is that it can be initiated by node pressure (not a software bug) or it could be because of the memory limit was exceeded (a software bug). We cannot distinguish these two scenarios today.",
+      "createdAt": "2023-01-31T14:23:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1410446649",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UG5Ct",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Related to the discussion about RestartPolicy=OnFailure.\r\nIt's already problematic https://github.com/kubernetes/kubernetes/issues/109870",
+      "createdAt": "2023-01-31T21:28:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1411092653",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UHFWC",
+      "author": {
+        "login": "thockin"
+      },
+      "authorAssociation": "MEMBER",
+      "body": ">> I meant that you can configure this in a Job and have that populate a pod spec stanza. For example, the KEP shows a case of FailJob if exitcode notIn 40-42. You could inform the kubelet to the effect of RestartOnFailure but only if exit code is 40-42.\r\n>\r\n> I see, but continuing on the example, if the exit code was 43, then Kubelet would not restart the pod. However, this would not fail the entire Job (when FailJob action is used), as it typically uses backoffLimit (6 by default), so the pod would be recreated by the Job controller.\r\n\r\nI see, so you REALLY do want to take full control of restarts, rather than telling kubelet to do it when possible.  Is that the correct take-away?\r\n\r\nWhat if you could tell kubelet \"restart it on this error codes, but only up to N times\" ?\r\n\r\n> From the user / API point of view exit codes can be inspected in the pod status, so it is easier to debug them. \r\n\r\nBlech, ok.  I concede that, but I'm not sure it erases the clearer expression of intent.\r\n\r\n> Exit codes are also supported on Windows\r\n\r\nIs there no concept of external termination status on Windows?\r\n\r\n> If we go for a restart policy for signals, then the alternatives I see to consider:\r\n\r\nIf we want to add this to the intention (spec), we probably want to add it to pod status, too.  Not instead of exit code, but in addition.   \r\n\r\n> I consider it more as a possible future extension\r\n\r\nI'm OK with that - maybe just make a note in the KEP, and let's make sure the API has room for it, if we want to add it.\r\n\r\n>> You should structure one-of blocks in their own struct.\r\n>\r\n> I see, we started by allowing to set them both, connected with the AND semantics. Then, the outer API of rules could play a role of OR. However, for now, we dropped the idea for simplicity as there was no clear use case for the AND semantics, but it is something we may consider to relax in the future.\r\n\r\nWhat we should be doing for this is a set of single-choice cases, where one case is \"just X\", and another is \"just Y\" and a third is \"X and Y\".  E.g.\r\n\r\n```\r\ntype Whatever struct {\r\n  // other stuff...\r\n\r\n  WhichMode WhateverMode\r\n}\r\n\r\n// Exactly one of these should be set.\r\ntype WhateverMode struct {\r\n  X *ModeX\r\n  Y *ModeY\r\n  XY *ModeXY\r\n}\r\n\r\ntype ModeX struct {\r\n  // Selects X\r\n  Selector metav1.LabelSelector\r\n}\r\n\r\ntype ModeY struct {\r\n  // Selects Y\r\n  Selector metav1.LabelSelector\r\n}\r\n\r\ntype ModeX struct {\r\n  XSelector metav1.LabelSelector\r\n  YSelector metav1.LabelSelector\r\n}\r\n```\r\n\r\nI know it is tedious, but it avoids future pain where multiple fields have weird relationships to each other.\r\n\r\nYou can choose to do a second beta and handle the case of both \"beta1\" and \"beta2\" (I know they are not actually versioned) fields manually.  I don't know if it is really worthwhile at this stage, but all my warning alarms are going off without it.  For example, NetworkPolicy did like you have here, and we regret it.\r\n\r\nI won't block progress on this one - I got most of what I wanted, which was to understand it :)",
+      "createdAt": "2023-01-31T22:16:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1411143042",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UKSH0",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/milestone v1.27\r\n/label lead-opted-in ",
+      "createdAt": "2023-02-01T12:29:58Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1411981812",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UKgaY",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "To clarify, we are not going for GA in 1.27, just doing one improvement while remaining beta.",
+      "createdAt": "2023-02-01T13:14:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1412040344",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UKiqV",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@liggitt as api-reviewer for Alpha/Beta. What do you think about the API changed proposed in https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1409552875\r\n\r\nIs it worth the effort going through a field deprecation process?",
+      "createdAt": "2023-02-01T13:20:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1412049557",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5UKyTj",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> I see, so you REALLY do want to take full control of restarts, rather than telling kubelet to do it when possible. Is that the correct take-away?\r\n\r\nFor now, yes. We leave it for the future to revisit the approach and extend it for `restartPolicy=OnFailure` (see more below). \r\n\r\n> What if you could tell kubelet \"restart it on this error codes, but only up to N times\" ?\r\n\r\nUseful in the long term. Then we could delegate the interim restarts to Kubelet and only surface the failures when the entire pod failed. This clearly separates the concerns for restarts, the only complication I see is that this means that there might be more restarts than the `backoffLimit` for a Job as a total, so we may need relax it. There are issues with the backoffLimit when restartPolicy=OnFailure, as pointed out by Aldo above. Once we solve the issues we could enable `podFailurePolicy` for restartPolicy=OnFailure. I think it deserves its own KEP.\r\n\r\n> Blech, ok. I concede that, but I'm not sure it erases the clearer expression of intent.\r\n\r\nWell, the signals by themselves are also not very good at expressing the intent. For example, SIGKILL (translated to 137) might be sent in many scenarios, including OOM. In order to give users more control, we planned to standardize how different container runtimes handle OOM and surface this information as a pod condition `ResourceExhausted` (to also put exceeded disk limits under the same one). We see usefulness of that and it seems that the remaining fixes to CRI-O are on the way, once standardized, it seems that adding the condition will be done in either a separate KEP, or in a later Beta of this KEP, though I think the next follow up KEP will be better to avoid prolonging graduation of this one.\r\n\r\n> I'm OK with that - maybe just make a note in the KEP, and let's make sure the API has room for it, if we want to add it. \r\n\r\nI will try to add it as a note in a pending KEP update or a follow up.\r\n\r\n> Is there no concept of external termination status on Windows?\r\n\r\nI guess, so, but I’m not an expert on that. Apparently, underneath messages such as WM_CLOSE are used:\r\nhttps://learn.microsoft.com/en-us/windows/win32/winmsg/wm-close\r\n\r\nIt also seems that windows implements some layer of compatibility with the signals, but the does not use them on its own:\r\nhttps://learn.microsoft.com/en-us/cpp/c-runtime-library/reference/signal?view=msvc-170 (“The SIGILL and SIGTERM signals aren't generated under Windows. They're included for ANSI compatibility”).\r\n\r\n> You can choose to do a second beta and handle the case of both \"beta1\" and \"beta2\" (I know they are not actually versioned) fields manually. I don't know if it is really worthwhile at this stage, but all my warning alarms are going off without it. For example, NetworkPolicy did like you have here, and we regret it.\r\n\r\nMy inclination is to keep it as is. First, it has passed API review, and the need for combining exitCodes with podConditions hasn’t surfaced when discussing different use-cases. We discussed allowing onPodConditions with onExitCodes, combined with logical AND, but the use case wasn’t clear. In the future we could either go this path, or add another dedicated field which allows us to specify the various modes of combining the matchers, similar to what you suggest. \r\n\r\n> I won't block progress on this one - I got most of what I wanted, which was to understand it :)\r\n\r\nThank you for looking at the KEP :).\r\n",
+      "createdAt": "2023-02-01T14:05:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1412113635",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5ULCsi",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "skimming the discussion, my takeaways are:\r\n\r\n* there's information that could be useful (signal information, etc) that isn't currently available from container runtimes or the pod API today\r\n  * if that information was made available in the future, it could be added as one of the things the job API considers to make it more natural to express some of the scenarios motivating this feature\r\n  * however, even if that information was made available in the future, we would still need the ability to consider exit codes\r\n  * starting with expressing job retry policy in terms of the information we currently have from container runtimes seems sensible\r\n* there's two levels of retry that could happen... node-local (defined in the pod, informing kubelet behavior), and job-level (defined in the job, informing job controller behavior)\r\n  * node-local retry could gain sophistication in the future\r\n  * even if node-local retry did get expanded/enhanced, job-level retry would still be necessary (nodes go away, or become disqualified from running a particular workload via taint or resource availability or preemption or ...)\r\n  * starting with expressing job retry policy to inform what the job controller is already doing seems sensible\r\n* for the structure of the failure policy rules, I don't see those as union types, but as policy matching requirements\r\n  * I think it is more powerful and more succinct to keep the requirements distinct and let multiple be specified than to require a new grouping... Tim's comment (`\"What we should be doing for this is a set of single-choice cases, where one case is \"just X\", and another is \"just Y\" and a third is \"X and Y\".`) doesn't seem like it scales well\r\n  * as a thought experiment, imagine signal info gets added in the future, so we could match on exit codes, conditions, or signals, and for some reason, it became important to match on combinations of these things. To allow matching combinations with the \"single-choice\" approach, you'd need 7 fields:\r\n    * onExitCodes\r\n    * onConditions\r\n    * onSignals\r\n    * onExitCodesAndSignals\r\n    * onExitCodesAndConditions\r\n    * onExitCodesAndConditionsAndSignals\r\n    * onConditionsAndSignals\r\n",
+      "createdAt": "2023-02-01T14:48:04Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "HEART",
+          "users": {
+            "totalCount": 2
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1412180770",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5ULZZE",
+      "author": {
+        "login": "thockin"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "WRT one-off lol-ness:. The alternative to explicit is implicit. Once you\ndefine combinations of sometimes-optional fields, you are effectively\ngiving a meaning to \"unspecified\".\n\nIt might seem OK now, but it seemed ok on network policy too, and we really\nregretted it\nAdding a net-new criterion which doesn't relate to those other fields\ntickles the default meaning of the unspecified fields.\n\nAgain, it might be OK here, but my own crystal ball is ineffective, so I\nprefer to be explicit.\n\nProbably not worth retooling at this point anyway.\n\nOn Wed, Feb 1, 2023, 6:48 AM Jordan Liggitt ***@***.***>\nwrote:\n\n> skimming the discussion, my takeaways are:\n>\n>    - there's information that could be useful (signal information, etc)\n>    that isn't currently available from container runtimes or the pod API today\n>       - if that information was made available in the future, it could be\n>       added as one of the things the job API considers to make it more natural to\n>       express some of the scenarios motivating this feature\n>       - however, even if that information was made available in the\n>       future, we would still need the ability to consider exit codes\n>       - starting with expressing job retry policy in terms of the\n>       information we currently have from container runtimes seems sensible\n>    - there's two levels of retry that could happen... node-local (defined\n>    in the pod), and job-level (defined in the job)\n>       - node-local retry could gain sophistication in the future\n>       - even if node-local retry did get expanded/enhanced, job-level\n>       retry would still be necessary (nodes go away, or become disqualified from\n>       running a particular workload via taint or resource availability or\n>       preemption or ...)\n>       - starting with expressing job retry policy to inform what the job\n>       controller is already doing seems sensible\n>    - for the structure of the failure policy rules, I don't see those as\n>    union types, but as policy matching requirements\n>       - I think it is more powerful and more succinct to keep the\n>       requirements distinct and let multiple be specified than to require a new\n>       grouping... Tim's comment (\"What we should be doing for this is a\n>       set of single-choice cases, where one case is \"just X\", and another is\n>       \"just Y\" and a third is \"X and Y\".) doesn't seem like it scales well\n>       - as a thought experiment, imagine signal info gets added in the\n>       future, so we could match on exit codes, conditions, or signals, and for\n>       some reason, it became important to match on combinations of these things.\n>       To allow matching combinations with the \"single-choice\" approach, you'd\n>       need 7 fields:\n>          - onExitCodes\n>          - onConditions\n>          - onSignals\n>          - onExitCodesAndSignals\n>          - onExitCodesAndConditions\n>          - onExitCodesAndConditionsAndSignals\n>          - onConditionsAndSignals\n>\n> —\n> Reply to this email directly, view it on GitHub\n> <https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1412180770>,\n> or unsubscribe\n> <https://github.com/notifications/unsubscribe-auth/ABKWAVG6HXSGGUPT6CX7SNTWVJZTBANCNFSM5XSDYNYA>\n> .\n> You are receiving this because you commented.Message ID:\n> ***@***.***>\n>\n",
+      "createdAt": "2023-02-01T15:43:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1412273732",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5Ua849",
+      "author": {
+        "login": "marosset"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hello @mimowo 👋, Enhancements team here.\r\n\r\nJust checking in as we approach **enhancements freeze on 18:00 PDT Thursday 9th February 2023**.\r\n\r\nThis enhancement is targeting for `a second beta` for v1.27 (correct me, if otherwise)\r\n\r\nHere's where this enhancement currently stands:\r\n\r\n- [x] KEP readme using the [latest template](https://github.com/kubernetes/enhancements/tree/master/keps/NNNN-kep-template) has been merged into the k/enhancements repo.\r\n- [ ] KEP status is marked as `implementable` for `latest-milestone: v1.27`\r\n- [x] KEP readme has a [updated detailed test plan section](https://github.com/kubernetes/enhancements/blob/master/keps/NNNN-kep-template/README.md?plain=1#L257-L328) filled out\r\n- [ ] KEP readme has up to date graduation criteria\r\n- [x] KEP has a production readiness review that has been completed and merged into k/enhancements.\r\n\r\nFor this enhancement, it looks like https://github.com/kubernetes/enhancements/pull/3757 will address the remaining requirements.\r\n\r\nThe status of this enhancement is marked as `at risk`. Please keep the issue description up-to-date with appropriate stages as well. \r\nThank you!\r\n",
+      "createdAt": "2023-02-03T20:10:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1416351293",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5U6YcM",
+      "author": {
+        "login": "shatoboar"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hi @alculquicondor  - With https://github.com/kubernetes/enhancements/pull/3757 merged this enhancement is now tracked for now inclusion in the v1.27 release.\r\n\r\nThanks!",
+      "createdAt": "2023-02-09T17:54:32Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1424590604",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5XViRq",
+      "author": {
+        "login": "shatoboar"
+      },
+      "authorAssociation": "NONE",
+      "body": " Hi @mimowo and @alculquicondor 👋, \r\nChecking in as we approach 1.27 code freeze at 17:00 PDT on Tuesday 14th March 2023.\r\nPlease ensure the following items are completed:\r\n - [X] All PRs to the Kubernetes repo that are related to your enhancement are linked in the above issue description (for tracking purposes).\r\n - [ ] All PRs are fully merged by the code freeze deadline.\r\n\r\nFor this enhancement, it looks like the following PRs are open and need to be merged before code freeze:\r\n  - https://github.com/kubernetes/kubernetes/pull/115331\r\n  \r\nPlease let me know what other PRs in k/k I should be tracking for this KEP. \r\nAs always, we are here to help should questions come up. Thanks!",
+      "createdAt": "2023-03-12T18:10:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1465263210",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5XcU5q",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "hi @mimowo and @alculquicondor, I have found an issue with API-initiated eviction when used together with PodDisruptionConditions https://github.com/kubernetes/kubernetes/issues/116552, I am trying to fix it in https://github.com/kubernetes/kubernetes/pull/116554 ",
+      "createdAt": "2023-03-13T22:15:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1467043434",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5bmh-Z",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/milestone v1.28\r\n\r\nsince there will be work for 1.28",
+      "createdAt": "2023-05-05T21:59:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1536827289",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5cjVjv",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/label lead-opted-in\r\n",
+      "createdAt": "2023-05-18T09:11:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1552767215",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5diLEG",
+      "author": {
+        "login": "thockin"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I took another skim thru this and I noticed that the failure-policy covers the whole pod, but speaks in terms like \"exit code\":\r\n\r\n```\r\n  podFailurePolicy:\r\n    rules:\r\n    - action: FailJob\r\n      onExitCodes:\r\n        operator: NotIn\r\n        values: [40,41,42]\r\n```\r\n\r\nPods don't have exit codes - containers do.  What happens when there's more than one container?\r\n\r\nI still wonder if this would better to delegate some aspects of this to the Pod definition - like:\r\n\r\n```\r\nPod.spec: {\r\n    restartPolicy: Never\r\n    containers:\r\n    - name: myapp\r\n      onExit:\r\n      - statusCode:\r\n        valueRange:\r\n          from: 40\r\n          to: 42\r\n        action:\r\n          failWithPrejudice{}\r\n```\r\n\r\nor even:\r\n\r\n```\r\nPod.spec: {\r\n    restartPolicy: Always\r\n    containers:\r\n    - name: myapp\r\n      onExit:\r\n      - statusCode:\r\n        valueRange:\r\n          from: 42\r\n        action:\r\n          fail{}\r\n      - signal:\r\n        name: SIGBUS\r\n        action:\r\n          failWithPrejudice{}\r\n```\r\n\r\nWe could even consider `restartPolicy: Bespoke` to trigger this processing.\r\n",
+      "createdAt": "2023-05-30T22:55:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1569239302",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5diRZq",
+      "author": {
+        "login": "npolshakova"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hi @mimowo and @alculquicondor 👋, Enhancements team here!\r\n\r\nJust checking in as we approach enhancements freeze on 01:00 UTC Friday, 16th June 2023.\r\n\r\nThis enhancement is targeting for stage `beta` for 1.28 (correct me, if otherwise.)\r\n\r\nHere's where this enhancement currently stands:\r\n\r\n- [x] KEP readme using the latest [template](https://github.com/kubernetes/enhancements/tree/master/keps/NNNN-kep-template) has been merged into the k/enhancements repo.\r\n- [ ] KEP status is marked as implementable for latest-milestone: 1.28\r\n- [x] KEP readme has a updated detailed test plan section filled out\r\n- [ ] KEP readme has up to date graduation criteria\r\n- [x] KEP has a production readiness review that has been completed and merged into k/enhancements.\r\n\r\nFor this KEP, we would just need to update the following:\r\n\r\n- Update the latest [milestone](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/3329-retriable-and-non-retriable-failures/kep.yaml#L27) to 1.28 \r\n- Update the [beta milestone](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/3329-retriable-and-non-retriable-failures/kep.yaml#L32) to target 1.28\r\n\r\nThe status of this enhancement is marked as `at risk`. Please keep the issue description up-to-date with appropriate stages as well. Thank you!\r\n",
+      "createdAt": "2023-05-30T23:21:31Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1569265258",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dkRtX",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> I took another skim thru this and I noticed that the failure-policy covers the whole pod, but speaks in terms like \"exit code\":\r\n> Pods don't have exit codes - containers do. What happens when there's more than one container?\r\n>\r\nPod failure policy allows to specify rules on exit codes per container with the `containerName` field. For example, \r\n\r\n```yaml\r\n  podFailurePolicy:\r\n    rules:\r\n    - action: FailJob\r\n      onExitCodes:\r\n        containerName: container1\r\n        operator: In\r\n        values: [1,2,3]\r\n    - action: FailJob\r\n      onExitCodes:\r\n        containerName: container2\r\n        operator: NotIn\r\n        values: [40,41,42]\r\n```\r\nWhen `containerName` isn't specified the rule matches all containers. The syntax without `containerName` is to make it more concise, as for batch workloads 1 container is often the case.\r\n\r\nRegarding the support for exit code ranges (as implied in the API samples below) - it was discussed and originally proposed but we deferred it as a potential future improvement, once needed. For example, Kubeflow's TFJob, introduces retry convention based on exit codes: https://www.kubeflow.org/docs/components/training/tftraining/, but it is just a handful of them which can be easily enumerated.\r\n\r\n> \r\n> I still wonder if this would better to delegate some aspects of this to the Pod definition - like:\r\n> \r\n> ```\r\n> Pod.spec: {\r\n>     restartPolicy: Never\r\n>     containers:\r\n>     - name: myapp\r\n>       onExit:\r\n>       - statusCode:\r\n>         valueRange:\r\n>           from: 40\r\n>           to: 42\r\n>         action:\r\n>           failWithPrejudice{}\r\n> ```\r\n> \r\n> or even:\r\n> \r\n> ```\r\n> Pod.spec: {\r\n>     restartPolicy: Always\r\n>     containers:\r\n>     - name: myapp\r\n>       onExit:\r\n>       - statusCode:\r\n>         valueRange:\r\n>           from: 42\r\n>         action:\r\n>           fail{}\r\n>       - signal:\r\n>         name: SIGBUS\r\n>         action:\r\n>           failWithPrejudice{}\r\n> ```\r\n> \r\n> We could even consider `restartPolicy: Bespoke` to trigger this processing.\r\n\r\nNot sure I understand what `failWithPrejudice` is. \r\n\r\nWe still would need to communicate the Kubelet decision with Job Controller to allow for handling by users. For example, based on the exit codes users might want to Ignore, FailJob or Count the failure (this is a basic set of actions needed by TFJob). \r\n\r\nOne way I imagine this could work is that, pod spec has a set of rules, and for each matching rule Kubelet adds a pod condition (then the pod condition is matched by Job's pod failure policy). It isn't clear how the set of conditions would be defined, alternatives I see:\r\n1. single `FailedWithPrejudice`, reason would be `FailJob`, `Count` `Ignore` (the downside is that we need matching based on Reason which we want to avoid breaking changes, it also leaks Job knowledge)\r\n2. fixed set: `FailedMatchingIgnore`, `FailedMatchingFailJob` `FailedMatchingCount` (requires changes to both kubelet and job controller to introduce a new action)\r\n3. user-defined set of conditions in the pod-spec (I guess this could work, it means Kubelet starts to add conditions which are not strongly typed, it also means that the user needs to be careful not to make typos when using pod condition names in pod-spec and pod failure policy).\r\n\r\nNote that, it is important that we can introduce new actions specific to the Job controller without a need for changes in Kubelet. For example, in this KEP we are planning to have a new action `FailIndex` (https://github.com/kubernetes/enhancements/pull/3967).",
+      "createdAt": "2023-05-31T09:03:16Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1569790807",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dmtug",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@npolshakova I added the KEP update PR to the description",
+      "createdAt": "2023-05-31T15:14:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1570429856",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dpVJY",
+      "author": {
+        "login": "thockin"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> Not sure I understand what failWithPrejudice is.\r\n\r\nI was hand-waving that a Pod can fail or it can perma-fail.   A perma-fail means \"give up\".  This would give Pods the ability to use `restartPolicy=OnFailure` (e.g. OOM) and still recognize that some failures are intentional and should not be restarted.  It seems unfortunate to give up on `restartPolicy` when what you really want is a slightly different policy.  I'm trying to emphasize that, in general, we want to pass information down as far as possible and enable the most-local control loop to make correct decisions.  In this case, we can tell kubelet \"restart this pod until it exits cleanly, or until it hits a specific case\".\r\n\r\nYou still need the higher-level control-plane (Job) to react to those specific cases.  It just doesn't need to be in the loop for ALL POSSIBLE exit codes.\r\n\r\nWe *can* do it all in the higher level control plane, but WHY?  I am reminded of another system I worked on which did exactly this, and ultimately had to add the ability to make more localized retry decisions in order to scale.",
+      "createdAt": "2023-06-01T00:03:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1571115608",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5drWAd",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@thockin thanks for looking into this! After a second thought I start to see how this could play together nicely.\r\n\r\n`podFailurePolicy` is currently limited to `restartPolicy: Never`, because:\r\n1. of preexisting issue with tracking failures in Job Controller which for `backoffLimit` (IMO originating from the Job controller running into the competence of Kubelet: https://github.com/kubernetes/kubernetes/issues/109870).\r\n2. The API in Kubelet wasn’t ready to support our use cases\r\n\r\nFor (2.) we need [Add a new field maxRestartTimes to podSpec when running into RestartPolicyOnFailure](https://github.com/kubernetes/enhancements/issues/3322), (cc @kerthcet ) to make sure the pod is eventually marked failed. \r\n\r\nThen, container restart rules are needed to support use cases that we have (such as allow transition from TFJob). However, we could enable `podFailurePolicy` for `restartPolicy: OnFailure` as soon as we have `maxRestartTimes` and we modify `backoffLimit` to ignore counting individual container restarts in this mode. \r\n\r\nThis could also play nicely with [Backoff Limit Per Index](https://github.com/kubernetes/enhancements/pull/3967) . Also currently limited to `restartPolicy=Never`, but we could extend to `restartPolicy=OnFailure`, and define it in this case to skip counting individual container restarts.  \r\n\r\nAn example API I think of:\r\n```yaml\r\napiVersion: v1\r\nkind: Job\r\nspec:\r\n  parallelism: 10\r\n  completions: 10\r\n  completionMode: Indexed\r\n  backoffLimitPerIndex: 2  # it only takes into account pods with phase=Failed\r\n  podFailurePolicy:  # job-level API for handling failed pods (with phase=Failed)\r\n    rules:\r\n    - action: Ignore # do not count towards backoffLimitPerIndex\r\n      onPodConditions:\r\n      - type: DisruptionTarget\r\nStatus: true\r\nTemplate:\r\n  Spec:\r\n    restartPolicy: OnFailure\r\n    maxRestartTimes: 4\r\n    Containers:\r\n    - name: myapp1\r\n      restartRules:   # pod-level API for specifying container restart rules before pod's phase=Failed\r\n      - action: FailPod # short-circuit and fail the pod (set phase=Failed)\r\n        onExitCodes:\r\n          values: [1]\r\n      - Action: Count # count towards maxRestartTimes\r\n        onExitCodes:\r\n          values: [2]\r\n      - Action: Ignore # completely ignore and restart\r\n        onExitCodes:\r\n          values: [3]\r\n```\r\n\r\n\r\nSo to me the question is how to get there, and if supporting `podFailurePolicy` when `restartPolicy=OnFailure` should be part of this KEP, or a follow up once we have the required APIs from Kubelet. \r\n\r\nI feel that smaller KEPs are better cause they allow for separate prioritization and independent graduation.\r\n\r\n/cc @alculquicondor @kerthcet ",
+      "createdAt": "2023-06-01T09:02:43Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1571643421",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dvTEf",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> You still need the higher-level control-plane (Job) to react to those specific cases. It just doesn't need to be in the loop for ALL POSSIBLE exit codes.\r\n\r\n> We can do it all in the higher level control plane, but WHY? I am reminded of another system I worked on which did exactly this, and ultimately had to add the ability to make more localized retry decisions in order to scale.\r\n\r\nThat is true. The job controller doesn't need to take all decisions and it could delegate to kubelet. But it still needs to know what to do after a pod has failed.\r\n\r\nFor example, let's imagine that we have a restartPolicy in the PodSpec with exit codes support. Once the kubelet decided that the pod cannot be retried because of `exitCode=10`, the job controller still needs to know whether it needs to recreate a replacement Pod. It's not clear from the API in the PodSpec whether the job should recreate the Pod.\r\n\r\nThat's why we started with an API in the Job spec, and limited it to Pods with `restartPolicy=Never`, as @mimowo is pointing out. This gives clear expectations to the job controller about what to do with pods.\r\n\r\nBut we can still introduce an API at the Pod spec, both for number or retries and policies for specific exit codes! That's why I welcome @kerthcet's KEP.\r\n\r\nThe way I see it working is that a user writing a Job manifest would only set the API at the job spec, then if the podTemplate has a `restartPolicy!=Never`, the job controller would create pods setting the Podspec-level policy. This gives the job controller the chance to have full control over number of retries in the case of Pod recreations. The first pod creation has the full number of retries. Subsequent recreated Pods have the remaining number of retries. In Job validation we can restrict that users cannot set the policy at the podspec.",
+      "createdAt": "2023-06-01T19:51:06Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1572679967",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dvUlB",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "```\r\nbackoffLimitPerIndex: 2  # it only takes into account pods with phase=Failed\r\n```\r\n\r\nI don't think this is very useful. If a user wants to restrict number of restarts for an application, it doesn't matter if they happen in the same Pod, or across recreations.",
+      "createdAt": "2023-06-01T19:56:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1572686145",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dwTJY",
+      "author": {
+        "login": "thockin"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@alculquicondor Are you proposing to move forward with a Job-level API and maybe-later-maybe-not loosen the `restartPolicy = Never` requirement via a pod-level API (as sketched by @mimowo) ?\r\n\r\nI don't want to stand in the way of solving real problems, but I worry that this becomes conceptual debt that we will never pay off (or even remember!)",
+      "createdAt": "2023-06-02T00:06:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1572942424",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dwVbg",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Yes, that is my proposal\r\n\r\n> I don't want to stand in the way of solving real problems, but I worry that this becomes conceptual debt that we will never pay off (or even remember!)\r\n\r\n@kerthcet already has an open WIP KEP :)\r\nAnd we have already received good user feedback about the failure policy at the job level.",
+      "createdAt": "2023-06-02T00:18:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1572951776",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dweP7",
+      "author": {
+        "login": "thockin"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "The max-restarts KEP isn't the same as restart-rules, though, right?  They\nall seem complementary but not the same.\n\nOn Thu, Jun 1, 2023, 5:19 PM Aldo Culquicondor ***@***.***>\nwrote:\n\n> Yes, that is my proposal\n>\n> I don't want to stand in the way of solving real problems, but I worry\n> that this becomes conceptual debt that we will never pay off (or even\n> remember!)\n>\n> @kerthcet <https://github.com/kerthcet> already has an open WIP KEP :)\n> And we have already received good user feedback about the failure policy\n> at the job level.\n>\n> —\n> Reply to this email directly, view it on GitHub\n> <https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1572951776>,\n> or unsubscribe\n> <https://github.com/notifications/unsubscribe-auth/ABKWAVBJ3D5XAFG2TOBVLB3XJEWPRANCNFSM5XSDYNYA>\n> .\n> You are receiving this because you were mentioned.Message ID:\n> ***@***.***>\n>\n",
+      "createdAt": "2023-06-02T01:14:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1572987899",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dyWpv",
+      "author": {
+        "login": "kerthcet"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> This could also play nicely with https://github.com/kubernetes/enhancements/pull/3967 . Also currently limited to restartPolicy=Never, but we could extend to restartPolicy=OnFailure, and define it in this case to skip counting individual container restarts\r\n\r\nThat's the point I think Job API can leverage the `maxRestartTimesOnFailure` to achieve [Backoff Limit Per Index](https://github.com/kubernetes/enhancements/pull/3967).\r\n\r\n> The max-restarts KEP isn't the same as restart-rules, though, right?  They\r\nall seem complementary but not the same.\r\n\r\nYes, currently max-restarts KEP only accounts for the `restartPolicy=OnFailure`, because `restartPolicy=Never & maxRestartTimes=x` looks conflict.",
+      "createdAt": "2023-06-02T10:05:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1573481071",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5dykQk",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> The max-restarts KEP isn't the same as restart-rules, though, right?  They\r\n> all seem complementary but not the same.\r\n\r\nYes, these are the pieces of work that need to be done to support fully restart policy `Never` and `OnFailure`:\r\n1. `restartPolicy=Never` (this KEP, currently Beta without blocking issues open)\r\n2. `maxRestartTimes` (started as a new KEP)\r\n3. enable `restartPolicy=OnFailure` (not started, but seems a small follow-up KEP); plus change to Job's backoffLimit when maxRestartTimes is specified\r\n4. `containerRestartPolicy` in pod spec (not started, AFAIK purely node changes) (enabling API similar to the one in https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1571643421)\r\n\r\nNote that:\r\n- (2.) is a prerequisite for (3.)\r\n- (3.) and (4.) and independent technically\r\n\r\nIMO doing (1.) - (4.) under this KEP would prolong its graduation substantially, and different points have different priorities, so it is useful to de-couple. Recently we got this [slack ask to support `OnFailure`](https://kubernetes.slack.com/archives/C032ZE66A2X/p1684459654967709). We will need to keep track of how much demand there is for (3.) and (4.) and prioritize accordingly, but de-coupling allows that.",
+      "createdAt": "2023-06-02T10:53:31Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1573536804",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5exjaF",
+      "author": {
+        "login": "johnbelamaric"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Is this planning to go to beta in 1.28? It's on the board for PRR but I don't see an open KEP PR linked here?",
+      "createdAt": "2023-06-13T21:27:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1590048389",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5ezSNq",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@johnbelamaric the KEP is already in Beta. \r\n\r\nThere are two updates for the third iteration of Beta:\r\n1. https://github.com/kubernetes/enhancements/pull/3965/files (just reflecting a bugfix that is already merged, and status update)\r\n2. https://github.com/kubernetes/enhancements/pull/3940/files/8eb45d267c0885159d53ed9355d5b7995eefdd39#diff-01c599fe2c09bcb8104563c0fd5162bd711cc04814d049357c6dda0ac7bf2a2a (and update currently coupled with the KEP-3939) to delay pod recreation until we have analyzed with pod failure policy the failed pod. \r\n\r\nDo you think (2.) should be decoupled as a dedicated PR for this KEP -3329 or can stay as is?",
+      "createdAt": "2023-06-14T05:38:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1590502250",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5ezgdh",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Do you think (2.) should be decoupled as a dedicated PR for this KEP -3329 or can stay as is?\r\n\r\nAlso asking @wojtek-t who is PRR reviewer of the other KEP (3939).",
+      "createdAt": "2023-06-14T06:35:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1590560609",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5e18of",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "The other KEP is close to merge so seems safe to keep the update coupled there.",
+      "createdAt": "2023-06-14T13:21:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1591200287",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5e1_S-",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I discussed this with @deads2k and he was ok having a single PR for changes in both KEPs, because changes in 3329 are minimal and highly related to the other KEP",
+      "createdAt": "2023-06-14T13:27:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1591211198",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5e4OCo",
+      "author": {
+        "login": "johnbelamaric"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Sure that's fine",
+      "createdAt": "2023-06-14T18:38:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1591795880",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5e4Rs_",
+      "author": {
+        "login": "wojtek-t"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> Sure that's fine\r\n\r\nI reviewed that integration part from the PRR POV carefully too.",
+      "createdAt": "2023-06-14T18:50:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1591810879",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5e4W4W",
+      "author": {
+        "login": "npolshakova"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hi @mimowo and @alculquicondor, just checking in again before the enhancement freeze coming up on **01:00 UTC Friday, 16th June 2023**. This enhancement is marked as `at risk`, but it looks like the only thing left is for https://github.com/kubernetes/enhancements/pull/3940 to go in. Let me know if I've missed anything. Thanks!",
+      "createdAt": "2023-06-14T19:07:42Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1591832086",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5e4lfR",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "#3940 just merged 😄 ",
+      "createdAt": "2023-06-14T19:59:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1591891921",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5e4uRY",
+      "author": {
+        "login": "Atharva-Shinde"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "With all the requirements fulfilled this enhancement is now marked as `tracked` for the upcoming enhancements freeze🚀",
+      "createdAt": "2023-06-14T20:25:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1591927896",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5fcj2E",
+      "author": {
+        "login": "AdminTurnedDevOps"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hi @alculquicondor\r\n\r\n1.28 Docs Shadow here.\r\n\r\nDoes this enhancement work planned for 1.28 require any new docs or modification to existing docs?\r\n\r\nIf so, please follows the steps [here](https://kubernetes.io/docs/contribute/new-content/new-features/#open-a-placeholder-pr) to open a PR against dev-1.28 branch in the k/website repo. This PR can be just a placeholder at this time and must be created before Thursday 20th July 2023.\r\n\r\nAlso, take a look at [Documenting for a release](https://kubernetes.io/docs/contribute/new-content/new-features/#for-developers-or-other-sig-members) to get yourself familiarize with the docs requirement for the release.\r\n\r\nThank you!\r\n\r\n",
+      "createdAt": "2023-06-21T17:55:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1601322372",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5hP5fp",
+      "author": {
+        "login": "npolshakova"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hey again @alculquicondor :wave:\r\n\r\nJust checking in as we approach **Code freeze at 01:00 UTC Friday, 19th July 2023** .\r\n\r\nHere’s the enhancement’s state for the upcoming code freeze:\r\n- [ ] **All** the PRs that are related to your enhancement are linked in the above issue description (for tracking purposes). This includes code, tests, and documentation related PR/s.\r\n- [ ] All code related PR/s are merged or are in merge-ready state ( i.e they have `approved` and `lgtm` labels applied) by the code freeze deadline. This includes any tests related PR/s too.\r\n    - https://github.com/kubernetes/kubernetes/pull/112360\r\n    - https://github.com/kubernetes/kubernetes/pull/113324\r\n    - https://github.com/kubernetes/kubernetes/pull/113304\r\n    - https://github.com/kubernetes/kubernetes/pull/113360\r\n    - https://github.com/kubernetes/kubernetes/pull/113812\r\n    - https://github.com/kubernetes/kubernetes/pull/113580\r\n    - https://github.com/kubernetes/kubernetes/pull/113856\r\n    - https://github.com/kubernetes/kubernetes/pull/113860\r\n    - https://github.com/kubernetes/kubernetes/pull/113927\r\n    - https://github.com/kubernetes/kubernetes/pull/114770\r\n    - https://github.com/kubernetes/kubernetes/pull/114914\r\n    - https://github.com/kubernetes/kubernetes/pull/115056\r\n    - https://github.com/kubernetes/kubernetes/pull/115331\r\n    - https://github.com/kubernetes/kubernetes/pull/116554\r\n    - https://github.com/kubernetes/kubernetes/pull/117586\r\n\r\nFor this enhancement, it looks like the following code related PR/s are open and they need to be merged or should be in merge-ready state before the code freeze commences :\r\n- [ ] https://github.com/kubernetes/kubernetes/pull/117015\r\n\r\nAlso please let me know if there are other PRs in k/k we should be tracking for this KEP.\r\nAs always, we are here to help if any questions come up. Thanks!",
+      "createdAt": "2023-07-11T21:51:21Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1631557609",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5hRg0f",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "We will also have an improvement to this KEP as part of: https://github.com/kubernetes/kubernetes/pull/117015 in 1.28.",
+      "createdAt": "2023-07-12T07:19:33Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1631980831",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5hUY1o",
+      "author": {
+        "login": "Rishit-dagli"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hey @alculquicondor , could you please create a docs PR even if it is a draft PR with no content yet against dev-1.28 branch in the k/website repo. The deadline to create this draft PR is Thursday 20th July 2023.",
+      "createdAt": "2023-07-12T15:16:41Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1632734568",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5hUeif",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Thanks @Rishit-dagli, that's gonna be https://github.com/kubernetes/website/pull/41745 (yes, the enhancements are tightly coupled).\r\n\r\nI added the necessary PRs to the issue description above.",
+      "createdAt": "2023-07-12T15:30:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1632757919",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5h1Ep9",
+      "author": {
+        "login": "Atharva-Shinde"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hey @alculquicondor 👋 Enhancements Lead here\r\n\r\nWith all the implementation(code related) PRs merged as per the issue description:\r\nhttps://github.com/kubernetes/kubernetes/pull/112360\r\nhttps://github.com/kubernetes/kubernetes/pull/113324\r\nhttps://github.com/kubernetes/kubernetes/pull/113304\r\nhttps://github.com/kubernetes/kubernetes/pull/113360\r\nhttps://github.com/kubernetes/kubernetes/pull/113812\r\nhttps://github.com/kubernetes/kubernetes/pull/113580\r\nhttps://github.com/kubernetes/kubernetes/pull/113856\r\nhttps://github.com/kubernetes/kubernetes/pull/113860\r\nhttps://github.com/kubernetes/kubernetes/pull/113927\r\nhttps://github.com/kubernetes/kubernetes/pull/114770\r\nhttps://github.com/kubernetes/kubernetes/pull/114914\r\nhttps://github.com/kubernetes/kubernetes/pull/115056\r\nhttps://github.com/kubernetes/kubernetes/pull/115331\r\nhttps://github.com/kubernetes/kubernetes/pull/116554\r\nhttps://github.com/kubernetes/kubernetes/pull/117586\r\n\r\nThis enhancement is now marked as `tracked` for the v1.28 Code Freeze!",
+      "createdAt": "2023-07-19T02:45:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1641302653",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5iXehW",
+      "author": {
+        "login": "AdminTurnedDevOps"
+      },
+      "authorAssociation": "NONE",
+      "body": "removed.",
+      "createdAt": "2023-07-25T18:20:04Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1650321494",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5lBEtJ",
+      "author": {
+        "login": "npolshakova"
+      },
+      "authorAssociation": "NONE",
+      "body": "/remove-label lead-opted-in",
+      "createdAt": "2023-08-27T22:45:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1694780233",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5ppZgC",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor please update the list of code changes for Beta with this PR: https://github.com/kubernetes/kubernetes/pull/121103.",
+      "createdAt": "2023-10-20T10:15:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1772460034",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5w7p4q",
+      "author": {
+        "login": "salehsedghpour"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hello 👋 1.30 Enhancements Lead here,\r\n\r\nI'm closing milestone 1.28 now,\r\nIf you wish to progress this enhancement in v1.30, please follow the instructions [here](https://groups.google.com/a/kubernetes.io/g/dev/c/F1IaVzOhlOE/m/4x5tAIMDAQAJ) to opt in the enhancement and make sure the `lead-opted-in` label is set so it can get added to the tracking board and finally add `/milestone v1.30`. Thanks!\r\n\r\n/milestone clear",
+      "createdAt": "2024-01-16T23:32:05Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1894686250",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM570S9y",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle stale`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2024-04-25T14:12:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2077306738",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM570gZu",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-lifecycle stale\r\nThe plan is to explore (and potentially execute) graduation to stable in 1.31.",
+      "createdAt": "2024-04-25T14:36:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2077361774",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5__EKO",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/label lead-opted-in\r\n/stage stable ",
+      "createdAt": "2024-06-04T10:57:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2147238542",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM5__IxO",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/milestone v1.31",
+      "createdAt": "2024-06-04T11:07:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2147257422",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6AFi-J",
+      "author": {
+        "login": "tjons"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hello @mimowo  👋, Enhancements team here.\r\n\r\nJust checking in as we approach **enhancements freeze on 02:00 UTC Friday 14th June 2024 / 19:00 PDT Thursday 13th June 2024**.\r\n\r\nThis enhancement is targeting for stage `stable` for 1.31 (correct me, if otherwise)\r\n\r\nHere’s where this enhancement currently stands:\r\n\r\n- [ ] KEP readme using the [latest template](https://github.com/kubernetes/enhancements/tree/master/keps/NNNN-kep-template) has been merged into the k/enhancements repo.\r\n- [ ] KEP status is marked as `implementable` for `latest-milestone: { 1.31 }`. KEPs targeting `stable` will need to be marked as `implemented` after code PRs are merged and the feature gates are removed.\r\n- [x] KEP readme has up-to-date graduation criteria\r\n- [ ] KEP has a production readiness review that has been completed and merged into k/enhancements. (For more information on the PRR process, check [here](https://github.com/kubernetes/community/blob/master/sig-architecture/production-readiness.md#submitting-a-kep-for-production-readiness-approval)).\r\n\r\nFor this KEP, we would just need to complete the following:\r\n- [ ] Merge the KEP readme using the [latest template](https://github.com/kubernetes/enhancements/tree/master/keps/NNNN-kep-template) into the k/enhancements repo.\r\n- [ ] Mark the KEP status as `implementable` for `latest-milestone: { 1.31 }`. KEPs targeting `stable` will need to be marked as `implemented` after code PRs are merged and the feature gates are removed. Your open PR to your KEP is currently marked as `implemented` - we're not quite ready for that yet.\r\n- [ ] KEP has a production readiness review that has been completed and merged into k/enhancements.\r\n\r\nThe status of this enhancement is marked as `at risk for enhancement freeze`. Please keep the issue description up-to-date with appropriate stages as well.\r\n\r\nIf you anticipate missing enhancements freeze, you can file an [exception request](https://github.com/kubernetes/sig-release/blob/master/releases/EXCEPTIONS.md) in advance. Thank you!",
+      "createdAt": "2024-06-05T06:03:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2148937609",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6A4doE",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@tjons with this [KEP PR](https://github.com/kubernetes/enhancements/pull/4661) already merged I believe the remaining points are covered:\r\n1. The KEP is based on the latest template (compared all questions manually)\r\n2. The [kep.yaml](https://github.com/kubernetes/enhancements/blob/fd25970934b16e25478db5a30e8611fe9aa178e2/keps/sig-apps/3329-retriable-and-non-retriable-failures/kep.yaml#L30) says `1.31`\r\n3. PRR was approved during the PR review, see [comment](https://github.com/kubernetes/enhancements/pull/4661#issuecomment-2159500511)\r\n\r\nPlease mark it on track or let me know if something needs attention yet.",
+      "createdAt": "2024-06-12T07:17:26Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2162285060",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6A88O9",
+      "author": {
+        "login": "salaxander"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Hello @mimowo  👋, 1.31 Docs Shadow here.\r\n\r\nDoes the work related to this KEP planned for 1.31 require any new docs or modification to existing docs?\r\n\r\nIf so, please follows the steps [here](https://kubernetes.io/docs/contribute/new-content/new-features/#open-a-placeholder-pr) to open a PR against dev-1.31 branch in the k/website repo. This PR can be just a placeholder at this time and must be created before Thursday June 27, 2024 18:00 PDT.\r\n\r\nAlso, take a look at [Documenting for a release](https://kubernetes.io/docs/contribute/new-content/new-features/#for-developers-or-other-sig-members) to get yourself familiarised with the docs requirement for the release.\r\n\r\nThank you!",
+      "createdAt": "2024-06-12T16:28:02Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2163459005",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6BElBS",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Does the work related to this KEP planned for 1.31 require any new docs or modification to existing docs?\r\n\r\nYes, I've opened the placeholder PR: https://github.com/kubernetes/website/pull/46807",
+      "createdAt": "2024-06-13T12:03:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2165461074",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6B7-rO",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Also, opened a blog-post placeholder: https://github.com/kubernetes/website/pull/46896",
+      "createdAt": "2024-06-20T07:17:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2179984078",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6B_Rlx",
+      "author": {
+        "login": "edithturn"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hello, @alculquicondor and @mimowo!\r\n\r\n👋 from the **v1.31 Communications Team**!\r\n\r\nWe'd love for you to opt in to write a feature blog about your enhancement!\r\nSome reasons why you might want to write a blog for this feature include (but are not limited to) if this introduces breaking changes, is important to our users, or has been in progress for a long time and is graduating.\r\n\r\nTo opt in, let us know and open a Feature Blog placeholder PR against the [website repository](https://github.com/kubernetes/website) by 3rd July, 2024. For more information about writing a blog see the [blog contribution guidelines](https://kubernetes.io/docs/contribute/new-content/blogs-case-studies/#technical-considerations-for-submitting-a-blog-post).\r\n\r\n**Note**: In your placeholder PR, use XX characters for the blog date in the front matter and file name. We will work with you on updating the PR with the publication date once we have a final number of feature blogs for this release.",
+      "createdAt": "2024-06-20T14:25:43Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2180847985",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6CUTSQ",
+      "author": {
+        "login": "Princesso"
+      },
+      "authorAssociation": "NONE",
+      "body": "> Hello [@mimowo](https://github.com/mimowo) 👋, 1.31 Docs Shadow here.\n> \n> Does the work related to this KEP planned for 1.31 require any new docs or modification to existing docs?\n> \n> If so, please follows the steps [here](https://kubernetes.io/docs/contribute/new-content/new-features/#open-a-placeholder-pr) to open a PR against dev-1.31 branch in the k/website repo. This PR can be just a placeholder at this time and must be created before Thursday June 27, 2024 18:00 PDT.\n> \n> Also, take a look at [Documenting for a release](https://kubernetes.io/docs/contribute/new-content/new-features/#for-developers-or-other-sig-members) to get yourself familiarised with the docs requirement for the release.\n> \n> Thank you!\n\nHi @mimowo, gentle  reminder to open a Doc placeholder PR for updates on this enhancement before June 27th, 2024 which is the deadline for having a doc PR up.",
+      "createdAt": "2024-06-24T11:32:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2186359952",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6CVprJ",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "The placeholder is https://github.com/kubernetes/website/pull/46807\r\n\r\nI just added it to the issue description",
+      "createdAt": "2024-06-24T14:26:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2186713801",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6DCZG8",
+      "author": {
+        "login": "edithturn"
+      },
+      "authorAssociation": "NONE",
+      "body": "> Hello, @alculquicondor and @mimowo!\n> \n> 👋 from the **v1.31 Communications Team**!\n> \n> We'd love for you to opt in to write a feature blog about your enhancement! Some reasons why you might want to write a blog for this feature include (but are not limited to) if this introduces breaking changes, is important to our users, or has been in progress for a long time and is graduating.\n> \n> To opt in, let us know and open a Feature Blog placeholder PR against the [website repository](https://github.com/kubernetes/website) by 3rd July, 2024. For more information about writing a blog see the [blog contribution guidelines](https://kubernetes.io/docs/contribute/new-content/blogs-case-studies/#technical-considerations-for-submitting-a-blog-post).\n> \n> **Note**: In your placeholder PR, use XX characters for the blog date in the front matter and file name. We will work with you on updating the PR with the publication date once we have a final number of feature blogs for this release.\n\n\nHello, @alculquicondor and @mimowo!\n\nJust a friendly reminder: if you need to open a Feature Blog placeholder PR against the [website repository](https://github.com/kubernetes/website), please go ahead and do so. If you have any questions or need any help, feel free to reach out! For more information about writing a blog, check out the [blog contribution guidelines](https://kubernetes.io/docs/contribute/new-content/blogs-case-studies/#technical-considerations-for-submitting-a-blog-post).\n\nRemember, the deadline for this is coming up soon: Wednesday, July 03, 2024, at 18:00 PDT.\n\nThank you!!\nEdith",
+      "createdAt": "2024-06-30T05:43:19Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2198442428",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6D9G4F",
+      "author": {
+        "login": "tjons"
+      },
+      "authorAssociation": "NONE",
+      "body": "Hey again @mimowo - 👋 Enhancements team here,\r\n\r\nJust checking in as we approach **code freeze at 02:00 UTC Wednesday 24th July 2024 / 19:00 PDT Tuesday 23rd July 2024.** .\r\n\r\nHere's where this enhancement currently stands:\r\n\r\n- [x] All PRs to the Kubernetes repo that are related to your enhancement are linked in the above issue description (for tracking purposes).\r\n- [ ] All PR/s are ready to be merged (they have `approved` and `lgtm` labels applied) by the code freeze deadline. This **includes** tests.\r\n\r\nFor this enhancement, it looks like the following PRs are open and need to be merged before code freeze:\r\n- https://github.com/kubernetes/kubernetes/pull/125482\r\n- https://github.com/kubernetes/kubernetes/pull/125461\r\n- https://github.com/kubernetes/kubernetes/pull/125442\r\n\r\nIf you anticipate missing code freeze, you can file an [exception request](https://github.com/kubernetes/sig-release/blob/master/releases/EXCEPTIONS.md) in advance.\r\n\r\nAlso, please let me know if there are other PRs in k/k we should be tracking for this KEP.\r\nAs always, we are here to help if any questions come up. Thanks!",
+      "createdAt": "2024-07-08T12:02:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2213834245",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6FVArI",
+      "author": {
+        "login": "tjons"
+      },
+      "authorAssociation": "NONE",
+      "body": "With all PRs to k/k merged, this KEP is now `tracked for code freeze`!",
+      "createdAt": "2024-07-18T15:34:55Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2236877512",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6F6_nO",
+      "author": {
+        "login": "sreeram-venkitesh"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@mimowo Look like https://github.com/kubernetes/kubernetes/pull/126169 has tests related to this KEP. Please make sure to get it merged before the test freeze deadline (01:00 UTC Wednesday 31st July 2024 / 19:00 PDT Tuesday 30th July 2024).",
+      "createdAt": "2024-07-24T04:19:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2246834638",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6GGtjf",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> @mimowo Look like [kubernetes/kubernetes#126169](https://github.com/kubernetes/kubernetes/pull/126169) has tests related to this KEP. Please make sure to get it merged before the test freeze deadline (01:00 UTC Wednesday 31st July 2024 / 19:00 PDT Tuesday 30th July 2024).\r\n\r\n@sreeram-venkitesh thanks for reaching out, I have updated the PR and will try to merge it, but OTOH I don't think it is required for this release cycle, because we will not promote these tests in this cycle anyway (per https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2233408132). We have promoted already 2 tests which didn't have the flakiness issue: https://github.com/kubernetes/kubernetes/pull/125482",
+      "createdAt": "2024-07-25T09:37:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2249906399",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6GaZBv",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Just a friendly reminder: if you need to open a Feature Blog placeholder PR against the [website repository](https://github.com/kubernetes/website), please go ahead and do so. If you have any questions or need any help, feel free to reach out! For more information about writing a blog, check out the [blog contribution guidelines](https://kubernetes.io/docs/contribute/new-content/blogs-case-studies/#technical-considerations-for-submitting-a-blog-post).\r\n\r\n@edithturn I was busy preparing the code updates for the release cycle and missed this message, but I have already opened the placeholder PR for the blog-post, see https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2179984078, and I'm working on the content. Can we still include it?",
+      "createdAt": "2024-07-29T06:42:51Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "HOORAY",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2255065199",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6JE37O",
+      "author": {
+        "login": "kannon92"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mimowo @alculquicondor Can we close this issue since the feature is stable?",
+      "createdAt": "2024-08-20T21:00:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2299756238",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6JNAaI",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "There are some post GA tasks to complete https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures#deprecation",
+      "createdAt": "2024-08-21T12:05:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2301888136",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6LLZBK",
+      "author": {
+        "login": "tjons"
+      },
+      "authorAssociation": "NONE",
+      "body": "@alculquicondor in preparation for the next release, could you give me an ETA for when you expect the post GA tasks to complete? Do we need to track this KEP in the next cycle?",
+      "createdAt": "2024-09-07T03:15:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2335019082",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6LT8-t",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "The only pending work is to remove the feature-gate in 1.33. \r\n\r\nI think we can close the issue, I see that other issues corresponding to GA features which are pending feature-gate removal are already closed, examples: AdmissionWebhookMatchConditions, AggregatedDiscoveryEndpoint, APIListChunking.",
+      "createdAt": "2024-09-09T06:47:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2337263533",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6LUFt-",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "It might be confusing that we have the \"Modify the code to ignore the PodDisruptionConditions and JobPodFailurePolicy feature gates\" to reflect the actual state\" task in the Deprecation, but it was already done. I have created the KEP update: https://github.com/kubernetes/enhancements/pull/4835. @alculquicondor please add these two PRs to the implementation list in the issue: https://github.com/kubernetes/kubernetes/pull/125994 and https://github.com/kubernetes/kubernetes/pull/126102",
+      "createdAt": "2024-09-09T07:08:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2337299326",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6LX1F4",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Added",
+      "createdAt": "2024-09-09T14:28:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2338279800",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6LYFzC",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Closing the issue seems ok, given the precedent of other KEPs that already graduated.",
+      "createdAt": "2024-09-09T14:54:07Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2338348226",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6LYJqO",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/close",
+      "createdAt": "2024-09-09T15:00:28Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2338364046",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6LYJur",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@mimowo: Closing this issue.\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2338364046):\n\n>/close\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2024-09-09T15:00:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2338364331",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOA3OuhM6sFpXF",
+      "author": {
+        "login": "jenshu"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-label lead-opted-in\n/remove-label tracked/yes",
+      "createdAt": "2025-05-16T16:18:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/enhancements/issues/3329#issuecomment-2887161285",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2022-06-01T17:36:33Z",
+  "number": 3329,
+  "title": "Retriable and non-retriable Pod failures for Jobs",
+  "url": "https://github.com/kubernetes/enhancements/issues/3329"
+}

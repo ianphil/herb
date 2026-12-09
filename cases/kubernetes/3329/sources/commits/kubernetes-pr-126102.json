@@ -1,0 +1,259 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjI4MzkwOTYx",
+    "is_bot": false,
+    "login": "carlory",
+    "name": "杨朱 · Kiki"
+  },
+  "body": "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n#### What type of PR is this?\r\n\r\n/kind cleanup\r\n\r\n#### What this PR does / why we need it:\r\n\r\nA following-up of https://github.com/kubernetes/kubernetes/pull/125442\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\nFixes #\r\n\r\n#### Special notes for your reviewer:\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nNONE\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\n\r\n```\r\n",
+  "closedAt": "2024-07-18T04:27:06Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks6Ezlvt",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2024-07-15T09:55:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126102#issuecomment-2228116461",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EzmcU",
+      "author": {
+        "login": "carlory"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig apps\r\n/cc @mimowo ",
+      "createdAt": "2024-07-15T09:56:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126102#issuecomment-2228119316",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6E0ZuL",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n/assign @alculquicondor",
+      "createdAt": "2024-07-15T11:58:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126102#issuecomment-2228329355",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6E0ZzJ",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 165c3cbdf5f99941537065fb386d64d411c72aed</details>",
+      "createdAt": "2024-07-15T11:58:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126102#issuecomment-2228329673",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6E2fD0",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @deads2k \r\nFor strategy cleanup",
+      "createdAt": "2024-07-15T16:10:55Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126102#issuecomment-2228875508",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FKblJ",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve",
+      "createdAt": "2024-07-17T19:42:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126102#issuecomment-2234104137",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FKbu5",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/126102#pullrequestreview-2177990325\" title=\"Approved\">alculquicondor</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/126102#\" title=\"Author self-approved\">carlory</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/126102#issuecomment-2234104137\" title=\"Approved\">liggitt</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[pkg/controller/job/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/controller/job/OWNERS)~~ [alculquicondor,liggitt]\n- ~~[pkg/registry/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/pkg/registry/OWNERS)~~ [liggitt]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2024-07-17T19:42:16Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126102#issuecomment-2234104761",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FNEcD",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project has merge-blocking tests that are currently too flaky to consistently pass.\n\nThis bot retests PRs for certain kubernetes repos according to the following rules:\n- The PR does have any `do-not-merge/*` labels\n- The PR does not have the `needs-ok-to-test` label\n- The PR is mergeable (does not have a `needs-rebase` label)\n- The PR is approved (has `cncf-cla: yes`, `lgtm`, `approved` labels)\n- The PR is failing tests required for merge\n\nYou can:\n- Review the [full test history](https://prow.k8s.io/pr-history/?org=kubernetes&repo=kubernetes&pr=126102) for this PR\n- Prevent this bot from retesting with `/lgtm cancel` or `/hold`\n- Help make our tests less flaky by following our [Flaky Tests Guide][1]\n\n/retest\n\n[1]: https://git.k8s.io/community/contributors/devel/sig-testing/flaky-tests.md",
+      "createdAt": "2024-07-17T23:56:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126102#issuecomment-2234795779",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FOaOP",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project has merge-blocking tests that are currently too flaky to consistently pass.\n\nThis bot retests PRs for certain kubernetes repos according to the following rules:\n- The PR does have any `do-not-merge/*` labels\n- The PR does not have the `needs-ok-to-test` label\n- The PR is mergeable (does not have a `needs-rebase` label)\n- The PR is approved (has `cncf-cla: yes`, `lgtm`, `approved` labels)\n- The PR is failing tests required for merge\n\nYou can:\n- Review the [full test history](https://prow.k8s.io/pr-history/?org=kubernetes&repo=kubernetes&pr=126102) for this PR\n- Prevent this bot from retesting with `/lgtm cancel` or `/hold`\n- Help make our tests less flaky by following our [Flaky Tests Guide][1]\n\n/retest\n\n[1]: https://git.k8s.io/community/contributors/devel/sig-testing/flaky-tests.md",
+      "createdAt": "2024-07-18T01:59:38Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126102#issuecomment-2235147151",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FObQx",
+      "author": {
+        "login": "carlory"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/cc @mimowo \r\n\r\nrebased.",
+      "createdAt": "2024-07-18T02:04:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126102#issuecomment-2235151409",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FPAZs",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: ff8a62dcbb1e38a164a9eaa6b3bb949a489ae312</details>",
+      "createdAt": "2024-07-18T04:23:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126102#issuecomment-2235303532",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2024-07-15T09:50:47Z",
+      "authors": [
+        {
+          "email": "baofa.fan@daocloud.io",
+          "id": "MDQ6VXNlcjI4MzkwOTYx",
+          "login": "carlory",
+          "name": "carlory"
+        }
+      ],
+      "committedDate": "2024-07-18T02:00:56Z",
+      "messageBody": "",
+      "messageHeadline": "cleanup after JobPodFailurePolicy is promoted to GA",
+      "oid": "dae05f3b884705f572e274904aa568bc9df78b53"
+    }
+  ],
+  "createdAt": "2024-07-15T09:54:55Z",
+  "files": [
+    {
+      "path": "pkg/controller/job/indexed_job_utils.go",
+      "additions": 2,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/controller/job/job_controller.go",
+      "additions": 16,
+      "deletions": 17,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "pkg/registry/batch/job/strategy.go",
+      "additions": 0,
+      "deletions": 6,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2024-07-18T04:27:06Z",
+  "number": 126102,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks6B0X61",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve",
+      "submittedAt": "2024-07-15T15:11:23Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "1958740221d5456422b806dbed71fbd0fa3b8f96"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6CNkWL",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\nThanks!",
+      "submittedAt": "2024-07-18T04:23:21Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "dae05f3b884705f572e274904aa568bc9df78b53"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "cleanup after JobPodFailurePolicy is promoted to GA",
+  "url": "https://github.com/kubernetes/kubernetes/pull/126102"
+}

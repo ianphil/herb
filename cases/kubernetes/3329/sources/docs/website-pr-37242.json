@@ -1,0 +1,434 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "Tracking issue: [Retriable and non-retriable Pod failures for Jobs](https://github.com/kubernetes/enhancements/issues/3329)\r\n<!-- ℹ️\r\n\r\n Hello!\r\n\r\n Remember to ADD A DESCRIPTION and delete this note before submitting\r\n your pull request. The description should explain what will change,\r\n and why.\r\n\r\n PLEASE title the FIRST commit appropriately, so that if you squash all\r\n your commits into one, the combined commit message makes sense.\r\n For overall help on editing and submitting pull requests, visit:\r\n  https://kubernetes.io/docs/contribute/suggesting-improvements/\r\n\r\n Use the default base branch, “main”, if you're documenting existing\r\n features in the English localization.\r\n\r\n If you're working on a different localization (not English), see\r\n https://kubernetes.io/docs/contribute/new-content/overview/#choose-which-git-branch-to-use\r\n for advice.\r\n\r\n If you're documenting a feature that will be part of a future release, see\r\n https://kubernetes.io/docs/contribute/new-content/new-features/ for advice.\r\n\r\n-->\r\n",
+  "closedAt": "2022-11-18T20:08:31Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAxF--s5L3qBX",
+      "author": {
+        "login": "netlify"
+      },
+      "authorAssociation": "NONE",
+      "body": "### <span aria-hidden=\"true\">👷</span> Deploy Preview for *kubernetes-io-vnext-staging* processing.\n\n\n|  Name | Link |\n|---------------------------------|------------------------|\n|<span aria-hidden=\"true\">🔨</span> Latest commit | 1e4a160b0d2685b0a7fb0c1f8ef7218a9a52d7b8 |\n|<span aria-hidden=\"true\">🔍</span> Latest deploy log | https://app.netlify.com/sites/kubernetes-io-vnext-staging/deploys/6373bf6541c8e5000852faa8 |",
+      "createdAt": "2022-10-10T07:20:50Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37242#issuecomment-1272881239",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5OKx-6",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @sftim ",
+      "createdAt": "2022-11-11T09:29:02Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37242#issuecomment-1311449018",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5OTlNy",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/ok-to-test",
+      "createdAt": "2022-11-14T14:00:52Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37242#issuecomment-1313756018",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5OTlVi",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/retest",
+      "createdAt": "2022-11-14T14:01:14Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37242#issuecomment-1313756514",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5OUHCr",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> Do we need to change `min-kubernetes-server-version` in `content/en/docs/tasks/job/pod-failure-policy.md`?\r\n> \r\nI think the  `min-kubernetes-server-version` should stay as is, because 1.25 is the version in which this feature was introduced. In particular this tutorial would work both on 1.25 and 1.26. However, I updated the `FEATURE STATE` to 1.26 and beta.\r\n\r\n> I typically add some wording saying that if you're running an older version of Kubernetes, to switch to the docs for that version.\r\n\r\nWhere would be the appropriate place to mention that? Could you maybe point to an example? \r\n\r\nAlso, there are two main differences between 1.25 and 1.26:\r\n- there is a bug in 1.25: https://github.com/kubernetes/kubernetes/pull/112518\r\n- TerminationByKubelet is added in 1.26\r\nWhere do you think would be the right place to mention the diffrerences?",
+      "createdAt": "2022-11-14T15:04:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37242#issuecomment-1313894571",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5OYWLN",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> > Do we need to change `min-kubernetes-server-version` in `content/en/docs/tasks/job/pod-failure-policy.md`?\r\n> \r\n\r\nAdded a not the disruptions.md to refer to the older version of the docs for older versions of k8s. Please take a look.",
+      "createdAt": "2022-11-15T09:08:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37242#issuecomment-1315005133",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5ObS6a",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @bobbypage \r\ncould you please provide a technical review for the doc update from sig-node POV?",
+      "createdAt": "2022-11-15T19:36:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37242#issuecomment-1315778202",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5OblQG",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: abb2755df46a54a8377f0ea59f08725907d23252</details>",
+      "createdAt": "2022-11-15T20:55:55Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37242#issuecomment-1315853318",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5OePtl",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> LGTM for SIG Docs.\r\n> \r\n> Tech review LGTM needed from SIG Node.\r\n\r\n@sftim The PR is now lgtm-ed by Sergey from SIG-Node.",
+      "createdAt": "2022-11-16T07:59:56Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37242#issuecomment-1316551525",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5OtNaj",
+      "author": {
+        "login": "reylejano"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Preview of updated pages:\r\n- https://deploy-preview-37242--kubernetes-io-vnext-staging.netlify.app/docs/concepts/workloads/controllers/job/\r\n- https://deploy-preview-37242--kubernetes-io-vnext-staging.netlify.app/docs/concepts/workloads/pods/disruptions/\r\n- https://deploy-preview-37242--kubernetes-io-vnext-staging.netlify.app/docs/reference/command-line-tools-reference/feature-gates/\r\n- https://deploy-preview-37242--kubernetes-io-vnext-staging.netlify.app/docs/tasks/job/pod-failure-policy/",
+      "createdAt": "2022-11-18T20:07:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37242#issuecomment-1320474275",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5OtNdW",
+      "author": {
+        "login": "reylejano"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve",
+      "createdAt": "2022-11-18T20:08:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37242#issuecomment-1320474454",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAxF--s5OtNe2",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/website/pull/37242#issuecomment-1320474454\" title=\"Approved\">reylejano</a>*, *<a href=\"https://github.com/kubernetes/website/pull/37242#pullrequestreview-1181534763\" title=\"LGTM\">SergeyKanzhelev</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fwebsite).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[content/en/OWNERS](https://github.com/kubernetes/website/blob/dev-1.26/content/en/OWNERS)~~ [reylejano]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2022-11-18T20:08:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/website/pull/37242#issuecomment-1320474550",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2022-11-10T14:58:00Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        },
+        {
+          "email": "tim@scalefactory.com",
+          "id": "",
+          "login": "",
+          "name": "Tim Bannister"
+        },
+        {
+          "email": "51036950+cortespao@users.noreply.github.com",
+          "id": "MDQ6VXNlcjUxMDM2OTUw",
+          "login": "cortespao",
+          "name": "Paola Cortés"
+        }
+      ],
+      "committedDate": "2022-11-15T09:07:13Z",
+      "messageBody": "Co-authored-by: Tim Bannister <tim@scalefactory.com>\nCo-authored-by: Paola Cortés <51036950+cortespao@users.noreply.github.com>",
+      "messageHeadline": "Update of the docs for Beta",
+      "oid": "163e53de420c988d759094b40e9b4729a69d684b"
+    },
+    {
+      "authoredDate": "2022-11-15T16:30:21Z",
+      "authors": [
+        {
+          "email": "mw219725@gmail.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2022-11-15T16:33:34Z",
+      "messageBody": "",
+      "messageHeadline": "Rephrased description for TerminationByKubelet",
+      "oid": "1e4a160b0d2685b0a7fb0c1f8ef7218a9a52d7b8"
+    }
+  ],
+  "createdAt": "2022-10-10T07:20:45Z",
+  "files": [
+    {
+      "path": "content/en/docs/concepts/workloads/controllers/job.md",
+      "additions": 6,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/disruptions.md",
+      "additions": 11,
+      "deletions": 3,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/reference/command-line-tools-reference/feature-gates.md",
+      "additions": 4,
+      "deletions": 2,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "content/en/docs/tasks/job/pod-failure-policy.md",
+      "additions": 1,
+      "deletions": 9,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2022-11-18T20:08:31Z",
+  "number": 37242,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAxF--s5Du3XS",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-10-10T17:43:51Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "f67db4beba25e598349a0669dc04e155f674fb64"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5GGI0j",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-11-10T15:33:24Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "f67db4beba25e598349a0669dc04e155f674fb64"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5GSZ7h",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-11-14T14:37:57Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "29e1a375dc8b8db2ac40ee69b094228dd4ca537d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5GSaos",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Do we need to change `min-kubernetes-server-version` in `content/en/docs/tasks/job/pod-failure-policy.md`?\r\n\r\nI typically add some wording saying that if you're running an older version of Kubernetes, to switch to the docs for that version.",
+      "submittedAt": "2022-11-14T14:39:32Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "29e1a375dc8b8db2ac40ee69b094228dd4ca537d"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5GTayE",
+      "author": {
+        "login": "cortespao"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Some small suggestions. \r\nThanks!",
+      "submittedAt": "2022-11-14T16:59:37Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "d2b627b25d1418fd2b6b5431f533f5226ad91323"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5GTrMP",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-11-14T17:39:42Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "d2b627b25d1418fd2b6b5431f533f5226ad91323"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5GTr9r",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-11-14T17:41:58Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "d2b627b25d1418fd2b6b5431f533f5226ad91323"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5GZcYO",
+      "author": {
+        "login": "sftim"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM for SIG Docs.\r\n\r\nTech review LGTM needed from SIG Node.",
+      "submittedAt": "2022-11-15T15:23:53Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 2
+          }
+        }
+      ],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "163e53de420c988d759094b40e9b4729a69d684b"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5GZ7N9",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2022-11-15T16:34:21Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "163e53de420c988d759094b40e9b4729a69d684b"
+      }
+    },
+    {
+      "id": "PRR_kwDOAxF--s5GbMor",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm",
+      "submittedAt": "2022-11-15T20:55:48Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "1e4a160b0d2685b0a7fb0c1f8ef7218a9a52d7b8"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Promote \"Retriable and non-retriable pod failures for Jobs\" to Beta",
+  "url": "https://github.com/kubernetes/website/pull/37242"
+}

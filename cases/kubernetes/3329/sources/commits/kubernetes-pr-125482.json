@@ -1,0 +1,445 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n#### What type of PR is this?\r\n\r\n/kind documentation\r\n\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n#### What this PR does / why we need it:\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\nTracking issue: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n#### Special notes for your reviewer:\r\n\r\nActual commit for the conformance tests is the second. The first commit marks the feature gates as GA, so the conformance suite only runs GA tests. The first commit does not lock the feature gates, so that the diff is minimal. \r\nWhen the two PRs are merged, then this commit can be removed entirely:\r\n- https://github.com/kubernetes/kubernetes/pull/125461\r\n- https://github.com/kubernetes/kubernetes/pull/125442\r\n\r\nPromoting tests to conformance instructions: https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/conformance-tests.md#promoting-tests-to-conformance \r\n\r\nThere are no failures according to the testgrids:\r\nTestgrid https://testgrid.k8s.io/sig-apps#gce (103 builds)\r\n- \"Job should allow to use the pod failure policy on exit code to fail the job early\"\r\n- \"Job should allow to use the pod failure policy to not count the failure towards the backoffLimit\"\r\n- \"Job should allow to use a pod failure policy to ignore failure for an evicted pod; matching on the exit code\"\r\n- \"should allow to use a pod failure policy to ignore failure for an evicted pod; matching on the DisruptionTarget condition\"\r\n\r\nTestgrid https://testgrid.k8s.io/sig-scheduling#gce-serial (76 builds)\r\n- \"validates pod disruption condition is added to the preempted pod\"\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nNone\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\nhttps://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures\r\n```\r\n",
+  "closedAt": "2024-07-17T20:09:38Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks6BDLCw",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/remove-area kubelet\r\n/remove-sig api-machinery\r\n/remove-sig node\r\nThese don't seem necessary if I don't lock the FG in this PR, to minimize the diff.",
+      "createdAt": "2024-06-13T09:17:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2165092528",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Bgqlg",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "This PR [may require API review](https://git.k8s.io/community/sig-architecture/api-review-process.md#what-apis-need-to-be-reviewed).\n\nIf so, when the changes are ready, [complete the pre-review checklist and request an API review](https://git.k8s.io/community/sig-architecture/api-review-process.md#mechanics).\n\nStatus of requested reviews is tracked in the [API Review project](https://github.com/orgs/kubernetes/projects/169).",
+      "createdAt": "2024-06-17T09:13:46Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2172823904",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6B-FlL",
+      "author": {
+        "login": "dejanzele"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "createdAt": "2024-06-20T12:21:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2180536651",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6B-Fo3",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: b465df901bd6066d71c0366b796930902397e21e</details>",
+      "createdAt": "2024-06-20T12:21:29Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2180536887",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EV16K",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Rebased after https://github.com/kubernetes/kubernetes/pull/125461 is merged",
+      "createdAt": "2024-07-10T11:54:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2220318346",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EYMUS",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/test pull-kubernetes-verify\r\n/test pull-kubernetes-integration \r\nTesting infra overloaded",
+      "createdAt": "2024-07-10T16:10:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2220934418",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Eynau",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "The code is rebased after https://github.com/kubernetes/kubernetes/pull/125461 and https://github.com/kubernetes/kubernetes/pull/125442 are merged. \r\n@dejanzele @alculquicondor @atiratree @soltysh PTAL.",
+      "createdAt": "2024-07-15T07:30:45Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2227861166",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6E0nHs",
+      "author": {
+        "login": "dejanzele"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm",
+      "createdAt": "2024-07-15T12:25:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2228384236",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6E0nKV",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 3ebc8790917e49df1a06ef867a595e6ced147497</details>",
+      "createdAt": "2024-07-15T12:26:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2228384405",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6E2FYd",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "The following is missing:\r\n\r\n> any necessary information in the description to verify that the test meets conformance test requirements, such as links to reports or dashboards that prove lack of flakiness",
+      "createdAt": "2024-07-15T15:24:12Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2228770333",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6E2kXY",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> The following is missing:\r\n\r\nThanks for pointing this out. Updated the PR description in the \"Special notes for your reviewer\" section",
+      "createdAt": "2024-07-15T16:19:47Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2228897240",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6E26Ul",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm\r\n/approve",
+      "createdAt": "2024-07-15T17:04:33Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2228987173",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6E8Wjg",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/triage accepted\r\n/priority backlog",
+      "createdAt": "2024-07-16T09:15:51Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2230413536",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6E8fb4",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/assign @smarterclayton \r\nFor conformance approval",
+      "createdAt": "2024-07-16T09:34:04Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2230449912",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FAeXY",
+      "author": {
+        "login": "dims"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "@mimowo can you please take a look at the flakes in the [last two weeks](https://storage.googleapis.com/k8s-triage/index.html?test=(Job%20should%20allow%20to%20use%20a%20pod%20failure%20policy%20to%20ignore%7CJob%20should%20allow%20to%20use%20a%20pod%20failure%20policy%20to%20ignore%7CJob%20should%20allow%20to%20use%20the%20pod%20failure%20policy%20on%20exit%7CJob%20should%20allow%20to%20use%20the%20pod%20failure%20policy%20to%20not%7Cvalidates%20pod%20disruption%20condition%20is%20added%20to%20the%20preempted%20pod))?\r\n\r\nwe do have this threshold `it is stable and runs consistently (e.g., no flakes), and has been running for at least two weeks` in our [policy](https://github.com/kubernetes/community/blob/8417c642a4e9afaefb54601a2a698045f156a391/contributors/devel/sig-architecture/conformance-tests.md).\r\n\r\n",
+      "createdAt": "2024-07-16T17:55:20Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2231494104",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FHxqE",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Here is the summary of my investigation:\r\n\r\n1. \"Job should allow to use the pod failure policy to not count the failure towards the backoffLimit\" failed twice in `e2e-kops-grid-cilium-eni-deb12-k27` and `e2e-kops-grid-cilium-eni-u2004-k27-ko28`, because one of its pods failed with `OutOfpods: Node didn't have enough resource: pods, requested: 1, used: 35, capacity: 35`. [link1](https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/e2e-kops-grid-cilium-eni-deb12-k27/1811292170741616640), [link2](https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/e2e-kops-grid-cilium-eni-deb12-k27/1811292170741616640)\r\n\r\n2. \"Job should allow to use the pod failure policy to not count the failure towards the backoffLimit\"  and \"Job should allow to use a pod failure policy to ignore failure for an evicted pod; matching on the DisruptionTarget condition\" failed\r\ntogether in `ci-kubernetes-e2e-kind-alpha-features` - [link](https://prow.k8s.io/view/gs/kubernetes-jenkins/logs/ci-kubernetes-e2e-kind-alpha-features/1812231881853243392). It seems some nodes were not ready, because there are errors like this \"checking for ready nodes: Get \"https://127.0.0.1:44989/api/v1/nodes\": dial tcp 127.0.0.1:44989: connect: connection refused\" 147 tests failed in total\r\n\r\n3. \"Job should allow to use a pod failure policy to ignore failure for an evicted pod; matching on the exit code\" failed because the 0-indexed pod failed due to the container start error `\"state\":{\"terminated\":{\"exitCode\":128,\"reason\":\"StartError\",\"message\":\"failed to create containerd task: failed to create shim task: failed to start io pipe copy: unable to copy pipes: containerd-shim: opening w/o fifo \\\"/run/containerd/io.containerd.grpc.v1.cri/containers/dfd16f54c2891dbd0c490d94ef0cb978c2b27c239dbdefffdd8bcbd9d3a4bef9/io/1914079216/dfd16f54c2891dbd0c490d94ef0cb978c2b27c239dbdefffdd8bcbd9d3a4bef9-stdout\\\" failed: context deadline exceeded\"` . It transitioned directly from pending to failed `\"Got phase for pod\" pod=\"job-3271/evicted-pod-ignore-on-exit-code-0-tn2g2\" oldPhase=\"Pending\" phase=\"Failed\"`. \r\n\r\nConclusions:\r\n* (2.) can be excluded safely from analysis because it is about alpha features, and there were >100 other tests failed.\r\n* none of the cases demonstrate an issue with the feature itself, rather an issue with how the tests are written\r\n* (1.) and (3.) demonstrate that some of the tests are sensitive to random failures for the pod to start, because they use `backoffLimit: 0`\r\n\r\nThe suggested path forward:\r\n1. promote now only tests resilient to the random failures to start: \"Job should allow to use the pod failure policy on exit code to fail the job early\" and \"validates pod disruption condition is added to the preempted pod\"\r\n2. make the other tests resilient to pod failures to start, then promote in the follow up PR, potentially in the next release cycle\r\n\r\nTo make the remaining test resilient:\r\n - drop the test  \"Job should allow to use the pod failure policy to not count the failure towards the backoffLimit\" because it is redundant with \"Job should allow to use a pod failure policy to ignore failure for an evicted pod; matching on the exit code\"\r\n - for the other tests: use `backoffLimit: 6` in the init phase (until all pods are running or succeeded), and reduce (update) `backoffLimit` to 0, then evict the pod with index 0, this way we get a single controlled failure\r\n \r\n WDYT  @dims @soltysh @alculquicondor?",
+      "createdAt": "2024-07-17T14:02:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2233408132",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FH7lt",
+      "author": {
+        "login": "dims"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> The suggested path forward\r\n\r\n+1 to the 2 suggestions @mimowo ",
+      "createdAt": "2024-07-17T14:20:37Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2233448813",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FH7zH",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "> The suggested path forward:\r\n\r\nSounds perfect.",
+      "createdAt": "2024-07-17T14:21:01Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2233449671",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FI3gx",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Great, I have updated this PR accordingly and will follow up in https://github.com/kubernetes/kubernetes/pull/126169. PTAL",
+      "createdAt": "2024-07-17T16:13:50Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2233694257",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FJLr_",
+      "author": {
+        "login": "dims"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/approve",
+      "createdAt": "2024-07-17T17:01:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2233776895",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FJL2a",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2228987173\" title=\"Approved\">alculquicondor</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2233776895\" title=\"Approved\">dims</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/125482#\" title=\"Author self-approved\">mimowo</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/125482#pullrequestreview-2179679050\" title=\"Approved\">soltysh</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[test/conformance/testdata/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/conformance/testdata/OWNERS)~~ [dims]\n- ~~[test/e2e/apps/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/e2e/apps/OWNERS)~~ [dims,soltysh]\n- ~~[test/e2e/scheduling/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/test/e2e/scheduling/OWNERS)~~ [alculquicondor,dims,soltysh]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2024-07-17T17:01:36Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2233777562",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FJ5X0",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/lgtm\r\nThank you all!",
+      "createdAt": "2024-07-17T18:20:27Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2233964020",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FJ5cg",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 0ec8bfd456bf498bdc77eadcd824570fbe85586d</details>",
+      "createdAt": "2024-07-17T18:20:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/125482#issuecomment-2233964320",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2024-06-13T07:31:56Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-07-17T16:13:08Z",
+      "messageBody": "…Conformance",
+      "messageHeadline": "Promote JobPodFailurePolicy and PodDisruptionConditions e2e tests to …",
+      "oid": "25d938b481cea9204807e137a56ed87dd439d363"
+    }
+  ],
+  "createdAt": "2024-06-13T08:32:12Z",
+  "files": [
+    {
+      "path": "test/conformance/testdata/conformance.yaml",
+      "additions": 17,
+      "deletions": 0,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e/apps/job.go",
+      "additions": 8,
+      "deletions": 1,
+      "changeType": "MODIFIED"
+    },
+    {
+      "path": "test/e2e/scheduling/preemption.go",
+      "additions": 10,
+      "deletions": 5,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2024-07-17T20:09:38Z",
+  "number": 125482,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks6B60NK",
+      "author": {
+        "login": "soltysh"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/lgtm\r\n/approve\r\nsig apps bits",
+      "submittedAt": "2024-07-16T09:15:40Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "APPROVED",
+      "commit": {
+        "oid": "d50b1d943bcc675918921fdd14ea42ae83021aaf"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Promote JobPodFailurePolicy and PodDisruptionConditions e2e tests to Conformance",
+  "url": "https://github.com/kubernetes/kubernetes/pull/125482"
+}

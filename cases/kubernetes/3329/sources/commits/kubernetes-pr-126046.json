@@ -1,0 +1,352 @@
+{
+  "author": {
+    "id": "MDQ6VXNlcjEwMzU5MTgx",
+    "is_bot": false,
+    "login": "mimowo",
+    "name": "Michał Woźniak"
+  },
+  "body": "<!--  Thanks for sending a pull request!  Here are some tips for you:\r\n\r\n1. If this is your first time, please read our contributor guidelines: https://git.k8s.io/community/contributors/guide/first-contribution.md#your-first-contribution and developer guide https://git.k8s.io/community/contributors/devel/development.md#development-guide\r\n2. Please label this pull request according to what type of issue you are addressing, especially if this is a release targeted pull request. For reference on required PR/issue labels, read here:\r\nhttps://git.k8s.io/community/contributors/devel/sig-release/release.md#issuepr-kind-label\r\n3. Ensure you have added or ran the appropriate tests for your PR: https://git.k8s.io/community/contributors/devel/sig-testing/testing.md\r\n4. If you want *faster* PR reviews, read how: https://git.k8s.io/community/contributors/guide/pull-requests.md#best-practices-for-faster-reviews\r\n5. If the PR is unfinished, see how to mark it: https://git.k8s.io/community/contributors/guide/pull-requests.md#marking-unfinished-pull-requests\r\n-->\r\n\r\n#### What type of PR is this?\r\n\r\n/kind bug\r\n/kind api-change\r\n\r\n<!--\r\nAdd one of the following kinds:\r\n/kind bug\r\n/kind cleanup\r\n/kind documentation\r\n/kind feature\r\n\r\nOptionally add one or more of the following kinds if applicable:\r\n/kind api-change\r\n/kind deprecation\r\n/kind failing-test\r\n/kind flake\r\n/kind regression\r\n-->\r\n\r\n#### What this PR does / why we need it:\r\n\r\n#### Which issue(s) this PR fixes:\r\n<!--\r\n*Automatically closes linked issue when PR is merged.\r\nUsage: `Fixes #<issue number>`, or `Fixes (paste link of issue)`.\r\n_If PR is about `failing-tests or flakes`, please post the related issues/tests in a comment and do not use `Fixes`_*\r\n-->\r\nFixes #126040\r\n\r\n#### Special notes for your reviewer:\r\n\r\nMy procedure for testing (repro):\r\n0. repro by creating Jobset with Job template embedding the snippet:\r\n```yaml\r\n        podFailurePolicy:\r\n          rules:\r\n          - action: FailJob\r\n            onPodConditions:\r\n            - type: DisruptionTarget\r\n          - action: Ignore\r\n            onExitCodes:\r\n              operator: In\r\n              values: [ 42 ]\r\n```\r\nIn results in the following errors:\r\n```sh\r\n> k create -f jobset.yaml\r\nThe JobSet \"failurepolicy-abcdef\" is invalid: \r\n* spec.replicatedJobs[0].template.spec.podFailurePolicy.rules[0].onExitCodes: Invalid value: \"null\": spec.replicatedJobs[0].template.spec.podFailurePolicy.rules[0].onExitCodes in body must be of type object: \"null\"\r\n* spec.replicatedJobs[0].template.spec.podFailurePolicy.rules[1].onExitCodes.containerName: Invalid value: \"null\": spec.replicatedJobs[0].template.spec.podFailurePolicy.rules[1].onExitCodes.containerName in body must be of type string: \"null\"\r\n* spec.replicatedJobs[0].template.spec.podFailurePolicy.rules[1].onPodConditions: Invalid value: \"null\": spec.replicatedJobs[0].template.spec.podFailurePolicy.rules[1].onPodConditions in body must be of type array: \"null\"\r\n* <nil>: Invalid value: \"null\": some validation rules were not checked because the object was invalid; correct the existing errors to complete validation\r\n```\r\n1. Build JobSet using the updated `k8s.io/api`: \r\n- clone `https://github.com/kubernetes/api` into JobSet repo  under `bin/k8s_api/api`, and checkout the `release-1.29` branch\r\n- make code adjustments as in this repro (adding \"omitempty\")\r\n- adjust JobSet's `go.mod` with `replace k8s.io/api => ./bin/k8s_api/api` to use the code, and adjust its Dockerfile with new line `replace k8s.io/api => ./bin/k8s_api/api`, then `go mod tidy`\r\n- build JobSet image with `make kind-image-build`\r\n- load the image to kind: `kind load docker-image gcr.io/k8s-staging-jobset/jobset:0b8c19c-dirty --name kind`\r\n- adjust the JobSet image for the running deployment with `kubectl edit deploy/jobset-controller-manager -njobset-system`\r\n2. The JobSet creation succeeds, the `kubectl get job -oyaml` returns the correct snippet:\r\n```yaml\r\n    podFailurePolicy:\r\n      rules:\r\n      - action: FailJob\r\n        onPodConditions:\r\n        - status: \"True\"\r\n          type: DisruptionTarget\r\n      - action: Ignore\r\n        onExitCodes:\r\n          containerName: null\r\n          operator: In\r\n          values:\r\n          - 42\r\n```\r\n(same snippet is created when creating the Job directly, without JobSet)\r\n\r\nI have also confirmed that it only matters which version of k8s API is used to build the JobSet. In particular, when used fixed version to build JobSet, then I was able to create JobSets on 1.26 and 1.27 k8s clusters.\r\n\r\nI see we did similar fixes in the past like here: https://github.com/kubernetes/kubernetes/pull/121000/\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nUse omitempty for optional Job Pod Failure Policy fields\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: <link>\r\n- [Usage]: <link>\r\n- [Other doc]: <link>\r\n-->\r\n```docs\r\nhttps://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures\r\n```\r\n",
+  "closedAt": "2024-07-12T15:13:05Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks6Enmhy",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2024-07-12T07:16:32Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2224973938",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EnmxC",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/cc @alculquicondor @deads2k @liggitt ",
+      "createdAt": "2024-07-12T07:17:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2224974914",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EoQHx",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@alculquicondor please add to https://github.com/kubernetes/enhancements/issues/3329\r\nHope it does not need to block the graduation in https://github.com/kubernetes/kubernetes/pull/125442 and we can cherry-pick the fix",
+      "createdAt": "2024-07-12T09:03:33Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2225144305",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EoVLP",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "This PR [may require API review](https://git.k8s.io/community/sig-architecture/api-review-process.md#what-apis-need-to-be-reviewed).\n\nIf so, when the changes are ready, [complete the pre-review checklist and request an API review](https://git.k8s.io/community/sig-architecture/api-review-process.md#mechanics).\n\nStatus of requested reviews is tracked in the [API Review project](https://github.com/orgs/kubernetes/projects/169).",
+      "createdAt": "2024-07-12T09:15:25Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2225165007",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Eoahg",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "/label api-review",
+      "createdAt": "2024-07-12T09:28:39Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2225186912",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EpcUp",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I've checked that it only matters which version of k8s api is used to build the JobSet webhook. In particular, I was able to successfully create JobSets on k8s 1.26 and 1.27 clusters using JobSet built against a patched version of k8s API (for 1.29).",
+      "createdAt": "2024-07-12T12:14:55Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2225456425",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EqOAz",
+      "author": {
+        "login": "deads2k"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Thinking through our serialization issues\r\n\r\n1. if serialized with zero values into etcd, the kube-apiserver will start returning responses without values.  ContainerName nil versus missing makes no semantic difference.  OnExitCodes nil versus empty makes no semantic difference.  OnPodConditions nil versus zero length array makes no semantic difference: some languages may handle length interactions differently, but had to tolerate old servers anyway.\r\n2. if serialized without zero values, the kube-apiserver will stop providing zero values.  As above, no semantic difference for controllers and the difference will be zero length array versus null.\r\n\r\nOn balance, I think it's better to let a consumer handle the empty array to nil shift than to have weird embedding problems.\r\n\r\n/lgtm\r\n/approve",
+      "createdAt": "2024-07-12T14:05:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2225659955",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EqOD7",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "LGTM label has been added.  <details>Git tree hash: 3c37175e4d9e62b18975b5ffa9caefeb956f6c20</details>",
+      "createdAt": "2024-07-12T14:05:20Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2225660155",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EqOLn",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "[APPROVALNOTIFIER] This PR is **APPROVED**\n\nThis pull-request has been approved by: *<a href=\"https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2225659955\" title=\"Approved\">deads2k</a>*, *<a href=\"https://github.com/kubernetes/kubernetes/pull/126046#\" title=\"Author self-approved\">mimowo</a>*\n\nThe full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes%2Fkubernetes).\n\nThe pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)\n\n<details >\nNeeds approval from an approver in each of these files:\n\n- ~~[staging/src/k8s.io/api/OWNERS](https://github.com/kubernetes/kubernetes/blob/master/staging/src/k8s.io/api/OWNERS)~~ [deads2k]\n\nApprovers can indicate their approval by writing `/approve` in a comment\nApprovers can cancel approval by writing `/approve cancel` in a comment\n</details>\n<!-- META={\"approvers\":[]} -->",
+      "createdAt": "2024-07-12T14:05:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2225660647",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6EqyXV",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Thanks, I will prepare cherry-picks down to 1.28 https://kubernetes.io/releases/. I think it will be particularly useful to cherry-pick to 1.29 or 1.30 for JobSet. cc @danielvegamyhre ",
+      "createdAt": "2024-07-12T15:16:46Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2225808853",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6ErQb4",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "One more thing tested is I compared the response patches generated by the webhook generated using k8s.io/api before and after the change. To see that I enable log level 10 in the API server, and use `k logs kube-apiserver-kind-control-plane -nkube-system | grep \"Response Body\"`, then decode base64 the patch by the webhook.\r\n\r\nbefore:\r\n```\r\n[{\"op\":\"add\",\"path\":\"/metadata/creationTimestamp\",\"value\":null},\r\n{\"op\":\"add\",\"path\":\"/spec/replicatedJobs/0/template/metadata\",\"value\":{\"creationTimestamp\":null}},\r\n{\"op\":\"add\",\"path\":\"/spec/replicatedJobs/0/template/spec/template/metadata\",\"value\":{\"creationTimestamp\":null}},\r\n{\"op\":\"add\",\"path\":\"/spec/replicatedJobs/0/template/spec/template/spec/containers/0/resources\",\"value\":{}},\r\n{\"op\":\"add\",\"path\":\"/spec/replicatedJobs/0/template/spec/completionMode\",\"value\":\"Indexed\"},\r\n{\"op\":\"add\",\"path\":\"/spec/replicatedJobs/0/template/spec/podFailurePolicy/rules/0/onExitCodes\",\"value\":null},\r\n{\"op\":\"add\",\"path\":\"/spec/replicatedJobs/0/template/spec/podFailurePolicy/rules/0/onPodConditions/0/status\",\"value\":\"\"},\r\n{\"op\":\"add\",\"path\":\"/spec/replicatedJobs/0/template/spec/podFailurePolicy/rules/1/onExitCodes/containerName\",\"value\"\r\n:null},{\"op\":\"add\",\"path\":\"/spec/replicatedJobs/0/template/spec/podFailurePolicy/rules/1/onPodConditions\",\"value\":null},\r\n{\"op\":\"add\",\"path\":\"/spec/network\",\"value\":{\"enableDNSHostnames\":true}},\r\n{\"op\":\"add\",\"path\":\"/spec/successPolicy\",\"value\":{\"operator\":\"All\"}},{\"op\":\"add\",\"path\":\"/spec/startupPolicy\",\"value\":\r\n{\"startupPolicyOrder\":\"AnyOrder\"}},{\"op\":\"add\",\"path\":\"/status\",\"value\":{}}]\r\n```\r\n\r\nafter:\r\n```\r\n[{\"op\":\"add\",\"path\":\"/metadata/creationTimestamp\",\"value\":null},\r\n{\"op\":\"add\",\"path\":\"/spec/replicatedJobs/0/template/metadata\",\"value\":{\"creationTimestamp\":null}},\r\n{\"op\":\"add\",\"path\":\"/spec/replicatedJobs/0/template/spec/completionMode\",\"value\":\"Indexed\"},\r\n{\"op\":\"add\",\"path\":\"/spec/replicatedJobs/0/template/spec/podFailurePolicy/rules/0/onPodConditions/0/status\",\"value\":\"\"\r\n},{\"op\":\"add\",\"path\":\"/spec/replicatedJobs/0/template/spec/template/metadata\",\"value\":{\"creationTimestamp\":null}},\r\n{\"op\":\"add\",\"path\":\"/spec/replicatedJobs/0/template/spec/template/spec/containers/0/resources\",\"value\":{}},\r\n{\"op\":\"add\",\"path\":\"/spec/network\",\"value\":{\"enableDNSHostnames\":true,\"publishNotReadyAddresses\":true}},\r\n{\"op\":\"add\",\"path\":\"/spec/successPolicy\",\"value\":{\"operator\":\"All\"}},{\"op\":\"add\",\"path\":\"/spec/startupPolicy\",\"value\":\r\n{\"startupPolicyOrder\":\"AnyOrder\"}},{\"op\":\"add\",\"path\":\"/status\",\"value\":{}}]\r\n```\r\n\r\nSo it is surprising that in the broken flow API server receives \"null\" for `onExitCodes` which should be semantically equivalent to no value (I suppose?).",
+      "createdAt": "2024-07-12T16:31:59Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2225932024",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6ErlqM",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "I've opened the cherry-pick PR. PTAL",
+      "createdAt": "2024-07-12T17:31:10Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2226018956",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Er8AS",
+      "author": {
+        "login": "danielvegamyhre"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> I've opened the cherry-pick PR. PTAL\r\n\r\nAwesome thanks for the quick fix on this! Taking a look now.",
+      "createdAt": "2024-07-12T18:01:13Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2226110482",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FImO1",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "Do you have the jobset CRD that gets produced prior to this PR?\r\n\r\nThose validation errors when submitting the jobset CR object look to be coming from the server, not client-side validation.\r\n\r\nI'm surprised the null values aren't getting pruned out by the server by PruneNonNullableNullsWithoutDefaults when submitting the object.",
+      "createdAt": "2024-07-17T15:40:16Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2233623477",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FIoLm",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "I mostly agree that the peer `on*` fields should have omitempty, and I think it is safe to do (once we double-check that won't break immutability checks on job updates).\r\n\r\n*However*, I don't understand why a CRD produced from this is complaining about null values for these fields... the server explicitly strips out null values for non-nullable fields without default values in the schema, so it should *not* have been complaining about these fields. Seeing the JobSet CRD schema would help in understanding why this is causing an error.",
+      "createdAt": "2024-07-17T15:44:06Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2233631462",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FI3k6",
+      "author": {
+        "login": "danielvegamyhre"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> I mostly agree that the peer `on*` fields should have omitempty, and I think it is safe to do (once we double-check that won't break immutability checks on job updates).\r\n> \r\n> _However_, I don't understand why a CRD produced from this is complaining about null values for these fields... the server explicitly strips out null values for non-nullable fields without default values in the schema, so it should _not_ have been complaining about these fields. Seeing the JobSet CRD schema would help in understanding why this is causing an error.\r\n\r\nHere is a [link](https://github.com/kubernetes-sigs/jobset/blob/56c77da8303562b0bb034ee237a4264b59a22902/config/components/crd/bases/jobset.x-k8s.io_jobsets.yaml#L314) to the relevant section of the base CRD in the JobSet repo. Note the CRD is quite large since it has a batchv1.JobTemplate embedded in it.",
+      "createdAt": "2024-07-17T16:13:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2233694522",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FI7_N",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": ">  I'm surprised the null values aren't getting pruned out by the server by PruneNonNullableNullsWithoutDefaults when submitting the object.\r\n\r\nA guess, maybe there is a different code path in the api server, because the webhook actually returns the base64 encoded patch rather than the full object (as in the https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2225932024)\r\n",
+      "createdAt": "2024-07-17T16:24:18Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2233712589",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6FJK7V",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "there are custom steps done after applying the patch from the webhook to decode and apply defaulting:\r\n\r\nhttps://github.com/kubernetes/kubernetes/blob/8ba158c7f4c90586c9158f95832920c55f10028e/staging/src/k8s.io/apiserver/pkg/admission/plugin/webhook/mutating/dispatcher.go#L381-L390\r\n\r\nit appears that not all of the special things added into CR decoding are being done there\r\n\r\nhttps://github.com/kubernetes/kubernetes/blob/8ba158c7f4c90586c9158f95832920c55f10028e/staging/src/k8s.io/apiextensions-apiserver/pkg/apiserver/customresource_handler.go#L1099\r\n\r\nhttps://github.com/kubernetes/kubernetes/blob/8ba158c7f4c90586c9158f95832920c55f10028e/staging/src/k8s.io/apiextensions-apiserver/pkg/apiserver/customresource_handler.go#L1226-L1251\r\n\r\nhttps://github.com/kubernetes/kubernetes/blob/8ba158c7f4c90586c9158f95832920c55f10028e/staging/src/k8s.io/apiextensions-apiserver/pkg/apiserver/customresource_handler.go#L1311-L1376",
+      "createdAt": "2024-07-17T16:59:28Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [
+        {
+          "content": "THUMBS_UP",
+          "users": {
+            "totalCount": 1
+          }
+        }
+      ],
+      "url": "https://github.com/kubernetes/kubernetes/pull/126046#issuecomment-2233773781",
+      "viewerDidAuthor": false
+    }
+  ],
+  "commits": [
+    {
+      "authoredDate": "2024-07-12T07:13:22Z",
+      "authors": [
+        {
+          "email": "michalwozniak@google.com",
+          "id": "MDQ6VXNlcjEwMzU5MTgx",
+          "login": "mimowo",
+          "name": "Michal Wozniak"
+        }
+      ],
+      "committedDate": "2024-07-12T08:45:32Z",
+      "messageBody": "",
+      "messageHeadline": "Use omitempty for optional fields in Job Pod Failure Policy",
+      "oid": "f523be6f709d3ae2206d0cd16ace32325b38eb21"
+    }
+  ],
+  "createdAt": "2024-07-12T07:16:24Z",
+  "files": [
+    {
+      "path": "staging/src/k8s.io/api/batch/v1/types.go",
+      "additions": 3,
+      "deletions": 3,
+      "changeType": "MODIFIED"
+    }
+  ],
+  "mergedAt": "2024-07-12T15:13:05Z",
+  "number": 126046,
+  "reviews": [
+    {
+      "id": "PRR_kwDOAToIks6CIom8",
+      "author": {
+        "login": "liggitt"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "",
+      "submittedAt": "2024-07-17T15:39:07Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "f523be6f709d3ae2206d0cd16ace32325b38eb21"
+      }
+    },
+    {
+      "id": "PRR_kwDOAToIks6CJLoE",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "",
+      "submittedAt": "2024-07-17T16:35:42Z",
+      "includesCreatedEdit": false,
+      "reactionGroups": [],
+      "state": "COMMENTED",
+      "commit": {
+        "oid": "f523be6f709d3ae2206d0cd16ace32325b38eb21"
+      }
+    }
+  ],
+  "state": "MERGED",
+  "title": "Use omitempty for optional fields in Job Pod Failure Policy",
+  "url": "https://github.com/kubernetes/kubernetes/pull/126046"
+}

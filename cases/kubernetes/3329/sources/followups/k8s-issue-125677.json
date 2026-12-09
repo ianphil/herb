@@ -1,0 +1,421 @@
+{
+  "author": {
+    "id": "U_kgDOBkt9Mw",
+    "is_bot": false,
+    "login": "danielvegamyhre",
+    "name": "Daniel Vega-Myhre"
+  },
+  "body": "### What would you like to be added?\r\n\r\nRelax [validation](https://github.com/kubernetes/kubernetes/blame/b510f785e6f65cf10ed80b0eb032e867676c49a7/pkg/apis/batch/validation/validation.go#L290-L290) enforcing Pod Failure Policy is only compatible with pod restart policy of \"Never\"\r\n\r\n### Why is this needed?\r\n\r\n[JobSet](https://github.com/kubernetes-sigs/jobset) is a Kubernetes SIG project which provides a unified k8s native API for distributed ML training and HPC workloads. \r\n\r\nWhen any worker in a distributed ML training workload fails, generally all workers must restart and resume training from the latest checkpoint. This is currently implemented by deleting and recreating all Jobs, forcing all pods to be recreated, but recreating and rescheduling tens of thousands of pods becomes a bottleneck at scale and slows down failure recovery.\r\n\r\nOne major initiative we are working on is reducing failure recovery time by restarting pod's containers in place as much as possible, minimizing the number of pods which must be recreated and rescheduled. I'm prototyping a few approaches for this, but they all involve an external controller forcibly killing the container processes in some way, forcing Kubelet to recreate them, thus \"restarting\" the worker processes. This is because we want to minimize writes to etcd and apiserver involvement in this process, which can become bottlenecks at scale. \r\n\r\nFor this to work, we need to be able to use a [podFailurePolicy](https://kubernetes.io/docs/tasks/job/pod-failure-policy/) to ignore pod failures which occur due to the SIGKILL exit code (9), with a pod `RestartPolicy: OnFailure`, thus allowing Kubelet to restart these pods' containers without counting against the Job's `backOffLimit` (causing the Job to fail). \r\n\r\n### Why does this validation exist in the first place\r\n\r\nIn the Pod Failure Policy KEP the justification for this validation is that it [precludes the need to handle certain race conditions between Kubelet and the Job controller](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/3329-retriable-and-non-retriable-failures/README.md#relationship-with-podspecrestartpolicy). However, now that we have a concrete use case for podFailurePolicy used with pod restart policy of `\"OnFailure\"`, I'm hoping we can enumerate those race conditions and find ways to handle them gracefully, rather than preventing `\"OnFailure\"` from being used ata ",
+  "closedAt": "2025-11-10T19:19:14Z",
+  "comments": [
+    {
+      "id": "IC_kwDOAToIks6CYIx2",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "This issue is currently awaiting triage.\n\nIf a SIG or subproject determines this is a relevant issue, they will accept it by applying the `triage/accepted` label and provide further guidance.\n\nThe `triage/accepted` label can be added by org members by writing `/triage accepted` in a comment.\n\n\n<details>\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2024-06-24T20:40:03Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2187365494",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6CYI2M",
+      "author": {
+        "login": "danielvegamyhre"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/label sig-apps",
+      "createdAt": "2024-06-24T20:40:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2187365772",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6CYI3C",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@danielvegamyhre: The label(s) `/label sig-apps` cannot be applied. These labels are supported: `api-review, tide/merge-method-merge, tide/merge-method-rebase, tide/merge-method-squash, team/katacoda, refactor, official-cve-feed`. Is this label configured under `labels -> additional_labels` or `labels -> restricted_labels` in `plugin.yaml`?\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2187365772):\n\n>/label sig-apps\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2024-06-24T20:40:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2187365826",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6CYJFy",
+      "author": {
+        "login": "danielvegamyhre"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "cc @mimowo @alculquicondor @ahg-g ",
+      "createdAt": "2024-06-24T20:40:59Z",
+      "includesCreatedEdit": true,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2187366770",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6CYJlG",
+      "author": {
+        "login": "danielvegamyhre"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/sig apps",
+      "createdAt": "2024-06-24T20:42:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2187368774",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6CeStR",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "cc @soltysh @atiratree \r\n\r\nThe tricky bit is how to interpret backoffLimit.\r\n\r\nRight now, backoffLimit counts Pod restarts. This counting is not very intuitive, but it has worked like that for a long time. I documented it here at some point https://kubernetes.io/docs/concepts/workloads/controllers/job/#pod-backoff-failure-policy\r\n\r\nAnother thing to understand is that the job controller only applies Pod failures policies if the Pod actually terminates (phase `Failed` or `Succeeded`).\r\nFor your proposal to work, we would have to also look into exit codes of the last restart. This is error prone for 2 reasons:\r\n- We only have data from the last restart. If the container fails very fast, we might not count many restarts.\r\n-The kubelet might restart the Pod before the job controller has a chance to check the Pod status, possibly violating the backoffLimit.\r\n\r\nAs a result, we need a KEP that clearly states the semantics, and maybe apply other restrictions (like infinite backoffLimit, just to give an example). And then the only way to terminate a failing job is if it matches a Pod failure policy.\r\n\r\nJust thinking out loud.",
+      "createdAt": "2024-06-25T13:31:53Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2188979025",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6Ce-tD",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/wg batch",
+      "createdAt": "2024-06-25T14:44:34Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2189159235",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6C6UUx",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "Indeed, this is problematic for the reasons mentioned by Aldo. \r\n\r\nTo avoid race conditions I imagine we would like to have support for handling container restarts at the kubelet level. A step in this direction was proposed with [maxRestartTimes](https://github.com/kubernetes/enhancements/issues/3322). Then, kubelet would drive pod restarts until marking the pod terminal. At that point `podFailurePolicy` would take over.\r\n\r\nIt was also discussed under the Pod Failure Policy issue. In particular I propose how this could work in the [comment](https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1571643421).",
+      "createdAt": "2024-06-28T07:38:40Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2196325681",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6No34q",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle stale`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2024-09-26T08:33:22Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2376302122",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6RZvNX",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle rotten`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle rotten\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2024-10-26T09:13:49Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2439443287",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6SVKJT",
+      "author": {
+        "login": "alculquicondor"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "cc @mimowo ",
+      "createdAt": "2024-11-04T15:30:23Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2455020115",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6SkVrz",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "+1 for the issue, allowing to use PodFailurePolicy and restartPolicy: OnFailure would be quite valuable, but we need a KEP, because there are complications with the compatibility: https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2188979025.\r\n\r\nIn particular:\r\n1. risk of intinite backoff when using podFailurePolicy - because podFailurePolicy only inspects Failed or Succeeded pods\r\n2. backoffLimit when restartPolicy=OnFailure is intrinsically racy because Kubelet may restart many times until Job controller Reconciles to realize the limit is exceeded (this is not a big issue since this is a pre-existing problem)\r\n\r\nMy preferred path forward (but I might be missing some other solutions) which addresses both issues would be to support [maxRestartTimes](https://github.com/kubernetes/enhancements/issues/3322) in PodSpec, then we could safely enable `podFailurePolicy` when `restartPolicy=OnFailure` with `maxRestartTimes`.",
+      "createdAt": "2024-11-06T08:34:30Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2458999539",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6SkWEz",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "cc @atiratree @soltysh (sig-apps) and @SergeyKanzhelev (from sig-node) if you have some opinions here",
+      "createdAt": "2024-11-06T08:35:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2459001139",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6SlBHe",
+      "author": {
+        "login": "tenzen-y"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/cc\r\n",
+      "createdAt": "2024-11-06T09:59:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2459177438",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6SlBQD",
+      "author": {
+        "login": "tenzen-y"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-lifecycle rotten",
+      "createdAt": "2024-11-06T09:59:26Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2459177987",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6TlzVV",
+      "author": {
+        "login": "atiratree"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> My preferred path forward (but I might be missing some other solutions) which addresses both issues would be to support https://github.com/kubernetes/enhancements/issues/3322 in PodSpec, then we could safely enable podFailurePolicy when restartPolicy=OnFailure with maxRestartTimes.\r\n\r\n\r\nI think the direction sounds reasonable, but there are a lot of things to implement/iron out on the kubelet side to make the feature actually useful and deterministic.\r\n\r\nAs you mention in https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1571643421, `maxRestartTimes` itself is probably not enough and we may need `restartRules`, but:\r\n- it is quite unclear if we should/can change the resolution of pod's `.status.containerStatuses[*].restartCount`\r\n- if we don't have the `restartRules`, the job might run and fail multiple times with failure and take a long time, before we can actually notice it\r\n\r\nBoth measuring and not measuring the restarts has problems. The best solution would be to actually preserve all the old pod termination states, which is another chapter.\r\n",
+      "createdAt": "2024-11-14T11:55:19Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2476160341",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6eKUe2",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle stale`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2025-02-12T11:58:59Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2653505462",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6eU87g",
+      "author": {
+        "login": "tenzen-y"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-lifecycle stale",
+      "createdAt": "2025-02-13T11:21:00Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2656292576",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6eU_51",
+      "author": {
+        "login": "tenzen-y"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "> > My preferred path forward (but I might be missing some other solutions) which addresses both issues would be to support [kubernetes/enhancements#3322](https://github.com/kubernetes/enhancements/issues/3322) in PodSpec, then we could safely enable podFailurePolicy when restartPolicy=OnFailure with maxRestartTimes.\n> \n> I think the direction sounds reasonable, but there are a lot of things to implement/iron out on the kubelet side to make the feature actually useful and deterministic.\n> \n> As you mention in [kubernetes/enhancements#3329 (comment)](https://github.com/kubernetes/enhancements/issues/3329#issuecomment-1571643421), `maxRestartTimes` itself is probably not enough and we may need `restartRules`, but:\n> \n> * it is quite unclear if we should/can change the resolution of pod's `.status.containerStatuses[*].restartCount`\n> * if we don't have the `restartRules`, the job might run and fail multiple times with failure and take a long time, before we can actually notice it\n> \n> Both measuring and not measuring the restarts has problems. The best solution would be to actually preserve all the old pod termination states, which is another chapter.\n\nUhm, that's insightful. So, we may need to collaborate with sig-node?\n",
+      "createdAt": "2025-02-13T11:26:21Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2656304757",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6eVA6y",
+      "author": {
+        "login": "mimowo"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "cc @SergeyKanzhelev",
+      "createdAt": "2025-02-13T11:28:11Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2656308914",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6rqc_d",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle stale`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2025-05-14T12:27:24Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2880032733",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6xDIOw",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle rotten`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle rotten\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2025-06-13T13:24:17Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2970387376",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks6xFaNh",
+      "author": {
+        "login": "SergeyKanzhelev"
+      },
+      "authorAssociation": "MEMBER",
+      "body": "/remove-lifecycle rotten\n\nThis may still be desired. However this KEP: https://github.com/kubernetes/enhancements/issues/5307 will likely eliminate the immediate pressure",
+      "createdAt": "2025-06-13T17:05:32Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-2970985313",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks7DoG3L",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle stale`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle stale\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2025-09-11T17:52:35Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-3282070987",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks7KReUi",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough active contributors to adequately respond to all issues.\n\nThis bot triages un-triaged issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Mark this issue as fresh with `/remove-lifecycle rotten`\n- Close this issue with `/close`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/lifecycle rotten\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2025-10-11T18:38:44Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-3393578274",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks7Ra-t5",
+      "author": {
+        "login": "k8s-triage-robot"
+      },
+      "authorAssociation": "NONE",
+      "body": "The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.\n\nThis bot triages issues according to the following rules:\n- After 90d of inactivity, `lifecycle/stale` is applied\n- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n\nYou can:\n- Reopen this issue with `/reopen`\n- Mark this issue as fresh with `/remove-lifecycle rotten`\n- Offer to help out with [Issue Triage][1]\n\nPlease send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n\n/close not-planned\n\n[1]: https://www.kubernetes.dev/docs/guide/issue-triage/",
+      "createdAt": "2025-11-10T19:19:09Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-3513510777",
+      "viewerDidAuthor": false
+    },
+    {
+      "id": "IC_kwDOAToIks7Ra-0x",
+      "author": {
+        "login": "k8s-ci-robot"
+      },
+      "authorAssociation": "CONTRIBUTOR",
+      "body": "@k8s-triage-robot: Closing this issue, marking it as \"Not Planned\".\n\n<details>\n\nIn response to [this](https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-3513510777):\n\n>The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs.\n>\n>This bot triages issues according to the following rules:\n>- After 90d of inactivity, `lifecycle/stale` is applied\n>- After 30d of inactivity since `lifecycle/stale` was applied, `lifecycle/rotten` is applied\n>- After 30d of inactivity since `lifecycle/rotten` was applied, the issue is closed\n>\n>You can:\n>- Reopen this issue with `/reopen`\n>- Mark this issue as fresh with `/remove-lifecycle rotten`\n>- Offer to help out with [Issue Triage][1]\n>\n>Please send feedback to sig-contributor-experience at [kubernetes/community](https://github.com/kubernetes/community).\n>\n>/close not-planned\n>\n>[1]: https://www.kubernetes.dev/docs/guide/issue-triage/\n\n\nInstructions for interacting with me using PR comments are available [here](https://git.k8s.io/community/contributors/guide/pull-requests.md).  If you have questions or suggestions related to my behavior, please file an issue against the [kubernetes-sigs/prow](https://github.com/kubernetes-sigs/prow/issues/new?title=Prow%20issue:) repository.\n</details>",
+      "createdAt": "2025-11-10T19:19:15Z",
+      "includesCreatedEdit": false,
+      "isMinimized": false,
+      "minimizedReason": "",
+      "reactionGroups": [],
+      "url": "https://github.com/kubernetes/kubernetes/issues/125677#issuecomment-3513511217",
+      "viewerDidAuthor": false
+    }
+  ],
+  "createdAt": "2024-06-24T20:39:54Z",
+  "number": 125677,
+  "title": "Job API: Relax validation enforcing Pod Failure Policy is only compatible with pod restart policy of \"Never\"",
+  "url": "https://github.com/kubernetes/kubernetes/issues/125677"
+}
