@@ -1,0 +1,37 @@
+# State of the software before the engineering effort began.
+repository: https://github.com/kubernetes/kubernetes
+base_commit: e5d1dc953ce636886a7989378148eade97500a50
+base_commit_date: 2020-06-06T04:26:36Z
+selection_rule: last master commit before tracking issue enhancements#1847 opened (2020-06-06T05:44:27Z)
+alternative_bases:
+  - commit: 64f8bf24a6d74de9a42b10427ceb0e0ced304fea
+    why: controller code the KEP authors read on 2020-10-05 (T21 review thread)
+  - commit: cbf6e38bbda90a87b752f653743a5e3b738babfa
+    why: master just before the first implementation PR (99378) opened 2021-02-23
+toolchain:
+  go_mod: "1.13"
+  build_image: v1.13.9-5     # build/build-image/cross/VERSION
+fetch: |
+  git init k && cd k && git remote add origin https://github.com/kubernetes/kubernetes
+  git fetch --depth 1 origin e5d1dc953ce636886a7989378148eade97500a50 && git checkout FETCH_HEAD
+build: GOFLAGS=-mod=vendor go build ./pkg/controller/statefulset/ ./cmd/kube-controller-manager/
+test:  GOFLAGS=-mod=vendor go test ./pkg/controller/statefulset/
+verification:
+  host: darwin/arm64, go1.26.3
+  build: pass (12.6s)
+  test: pass (pkg/controller/statefulset)
+  not_run:
+    - hack/update-codegen.sh and make verify (historical toolchain)
+    - e2e (kind) at base commit
+related_state:
+  enhancements: https://github.com/kubernetes/enhancements   # KEP template as of 2020-06
+  docs_at_base:
+    - https://v1-18.docs.kubernetes.io/docs/concepts/workloads/controllers/statefulset/
+    - https://v1-18.docs.kubernetes.io/docs/concepts/storage/persistent-volumes/
+    - https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api_changes.md
+  parallel_features:
+    - KEP-1698 generic ephemeral inline volumes (enhancements#1698), alpha 1.19
+    - kubernetes#74374 storage protection vs StatefulSet PVC recreation (SIG Storage 2019)
+environment_constraints:
+  - PVC protection finalizer blocks PVC deletion while any pod uses it
+  - Garbage collector handles ownerReferences; blockOwnerDeletion semantics

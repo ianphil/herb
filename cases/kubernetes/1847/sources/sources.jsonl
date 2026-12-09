@@ -1,0 +1,139 @@
+{"file": "sources/backlog/enhancements-issue-1698.json", "type": "backlog", "kind": "issue", "number": 1698, "title": "generic ephemeral inline volumes", "url": "https://github.com/kubernetes/enhancements/issues/1698", "author": null, "created": "2020-04-17T15:27:06Z", "current_version_only": ["body"]}
+{"file": "sources/backlog/k8s-issue-74374.json", "type": "backlog", "kind": "issue", "number": 74374, "title": "Storage protection feature does not integrate well with StatefulSet PVC recreation", "url": "https://github.com/kubernetes/kubernetes/issues/74374", "author": null, "created": "2019-02-21T22:22:31Z", "current_version_only": ["body"]}
+{"file": "sources/commits/kubernetes-pr-116501.json", "type": "commits", "kind": "pr", "number": 116501, "title": "Graduate StatefulSetAutoDelete to beta", "url": "https://github.com/kubernetes/kubernetes/pull/116501", "author": "mattcary", "created": "2023-03-11T23:19:59Z", "current_version_only": ["body"]}
+{"file": "sources/commits/kubernetes-pr-128247.json", "type": "commits", "kind": "pr", "number": 128247, "title": "Promote StatefulSetAutoDeletePVC to stable in 1.32", "url": "https://github.com/kubernetes/kubernetes/pull/128247", "author": "mattcary", "created": "2024-10-21T22:55:03Z", "current_version_only": ["body"]}
+{"file": "sources/commits/kubernetes-pr-99378.json", "type": "commits", "kind": "pr", "number": 99378, "title": "StatefulSet PersistentVolumeClaimDeletePolicy", "url": "https://github.com/kubernetes/kubernetes/pull/99378", "author": "mattcary", "created": "2021-02-23T21:18:26Z", "current_version_only": ["body"]}
+{"file": "sources/commits/kubernetes-pr-99728.json", "type": "commits", "kind": "pr", "number": 99728, "title": "StatefulSet PVC auto-delete implementation", "url": "https://github.com/kubernetes/kubernetes/pull/99728", "author": "mattcary", "created": "2021-03-03T21:21:16Z", "current_version_only": ["body"]}
+{"file": "sources/docs/website-pr-26683.json", "type": "docs", "kind": "pr", "number": 26683, "title": "KEP 1847: Autodelete PVCs from StatefulSets)", "url": "https://github.com/kubernetes/website/pull/26683", "author": "mattcary", "created": "2021-02-23T17:32:41Z", "current_version_only": ["body"]}
+{"file": "sources/docs/website-pr-28251.json", "type": "docs", "kind": "pr", "number": 28251, "title": "Placeholder PR for KEP 1847", "url": "https://github.com/kubernetes/website/pull/28251", "author": "mattcary", "created": "2021-06-03T16:45:06Z", "current_version_only": ["body"]}
+{"file": "sources/docs/website-pr-30550.json", "type": "docs", "kind": "pr", "number": 30550, "title": "StatefulSetAutoDelete documentation", "url": "https://github.com/kubernetes/website/pull/30550", "author": "mattcary", "created": "2021-11-18T15:20:52Z", "current_version_only": ["body"]}
+{"file": "sources/docs/website-pr-39819.json", "type": "docs", "kind": "pr", "number": 39819, "title": "Feature blog for StatefulSet Autodelete beta graduation", "url": "https://github.com/kubernetes/website/pull/39819", "author": "mattcary", "created": "2023-03-06T20:17:22Z", "current_version_only": ["body"]}
+{"file": "sources/docs/website-pr-39926.json", "type": "docs", "kind": "pr", "number": 39926, "title": "Update StatefulSet set docs for autodelete graduation to beta", "url": "https://github.com/kubernetes/website/pull/39926", "author": "mattcary", "created": "2023-03-11T23:26:46Z", "current_version_only": ["body"]}
+{"file": "sources/docs/website-pr-48484.json", "type": "docs", "kind": "pr", "number": 48484, "title": "KEP-1847 v1.32 stable docs changesAutodelete 132", "url": "https://github.com/kubernetes/website/pull/48484", "author": "mattcary", "created": "2024-10-21T22:43:05Z", "current_version_only": ["body"]}
+{"file": "sources/experiments/kubernetes-pr-75163.json", "type": "experiments", "kind": "pr", "number": 75163, "title": "add OwnerReference for PVC created from PVC template in statefulset case", "url": "https://github.com/kubernetes/kubernetes/pull/75163", "author": "zhangxiaoyu-zidif", "created": "2019-03-08T08:05:12Z", "current_version_only": ["body"]}
+{"file": "sources/followups/k8s-issue-107487.json", "type": "followups", "kind": "issue", "number": 107487, "title": "persistentVolumeClaimRetentionPolicy blocks podManagementPolicy: Parallel", "url": "https://github.com/kubernetes/kubernetes/issues/107487", "author": "wsq704252212", "created": "2022-01-12T08:04:41Z", "current_version_only": ["body"]}
+{"file": "sources/followups/k8s-issue-113319.json", "type": "followups", "kind": "issue", "number": 113319, "title": "kube-controller-manager panic happend when add StatefulSetAutoDeletePVC feature gate and create statefuleset with volumeClaimTemplates", "url": "https://github.com/kubernetes/kubernetes/issues/113319", "author": "shuoshadow", "created": "2022-10-25T09:24:59Z", "current_version_only": ["body"]}
+{"file": "sources/followups/k8s-issue-114115.json", "type": "followups", "kind": "issue", "number": 114115, "title": "OwnerReferencesPermissionEnforcement admission blocks PVC autodeletion from StatefulSet", "url": "https://github.com/kubernetes/kubernetes/issues/114115", "author": "jsafrane", "created": "2022-11-24T13:40:45Z", "current_version_only": ["body"]}
+{"file": "sources/followups/k8s-issue-122400.json", "type": "followups", "kind": "issue", "number": 122400, "title": "StatefulSet Autodelete owner references should respect controller", "url": "https://github.com/kubernetes/kubernetes/issues/122400", "author": "mattcary", "created": "2023-12-19T23:51:31Z", "current_version_only": ["body"]}
+{"file": "sources/followups/k8s-issue-126919.json", "type": "followups", "kind": "issue", "number": 126919, "title": "StatefulSet PersistentVolumeClaimRetentionPolicy not deleting pods when `WhenScaled: Delete` is used", "url": "https://github.com/kubernetes/kubernetes/issues/126919", "author": "atiratree", "created": "2024-08-26T10:56:11Z", "current_version_only": ["body"]}
+{"file": "sources/followups/k8s-issue-127994.json", "type": "followups", "kind": "issue", "number": 127994, "title": "delete PVC created by statefulset on pod eviction", "url": "https://github.com/kubernetes/kubernetes/issues/127994", "author": "nrobert13", "created": "2024-10-11T06:13:09Z", "current_version_only": ["body"]}
+{"file": "sources/followups/kubernetes-pr-107443.json", "type": "followups", "kind": "pr", "number": 107443, "title": "Turn off informer for statefulset unit tests", "url": "https://github.com/kubernetes/kubernetes/pull/107443", "author": "mattcary", "created": "2022-01-10T05:30:09Z", "current_version_only": ["body"]}
+{"file": "sources/followups/kubernetes-pr-110612.json", "type": "followups", "kind": "pr", "number": 110612, "title": "Add TestAutodeleteOwnerRefs statefulset integration test", "url": "https://github.com/kubernetes/kubernetes/pull/110612", "author": "mattcary", "created": "2022-06-15T20:55:55Z", "current_version_only": ["body"]}
+{"file": "sources/followups/kubernetes-pr-111299.json", "type": "followups", "kind": "pr", "number": 111299, "title": "Add StatefulSet controller metrics", "url": "https://github.com/kubernetes/kubernetes/pull/111299", "author": "mattcary", "created": "2022-07-21T00:41:42Z", "current_version_only": ["body"]}
+{"file": "sources/followups/kubernetes-pr-111300.json", "type": "followups", "kind": "pr", "number": 111300, "title": "Move StatefulSetAutoDeletePVC feature gate to beta", "url": "https://github.com/kubernetes/kubernetes/pull/111300", "author": "mattcary", "created": "2022-07-21T00:45:20Z", "current_version_only": ["body"]}
+{"file": "sources/followups/kubernetes-pr-113270.json", "type": "followups", "kind": "pr", "number": 113270, "title": "Automatically recreate PVC for pending STS pod", "url": "https://github.com/kubernetes/kubernetes/pull/113270", "author": "rrangith", "created": "2022-10-21T20:56:51Z", "current_version_only": ["body"]}
+{"file": "sources/followups/kubernetes-pr-114116.json", "type": "followups", "kind": "pr", "number": 114116, "title": "Fix OwnerReferencesPermissionEnforcement complaints when autodeleting PVCs", "url": "https://github.com/kubernetes/kubernetes/pull/114116", "author": "jsafrane", "created": "2022-11-24T13:49:19Z", "current_version_only": ["body"]}
+{"file": "sources/followups/kubernetes-pr-114870.json", "type": "followups", "kind": "pr", "number": 114870, "title": "Avoid mutation of PVC in stateful set controller shared cache", "url": "https://github.com/kubernetes/kubernetes/pull/114870", "author": "mattcary", "created": "2023-01-06T01:01:29Z", "current_version_only": ["body"]}
+{"file": "sources/followups/kubernetes-pr-122499.json", "type": "followups", "kind": "pr", "number": 122499, "title": "Respect controllers on PVCs for retention policy", "url": "https://github.com/kubernetes/kubernetes/pull/122499", "author": "mattcary", "created": "2023-12-27T20:57:27Z", "current_version_only": ["body"]}
+{"file": "sources/followups/kubernetes-pr-126920.json", "type": "followups", "kind": "pr", "number": 126920, "title": "add missing RBAC to statefulset-controller for StatefulSetAutoDeletePVC feature", "url": "https://github.com/kubernetes/kubernetes/pull/126920", "author": "atiratree", "created": "2024-08-26T10:59:18Z", "current_version_only": ["body"]}
+{"file": "sources/followups/kubernetes-pr-127967.json", "type": "followups", "kind": "pr", "number": 127967, "title": "Add persistentVolumeClaimRetentionPolicy conformance test", "url": "https://github.com/kubernetes/kubernetes/pull/127967", "author": "mattcary", "created": "2024-10-09T16:33:27Z", "current_version_only": ["body"]}
+{"file": "sources/followups/kubernetes-pr-133684.json", "type": "followups", "kind": "pr", "number": 133684, "title": "Drop StatefulSetAutoDeletePVC after the feature GA-ed in 1.32", "url": "https://github.com/kubernetes/kubernetes/pull/133684", "author": "soltysh", "created": "2025-08-25T11:52:08Z", "current_version_only": ["body"]}
+{"file": "sources/proposals/enhancements-pr-1915.json", "type": "proposals", "kind": "pr", "number": 1915, "title": "KEP-1847: Auto remove PVCs created by StatefulSet", "url": "https://github.com/kubernetes/enhancements/pull/1915", "author": "kk-src", "created": "2020-07-30T15:55:17Z", "current_version_only": ["body"]}
+{"file": "sources/proposals/enhancements-pr-2440.json", "type": "proposals", "kind": "pr", "number": 2440, "title": "Autodelete StatefulSet PVCs", "url": "https://github.com/kubernetes/enhancements/pull/2440", "author": "mattcary", "created": "2021-02-06T02:57:20Z", "current_version_only": ["body"]}
+{"file": "sources/proposals/enhancements-pr-2715.json", "type": "proposals", "kind": "pr", "number": 2715, "title": "Update KEP 1847 for 1.22 milestone", "url": "https://github.com/kubernetes/enhancements/pull/2715", "author": "mattcary", "created": "2021-05-11T18:20:11Z", "current_version_only": ["body"]}
+{"file": "sources/proposals/enhancements-pr-2961.json", "type": "proposals", "kind": "pr", "number": 2961, "title": "KEP-1847:Update latest milestone to 1.23", "url": "https://github.com/kubernetes/enhancements/pull/2961", "author": "mattcary", "created": "2021-09-08T19:55:11Z", "current_version_only": ["body"]}
+{"file": "sources/proposals/enhancements-pr-3800.json", "type": "proposals", "kind": "pr", "number": 3800, "title": "1847: 1.27 beta update", "url": "https://github.com/kubernetes/enhancements/pull/3800", "author": "mattcary", "created": "2023-01-30T23:49:49Z", "current_version_only": ["body"]}
+{"file": "sources/proposals/enhancements-pr-4375.json", "type": "proposals", "kind": "pr", "number": 4375, "title": "KEP-1847: ownerRef controller update", "url": "https://github.com/kubernetes/enhancements/pull/4375", "author": "mattcary", "created": "2023-12-21T21:06:31Z", "current_version_only": ["body"]}
+{"file": "sources/proposals/enhancements-pr-4901.json", "type": "proposals", "kind": "pr", "number": 4901, "title": "KEP-1847: Promote statefulset autodelete feature to stable", "url": "https://github.com/kubernetes/enhancements/pull/4901", "author": "mattcary", "created": "2024-10-03T16:43:34Z", "current_version_only": ["body"]}
+{"file": "sources/requests/k8s-issue-55045.json", "type": "requests", "kind": "issue", "number": 55045, "title": "PVC created by statefulset will not be auto removed", "url": "https://github.com/kubernetes/kubernetes/issues/55045", "author": "liqlin2015", "created": "2017-11-03T04:26:49Z", "current_version_only": ["body"]}
+{"file": "sources/reviews/enhancements-pr-1915-inline.json", "type": "reviews", "kind": "review_comments", "count": 92}
+{"file": "sources/reviews/enhancements-pr-2440-inline.json", "type": "reviews", "kind": "review_comments", "count": 69}
+{"file": "sources/reviews/enhancements-pr-4901-inline.json", "type": "reviews", "kind": "review_comments", "count": 5}
+{"file": "sources/reviews/kubernetes-pr-116501-inline.json", "type": "reviews", "kind": "review_comments", "count": 5}
+{"file": "sources/reviews/kubernetes-pr-128247-inline.json", "type": "reviews", "kind": "review_comments", "count": 31}
+{"file": "sources/reviews/kubernetes-pr-75163-inline.json", "type": "reviews", "kind": "review_comments", "count": 5}
+{"file": "sources/reviews/kubernetes-pr-99378-inline.json", "type": "reviews", "kind": "review_comments", "count": 140}
+{"file": "sources/reviews/kubernetes-pr-99728-inline.json", "type": "reviews", "kind": "review_comments", "count": 116}
+{"file": "sources/tracking/enhancements-issue-1847.json", "type": "tracking", "kind": "issue", "number": 1847, "title": "Auto remove PVCs created by StatefulSet", "url": "https://github.com/kubernetes/enhancements/issues/1847", "author": "kk-src", "created": "2020-06-06T05:44:27Z", "current_version_only": ["body"]}
+{"file": "sources/reviews/kubernetes-pr-99378-timeline.json", "type": "reviews", "kind": "pr_timeline"}
+{"file": "sources/reviews/kubernetes-pr-99728-timeline.json", "type": "reviews", "kind": "pr_timeline"}
+{"file": "sources/commits/pr-107443/f2861d787639.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-110612/3af09ab04a67.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-113270/2f0eb543c74e.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-113270/392cd5ce8c62.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-113270/3cf636b22e0a.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-113270/8924b58e2c69.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-113270/c1cc18ccd5f7.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-113270/e6a90aa48a1e.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-114116/ebc5b208ae63.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-114870/ed18ab54ba99.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-116501/1d6df8233cb3.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-122499/d386d6880e57.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-126920/55efd85c10e4.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-128247/50362ac7d08e.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-99378/0feba0c4eec8.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-99378/b259686b367f.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-99378/e4e735cd1cf6.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-99728/0f5ffe6cf82c.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-99728/53b3a6c1d9b6.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-99728/98c37f9e2a73.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-99728/bce87a3e4fda.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/commits/pr-99728/f1d5d4df5a78.patch", "type": "commits", "kind": "patch"}
+{"file": "sources/proposals/kep-revisions/2021-02-05-f67deec2-README.md", "type": "proposals", "kind": "kep_revision", "date": "2021-02-05", "commit": "f67deec2"}
+{"file": "sources/proposals/kep-revisions/2021-04-27-c5b9e31f-README.md", "type": "proposals", "kind": "kep_revision", "date": "2021-04-27", "commit": "c5b9e31f"}
+{"file": "sources/proposals/kep-revisions/2021-05-11-6f5256de-README.md", "type": "proposals", "kind": "kep_revision", "date": "2021-05-11", "commit": "6f5256de"}
+{"file": "sources/proposals/kep-revisions/2021-09-08-9e95cee5-README.md", "type": "proposals", "kind": "kep_revision", "date": "2021-09-08", "commit": "9e95cee5"}
+{"file": "sources/proposals/kep-revisions/2021-12-01-6fefe5b8-README.md", "type": "proposals", "kind": "kep_revision", "date": "2021-12-01", "commit": "6fefe5b8"}
+{"file": "sources/proposals/kep-revisions/2022-01-27-289d18c3-README.md", "type": "proposals", "kind": "kep_revision", "date": "2022-01-27", "commit": "289d18c3"}
+{"file": "sources/proposals/kep-revisions/2022-09-21-74555e9f-README.md", "type": "proposals", "kind": "kep_revision", "date": "2022-09-21", "commit": "74555e9f"}
+{"file": "sources/proposals/kep-revisions/2022-09-27-6cacc4bc-README.md", "type": "proposals", "kind": "kep_revision", "date": "2022-09-27", "commit": "6cacc4bc"}
+{"file": "sources/proposals/kep-revisions/2023-01-30-bfc861e1-README.md", "type": "proposals", "kind": "kep_revision", "date": "2023-01-30", "commit": "bfc861e1"}
+{"file": "sources/proposals/kep-revisions/2023-02-06-7aa1cbb1-README.md", "type": "proposals", "kind": "kep_revision", "date": "2023-02-06", "commit": "7aa1cbb1"}
+{"file": "sources/proposals/kep-revisions/2023-02-08-2b4d003d-README.md", "type": "proposals", "kind": "kep_revision", "date": "2023-02-08", "commit": "2b4d003d"}
+{"file": "sources/proposals/kep-revisions/2023-12-21-a381e9f0-README.md", "type": "proposals", "kind": "kep_revision", "date": "2023-12-21", "commit": "a381e9f0"}
+{"file": "sources/proposals/kep-revisions/2024-01-24-a6dd9a27-README.md", "type": "proposals", "kind": "kep_revision", "date": "2024-01-24", "commit": "a6dd9a27"}
+{"file": "sources/proposals/kep-revisions/2024-10-03-b4e4d164-README.md", "type": "proposals", "kind": "kep_revision", "date": "2024-10-03", "commit": "b4e4d164"}
+{"file": "sources/proposals/kep-revisions/2024-10-10-4c3b0f53-README.md", "type": "proposals", "kind": "kep_revision", "date": "2024-10-10", "commit": "4c3b0f53"}
+{"file": "sources/proposals/kep-revisions/2024-12-13-b00f63a5-README.md", "type": "proposals", "kind": "kep_revision", "date": "2024-12-13", "commit": "b00f63a5"}
+{"file": "sources/proposals/pr1915-revisions/2020-07-30-13f1c050-README.md", "type": "proposals", "kind": "kep_revision", "date": "2020-07-30", "commit": "13f1c050"}
+{"file": "sources/proposals/pr1915-revisions/2020-10-09-48247293-README.md", "type": "proposals", "kind": "kep_revision", "date": "2020-10-09", "commit": "48247293"}
+{"file": "sources/proposals/pr1915-revisions/2020-10-09-9a42a947-README.md", "type": "proposals", "kind": "kep_revision", "date": "2020-10-09", "commit": "9a42a947"}
+{"file": "sources/commits/kubernetes-pr-110612.diff", "type": "commits", "kind": "artifact", "covered_by": "sources/followups/kubernetes-pr-110612.json"}
+{"file": "sources/commits/kubernetes-pr-114116.diff", "type": "commits", "kind": "artifact", "covered_by": "sources/followups/kubernetes-pr-114116.json"}
+{"file": "sources/commits/kubernetes-pr-114870.diff", "type": "commits", "kind": "artifact", "covered_by": "sources/followups/kubernetes-pr-114870.json"}
+{"file": "sources/commits/kubernetes-pr-116501.diff", "type": "commits", "kind": "artifact", "covered_by": "sources/commits/kubernetes-pr-116501.json"}
+{"file": "sources/commits/kubernetes-pr-122499.diff", "type": "commits", "kind": "artifact", "covered_by": "sources/followups/kubernetes-pr-122499.json"}
+{"file": "sources/commits/kubernetes-pr-126920.diff", "type": "commits", "kind": "artifact", "covered_by": "sources/followups/kubernetes-pr-126920.json"}
+{"file": "sources/commits/kubernetes-pr-128247.diff", "type": "commits", "kind": "artifact", "covered_by": "sources/commits/kubernetes-pr-128247.json"}
+{"file": "sources/commits/kubernetes-pr-99378.diff", "type": "commits", "kind": "artifact", "covered_by": "sources/commits/kubernetes-pr-99378.json"}
+{"file": "sources/commits/kubernetes-pr-99728.diff", "type": "commits", "kind": "artifact", "covered_by": "sources/commits/kubernetes-pr-99728.json"}
+{"file": "sources/commits/pr-107443/commits.json", "type": "commits", "kind": "artifact", "covered_by": "sources/followups/kubernetes-pr-107443.json"}
+{"file": "sources/commits/pr-110612/commits.json", "type": "commits", "kind": "artifact", "covered_by": "sources/followups/kubernetes-pr-110612.json"}
+{"file": "sources/commits/pr-113270/commits.json", "type": "commits", "kind": "artifact", "covered_by": "sources/followups/kubernetes-pr-113270.json"}
+{"file": "sources/commits/pr-114116/commits.json", "type": "commits", "kind": "artifact", "covered_by": "sources/followups/kubernetes-pr-114116.json"}
+{"file": "sources/commits/pr-114870/commits.json", "type": "commits", "kind": "artifact", "covered_by": "sources/followups/kubernetes-pr-114870.json"}
+{"file": "sources/commits/pr-116501/commits.json", "type": "commits", "kind": "artifact", "covered_by": "sources/commits/kubernetes-pr-116501.json"}
+{"file": "sources/commits/pr-122499/commits.json", "type": "commits", "kind": "artifact", "covered_by": "sources/followups/kubernetes-pr-122499.json"}
+{"file": "sources/commits/pr-126920/commits.json", "type": "commits", "kind": "artifact", "covered_by": "sources/followups/kubernetes-pr-126920.json"}
+{"file": "sources/commits/pr-128247/commits.json", "type": "commits", "kind": "artifact", "covered_by": "sources/commits/kubernetes-pr-128247.json"}
+{"file": "sources/commits/pr-99378/commits.json", "type": "commits", "kind": "artifact", "covered_by": "sources/commits/kubernetes-pr-99378.json"}
+{"file": "sources/commits/pr-99728/commits.json", "type": "commits", "kind": "artifact", "covered_by": "sources/commits/kubernetes-pr-99728.json"}
+{"file": "sources/discussions/sig-apps-meeting-notes.txt", "type": "discussions", "kind": "artifact", "covered_by": "events: meeting_agenda_item"}
+{"file": "sources/docs/changelog-1.22.txt", "type": "docs", "kind": "artifact", "covered_by": "release events (T38/T46/T52) and linked PRs"}
+{"file": "sources/docs/changelog-1.23.txt", "type": "docs", "kind": "artifact", "covered_by": "release events (T38/T46/T52) and linked PRs"}
+{"file": "sources/docs/changelog-1.25.txt", "type": "docs", "kind": "artifact", "covered_by": "release events (T38/T46/T52) and linked PRs"}
+{"file": "sources/docs/changelog-1.26.txt", "type": "docs", "kind": "artifact", "covered_by": "release events (T38/T46/T52) and linked PRs"}
+{"file": "sources/docs/changelog-1.27.txt", "type": "docs", "kind": "artifact", "covered_by": "release events (T38/T46/T52) and linked PRs"}
+{"file": "sources/docs/changelog-1.31.txt", "type": "docs", "kind": "artifact", "covered_by": "release events (T38/T46/T52) and linked PRs"}
+{"file": "sources/docs/changelog-1.32.txt", "type": "docs", "kind": "artifact", "covered_by": "release events (T38/T46/T52) and linked PRs"}
+{"file": "sources/experiments/kubernetes-pr-75163.diff", "type": "experiments", "kind": "artifact", "covered_by": "sources/experiments/kubernetes-pr-75163.json"}
+{"file": "sources/proposals/kep-revisions/2021-02-05-f67deec2-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2021-02-05-f67deec2-README.md"}
+{"file": "sources/proposals/kep-revisions/2021-04-27-c5b9e31f-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2021-04-27-c5b9e31f-README.md"}
+{"file": "sources/proposals/kep-revisions/2021-05-11-6f5256de-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2021-05-11-6f5256de-README.md"}
+{"file": "sources/proposals/kep-revisions/2021-09-08-9e95cee5-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2021-09-08-9e95cee5-README.md"}
+{"file": "sources/proposals/kep-revisions/2021-12-01-6fefe5b8-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2021-12-01-6fefe5b8-README.md"}
+{"file": "sources/proposals/kep-revisions/2022-01-27-289d18c3-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2022-01-27-289d18c3-README.md"}
+{"file": "sources/proposals/kep-revisions/2022-09-21-74555e9f-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2022-09-21-74555e9f-README.md"}
+{"file": "sources/proposals/kep-revisions/2022-09-27-6cacc4bc-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2022-09-27-6cacc4bc-README.md"}
+{"file": "sources/proposals/kep-revisions/2023-01-30-bfc861e1-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2023-01-30-bfc861e1-README.md"}
+{"file": "sources/proposals/kep-revisions/2023-02-06-7aa1cbb1-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2023-02-06-7aa1cbb1-README.md"}
+{"file": "sources/proposals/kep-revisions/2023-02-08-2b4d003d-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2023-02-08-2b4d003d-README.md"}
+{"file": "sources/proposals/kep-revisions/2023-12-21-a381e9f0-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2023-12-21-a381e9f0-README.md"}
+{"file": "sources/proposals/kep-revisions/2024-01-24-a6dd9a27-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2024-01-24-a6dd9a27-README.md"}
+{"file": "sources/proposals/kep-revisions/2024-10-03-b4e4d164-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2024-10-03-b4e4d164-README.md"}
+{"file": "sources/proposals/kep-revisions/2024-10-10-4c3b0f53-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2024-10-10-4c3b0f53-README.md"}
+{"file": "sources/proposals/kep-revisions/2024-12-13-b00f63a5-kep.yaml", "type": "proposals", "kind": "artifact", "covered_by": "sources/proposals/kep-revisions/2024-12-13-b00f63a5-README.md"}
+{"file": "sources/tests/alpha/pkg_controller_statefulset_stateful_set_control_test.go", "type": "tests", "kind": "artifact", "covered_by": "sources/commits/kubernetes-pr-99728.json"}
+{"file": "sources/tests/alpha/test_e2e_apps_statefulset.go", "type": "tests", "kind": "artifact", "covered_by": "sources/commits/kubernetes-pr-99728.json"}
+{"file": "sources/tests/ga/test_e2e_apps_statefulset.go", "type": "tests", "kind": "artifact", "covered_by": "sources/commits/kubernetes-pr-128247.json"}
+{"file": "sources/tests/ga/test_integration_statefulset_statefulset_test.go", "type": "tests", "kind": "artifact", "covered_by": "sources/commits/kubernetes-pr-128247.json"}

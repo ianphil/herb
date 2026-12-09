@@ -4,26 +4,27 @@ kep: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-a
 tracking_issue: https://github.com/kubernetes/enhancements/issues/1847
 origin_issue: https://github.com/kubernetes/kubernetes/issues/55045
 sigs: [sig-apps, sig-storage]
-status: draft-first-pass
+status: replay-v1
 boundaries:
-  problem_known: 2017-11-03T04:26:49Z
-  replay_start: 2020-06-06T05:44:27Z     # tracking issue opened
-  alpha: 2021-11-18T11:37:03Z            # v1.23
-  beta: 2023-03-14                       # v1.27
-  ga: 2024-11-07T22:20:43Z               # v1.32
-  history_cutoff: 2025-08-25             # feature gate removed
+  problem_known: 2017-11-03T04:26:49Z    # T01
+  effort_start: 2020-06-06T05:44:27Z     # T16
+  implementation_start: 2021-02-23T21:18:26Z  # T30
+  alpha: 2021-11-18                      # T38, v1.23
+  beta: 2023-03-14                       # T46, v1.27
+  ga: 2024-11-07                         # T52, v1.32
+  history_cutoff: 2025-08-25             # feature gate removed (kubernetes#133684)
 repositories:
   kubernetes/kubernetes:
-    base_commit: e5d1dc953ce636886a7989378148eade97500a50
-    ga_commit: 3300aa1783b6663f8b2dcd8e8a8af3728b825731
+    base: e5d1dc953ce636886a7989378148eade97500a50
+    alpha_merge: b8af116327cd5d8e5411cbac04e7d4d11d22485d
+    ga_merge: 3300aa1783b6663f8b2dcd8e8a8af3728b825731
   kubernetes/enhancements:
     kep_first_merged: f67deec28b69092c41a4355aef209c9327e9faa6
-replay:
-  environment: replay/environment.yaml
-  problem: replay/problem.md
-  constraints: replay/constraints.md
-  events: [E01, E02, E03, E04, E05, E06, E07]
-evaluation:
-  criteria: evaluation/criteria.md
-  functional: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13]
-  compatibility: [C1, C2, C3, C4, C5, C6, C7, C8]
+files:
+  baseline: baseline.yaml
+  events: events.jsonl
+  timeline: timeline.jsonl
+  narrative: narrative.md
+  report: case-report.md
+  sources: sources/sources.jsonl
+regenerate: python3 build_events.py && python3 build_timeline.py
