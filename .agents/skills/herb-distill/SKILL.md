@@ -1,7 +1,10 @@
 ---
 name: herb-distill
-description: Distill one HERB human replay into a shared, solution-free brief and a private evaluator record for a matched 3x vs. SSSF trial.
-disable-model-invocation: true
+description: Distill one HERB human replay into a shared, solution-free brief and a private evaluator record for a matched 3x vs. SSSF trial. Use only when the Operator explicitly asks to distill a named HERB case for a trial; never invoke it while collecting or validating replays.
+compatibility: Requires a completed herb-kubernetes case (cases/kubernetes/<kep>/), git, and go to verify the base checkout.
+metadata:
+  version: "0.6.0"
+  invocation: operator-only
 ---
 
 # Distill a HERB case
