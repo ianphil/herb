@@ -27,6 +27,10 @@ verification:
 alternative_bases:
 - commit: e7bae9df81f9499b09352161aaaa90ea3dcea19c
   why: master just before the first implementation PR (108233) opened 2022-02-20, after the alpha KEP merged
+- commit: 2210c9ca591f58dd3c563a43c6422420e07f97be
+  date: '2021-09-27T20:59:56Z'
+  why: 'last master commit before kubernetes#105296 (first behavior-change proposal); verified 2026-12-09: pkg build + eviction/disruption
+    unit tests pass, no solution symbols'
 related_state:
   docs_at_base:
   - https://v1-22.docs.kubernetes.io/docs/concepts/workloads/pods/disruptions/
