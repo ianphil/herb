@@ -71,7 +71,7 @@ Totals: 96 sources, 995 events (886 non-bot), 26 moments, 4 missing entries. Col
 
 ## Distillation dry run (herb-distill, 2026-12-09)
 
-`herb-distill` was run end to end on this case. The output went outside the repo: the brief to `/tmp/herb-trials/3017/builder/` and the evaluator record to `/tmp/herb-trials/3017/evaluator/`. Neither has had operator approval, so neither is frozen.
+`herb-distill` was run on this case, and the packet was revised after the 3x agent reviewed it (skill v0.8.0). It lives outside the repo under neutral paths: `builders/p07/brief.md`, and `operator/p07/{evaluator.md,run-record.md}`. It is a draft awaiting Operator approval; the seed repo, the environment smoke tests and the harness validation are all pending.
 
 - **Cutoff:** 2021-09-27T21:11:41Z, just before #105296 (the first public behavior-change proposal).
 - **Starting commit:** `2210c9ca` (2021-09-27), not the replay's `1e02fc05`, which postdates the cutoff and the #105296 debate. It builds and the tests pass, and it contains no solution symbols.

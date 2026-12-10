@@ -3,7 +3,7 @@ name: herb-kubernetes
 description: Reconstruct the engineering history of a Kubernetes enhancement (KEP) into a HERB human replay, a time-indexed record of issues, KEP revisions, design alternatives, PR reviews, commits, decisions, delays, releases, and defects. Use when selecting, collecting, building, or validating a HERB case from kubernetes/enhancements and kubernetes/kubernetes history.
 compatibility: Requires uv, git, gh (authenticated), curl, go, and internet access to GitHub, Google Docs, and raw.githubusercontent.com.
 metadata:
-  version: "0.7.0"
+  version: "0.8.0"
 ---
 
 # HERB: Kubernetes human replay
