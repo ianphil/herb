@@ -9,10 +9,10 @@ metadata:
 
 # Distill a HERB case
 
-**Same problem, not the same solution.** Read one case and write three files from the templates below. Use a neutral case ID (for example `P-07`) in builder-visible text and paths. Store the packet outside the repos, under separate access roots agreed with the Operator:
+**Same problem, not the same solution.** Read one case and write three files from the templates below. Use a neutral case ID (for example `P-07`) in builder-visible text and paths. Default to `~/src/herb-trials/` for durable packet storage outside the repos. Create the root and private Operator directory with owner-only access. Use a different durable root only if the Operator requests one. Paths relative to the root:
 
 - `builders/<id>/brief.md`: the only packet file both builders receive, byte-identical.
-- `operator/<id>/evaluator.md` and `operator/<id>/run-record.md`: private; builders must not be able to read these files or the replay. A sibling directory is not an access boundary.
+- `operator/<id>/evaluator.md` and `operator/<id>/run-record.md`: private; keep evaluator evidence here and out of Git. Hand builders only a copy of the brief, never the trial root. Separate folders and owner-only permissions do not isolate builders running as the same user.
 
 Use `manifest.yaml`, `baseline.yaml`, `timeline.jsonl`, `events.jsonl`, `narrative.md`, `case-report.md` and `sources/` as case evidence. See the [replay schema](../herb-kubernetes/references/SCHEMA.md) for field meanings. Leave the replay unchanged. Do not stage the seed, run the harness, or launch either workflow.
 
