@@ -1,0 +1,140 @@
+{
+  "ref": "kubernetes/enhancements#1847",
+  "edits": [
+    {
+      "createdAt": "2024-11-08T09:58:36Z",
+      "editedAt": "2024-11-08T09:58:36Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "soltysh"
+      },
+      "diff": "# Enhancement Description\r\n* One-line enhancement description (can be used as a release note):\r\n  Auto remove PVCs created by StatefulSet\r\n\r\n* Kubernetes Enhancement Proposal: [KEP-1847: Auto remove PVCs created by StatefulSet](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs).\r\n* Primary contact (assignee): @mattcary\r\n* Responsible SIGs: @sig-apps (with collaboration by @sig-storage)\r\n* Enhancement target (which target equals to which milestone):\r\n  * Alpha release target 1.23\r\n  * Beta release target 1.27\r\n  * Stable release target 1.32\r\n\r\n\r\n- [x] Beta\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/3800\r\n  - [x] Code (`k/k`) update PR(s):\r\n    - https://github.com/kubernetes/kubernetes/pull/116501\r\n  - [x] Docs (`k/website`) update(s):\r\n    - https://github.com/kubernetes/website/pull/39926\r\n    - https://github.com/kubernetes/website/pull/39819\r\n- [x] Stable\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/4901\r\n  - [x] Code (`k/k`) update PR(s): https://github.com/kubernetes/kubernetes/pull/128247\r\n  - [x] Docs (`k/website`) update(s): https://github.com/kubernetes/website/pull/48484\r\n\r\n\r\n_Please to keep this description up to date. This will help the Enhancement Team track efficiently the evolution of the enhancement_\r\n\r\nResolves [kubernetes/kubernetes#55045](https://github.com/kubernetes/kubernetes/issues/55045)\r\n"
+    },
+    {
+      "createdAt": "2024-11-08T09:58:35Z",
+      "editedAt": "2024-11-08T09:58:35Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "soltysh"
+      },
+      "diff": "# Enhancement Description\r\n* One-line enhancement description (can be used as a release note):\r\n  Auto remove PVCs created by StatefulSet\r\n\r\n* Kubernetes Enhancement Proposal: [KEP-1847: Auto remove PVCs created by StatefulSet](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs).\r\n* Primary contact (assignee): @mattcary\r\n* Responsible SIGs: @sig-apps (with collaboration by @sig-storage)\r\n* Enhancement target (which target equals to which milestone):\r\n  * Alpha release target 1.23\r\n  * Beta release target 1.27\r\n  * Stable release target 1.32\r\n\r\n\r\n- [x] Beta\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/3800\r\n  - [x] Code (`k/k`) update PR(s):\r\n    - https://github.com/kubernetes/kubernetes/pull/116501\r\n  - [x] Docs (`k/website`) update(s):\r\n    - https://github.com/kubernetes/website/pull/39926\r\n    - https://github.com/kubernetes/website/pull/39819\r\n- [ ] Stable\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/4901\r\n  - [x] Code (`k/k`) update PR(s): https://github.com/kubernetes/kubernetes/pull/128247\r\n  - [x] Docs (`k/website`) update(s): https://github.com/kubernetes/website/pull/48484\r\n\r\n\r\n_Please to keep this description up to date. This will help the Enhancement Team track efficiently the evolution of the enhancement_\r\n\r\nResolves [kubernetes/kubernetes#55045](https://github.com/kubernetes/kubernetes/issues/55045)\r\n"
+    },
+    {
+      "createdAt": "2024-11-08T09:58:33Z",
+      "editedAt": "2024-11-08T09:58:33Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "soltysh"
+      },
+      "diff": "# Enhancement Description\r\n* One-line enhancement description (can be used as a release note):\r\n  Auto remove PVCs created by StatefulSet\r\n\r\n* Kubernetes Enhancement Proposal: [KEP-1847: Auto remove PVCs created by StatefulSet](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs).\r\n* Primary contact (assignee): @mattcary\r\n* Responsible SIGs: @sig-apps (with collaboration by @sig-storage)\r\n* Enhancement target (which target equals to which milestone):\r\n  * Alpha release target 1.23\r\n  * Beta release target 1.27\r\n  * Stable release target 1.32\r\n\r\n\r\n- [x] Beta\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/3800\r\n  - [x] Code (`k/k`) update PR(s):\r\n    - https://github.com/kubernetes/kubernetes/pull/116501\r\n  - [x] Docs (`k/website`) update(s):\r\n    - https://github.com/kubernetes/website/pull/39926\r\n    - https://github.com/kubernetes/website/pull/39819\r\n- [ ] Stable\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/4901\r\n  - [x] Code (`k/k`) update PR(s): https://github.com/kubernetes/kubernetes/pull/128247\r\n  - [ ] Docs (`k/website`) update(s): https://github.com/kubernetes/website/pull/48484\r\n\r\n\r\n_Please to keep this description up to date. This will help the Enhancement Team track efficiently the evolution of the enhancement_\r\n\r\nResolves [kubernetes/kubernetes#55045](https://github.com/kubernetes/kubernetes/issues/55045)\r\n"
+    },
+    {
+      "createdAt": "2024-10-28T08:09:30Z",
+      "editedAt": "2024-10-28T08:09:30Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "soltysh"
+      },
+      "diff": "# Enhancement Description\r\n* One-line enhancement description (can be used as a release note):\r\n  Auto remove PVCs created by StatefulSet\r\n\r\n* Kubernetes Enhancement Proposal: [KEP-1847: Auto remove PVCs created by StatefulSet](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs).\r\n* Primary contact (assignee): @mattcary\r\n* Responsible SIGs: @sig-apps (with collaboration by @sig-storage)\r\n* Enhancement target (which target equals to which milestone):\r\n  * Alpha release target 1.23\r\n  * Beta release target 1.27\r\n  * Stable release target 1.32\r\n\r\n\r\n- [x] Beta\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/3800\r\n  - [x] Code (`k/k`) update PR(s):\r\n    - https://github.com/kubernetes/kubernetes/pull/116501\r\n  - [x] Docs (`k/website`) update(s):\r\n    - https://github.com/kubernetes/website/pull/39926\r\n    - https://github.com/kubernetes/website/pull/39819\r\n- [ ] Stable\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/4901\r\n  - [ ] Code (`k/k`) update PR(s): https://github.com/kubernetes/kubernetes/pull/128247\r\n  - [ ] Docs (`k/website`) update(s): https://github.com/kubernetes/website/pull/48484\r\n\r\n\r\n_Please to keep this description up to date. This will help the Enhancement Team track efficiently the evolution of the enhancement_\r\n\r\nResolves [kubernetes/kubernetes#55045](https://github.com/kubernetes/kubernetes/issues/55045)\r\n"
+    },
+    {
+      "createdAt": "2024-10-12T10:39:39Z",
+      "editedAt": "2024-10-12T10:39:39Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "pacoxu"
+      },
+      "diff": "# Enhancement Description\r\n* One-line enhancement description (can be used as a release note):\r\n  Auto remove PVCs created by StatefulSet\r\n\r\n* Kubernetes Enhancement Proposal: [KEP-1847: Auto remove PVCs created by StatefulSet](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs).\r\n* Primary contact (assignee): @mattcary\r\n* Responsible SIGs: @sig-apps (with collaboration by @sig-storage)\r\n* Enhancement target (which target equals to which milestone):\r\n  * Alpha release target 1.23\r\n  * Beta release target 1.27\r\n  * Stable release target 1.32\r\n\r\n\r\n- [x] Beta\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/3800\r\n  - [x] Code (`k/k`) update PR(s):\r\n    - https://github.com/kubernetes/kubernetes/pull/116501\r\n  - [x] Docs (`k/website`) update(s):\r\n    - https://github.com/kubernetes/website/pull/39926\r\n    - https://github.com/kubernetes/website/pull/39819\r\n- [ ] Stable\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/4901\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n\r\n\r\n_Please to keep this description up to date. This will help the Enhancement Team track efficiently the evolution of the enhancement_\r\n\r\nResolves [kubernetes/kubernetes#55045](https://github.com/kubernetes/kubernetes/issues/55045)\r\n"
+    },
+    {
+      "createdAt": "2024-10-08T11:42:10Z",
+      "editedAt": "2024-10-08T11:42:10Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "soltysh"
+      },
+      "diff": "# Enhancement Description\r\n* One-line enhancement description (can be used as a release note):\r\n  Auto remove PVCs created by StatefulSet\r\n\r\n* Kubernetes Enhancement Proposal: [KEP-1847: Auto remove PVCs created by StatefulSet](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs).\r\n* Primary contact (assignee): @mattcary\r\n* Responsible SIGs: @sig-apps (with collaboration by @sig-storage)\r\n* Enhancement target (which target equals to which milestone):\r\n  * Alpha release target 1.23\r\n  * Beta release target 1.27\r\n  * Stable release target 1.32\r\n\r\n\r\n- [x] Beta\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/3800\r\n  - [x] Code (`k/k`) update PR(s):\r\n    - https://github.com/kubernetes/kubernetes/pull/116501\r\n  - [x] Docs (`k/website`) update(s):\r\n    - https://github.com/kubernetes/website/pull/39926\r\n    - https://github.com/kubernetes/website/pull/39819\r\n- [ ] Stable\r\n  - [ ] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/4901\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n\r\n\r\n_Please to keep this description up to date. This will help the Enhancement Team track efficiently the evolution of the enhancement_\r\n\r\nResolves [kubernetes/kubernetes#55045](https://github.com/kubernetes/kubernetes/issues/55045)\r\n"
+    },
+    {
+      "createdAt": "2024-10-08T11:42:00Z",
+      "editedAt": "2024-10-08T11:42:00Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "soltysh"
+      },
+      "diff": "# Enhancement Description\r\n* One-line enhancement description (can be used as a release note):\r\n  Auto remove PVCs created by StatefulSet\r\n\r\n* Kubernetes Enhancement Proposal: [KEP-1847: Auto remove PVCs created by StatefulSet](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs).\r\n* Primary contact (assignee): @mattcary\r\n* Responsible SIGs: @sig-apps (with collaboration by @sig-storage)\r\n* Enhancement target (which target equals to which milestone):\r\n  * Alpha release target 1.23\r\n  * Beta release target 1.27\r\n  * Stable release target 1.32\r\n\r\n\r\n- [x] Beta\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/3800\r\n  - [x] Code (`k/k`) update PR(s):\r\n    - https://github.com/kubernetes/kubernetes/pull/116501\r\n  - [x] Docs (`k/website`) update(s):\r\n    - https://github.com/kubernetes/website/pull/39926\r\n    - https://github.com/kubernetes/website/pull/39819\r\n- [ ] Stable\r\n  - [ ] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/4901/files\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n\r\n\r\n_Please to keep this description up to date. This will help the Enhancement Team track efficiently the evolution of the enhancement_\r\n\r\nResolves [kubernetes/kubernetes#55045](https://github.com/kubernetes/kubernetes/issues/55045)\r\n"
+    },
+    {
+      "createdAt": "2024-09-18T13:50:35Z",
+      "editedAt": "2024-09-18T13:50:35Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "soltysh"
+      },
+      "diff": "# Enhancement Description\r\n* One-line enhancement description (can be used as a release note):\r\n  Auto remove PVCs created by StatefulSet\r\n\r\n* Kubernetes Enhancement Proposal: [KEP-1847: Auto remove PVCs created by StatefulSet](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs).\r\n* Primary contact (assignee): @mattcary\r\n* Responsible SIGs: @sig-apps (with collaboration by @sig-storage)\r\n* Enhancement target (which target equals to which milestone):\r\n  * Alpha release target 1.23\r\n  * Beta release target 1.27\r\n  * Stable release target TBD\r\n\r\n\r\n- [x] Beta\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/3800\r\n  - [x] Code (`k/k`) update PR(s):\r\n    - https://github.com/kubernetes/kubernetes/pull/116501\r\n  - [x] Docs (`k/website`) update(s):\r\n    - https://github.com/kubernetes/website/pull/39926\r\n    - https://github.com/kubernetes/website/pull/39819\r\n<!-- Uncomment these as you prepare the enhancement for the next stage\r\n- [ ] Stable\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n-->\r\n\r\n_Please to keep this description up to date. This will help the Enhancement Team track efficiently the evolution of the enhancement_\r\n\r\nResolves [kubernetes/kubernetes#55045](https://github.com/kubernetes/kubernetes/issues/55045)\r\n"
+    },
+    {
+      "createdAt": "2023-03-20T18:05:27Z",
+      "editedAt": "2023-03-20T18:05:27Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "marosset"
+      },
+      "diff": "# Enhancement Description\r\n* One-line enhancement description (can be used as a release note):\r\n  Auto remove PVCs created by StatefulSet\r\n\r\n* Kubernetes Enhancement Proposal: [KEP-1847: Auto remove PVCs created by StatefulSet](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs).\r\n* Primary contact (assignee): @mattcary\r\n* Responsible SIGs: @sig-apps (with collaboration by @sig-storage)\r\n* Enhancement target (which target equals to which milestone):\r\n  * Alpha release target 1.23\r\n  * Beta release target 1.27\r\n  * Stable release target TBD\r\n\r\n\r\n- [ ] Beta\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [x] Code (`k/k`) update PR(s):\r\n    - https://github.com/kubernetes/kubernetes/pull/116501\r\n  - [ ] Docs (`k/website`) update(s):\r\n    - https://github.com/kubernetes/website/pull/39926\r\n    - https://github.com/kubernetes/website/pull/39819\r\n<!-- Uncomment these as you prepare the enhancement for the next stage\r\n- [ ] Stable\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n-->\r\n\r\n_Please to keep this description up to date. This will help the Enhancement Team track efficiently the evolution of the enhancement_\r\n\r\nResolves [kubernetes/kubernetes#55045](https://github.com/kubernetes/kubernetes/issues/55045)\r\n"
+    },
+    {
+      "createdAt": "2023-03-13T23:56:40Z",
+      "editedAt": "2023-03-13T23:56:40Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "marosset"
+      },
+      "diff": "# Enhancement Description\r\n* One-line enhancement description (can be used as a release note):\r\n  Auto remove PVCs created by StatefulSet\r\n\r\n* Kubernetes Enhancement Proposal: [KEP-1847: Auto remove PVCs created by StatefulSet](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs).\r\n* Primary contact (assignee): @mattcary\r\n* Responsible SIGs: @sig-apps (with collaboration by @sig-storage)\r\n* Enhancement target (which target equals to which milestone):\r\n  * Alpha release target 1.23\r\n  * Beta release target 1.27\r\n  * Stable release target TBD\r\n\r\n\r\n- [ ] Beta\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n    - https://github.com/kubernetes/kubernetes/pull/116501\r\n  - [ ] Docs (`k/website`) update(s):\r\n    - https://github.com/kubernetes/website/pull/39926\r\n    - https://github.com/kubernetes/website/pull/39819\r\n<!-- Uncomment these as you prepare the enhancement for the next stage\r\n- [ ] Stable\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n-->\r\n\r\n_Please to keep this description up to date. This will help the Enhancement Team track efficiently the evolution of the enhancement_\r\n\r\nResolves [kubernetes/kubernetes#55045](https://github.com/kubernetes/kubernetes/issues/55045)\r\n"
+    },
+    {
+      "createdAt": "2023-03-13T23:55:12Z",
+      "editedAt": "2023-03-13T23:55:12Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "marosset"
+      },
+      "diff": "# Enhancement Description\r\n* One-line enhancement description (can be used as a release note):\r\n  Auto remove PVCs created by StatefulSet\r\n\r\n* Kubernetes Enhancement Proposal: [KEP-1847: Auto remove PVCs created by StatefulSet](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs).\r\n* Primary contact (assignee): @mattcary\r\n* Responsible SIGs: @sig-apps (with collaboration by @sig-storage)\r\n* Enhancement target (which target equals to which milestone):\r\n  * Alpha release target 1.23\r\n  * Beta release target 1.27\r\n  * Stable release target TBD\r\n\r\n_Please to keep this description up to date. This will help the Enhancement Team track efficiently the evolution of the enhancement_\r\n\r\nResolves [kubernetes/kubernetes#55045](https://github.com/kubernetes/kubernetes/issues/55045)\r\n"
+    },
+    {
+      "createdAt": "2022-09-21T14:36:34Z",
+      "editedAt": "2022-09-21T14:36:34Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "soltysh"
+      },
+      "diff": "# Enhancement Description\r\n* One-line enhancement description (can be used as a release note):\r\n  Auto remove PVCs created by StatefulSet\r\n\r\n* Kubernetes Enhancement Proposal: [KEP-1847: Auto remove PVCs created by StatefulSet](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs).\r\n* Primary contact (assignee): @mattcary\r\n* Responsible SIGs: @sig-apps (with collaboration by @sig-storage)\r\n* Enhancement target (which target equals to which milestone):\r\n  * Alpha release target 1.23\r\n  * Beta release target 1.26\r\n  * Stable release target TBD\r\n\r\n_Please to keep this description up to date. This will help the Enhancement Team track efficiently the evolution of the enhancement_\r\n\r\nResolves [kubernetes/kubernetes#55045](https://github.com/kubernetes/kubernetes/issues/55045)\r\n"
+    },
+    {
+      "createdAt": "2020-09-24T16:38:44Z",
+      "editedAt": "2020-09-24T16:38:44Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kikisdeliveryservice"
+      },
+      "diff": "# Enhancement Description\r\n- One-line enhancement description (can be used as a release note): \r\nAuto remove PVCs created by StatefulSet\r\n\r\n- Kubernetes Enhancement Proposal: (link to kubernetes/enhancements file, if none yet, link to PR):https://github.com/kubernetes/enhancements/pull/1915\r\n- Primary contact (assignee): @kk-src\r\n- Responsible SIGs: @sig-storage\r\n- Enhancement target (which target equals to which milestone):\r\n  - Alpha release target (x.y)\r\n  - Beta release target (x.y)\r\n  - Stable release target (x.y)\r\n\r\n_Please to keep this description up to date. This will help the Enhancement Team track efficiently the evolution of the enhancement_\r\n\r\nResolves https://github.com/kubernetes/kubernetes/issues/55045\r\n"
+    },
+    {
+      "createdAt": "2020-06-06T05:45:03Z",
+      "editedAt": "2020-06-06T05:45:03Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kk-src"
+      },
+      "diff": "# Enhancement Description\r\n- One-line enhancement description (can be used as a release note): \r\nAuto remove PVCs created by StatefulSet\r\n\r\n- Kubernetes Enhancement Proposal: (link to kubernetes/enhancements file, if none yet, link to PR)\r\n- Primary contact (assignee): @kk-src\r\n- Responsible SIGs: @sig-storage\r\n- Enhancement target (which target equals to which milestone):\r\n  - Alpha release target (x.y)\r\n  - Beta release target (x.y)\r\n  - Stable release target (x.y)\r\n\r\n_Please to keep this description up to date. This will help the Enhancement Team track efficiently the evolution of the enhancement_\r\n\r\nResolves https://github.com/kubernetes/kubernetes/issues/55045\r\n"
+    },
+    {
+      "createdAt": "2020-06-06T05:45:03Z",
+      "editedAt": "2020-06-06T05:44:27Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kk-src"
+      },
+      "diff": "# Enhancement Description\r\n- One-line enhancement description (can be used as a release note): \r\nAuto remove PVCs created by StatefulSet\r\n\r\n- Kubernetes Enhancement Proposal: (link to kubernetes/enhancements file, if none yet, link to PR)\r\n- Primary contact (assignee): @kk-src\r\n- Responsible SIGs: sig-storage\r\n- Enhancement target (which target equals to which milestone):\r\n  - Alpha release target (x.y)\r\n  - Beta release target (x.y)\r\n  - Stable release target (x.y)\r\n\r\n_Please to keep this description up to date. This will help the Enhancement Team track efficiently the evolution of the enhancement_\r\n\r\nResolves https://github.com/kubernetes/kubernetes/issues/55045\r\n"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/website#37768",
+  "edits": [
+    {
+      "createdAt": "2022-11-10T18:20:06Z",
+      "editedAt": "2022-11-10T18:20:06Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "atiratree"
+      },
+      "diff": "This will document Unhealthy Pod Eviction Policy for PDBs: https://github.com/kubernetes/enhancements/issues/3017\r\n\r\nPRs:\r\n- https://github.com/kubernetes/kubernetes/pull/113375\r\n"
+    },
+    {
+      "createdAt": "2022-11-10T18:20:06Z",
+      "editedAt": "2022-11-07T21:21:58Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "atiratree"
+      },
+      "diff": "This will document Pod Healthy Policy for PDBs: https://github.com/kubernetes/enhancements/issues/3017\r\n\r\nPRs:\r\n- https://github.com/kubernetes/kubernetes/pull/113375\r\n- https://github.com/kubernetes/kubernetes/pull/113376\r\n"
+    }
+  ]
+}

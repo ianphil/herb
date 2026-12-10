@@ -36,13 +36,13 @@ File stems: PRs `<repo>-pr-N.json`; issues `k8s-issue-N.json` (kubernetes/kubern
 
 ## `sources.jsonl`
 
-`{file, type, kind, ...}`. `kind` ∈ `issue`, `pr`, `review_comments`, `pr_timeline`, `patch`, `kep_revision`, `artifact`. Issues and PRs carry `number, title, url, author, created, current_version_only` (`["body"]`: GitHub returns only the latest body). Artifacts without their own events carry `covered_by`.
+`{file, type, kind, ...}`. `kind` ∈ `issue`, `pr`, `body_edits`, `review_comments`, `pr_timeline`, `patch`, `kep_revision`, `artifact`. Issues and PRs carry `number, title, url, author, created, current_version_only`. `current_version_only: ["body"]` means the JSON holds only the latest body and its history was not fetched; after `collect.py edits` it is `[]`, and edited bodies point to `body_versions: <stem>-edits.json` (GraphQL `userContentEdits`: every version's full text with `editedAt` and editor, newest first). Use these to date claims taken from a body. Artifacts without their own events carry `covered_by`.
 
 ## `events.jsonl`
 
 `{id, at, actor, kind, source, locator, url, bot, ...}`, sorted by `(at, kind)`; `id` = `EV#####` in that order (regenerated; cite timeline IDs, not event IDs, in prose).
 
-`kind` ∈ `issue_opened`, `issue_closed`, `pr_opened`, `pr_merged`, `pr_closed`, `comment`, `review_commented`, `review_approved`, `review_changes_requested`, `review_dismissed`, `review_comment` (inline), `commit`, `force_push`, `kep_revision`, `meeting_agenda_item`. `precision: day` marks date-only timestamps.
+`kind` ∈ `issue_opened`, `issue_closed`, `pr_opened`, `pr_merged`, `pr_closed`, `comment`, `review_commented`, `review_approved`, `review_changes_requested`, `review_dismissed`, `review_comment` (inline), `commit`, `force_push`, `kep_revision`, `body_edited` (issue/PR body version; `locator` = the edits file), `meeting_agenda_item`. `precision: day` marks date-only timestamps.
 
 ## `moments.yaml`
 

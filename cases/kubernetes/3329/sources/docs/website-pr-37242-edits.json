@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/website#37242",
+  "edits": [
+    {
+      "createdAt": "2022-11-24T08:10:34Z",
+      "editedAt": "2022-11-24T08:10:34Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "Tracking issue: [Retriable and non-retriable Pod failures for Jobs](https://github.com/kubernetes/enhancements/issues/3329)\r\n<!-- ℹ️\r\n\r\n Hello!\r\n\r\n Remember to ADD A DESCRIPTION and delete this note before submitting\r\n your pull request. The description should explain what will change,\r\n and why.\r\n\r\n PLEASE title the FIRST commit appropriately, so that if you squash all\r\n your commits into one, the combined commit message makes sense.\r\n For overall help on editing and submitting pull requests, visit:\r\n  https://kubernetes.io/docs/contribute/suggesting-improvements/\r\n\r\n Use the default base branch, “main”, if you're documenting existing\r\n features in the English localization.\r\n\r\n If you're working on a different localization (not English), see\r\n https://kubernetes.io/docs/contribute/new-content/overview/#choose-which-git-branch-to-use\r\n for advice.\r\n\r\n If you're documenting a feature that will be part of a future release, see\r\n https://kubernetes.io/docs/contribute/new-content/new-features/ for advice.\r\n\r\n-->\r\n"
+    },
+    {
+      "createdAt": "2022-11-24T08:10:34Z",
+      "editedAt": "2022-10-10T07:20:45Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- ℹ️\r\n\r\n Hello!\r\n\r\n Remember to ADD A DESCRIPTION and delete this note before submitting\r\n your pull request. The description should explain what will change,\r\n and why.\r\n\r\n PLEASE title the FIRST commit appropriately, so that if you squash all\r\n your commits into one, the combined commit message makes sense.\r\n For overall help on editing and submitting pull requests, visit:\r\n  https://kubernetes.io/docs/contribute/suggesting-improvements/\r\n\r\n Use the default base branch, “main”, if you're documenting existing\r\n features in the English localization.\r\n\r\n If you're working on a different localization (not English), see\r\n https://kubernetes.io/docs/contribute/new-content/overview/#choose-which-git-branch-to-use\r\n for advice.\r\n\r\n If you're documenting a feature that will be part of a future release, see\r\n https://kubernetes.io/docs/contribute/new-content/new-features/ for advice.\r\n\r\n-->\r\n"
+    }
+  ]
+}

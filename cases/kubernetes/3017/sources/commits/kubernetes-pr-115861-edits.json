@@ -1,0 +1,32 @@
+{
+  "ref": "kubernetes/kubernetes#115861",
+  "edits": [
+    {
+      "createdAt": "2023-03-03T10:06:07Z",
+      "editedAt": "2023-03-03T10:06:07Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "soltysh"
+      },
+      "diff": "#### What type of PR is this?\r\n/kind feature\r\n\r\n#### What this PR does / why we need it:\r\n\r\nThis PR adds an event to be emitted to help inform the user of an unsupported PDB configuration. Otherwise a warning is only logged in the kube-controller-manager.\r\n\r\n#### Which issue(s) this PR fixes:\r\n\r\nFixes: https://github.com/kubernetes/kubernetes/issues/115435\r\n\r\n#### Special notes for your reviewer:\r\n\r\n#### Does this PR introduce a user-facing change?\r\n```release-note\r\nWhen an unsupported PodDisruptionBudget configuration is found, an event and log will be emitted to inform users of the misconfiguration.\r\n```\r\n\r\n"
+    },
+    {
+      "createdAt": "2023-03-02T00:37:11Z",
+      "editedAt": "2023-03-02T00:37:11Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "JayKayy"
+      },
+      "diff": "#### What type of PR is this?\r\n/kind feature\r\n\r\n#### What this PR does / why we need it:\r\n\r\nThis PR adds an event to be emitted to help inform the user of an unsupported PDB configuration. Otherwise a warning is only logged in the kube-controller-manager.\r\n\r\n#### Which issue(s) this PR fixes:\r\n\r\nFixes: https://github.com/kubernetes/kubernetes/issues/115435\r\n\r\n#### Special notes for your reviewer:\r\n\r\n#### Does this PR introduce a user-facing change?\r\nWhen an unsupported PodDisruptionBudget configuration is found, an event and log will be emitted to inform users of the misconfiguration.\r\n\r\n"
+    },
+    {
+      "createdAt": "2023-03-02T00:37:11Z",
+      "editedAt": "2023-02-17T19:00:39Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "JayKayy"
+      },
+      "diff": "\r\n#### What type of PR is this?\r\n/kind feature\r\n\r\n#### What this PR does / why we need it:\r\n\r\nThis PR adds an event to be emitted to help inform the user of an unsupported PDB configuration. Otherwise a warning is only logged in the kube-controller-manager.\r\n\r\n#### Which issue(s) this PR fixes:\r\n\r\nFixes: https://github.com/kubernetes/kubernetes/issues/115435\r\n\r\n#### Special notes for your reviewer:\r\n\r\n#### Does this PR introduce a user-facing change?\r\nNONE\r\n\r\n"
+    }
+  ]
+}

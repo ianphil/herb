@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/kubernetes#122499",
+  "edits": [
+    {
+      "createdAt": "2023-12-27T20:57:56Z",
+      "editedAt": "2023-12-27T20:57:56Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mattcary"
+      },
+      "diff": "/kind bug\r\n\r\nFixes #122400\r\n\r\n/assign @msau42 \r\n\r\n```release-note\r\nStatefulSet autodelete will respect controlling owners on PVC claims as described in https://github.com/kubernetes/enhancements/pull/4375\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n- [KEP #1847](https://github.com/kubernetes/enhancements/issues/1847)\r\n"
+    },
+    {
+      "createdAt": "2023-12-27T20:57:56Z",
+      "editedAt": "2023-12-27T20:57:27Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mattcary"
+      },
+      "diff": "\r\n/kind bug\r\n\r\nFixes #122400\r\n\r\n/assign @msau42 \r\n\r\n```release-note\r\nStatefulSet autodelete will respect controlling owners on PVC claims as described in https://github.com/kubernetes/enhancements/pull/4375\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n- [KEP]: https://github.com/kubernetes/enhancements/issues/1847\r\n"
+    }
+  ]
+}

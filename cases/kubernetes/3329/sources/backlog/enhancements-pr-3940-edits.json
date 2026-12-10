@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/enhancements#3940",
+  "edits": [
+    {
+      "createdAt": "2023-06-12T20:39:43Z",
+      "editedAt": "2023-06-12T20:39:43Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kannon92"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: Job should include terminating pods in their active pod count and allow for recreation once fully terminated.\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: #3939 \r\n\r\n<!-- other comments or additional information -->\r\n- Other comments:"
+    },
+    {
+      "createdAt": "2023-06-12T20:39:43Z",
+      "editedAt": "2023-04-04T17:33:53Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kannon92"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: Job, Deployment/ReplicaSet should include terminating pods in their active pod count.\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: #3939 \r\n\r\n<!-- other comments or additional information -->\r\n- Other comments:"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "ref": "kubernetes/enhancements#3646",
+  "edits": [
+    {
+      "createdAt": "2022-11-07T10:19:23Z",
+      "editedAt": "2022-11-07T10:19:23Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: Update to reflect decisions taken during the implementation phase\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\nThe changes compared to the initial plan for Beta:\r\n- do not introduce the `ResourceExhausted` condition (it was planned to be used for pods killed due to OOM killer or exceeding ephemeral storage limits)\r\n- do not add `DisruptionTarget` condition in case of admission failures\r\n- reason for the `DisruptionTarget` added by Kubelet is renamed from `DeletionByKubelet` to `TerminationByKubelet` \r\n- introduce a new metric called `terminated_pods_tracking_finalizer_total` instead of extending the existing one `job_pods_finished_total`\r\n- do not implement the logic to avoid `DisruptionTarget` override in case the `status=True` for the pre-existing condition, because in a scenario when two components add the condition the choice of the condition is arbitrary and without a difference for the job controller. This also eliminates the need to commonize of the logic to avoiding the pod condition update"
+    },
+    {
+      "createdAt": "2022-11-07T09:53:53Z",
+      "editedAt": "2022-11-07T09:53:53Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: Update for changes in Beta to reflect decisions taken during the implementation phase\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\nThe changes compared to the initial plan for Beta:\r\n- do not introduce the `ResourceExhausted` condition (it was planned to be used for pods killed due to OOM killer or exceeding ephemeral storage limits)\r\n- do not add `DisruptionTarget` condition in case of admission failures\r\n- reason for the `DisruptionTarget` added by Kubelet is renamed from `DeletionByKubelet` to `TerminationByKubelet` \r\n- introduce a new metric called `terminated_pods_tracking_finalizer_total` instead of extending the existing one `job_pods_finished_total`\r\n- do not implement the logic to avoid `DisruptionTarget` override in case the `status=True` for the pre-existing condition, because in a scenario when two components add the condition the choice of the condition is arbitrary and without a difference for the job controller. This also eliminates the need to commonize of the logic to avoiding the pod condition update"
+    },
+    {
+      "createdAt": "2022-11-07T09:39:56Z",
+      "editedAt": "2022-11-07T09:39:56Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: Update for changes in Beta to reflect decisions taken during the implementation phase\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\nThe changes compared to the initial plan for Beta:\r\n- do not introduce the `ResourceExhausted` condition (it was planned to be used for pods killed due to OOM killer or exceeding ephemeral storage limits)\r\n- do not add `DisruptionTarget` condition in case of admission failures\r\n- introduce a new metric called `terminated_pods_tracking_finalizer_total` instead of extending the existing one `job_pods_finished_total`\r\n- do not implement the logic to avoid `DisruptionTarget` override in case the `status=True` for the pre-existing condition, because in a scenario when two components add the condition the choice of the condition is arbitrary and without a difference for the job controller. This also eliminates the need to commonize of the logic to avoiding the pod condition update"
+    },
+    {
+      "createdAt": "2022-11-07T08:32:32Z",
+      "editedAt": "2022-11-07T08:32:32Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: Update for changes in Beta\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\nThe changes compared to the initial plan for Beta:\r\n- do not introduce the `ResourceExhausted` condition (it was planned to be used for pods killed due to OOM killer or exceeding ephemeral storage limits)\r\n- do not add `DisruptionTarget` condition in case of admission failures\r\n- introduce a new metric called `terminated_pods_tracking_finalizer_total` instead of extending the existing one `job_pods_finished_total`\r\n- do not implement the logic to avoid `DisruptionTarget` override in case the `status=True` for the pre-existing condition, because in a scenario when two components add the condition the choice of the condition is arbitrary and without a difference for the job controller. This also eliminates the need to commonize of the logic to avoiding the pod condition update"
+    },
+    {
+      "createdAt": "2022-11-07T08:32:16Z",
+      "editedAt": "2022-11-07T08:32:16Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: Update for changes in Beta\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\nThe changes compared to the initial plan for Beta:\r\n- do not introduce the `ResourceExhausted` condition (it was planned to be used for pods killed due to OOM killer or exceeding ephemeral storage limits)\r\n- do not add `DisruptionTarget` condition in case of admission failures\r\n- introduce a new metric called `terminated_pods_tracking_finalizer_total` instead of extending the existing one `job_pods_finished_total`\r\n- do not implement the logic to avoid `DisruptionTarget` override in case the `status=True` for the pre-existing condition (because in a scenario when two components add the condition the choice of the condition is arbitrary and without a difference for the job controller). This also eliminates the need to commonize of the logic to avoiding the pod condition update"
+    },
+    {
+      "createdAt": "2022-11-07T08:17:37Z",
+      "editedAt": "2022-11-07T08:17:37Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: Update for changes in Beta\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\nThe changes compared to the initial plan for Beta:\r\n- do not introduce the `ResourceExhausted` condition (it was planned to be used for pods killed due to OOM killer or exceeding ephemeral storage limits)\r\n- do not add `DisruptionTarget` condition in case of admission failures\r\n- introduce a new metric called `terminated_pods_tracking_finalizer_total` instead of extending the existing one `job_pods_finished_total`"
+    },
+    {
+      "createdAt": "2022-11-07T08:17:37Z",
+      "editedAt": "2022-11-04T15:56:44Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: Update for changes in Beta\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\nThe changes compared to the initial plan for Beta:\r\n- do not introduce the `ResourceExhausted` condition (it was planned to be used for pods killed due to OOM killer or exceeding ephemeral storage limits)\r\n- do not add `DisruptionTarget` condition in case of admission failures"
+    }
+  ]
+}

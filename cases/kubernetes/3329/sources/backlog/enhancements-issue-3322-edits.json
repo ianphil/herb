@@ -1,0 +1,68 @@
+{
+  "ref": "kubernetes/enhancements#3322",
+  "edits": [
+    {
+      "createdAt": "2023-09-15T21:22:15Z",
+      "editedAt": "2023-09-15T21:22:15Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "SergeyKanzhelev"
+      },
+      "diff": "### Enhancement Description\r\n\r\n- One-line enhancement description (can be used as a release note): Add a new field maxRestartTimes to podSpec when running into RestartPolicyOnFailure\r\n- Kubernetes Enhancement Proposal:  [WIP](https://github.com/kubernetes/enhancements/pull/3339/)\r\n- Discussion Link: <!-- link to SIG mailing list thread, meeting, or recording where the Enhancement was discussed before KEP creation --> https://github.com/kubernetes/kubernetes/issues/65797\r\n- Primary contact (assignee): @kerthcet\r\n- Responsible SIGs: \r\n  - sig/node\r\n  - sig/apps\r\n- Enhancement target (which target equals to which milestone):\r\n  - Alpha release target (x.y): 1.29\r\n  - Beta release target (x.y): 1.31\r\n  - Stable release target (x.y):\r\n- [ ] Alpha\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/3339\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update PR(s):\r\n\r\n<!-- Uncomment these as you prepare the enhancement for the next stage\r\n- [ ] Beta\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n- [ ] Stable\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n-->\r\n\r\n_Please keep this description up to date. This will help the Enhancement Team to track the evolution of the enhancement efficiently._\r\n"
+    },
+    {
+      "createdAt": "2023-06-08T08:41:36Z",
+      "editedAt": "2023-06-08T08:41:36Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "SergeyKanzhelev"
+      },
+      "diff": "### Enhancement Description\r\n\r\n- One-line enhancement description (can be used as a release note): Add a new field maxRestartTimes to podSpec when running into RestartPolicyOnFailure\r\n- Kubernetes Enhancement Proposal: <!-- link to kubernetes/enhancements file; if none yet, link to PR --> [WIP]\r\n- Discussion Link: <!-- link to SIG mailing list thread, meeting, or recording where the Enhancement was discussed before KEP creation --> https://github.com/kubernetes/kubernetes/issues/65797\r\n- Primary contact (assignee): @kerthcet\r\n- Responsible SIGs: \r\n  - sig/node\r\n  - sig/apps\r\n- Enhancement target (which target equals to which milestone):\r\n  - Alpha release target (x.y): 1.28\r\n  - Beta release target (x.y): 1.29\r\n  - Stable release target (x.y):\r\n- [ ] Alpha\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/3339\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update PR(s):\r\n\r\n<!-- Uncomment these as you prepare the enhancement for the next stage\r\n- [ ] Beta\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n- [ ] Stable\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n-->\r\n\r\n_Please keep this description up to date. This will help the Enhancement Team to track the evolution of the enhancement efficiently._\r\n"
+    },
+    {
+      "createdAt": "2022-06-07T03:00:45Z",
+      "editedAt": "2022-06-07T03:00:45Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kerthcet"
+      },
+      "diff": "### Enhancement Description\r\n\r\n- One-line enhancement description (can be used as a release note): Add a new field maxRestartTimes to podSpec when running into RestartPolicyOnFailure\r\n- Kubernetes Enhancement Proposal: <!-- link to kubernetes/enhancements file; if none yet, link to PR --> [WIP]\r\n- Discussion Link: <!-- link to SIG mailing list thread, meeting, or recording where the Enhancement was discussed before KEP creation --> https://github.com/kubernetes/kubernetes/issues/65797\r\n- Primary contact (assignee): @kerthcet\r\n- Responsible SIGs: \r\n  - sig/node\r\n  - sig/apps\r\n- Enhancement target (which target equals to which milestone):\r\n  - Alpha release target (x.y): 1.25\r\n  - Beta release target (x.y): 1.26\r\n  - Stable release target (x.y):\r\n- [ ] Alpha\r\n  - [x] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/3339\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update PR(s):\r\n\r\n<!-- Uncomment these as you prepare the enhancement for the next stage\r\n- [ ] Beta\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n- [ ] Stable\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n-->\r\n\r\n_Please keep this description up to date. This will help the Enhancement Team to track the evolution of the enhancement efficiently._\r\n"
+    },
+    {
+      "createdAt": "2022-06-06T11:09:19Z",
+      "editedAt": "2022-06-06T11:09:19Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kerthcet"
+      },
+      "diff": "### Enhancement Description\r\n\r\n- One-line enhancement description (can be used as a release note): Add a new field maxRestartTimes to podSpec when running into RestartPolicyOnFailure\r\n- Kubernetes Enhancement Proposal: <!-- link to kubernetes/enhancements file; if none yet, link to PR --> [WIP]\r\n- Discussion Link: <!-- link to SIG mailing list thread, meeting, or recording where the Enhancement was discussed before KEP creation --> https://github.com/kubernetes/kubernetes/issues/65797\r\n- Primary contact (assignee): @kerthcet\r\n- Responsible SIGs: \r\n  - sig/node\r\n  - sig/apps\r\n- Enhancement target (which target equals to which milestone):\r\n  - Alpha release target (x.y): 1.25\r\n  - Beta release target (x.y): 1.26\r\n  - Stable release target (x.y):\r\n- [ ] Alpha\r\n  - [ ] KEP (`k/enhancements`) update PR(s): https://github.com/kubernetes/enhancements/pull/3339\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update PR(s):\r\n\r\n<!-- Uncomment these as you prepare the enhancement for the next stage\r\n- [ ] Beta\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n- [ ] Stable\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n-->\r\n\r\n_Please keep this description up to date. This will help the Enhancement Team to track the evolution of the enhancement efficiently._\r\n"
+    },
+    {
+      "createdAt": "2022-06-06T09:16:59Z",
+      "editedAt": "2022-06-06T09:16:59Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kerthcet"
+      },
+      "diff": "### Enhancement Description\r\n\r\n- One-line enhancement description (can be used as a release note): Add a new field maxRestartTimes to podSpec when running into RestartPolicyOnFailure\r\n- Kubernetes Enhancement Proposal: <!-- link to kubernetes/enhancements file; if none yet, link to PR --> [WIP]\r\n- Discussion Link: <!-- link to SIG mailing list thread, meeting, or recording where the Enhancement was discussed before KEP creation --> https://github.com/kubernetes/kubernetes/issues/65797\r\n- Primary contact (assignee): @kerthcet\r\n- Responsible SIGs: \r\n  - sig/node\r\n  - sig/apps\r\n- Enhancement target (which target equals to which milestone):\r\n  - Alpha release target (x.y): 1.25\r\n  - Beta release target (x.y): 1.26\r\n  - Stable release target (x.y):\r\n- [ ] Alpha\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update PR(s):\r\n\r\n<!-- Uncomment these as you prepare the enhancement for the next stage\r\n- [ ] Beta\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n- [ ] Stable\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n-->\r\n\r\n_Please keep this description up to date. This will help the Enhancement Team to track the evolution of the enhancement efficiently._\r\n"
+    },
+    {
+      "createdAt": "2022-06-01T07:01:05Z",
+      "editedAt": "2022-06-01T07:01:05Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kerthcet"
+      },
+      "diff": "### Enhancement Description\r\n\r\n- One-line enhancement description (can be used as a release note): Add a new field maxRetries to podSpec when running into RestartPolicyOnFailure\r\n- Kubernetes Enhancement Proposal: <!-- link to kubernetes/enhancements file; if none yet, link to PR --> [WIP]\r\n- Discussion Link: <!-- link to SIG mailing list thread, meeting, or recording where the Enhancement was discussed before KEP creation --> https://github.com/kubernetes/kubernetes/issues/65797\r\n- Primary contact (assignee): @kerthcet\r\n- Responsible SIGs: \r\n  - sig/node\r\n  - sig/apps\r\n- Enhancement target (which target equals to which milestone):\r\n  - Alpha release target (x.y): 1.25\r\n  - Beta release target (x.y): 1.26\r\n  - Stable release target (x.y):\r\n- [ ] Alpha\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update PR(s):\r\n\r\n<!-- Uncomment these as you prepare the enhancement for the next stage\r\n- [ ] Beta\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n- [ ] Stable\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n-->\r\n\r\n_Please keep this description up to date. This will help the Enhancement Team to track the evolution of the enhancement efficiently._\r\n"
+    },
+    {
+      "createdAt": "2022-06-01T07:01:05Z",
+      "editedAt": "2022-05-29T08:39:57Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kerthcet"
+      },
+      "diff": "### Enhancement Description\r\n\r\n- One-line enhancement description (can be used as a release note): Add a new field maxRetries to podSpec when running into RestartPolicyOnFailure\r\n- Kubernetes Enhancement Proposal: <!-- link to kubernetes/enhancements file; if none yet, link to PR --> [WIP]\r\n- Discussion Link: <!-- link to SIG mailing list thread, meeting, or recording where the Enhancement was discussed before KEP creation --> https://github.com/kubernetes/kubernetes/issues/65797\r\n- Primary contact (assignee): @kerthcet\r\n- Responsible SIGs: \r\n  - sig/node\r\n  - sig/apps\r\n- Enhancement target (which target equals to which milestone):\r\n  - Alpha release target (x.y):\r\n  - Beta release target (x.y):\r\n  - Stable release target (x.y):\r\n- [ ] Alpha\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update PR(s):\r\n\r\n<!-- Uncomment these as you prepare the enhancement for the next stage\r\n- [ ] Beta\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n- [ ] Stable\r\n  - [ ] KEP (`k/enhancements`) update PR(s):\r\n  - [ ] Code (`k/k`) update PR(s):\r\n  - [ ] Docs (`k/website`) update(s):\r\n-->\r\n\r\n_Please keep this description up to date. This will help the Enhancement Team to track the evolution of the enhancement efficiently._\r\n"
+    }
+  ]
+}

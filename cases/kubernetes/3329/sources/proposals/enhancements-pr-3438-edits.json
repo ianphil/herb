@@ -1,0 +1,104 @@
+{
+  "ref": "kubernetes/enhancements#3438",
+  "edits": [
+    {
+      "createdAt": "2022-07-28T17:15:05Z",
+      "editedAt": "2022-07-28T17:15:05Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\nOne-line PR description:  Updates the KEP to the implemented state\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments: main changes motivated by implementation in PRs https://github.com/kubernetes/kubernetes/pull/110959 and https://github.com/kubernetes/kubernetes/pull/111113:\r\n  - update the set of introduced pod conditions and reasons\r\n  - added a note on handling a failed delete after successful patch to append the pod condition\r\n  - added a note on setting pod's phase as Failed by podgc and simplifying the related logic in job controller for Beta\r\n  - renamed the feature gate `JobBackoffPolicy` as `JobPodFailurePolicy`\r\n  - introduced a new feature gate `PodDisruptionConditions` for control appending of pod disruption conditions\r\n  - renamed the job spec field `backoffPolicy` as `podFailurePolicy`\r\n  - added a graduation criteria for Beta to attempt implementation of pod conditions using SSA\r\n  - introduced a new pod failure policy action, called `Count`, to force the default behavior for handling a failed pod"
+    },
+    {
+      "createdAt": "2022-07-28T14:49:50Z",
+      "editedAt": "2022-07-28T14:49:50Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\nOne-line PR description:  Updates the KEP to the implemented state\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments: main changes motivated by implementation in PRs https://github.com/kubernetes/kubernetes/pull/110959 and https://github.com/kubernetes/kubernetes/pull/111113:\r\n  - update the set of introduced pod conditions and reasons\r\n  - added a note on handling a failed delete after successful patch to append the pod condition\r\n  - added a note on setting pod's phase as Failed by podgc\r\n  - renamed the feature gate `JobBackoffPolicy` as `JobPodFailurePolicy`\r\n  - introduced a new feature gate `PodDisruptionConditions` for control appending of pod disruption conditions\r\n  - renamed the job spec field `backoffPolicy` as `podFailurePolicy`\r\n  - added a graduation criteria for Beta to attempt implementation of pod conditions using SSA\r\n  - introduced a new pod failure policy action, called `Count`, to force the default behavior for handling a failed pod"
+    },
+    {
+      "createdAt": "2022-07-27T12:40:52Z",
+      "editedAt": "2022-07-27T12:40:52Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\nOne-line PR description:  Updates the KEP to the implemented state\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments: main changes motivated by implementation in PRs https://github.com/kubernetes/kubernetes/pull/110959 and https://github.com/kubernetes/kubernetes/pull/111113:\r\n  - update the set of introduced pod conditions\r\n  - added a note on handling a failed delete after successful patch to append the pod condition\r\n  - added a note on setting pod's phase as Failed by podgc\r\n  - renamed the feature gate `JobBackoffPolicy` as `JobPodFailurePolicy`\r\n  - introduced a new feature gate `PodDisruptionConditions` for control appending of pod disruption conditions\r\n  - renamed the job spec field `backoffPolicy` as `podFailurePolicy`\r\n  - added a graduation criteria for Beta to attempt implementation of pod conditions using SSA\r\n  - introduced a new pod failure policy action, called `Count`, to force the default behavior for handling a failed pod"
+    },
+    {
+      "createdAt": "2022-07-27T12:40:35Z",
+      "editedAt": "2022-07-27T12:40:35Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\nOne-line PR description:  Updates the KEP to the implemented state\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments: main changes motivated by implementation in PRs https://github.com/kubernetes/kubernetes/pull/110959 and https://github.com/kubernetes/kubernetes/pull/111113:\r\n  - update the set of introduced pod conditions\r\n  - added a note on handling a failed delete after successful patch to append the pod condition\r\n  - added a note on setting pod's phase as Failed by podgc\r\n  - renamed the feature gate `JobBackoffPolicy` as `JobPodFailurePolicy`\r\n  - introduced a new feature gate `PodDisruptionConditions` for control appending of pod disruption conditions\r\n  - renamed the job spec field `backoffPolicy` as `podFailurePolicy`\r\n  - added a graduation criteria for Beta to attempt implementation of pod conditions using SSA\r\n  - introduced a new action, called `Count`, to force the default behavior for handling a failed pod"
+    },
+    {
+      "createdAt": "2022-07-27T08:11:33Z",
+      "editedAt": "2022-07-27T08:11:33Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\nOne-line PR description:  Updates the KEP to the implemented state\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments: main changes motivated by implementation in PRs https://github.com/kubernetes/kubernetes/pull/110959 and https://github.com/kubernetes/kubernetes/pull/111113:\r\n  - update the set of introduced pod conditions\r\n  - added a note on handling a failed delete after successful patch to append the pod condition\r\n  - added a note on setting pod's phase as Failed by podgc\r\n  - renamed the feature gate `JobBackoffPolicy` as `JobPodFailurePolicy`\r\n  - introduced a new feature gate `PodDisruptionConditions` for control appending of pod disruption conditions\r\n  - renamed the job spec field `backoffPolicy` as `podFailurePolicy`\r\n  - added a graduation criteria for Beta to attempt implementation of pod conditions using SSA"
+    },
+    {
+      "createdAt": "2022-07-27T08:11:14Z",
+      "editedAt": "2022-07-27T08:11:14Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\nOne-line PR description:  Updates the KEP to the implemented state\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments: main changes motivated by implementation in PRs https://github.com/kubernetes/kubernetes/pull/110959 and https://github.com/kubernetes/kubernetes/pull/111113:\r\n  - update the set of introduced pod conditions\r\n  - added a note on handling a failed delete after successful patch to append the pod condition\r\n  - added a note on setting pod's phase as Failed by podgc\r\n  - renamed the feature gate `JobBackoffPolicy` as `JobPodFailurePolicy`\r\n  - introduced a new feature gate `PodDisruptionConditions` for control appending of pod disruption conditions\r\n  - renamed the job spec field `backoffPolicy` as `podFailurePolicy`\r\n  - added a graduation criteria to attempt implementation of pod conditions using SSA"
+    },
+    {
+      "createdAt": "2022-07-26T08:14:55Z",
+      "editedAt": "2022-07-26T08:14:55Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\nOne-line PR description:  Updates the KEP to the implemented state\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments: main changes motivated by implementation in PRs https://github.com/kubernetes/kubernetes/pull/110959 and https://github.com/kubernetes/kubernetes/pull/111113:\r\n  - update the set of introduced pod conditions\r\n  - added a note on handling a failed delete after successful patch to append the pod condition\r\n  - added a note on setting pod's phase as Failed by podgc\r\n  - renamed the feature gate `JobBackoffPolicy` as `JobPodFailurePolicy`\r\n  - introduced a new feature gate `PodDisruptionConditions` for control appending of pod disruption conditions\r\n  - renamed the job spec field `backoffPolicy` as `podFailurePolicy`"
+    },
+    {
+      "createdAt": "2022-07-26T08:14:38Z",
+      "editedAt": "2022-07-26T08:14:38Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\nOne-line PR description:  Updates the KEP to the implemented state\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments: main changes motivated by implementation in PRs https://github.com/kubernetes/kubernetes/pull/110959 and https://github.com/kubernetes/kubernetes/pull/111113:\r\n  - update the set of introduced pod conditions\r\n  - added a note on handling a failed delete after successful patch to append the pod condition\r\n  - added a note on setting pod's phase as Failed by podgc\r\n  - renamed the feature gate JobBackoffPolicy as JobPodFailurePolicy\r\n  - introduced a new feature gate `PodDisruptionConditions` for control appending of pod disruption conditions\r\n  - renamed the job spec field backoffPolicy as podFailurePolicy"
+    },
+    {
+      "createdAt": "2022-07-25T09:40:23Z",
+      "editedAt": "2022-07-25T09:40:23Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\nOne-line PR description:  Updates the KEP to the implemented state\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments: main changes motivated by implementation in PRs https://github.com/kubernetes/kubernetes/pull/110959 and https://github.com/kubernetes/kubernetes/pull/111113:\r\n  - update the set of introduced pod conditions\r\n  - added a note on handling a failed delete after successful patch to append the pod condition\r\n  - added a note on setting pod's phase as Failed by podgc\r\n  - renamed the feature gate JobBackoffPolicy as JobPodFailurePolicy\r\n  - renamed the job spec field backoffPolicy as podFailurePolicy"
+    },
+    {
+      "createdAt": "2022-07-25T08:16:22Z",
+      "editedAt": "2022-07-25T08:16:22Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\nOne-line PR description:  Updates the KEP to the implemented state\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments: main changes:\r\n  - update the set of introduced pod conditions\r\n  - added a note on handling a failed delete after successful patch to append the pod condition\r\n  - added a note on setting pod's phase as Failed by podgc\r\n  - renamed the feature gate JobBackoffPolicy as JobPodFailurePolicy\r\n  - renamed the job spec field backoffPolicy as podFailurePolicy"
+    },
+    {
+      "createdAt": "2022-07-25T08:16:22Z",
+      "editedAt": "2022-07-21T10:13:44Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\nOne-line PR description:  Updates the KEP to the implemented state\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments: main changes:\r\n  - update the set of introduced pod conditions\r\n  - added a note on handling a failed delete after successful patch to append the pod condition\r\n  - renamed the feature gate JobBackoffPolicy as JobPodFailurePolicy\r\n  - renamed the job spec field backoffPolicy as podFailurePolicy"
+    }
+  ]
+}

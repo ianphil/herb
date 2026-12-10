@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/website#45263",
+  "edits": [
+    {
+      "createdAt": "2024-02-21T23:52:32Z",
+      "editedAt": "2024-02-21T23:52:32Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "atiratree"
+      },
+      "diff": "add docs for PDBUnhealthyPodEvictionPolicy GA promotion\r\n\r\n- https://github.com/kubernetes/kubernetes/pull/123428\r\n- https://github.com/kubernetes/enhancements/issues/3017"
+    },
+    {
+      "createdAt": "2024-02-21T23:52:32Z",
+      "editedAt": "2024-02-21T22:57:32Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "atiratree"
+      },
+      "diff": "<!--\r\n\r\n Hello!\r\n\r\n Remember to ADD A DESCRIPTION and delete this note before submitting\r\n your pull request. The description should explain what will change,\r\n and why.\r\n\r\n PLEASE title the FIRST commit appropriately, so that if you squash all\r\n your commits into one, the combined commit message makes sense.\r\n For overall help on editing and submitting pull requests, visit:\r\n  https://kubernetes.io/docs/contribute/suggesting-improvements/\r\n\r\n Use the default base branch, “main”, if you're documenting existing\r\n features in the English localization.\r\n\r\n If you're working on a different localization (not English), see\r\n https://kubernetes.io/docs/contribute/new-content/overview/#choose-which-git-branch-to-use\r\n for advice.\r\n\r\n If you're documenting a feature that will be part of a future release, see\r\n https://kubernetes.io/docs/contribute/new-content/new-features/ for advice.\r\n\r\n-->\r\n\r\nadd docs for PDBUnhealthyPodEvictionPolicy GA promotion\r\n\r\n- https://github.com/kubernetes/kubernetes/pull/123428\r\n- https://github.com/kubernetes/enhancements/issues/3017"
+    }
+  ]
+}

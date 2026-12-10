@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/website#47378",
+  "edits": [
+    {
+      "createdAt": "2024-08-07T07:13:26Z",
+      "editedAt": "2024-08-07T07:13:26Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!--\r\n Hello!\r\n\r\n PLEASE title the FIRST commit appropriately, so that if you squash all\r\n your commits into one, the combined commit message makes sense.\r\n For overall help on editing and submitting pull requests, visit:\r\n  https://kubernetes.io/docs/contribute/suggesting-improvements/\r\n\r\n Use the default base branch, “main”, if you're documenting existing\r\n features in the English localization.\r\n\r\n If you're working on a different localization (not English), see\r\n https://kubernetes.io/docs/contribute/new-content/overview/#choose-which-git-branch-to-use\r\n for advice.\r\n\r\n If you're documenting a feature that will be part of a future release, see\r\n https://kubernetes.io/docs/contribute/new-content/new-features/ for advice.\r\n-->\r\n### Description\r\n\r\nAdd a note to clarify that the scenarios for the DisruptionTarget condition\r\nneed to be retriable.\r\n<!--\r\n Remember to ADD A DESCRIPTION and delete this note before submitting\r\n your pull request. The description should explain what will change,\r\n and why.\r\n-->\r\n\r\n### Issue\r\n\r\nTo improve clarity on the DisruptionTarget semantics.\r\n\r\nThis was proposed in the thread on the blogpost; https://github.com/kubernetes/website/pull/46896#discussion_r1705973212\r\n\r\n<!--\r\n If this pull request resolves an open issue, please link the issue in the PR\r\n description so it will automatically close when the PR is merged.\r\n\r\n See the GitHub documentation for more details and other options:\r\n\r\n https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword\r\n-->\r\n\r\nCloses: #"
+    },
+    {
+      "createdAt": "2024-08-07T07:13:26Z",
+      "editedAt": "2024-08-07T07:13:03Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!--\r\n Hello!\r\n\r\n PLEASE title the FIRST commit appropriately, so that if you squash all\r\n your commits into one, the combined commit message makes sense.\r\n For overall help on editing and submitting pull requests, visit:\r\n  https://kubernetes.io/docs/contribute/suggesting-improvements/\r\n\r\n Use the default base branch, “main”, if you're documenting existing\r\n features in the English localization.\r\n\r\n If you're working on a different localization (not English), see\r\n https://kubernetes.io/docs/contribute/new-content/overview/#choose-which-git-branch-to-use\r\n for advice.\r\n\r\n If you're documenting a feature that will be part of a future release, see\r\n https://kubernetes.io/docs/contribute/new-content/new-features/ for advice.\r\n-->\r\n### Description\r\n\r\nAdd a note to clarify that the scenarios for the DisruptionTarget condition\r\nneed to be retriable.\r\n<!--\r\n Remember to ADD A DESCRIPTION and delete this note before submitting\r\n your pull request. The description should explain what will change,\r\n and why.\r\n-->\r\n\r\n### Issue\r\n\r\nThis was proposed in the thread on the blogpost; https://github.com/kubernetes/website/pull/46896#discussion_r1705973212\r\n\r\n<!--\r\n If this pull request resolves an open issue, please link the issue in the PR\r\n description so it will automatically close when the PR is merged.\r\n\r\n See the GitHub documentation for more details and other options:\r\n\r\n https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword\r\n-->\r\n\r\nCloses: #"
+    }
+  ]
+}

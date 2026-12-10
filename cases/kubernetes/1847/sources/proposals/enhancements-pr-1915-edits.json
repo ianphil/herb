@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/enhancements#1915",
+  "edits": [
+    {
+      "createdAt": "2020-07-30T15:57:17Z",
+      "editedAt": "2020-07-30T15:57:17Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kk-src"
+      },
+      "diff": "Auto remove PVCs created by StatefulSet\r\nIssue: https://github.com/kubernetes/enhancements/issues/1847"
+    },
+    {
+      "createdAt": "2020-07-30T15:57:17Z",
+      "editedAt": "2020-07-30T15:55:17Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kk-src"
+      },
+      "diff": ""
+    }
+  ]
+}

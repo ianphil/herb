@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/website#46896",
+  "edits": [
+    {
+      "createdAt": "2024-07-29T16:16:39Z",
+      "editedAt": "2024-07-29T16:16:39Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "It's a blog post for https://github.com/kubernetes/enhancements/issues/3329"
+    },
+    {
+      "createdAt": "2024-07-29T16:16:39Z",
+      "editedAt": "2024-06-20T07:16:41Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "This is just a place holder PR for now.\r\n\r\nIt's a blog post for https://github.com/kubernetes/enhancements/issues/3329"
+    }
+  ]
+}

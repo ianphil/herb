@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/kubernetes#109870",
+  "edits": [
+    {
+      "createdAt": "2022-05-06T18:23:41Z",
+      "editedAt": "2022-05-06T18:23:41Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "alculquicondor"
+      },
+      "diff": "### What happened?\r\n\r\nCurrently, the number of retries is calculated in two ways:\r\n1. The number of Pods with `.status.phase = \"Failed\"`.\r\n2. When using `restartPolicy = \"OnFailure\"`, the number of retries in all the  containers of Pods with `.status.phase` equal to `Pending` or `Running`.\r\n\r\nOnly the first number is reflected in the API. However, when either of the two numbers reaches the backoffLimit, the job is considered failed.\r\n\r\nThis behavior is very unpredictable.\r\n\r\n### What did you expect to happen?\r\n\r\n`.status.failed` to include the number of retries for all containers, even if they finished successfully or where removed.\r\n\r\n### How can we reproduce it (as minimally and precisely as possible)?\r\n\r\nCreate a failing Job with `restartPolicy = \"OnFailure\"` and delete the Pod before the backoffLimit is reached.\r\n\r\n### Anything else we need to know?\r\n\r\nWhen using JobTrackingWithFinalizers, we could increase the `.status.failed` counter by the number of container retries.\r\n\r\nWe could do it by inserting a counter (number of container retries) alongside the UIDs in `.status.uncountedTerminatedPods.Failed`, perhaps separated by a comma. This would require 2 releases. In the first release, we need to relax the API validation and make the controller aware of the counter, but not write the counter.\r\n\r\n### Kubernetes version\r\n\r\nmaster\r\n\r\n### Cloud provider\r\n\r\nany\r\n\r\n### OS version\r\n\r\n<details>\r\n\r\n```console\r\n# On Linux:\r\n$ cat /etc/os-release\r\n# paste output here\r\n$ uname -a\r\n# paste output here\r\n\r\n# On Windows:\r\nC:\\> wmic os get Caption, Version, BuildNumber, OSArchitecture\r\n# paste output here\r\n```\r\n\r\n</details>\r\n\r\n\r\n### Install tools\r\n\r\n<details>\r\n\r\n</details>\r\n\r\n\r\n### Container runtime (CRI) and version (if applicable)\r\n\r\n<details>\r\n\r\n</details>\r\n\r\n\r\n### Related plugins (CNI, CSI, ...) and versions (if applicable)\r\n\r\n<details>\r\n\r\n</details>\r\n"
+    },
+    {
+      "createdAt": "2022-05-06T18:23:41Z",
+      "editedAt": "2022-05-06T18:20:52Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "alculquicondor"
+      },
+      "diff": "### What happened?\n\nCurrently, the number of retries is calculated in two ways:\r\n1. The number of Pods with `.status.phase = \"Failed\"`.\r\n2. When using `restartPolicy = \"OnFailure\"`, the number of retries in all the  containers of Pods with `.status.phase` equal to `Pending` or `Running`.\r\n\r\nOnly the first number is reflected in the API. However, when either of the two numbers reaches the backoffLimit, the job is considered failed.\r\n\r\nThis behavior is very unpredictable.\n\n### What did you expect to happen?\n\n`.status.failed` to include the number of retries for all containers, even if they finished successfully or where removed.\n\n### How can we reproduce it (as minimally and precisely as possible)?\n\nCreate a failing Job with `restartPolicy = \"OnFailure\"` and delete the Pod before the backoffLimit is reached.\n\n### Anything else we need to know?\n\nWhen using JobTrackingWithFinalizers, we could increase the `.status.failed` counter by the number of container retries.\r\n\r\nWe could do it by inserting a counter (number of container retries) alongside the UIDs in `.status.uncountedTerminatedPods.Failed`, which would require 2 releases. In the first release, we need to relax the API validation and make the controller aware of the counter, but not write the counter.\n\n### Kubernetes version\n\nmaster\n\n### Cloud provider\n\nany\n\n### OS version\n\n<details>\r\n\r\n```console\r\n# On Linux:\r\n$ cat /etc/os-release\r\n# paste output here\r\n$ uname -a\r\n# paste output here\r\n\r\n# On Windows:\r\nC:\\> wmic os get Caption, Version, BuildNumber, OSArchitecture\r\n# paste output here\r\n```\r\n\r\n</details>\r\n\n\n### Install tools\n\n<details>\r\n\r\n</details>\r\n\n\n### Container runtime (CRI) and version (if applicable)\n\n<details>\r\n\r\n</details>\r\n\n\n### Related plugins (CNI, CSI, ...) and versions (if applicable)\n\n<details>\r\n\r\n</details>\r\n"
+    }
+  ]
+}

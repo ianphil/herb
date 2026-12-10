@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/kubernetes#113855",
+  "edits": [
+    {
+      "createdAt": "2023-03-22T13:27:20Z",
+      "editedAt": "2023-03-22T13:27:20Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "alculquicondor"
+      },
+      "diff": "### What would you like to be added?\r\n\r\nCurrently, the job controller considers a terminating Pod (`.DeletionTimestamp != nil`) as failed, to be able to account for orphan Pods (Pods assigned to nodes that don't exist). This is because orphan Pods are just removed and not transitioned to a Failed state.\r\n\r\nWhen the feature gate `PodDisruptionConditions` is enabled, the pod garbage collector transitions Pods to Failed state.\r\nThen, the Job controller can wait for the Pods to terminate in this case.\r\n\r\nRemaining work: wait for Pods to finish for all Jobs, not just the ones with a podFailurePolicy, for consistency.\r\n\r\n### Why is this needed?\r\n\r\nA terminating Pod could exit with a code that matches a job pod failure policy, which we should respect."
+    },
+    {
+      "createdAt": "2023-03-22T13:27:20Z",
+      "editedAt": "2022-11-11T14:40:54Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "alculquicondor"
+      },
+      "diff": "### What would you like to be added?\n\nCurrently, the job controller considers a terminating Pod (`.DeletionTimestamp != nil`) as failed, to be able to account for orphan Pods (Pods assigned to nodes that don't exist). This is because orphan Pods are just removed and not transitioned to a Failed state.\r\n\r\nWhen the feature gate `PodDisruptionConditions` is enabled, the pod garbage collector transitions Pods to Failed state.\r\nThen, the Job controller can wait for the Pods to terminate in this case.\n\n### Why is this needed?\n\nA terminating Pod could exit with a code that matches a job pod failure policy, which we should respect."
+    }
+  ]
+}

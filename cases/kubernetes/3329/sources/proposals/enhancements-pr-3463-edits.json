@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/enhancements#3463",
+  "edits": [
+    {
+      "createdAt": "2022-08-12T14:44:25Z",
+      "editedAt": "2022-08-12T14:44:25Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: KEP updates for Beta\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments:"
+    },
+    {
+      "createdAt": "2022-08-12T14:44:25Z",
+      "editedAt": "2022-08-12T14:44:00Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description:\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments:"
+    }
+  ]
+}

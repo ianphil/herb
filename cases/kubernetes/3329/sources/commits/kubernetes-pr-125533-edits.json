@@ -1,0 +1,32 @@
+{
+  "ref": "kubernetes/kubernetes#125533",
+  "edits": [
+    {
+      "createdAt": "2024-06-17T07:57:13Z",
+      "editedAt": "2024-06-17T07:57:13Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kaisoz"
+      },
+      "diff": "#### What type of PR is this?\r\n\r\n/kind cleanup\r\n\r\n#### What this PR does / why we need it:\r\nThis PR extends the `TestPreempt` test to ensure that the `DisruptionTarget` condition is added to the preempted pod. This is necessary to graduate [KEP-3329](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures#ga) to GA.\r\n\r\n#### Which issue(s) this PR fixes:\r\nTracking issue: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n#### Special notes for your reviewer:\r\n\r\nThe `DisruptionTarget` condition presence check was inspired by a [similar test in the GC controller](https://github.com/kubernetes/kubernetes/blob/6ac60160c5729ade462b041b170ec8ac0f1eb3bc/pkg/controller/podgc/gc_controller_test.go#L662)\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nNONE\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n```docs\r\n- [KEP]: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures\r\n```\r\n"
+    },
+    {
+      "createdAt": "2024-06-17T07:22:36Z",
+      "editedAt": "2024-06-17T07:22:36Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kaisoz"
+      },
+      "diff": "#### What type of PR is this?\r\n\r\n/kind cleanup\r\n\r\n#### What this PR does / why we need it:\r\nThis PR extends the `TestPreempt` test to ensure that the `DisruptionTarget` condition is added to the preempted pod. This is necessary to graduate [KEP-3329](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures#ga) to GA.\r\n\r\n#### Which issue(s) this PR fixes:\r\nTracking issue: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n#### Special notes for your reviewer:\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nNONE\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n```docs\r\n- [KEP]: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures\r\n```\r\n"
+    },
+    {
+      "createdAt": "2024-06-17T07:22:36Z",
+      "editedAt": "2024-06-16T12:21:58Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kaisoz"
+      },
+      "diff": "#### What type of PR is this?\r\n\r\n/kind cleanup\r\n\r\n#### What this PR does / why we need it:\r\nThis PR extends the `TestPreempt` test to ensure that the `DisruptionTarget` condition is added to the preempted pod. This is necessary to graduate [KEP-3329](https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures#ga) to GA.\r\n\r\n#### Which issue(s) this PR fixes:\r\nFixes #\r\n\r\n#### Special notes for your reviewer:\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nNONE\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n```docs\r\n- [KEP]: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/3329-retriable-and-non-retriable-failures\r\n```\r\n"
+    }
+  ]
+}

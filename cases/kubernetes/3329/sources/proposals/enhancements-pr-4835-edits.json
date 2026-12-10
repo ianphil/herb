@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/enhancements#4835",
+  "edits": [
+    {
+      "createdAt": "2024-09-09T07:07:04Z",
+      "editedAt": "2024-09-09T07:07:04Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\nOne-line PR description: Update the KEP after the graduation to GA\r\n\r\n<!-- link to the k/enhancements issue -->\r\nIssue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\nChanges:\r\n- Move \"Modify the code to ignore the PodDisruptionConditions and JobPodFailurePolicy feature gates\" to reflect the actual state\"\r\n- Update the implementation history"
+    },
+    {
+      "createdAt": "2024-09-09T07:07:04Z",
+      "editedAt": "2024-09-09T07:06:27Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\nOne-line PR description: Update the KEP after the graduation to GA\r\n\r\n<!-- link to the k/enhancements issue -->\r\nIssue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\nChanges:\r\n- Move \"Modify the code to ignore the PodDisruptionConditions and JobPodFailurePolicy feature gates\" to reflect the actual state\r\n- Update the implementation history"
+    }
+  ]
+}

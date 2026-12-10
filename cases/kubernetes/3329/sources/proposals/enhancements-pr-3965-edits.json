@@ -1,0 +1,50 @@
+{
+  "ref": "kubernetes/enhancements#3965",
+  "edits": [
+    {
+      "createdAt": "2023-05-24T08:45:35Z",
+      "editedAt": "2023-05-24T08:45:35Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: KEP update for the next iteration of Beta 1.28\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments:\r\n  - fix the omission and add DisruptionTarget condition to pods preempted by Kubelet to make room for critical pods. POC PR: https://github.com/kubernetes/kubernetes/pull/117586\r\n- Cherrypicks: \r\n  - 1.26: https://github.com/kubernetes/kubernetes/pull/118221\r\n  - 1.27: https://github.com/kubernetes/kubernetes/pull/118219"
+    },
+    {
+      "createdAt": "2023-05-24T08:45:06Z",
+      "editedAt": "2023-05-24T08:45:06Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: KEP update for the next iteration of Beta 1.28\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments:\r\n  - fix the omission and add DisruptionTarget condition to pods preempted by Kubelet to make room for critical pods. POC PR: https://github.com/kubernetes/kubernetes/pull/117586\r\n  Cherrypicks: https://github.com/kubernetes/kubernetes/pull/118221 and https://github.com/kubernetes/kubernetes/pull/118219"
+    },
+    {
+      "createdAt": "2023-05-02T18:03:47Z",
+      "editedAt": "2023-05-02T18:03:47Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: KEP update for the next iteration of Beta 1.28\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments:\r\n  - fix the omission and add DisruptionTarget condition to pods preempted by Kubelet to make room for critical pods. POC PR: https://github.com/kubernetes/kubernetes/pull/117586"
+    },
+    {
+      "createdAt": "2023-04-26T07:15:55Z",
+      "editedAt": "2023-04-26T07:15:55Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: KEP update for the next iteration of Beta 1.28\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments:\r\n  - fix the omission and add DisruptionTarget condition to pods preempted by Kubelet to make room for critical pods. POC PR: https://github.com/kubernetes/kubernetes/pull/117586\r\n  - introduce ActiveDeadlineExceeded"
+    },
+    {
+      "createdAt": "2023-04-26T07:15:55Z",
+      "editedAt": "2023-04-25T14:36:28Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: KEP update for the next iteration of Beta 1.28\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments:\r\n  - fix the omission and add DisruptionTarget condition to pods preempted by Kubelet to make room for critical pods\r\n  - introduce ActiveDeadlineExceeded"
+    }
+  ]
+}

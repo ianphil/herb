@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/website#41745",
+  "edits": [
+    {
+      "createdAt": "2023-07-24T20:13:39Z",
+      "editedAt": "2023-07-24T20:13:39Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kannon92"
+      },
+      "diff": "PodReplacementPolicy updates as part of https://github.com/kubernetes/enhancements/issues/3939"
+    },
+    {
+      "createdAt": "2023-07-24T20:13:39Z",
+      "editedAt": "2023-06-23T14:16:36Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "kannon92"
+      },
+      "diff": "Placeholder for documentation update to reflect JobPodRecreationPolicy"
+    }
+  ]
+}

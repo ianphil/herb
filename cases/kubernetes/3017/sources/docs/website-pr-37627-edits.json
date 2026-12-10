@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/website#37627",
+  "edits": [
+    {
+      "createdAt": "2022-11-10T18:18:48Z",
+      "editedAt": "2022-11-10T18:18:48Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "atiratree"
+      },
+      "diff": "enhancement: https://github.com/kubernetes/enhancements/issues/3017\r\n\r\nAPI changes + feature gate: https://github.com/kubernetes/kubernetes/pull/113375\r\n"
+    },
+    {
+      "createdAt": "2022-11-10T18:18:48Z",
+      "editedAt": "2022-10-31T13:52:07Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "atiratree"
+      },
+      "diff": "enhancement: https://github.com/kubernetes/enhancements/issues/3017\r\n\r\nAPI changes + feature gate: https://github.com/kubernetes/kubernetes/pull/113375\r\nimpl changes:  https://github.com/kubernetes/kubernetes/pull/113376 \r\n"
+    }
+  ]
+}

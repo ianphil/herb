@@ -1,0 +1,32 @@
+{
+  "ref": "kubernetes/kubernetes#128247",
+  "edits": [
+    {
+      "createdAt": "2024-10-25T16:38:34Z",
+      "editedAt": "2024-10-25T16:38:34Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mattcary"
+      },
+      "diff": "/kind feature\r\n\r\nPromotes [kubernetes/enhancements#1847](https://github.com/kubernetes/enhancements/issues/1847) to stable.\r\n\r\n```release-note\r\nPromoted feature gate `StatefulSetAutoDeletePVC` from beta to stable.\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n```docs\r\n- [KEP]: KEP: https://github.com/kubernetes/enhancements/issues/1847\r\n- [Usage]: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#persistentvolumeclaim-retention\r\n```\r\n"
+    },
+    {
+      "createdAt": "2024-10-21T22:56:16Z",
+      "editedAt": "2024-10-21T22:56:16Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mattcary"
+      },
+      "diff": "/kind feature\r\n\r\nPromotes [kubernetes/enhancements#1847](https://github.com/kubernetes/enhancements/issues/1847) to stable.\r\n\r\n```release-note\r\nFeature gate StatefulSetAutoDeletePVC promoted to stable.\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n```docs\r\n- [KEP]: KEP: https://github.com/kubernetes/enhancements/issues/1847\r\n- [Usage]: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#persistentvolumeclaim-retention\r\n```\r\n"
+    },
+    {
+      "createdAt": "2024-10-21T22:56:16Z",
+      "editedAt": "2024-10-21T22:55:03Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mattcary"
+      },
+      "diff": "/kind feature\r\n\r\n```release-note\r\nFeature gate StatefulSetAutoDeletePVC promoted to stable.\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n```docs\r\n- [KEP]: KEP: https://github.com/kubernetes/enhancements/issues/1847\r\n- [Usage]: https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/#persistentvolumeclaim-retention\r\n```\r\n"
+    }
+  ]
+}

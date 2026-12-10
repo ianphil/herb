@@ -43,7 +43,7 @@ def main(argv):
 
     for p in sorted(S.rglob("*.json")):
         r = rel(p)
-        if "/commits/pr-" in r or p.name.endswith("-timeline.json"):
+        if "/commits/pr-" in r or p.name.endswith(("-timeline.json", "-edits.json")):
             continue
         try:
             d = json.loads(p.read_text())
@@ -75,6 +75,19 @@ def main(argv):
         for c in d.get("commits") or []:
             ev(c.get("committedDate"), ((c.get("authors") or [{}])[0]).get("login"), "commit", r,
                f'https://github.com/{repo}/commit/{c["oid"]}', sha=c["oid"])
+
+    for p in sorted(S.rglob("*-edits.json")):
+        r, parent = rel(p), rel(p).replace("-edits.json", ".json")
+        edits = json.loads(p.read_text()).get("edits") or []
+        sources.append(dict(file=r, type=p.parent.name, kind="body_edits", count=len(edits), covered_by=parent))
+        for s_ in sources:
+            if s_["file"] == parent:
+                s_["current_version_only"] = []  # history recovered (or body never edited)
+                if edits:
+                    s_["body_versions"] = r
+        for e in edits:
+            if e.get("editedAt") and e.get("createdAt") != e.get("editedAt") or e.get("diff") is not None:
+                ev(e["editedAt"], (e.get("editor") or {}).get("login"), "body_edited", parent, None, locator=r)
 
     for p in sorted(S.glob("reviews/*-timeline.json")):
         r = rel(p)

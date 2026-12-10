@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/enhancements#4661",
+  "edits": [
+    {
+      "createdAt": "2024-05-24T16:05:07Z",
+      "editedAt": "2024-05-24T16:05:07Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\nOne-line PR description: Graduate Pod Failure Policy to stable\r\n\r\n<!-- link to the k/enhancements issue -->\r\nIssue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\nOther comments:\r\n* the feature is graduated to Beta since 1.26 and no major changes since 1.27\r\n* the code is distributed among multiple components (kube-controller-manager,  kubelet, scheduler, api-server), and thus maintaining 2 paths in code, including possible skewed versions adds significant complexity\r\n* other OSS projects and features within k8s are already building on top of Pod Failure Policy: \r\n  1. https://github.com/kubernetes/enhancements/issues/4443\r\n* there is one-edge case issue https://github.com/kubernetes/kubernetes/issues/115688, however, this is not an issue with the mechanism itself. Adding a dedicated condition for exceeded ActiveDeadlineSeconds is left for follow-up KEPs.\r\n"
+    },
+    {
+      "createdAt": "2024-05-24T16:05:07Z",
+      "editedAt": "2024-05-24T16:04:55Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "<!-- \r\n\tPlease use the following format when naming your PR\r\n\t< Issue Number >:< Issue Description >\r\n\te.g. KEP-000: adding beta graduation criteria\r\n\t\r\n\tAvoid using phrases like `fixes #NNNN` in the description\r\n\tunless the pull request is to change the KEP status to \r\n\timplemented or KEP has been deprecated.\r\n-->\r\n\r\n<!-- short description of work done in PR e.g. updating milestone, adding new KEP, adding test requirements… -->  \r\n- One-line PR description: Graduate Pod Failure Policy to stable\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: https://github.com/kubernetes/enhancements/issues/3329\r\n\r\n<!-- other comments or additional information -->\r\n- Other comments:\r\n* the feature is graduated to Beta since 1.26 and no major changes since 1.27\r\n* the code is distributed among multiple components (kube-controller-manager,  kubelet, scheduler, api-server), and thus maintaining 2 paths in code, including possible skewed versions adds significant complexity\r\n* other OSS projects and features within k8s are already building on top of Pod Failure Policy: \r\n  1. https://github.com/kubernetes/enhancements/issues/4443\r\n* there is one-edge case issue https://github.com/kubernetes/kubernetes/issues/115688, however, this is not an issue with the mechanism itself. Adding a dedicated condition for exceeded ActiveDeadlineSeconds is left for follow-up KEPs.\r\n"
+    }
+  ]
+}

@@ -68,3 +68,15 @@ Totals: 96 sources, 995 events (886 non-bot), 26 moments, 4 missing entries. Col
    - `refs`: one call gave the whole PR list.
    - `digest`: replaced every ad hoc `jq` query.
    - Anchors copied from digest timestamps resolved on the first try, with no ambiguity warnings.
+
+## Distillation dry run (herb-distill, 2026-12-09)
+
+`herb-distill` was run end to end on this case. The output went outside the repo: the brief to `/tmp/herb-trials/3017/builder/` and the evaluator record to `/tmp/herb-trials/3017/evaluator/`. Neither has had operator approval, so neither is frozen.
+
+- **Cutoff:** 2021-09-27T21:11:41Z, just before #105296 (the first public behavior-change proposal).
+- **Starting commit:** `2210c9ca` (2021-09-27), not the replay's `1e02fc05`, which postdates the cutoff and the #105296 debate. It builds and the tests pass, and it contains no solution symbols.
+
+Lessons for the replay:
+1. **Body edit history matters.** The brief's claims rest on issue bodies and comments. With edit history fetched, every issue and PR body is dated by version; #72320 and #80389 were never edited, so their creation dates hold.
+2. **The cutoff can split a moment.** T09 combines statements from before and after the cutoff: the pre-cutoff canary-pod example (EV00349) and the post-cutoff readiness-gate argument on #105296. Distillation needs event-level citations, which the timeline provides.
+3. **Study-defined requirements are needed.** "No behavior change unless opted in" became known historically only after the cutoff (T10). The evaluator record lists it as a study-defined requirement, justified by facts known before the cutoff.

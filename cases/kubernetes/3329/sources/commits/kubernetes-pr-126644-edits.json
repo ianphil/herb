@@ -1,0 +1,32 @@
+{
+  "ref": "kubernetes/kubernetes#126644",
+  "edits": [
+    {
+      "createdAt": "2024-10-21T20:23:30Z",
+      "editedAt": "2024-10-21T20:23:30Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "liggitt"
+      },
+      "diff": "#### What type of PR is this?\r\n\r\n/kind bug\r\n/kind regression\r\n\r\n#### What this PR does / why we need it:\r\n\r\nPod's status was incorrectly patched, which blocks the further deletion, and hence preemption doesn't work. It's a typo regression introduced in v1.29 in #121103.\r\n\r\n#### Which issue(s) this PR fixes:\r\n\r\nReported by #126643\r\n\r\n#### Special notes for your reviewer:\r\n\r\nI didn't include test as 1) it's an obvious typo, and 2) in UT and integration test we don't have enforced API validation [check](https://github.com/kubernetes/kubernetes/blob/bbe8ca8b2ab14992389bc67e3bcfa209adcb13d4/pkg/apis/core/validation/validation.go#L4996), and hence victim would be deleted immediately after being patched, which makes it hard to verify the status.\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nFix a 1.29 scheduler preemption regression where the victim pod was not deleted due to incorrect status patching. This issue occurred when the preemptor and victim pods had different QoS classes in their status, causing the preemption to fail entirely.\r\n```\r\n"
+    },
+    {
+      "createdAt": "2024-08-14T18:42:53Z",
+      "editedAt": "2024-08-14T18:42:53Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "Huang-Wei"
+      },
+      "diff": "#### What type of PR is this?\r\n\r\n/kind bug\r\n/kind regression\r\n\r\n#### What this PR does / why we need it:\r\n\r\nPod's status was incorrectly patched, which blocks the further deletion, and hence preemption doesn't work. It's a typo regression introduced in v1.29 in #121103.\r\n\r\n#### Which issue(s) this PR fixes:\r\n\r\nReported by #126643\r\n\r\n#### Special notes for your reviewer:\r\n\r\nI didn't include test as 1) it's an obvious typo, and 2) in UT and integration test we don't have enforced API validation [check](https://github.com/kubernetes/kubernetes/blob/bbe8ca8b2ab14992389bc67e3bcfa209adcb13d4/pkg/apis/core/validation/validation.go#L4996), and hence victim would be deleted immediately after being patched, which makes it hard to verify the status.\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nFix a scheduler preemption issue where the victim pod was not deleted due to incorrect status patching. This issue occurred when the preemptor and victim pods had different QoS classes in their status, causing the preemption to fail entirely.\r\n```\r\n"
+    },
+    {
+      "createdAt": "2024-08-14T18:42:53Z",
+      "editedAt": "2024-08-12T22:42:18Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "Huang-Wei"
+      },
+      "diff": "#### What type of PR is this?\r\n\r\n/kind bug\r\n/kind regression\r\n\r\n#### What this PR does / why we need it:\r\n\r\nPod's status was incorrectly patched, which blocks the further deletion, and hence preemption doesn't work. It's a typo regression introduced in v1.29 in #121103.\r\n\r\n#### Which issue(s) this PR fixes:\r\n\r\nReported by #126643\r\n\r\n#### Special notes for your reviewer:\r\n\r\nI didn't include test as 1) it's an obvious typo, and 2) in UT and integration test we don't have enforced API validation [check](https://github.com/kubernetes/kubernetes/blob/bbe8ca8b2ab14992389bc67e3bcfa209adcb13d4/pkg/apis/core/validation/validation.go#L4996), and hence victim would be deleted immediately after being patched, which makes it hard to verify the status.\r\n\r\n#### Does this PR introduce a user-facing change?\r\n<!--\r\nIf no, just write \"NONE\" in the release-note block below.\r\nIf yes, a release note is required:\r\nEnter your extended release note in the block below. If the PR requires additional action from users switching to the new release, include the string \"action required\".\r\n\r\nFor more information on release notes see: https://git.k8s.io/community/contributors/guide/release-notes.md\r\n-->\r\n```release-note\r\nFix a scheduler preemption issue where the victim isn't properly patched, leading to preemption not functioning as expected\r\n```\r\n"
+    }
+  ]
+}

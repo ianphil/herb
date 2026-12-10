@@ -1,0 +1,32 @@
+{
+  "ref": "kubernetes/kubernetes#99378",
+  "edits": [
+    {
+      "createdAt": "2021-02-23T21:19:14Z",
+      "editedAt": "2021-02-23T21:19:14Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mattcary"
+      },
+      "diff": "API change for kubernetes/enhancements#1847.\r\n\r\n/kind feature\r\n/kind api-change\r\n\r\n#### What this PR does / why we need it:\r\nThis adds a PersistentVolumeClaimDeletePolicy field to the StatefulSet spec according to kubernetes/enhancements#1847 which adds options for autodelete of PVCs created for StatefulSet pods.\r\n\r\n\r\n```release-note\r\nAdd PersistentVolumeClaimDeletePoilcy to StatefulSet API.\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n- [KEP]: kubernetes/enhancements#1847 / https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs\r\n\r\n/assign @kow3ns\r\n/assign @janetkuo \r\n/cc @kk-src"
+    },
+    {
+      "createdAt": "2021-02-23T21:18:59Z",
+      "editedAt": "2021-02-23T21:18:59Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mattcary"
+      },
+      "diff": "API change for kubernetes/enhancements#1847.\r\n\r\n/kind feature\r\n/kind api-change\r\n\r\n#### What this PR does / why we need it:\r\nThis adds a PersistentVolumeClaimDeletePolicy field to the StatefulSet spec according to kubernetes/enhancements#1847 which adds options for autodelete of PVCs created for StatefulSet pods.\r\n\r\n\r\n```release-note\r\nAdd PersistentVolumeClaimDeletePoilcy to StatefulSet API.\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n- [KEP]: kubernetes/enhancements#1847 / https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs\r\n\r\n/assign @ kow3ns\r\n/assign @janetkuo \r\n/cc @kk-src"
+    },
+    {
+      "createdAt": "2021-02-23T21:18:59Z",
+      "editedAt": "2021-02-23T21:18:26Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mattcary"
+      },
+      "diff": "API change for kubernetes/enhancements#1847.\r\n\r\n/kind feature\r\n/kind api-change\r\n\r\n#### What this PR does / why we need it:\r\nThis adds a PersistentVolumeClaimDeletePolicy field to the StatefulSet spec according to kubernetes/enhancements#1847 which adds options for autodelete of PVCs created for StatefulSet pods.\r\n\r\n\r\n```release-note\r\nAdd PersistentVolumeClaimDeletePoilcy to StatefulSet API.\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n\r\n<!--\r\nThis section can be blank if this pull request does not require a release note.\r\n\r\nWhen adding links which point to resources within git repositories, like\r\nKEPs or supporting documentation, please reference a specific commit and avoid\r\nlinking directly to the master branch. This ensures that links reference a\r\nspecific point in time, rather than a document that may change over time.\r\n\r\nSee here for guidance on getting permanent links to files: https://help.github.com/en/articles/getting-permanent-links-to-files\r\n\r\nPlease use the following format for linking documentation:\r\n- [KEP]: kubernetes/enhancements#1847 / https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs\r\n\r\n/assign @ kow3ns\r\n/assign @janetkuo \r\n/cc @kk-src"
+    }
+  ]
+}

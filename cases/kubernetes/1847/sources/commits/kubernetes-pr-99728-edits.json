@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/kubernetes#99728",
+  "edits": [
+    {
+      "createdAt": "2021-11-03T16:05:41Z",
+      "editedAt": "2021-11-03T16:05:41Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mattcary"
+      },
+      "diff": "/kind feature\r\n/sig apps\r\n\r\n#### What this PR does / why we need it:\r\nThis contains the implementation for the [StatefulSet PVC auto-delete KEP](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/1847-autoremove-statefulset-pvcs/README.md)\r\n\r\n\r\n#### Which issue(s) this PR address:\r\nhttps://github.com/kubernetes/enhancements/issues/1847\r\n\r\n#### Special notes for your reviewer:\r\nThis PR is unfortunately rather large.\r\n\r\nThe first two api commits were originally submitted in #99378, which was reverted when the implementation didn't get finished in time for 1.22.\r\n\r\nThe next three are this change: the implementation, unit tests, and finally the feature gate.\r\n\r\nThe unit tests required a bit of refactoring as the faking was done at the wrong level to efficiently test the new behavior. So it's quite large, but splitting it up would be very difficult at the point :-(\r\n\r\nThe final commit is the feature gate. I think I'm doing it the right way based on other feature gate implementations, but please let me know if I missed some key bit.\r\n\r\n\r\n#### Does this PR introduce a user-facing change?\r\n```release-note\r\nAdds a feature gate StatefulSetAutoDeletePVC, which allows PVCs automatically created for StatefulSet pods to be automatically deleted.\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n```docs\r\n- KEP: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs\r\n```\r\n"
+    },
+    {
+      "createdAt": "2021-11-03T16:05:41Z",
+      "editedAt": "2021-03-03T21:21:16Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mattcary"
+      },
+      "diff": "/kind feature\r\n/sig apps\r\n\r\n#### What this PR does / why we need it:\r\nThis contains the implementation for the [StatefulSet PVC auto-delete KEP](https://github.com/kubernetes/enhancements/blob/master/keps/sig-apps/1847-autoremove-statefulset-pvcs/README.md)\r\n\r\n\r\n#### Which issue(s) this PR address:\r\nhttps://github.com/kubernetes/enhancements/issues/1847\r\n\r\n#### Special notes for your reviewer:\r\nThis PR is unfortunately rather large.\r\n\r\nThe first two api commits are just #99378 and so don't need to reviewed here.\r\n\r\nThe next three are this change: the implementation, unit tests, and finally the feature gate.\r\n\r\nThe unit tests required a bit of refactoring as the faking was done at the wrong level to efficiently test the new behavior. So it's quite large, but splitting it up would be very difficult at the point :-(\r\n\r\nThe final commit is the feature gate. I think I'm doing it the right way based on other feature gate implementations, but please let me know if I missed some key bit.\r\n\r\n\r\n#### Does this PR introduce a user-facing change?\r\n```release-note\r\nAdds a feature gate StatefulSetAutoDeletePVC, which allows PVCs automatically created for StatefulSet pods to be automatically deleted.\r\n```\r\n\r\n#### Additional documentation e.g., KEPs (Kubernetes Enhancement Proposals), usage docs, etc.:\r\n```docs\r\n- KEP: https://github.com/kubernetes/enhancements/tree/master/keps/sig-apps/1847-autoremove-statefulset-pvcs\r\n```\r\n"
+    }
+  ]
+}

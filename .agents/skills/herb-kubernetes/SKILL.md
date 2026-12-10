@@ -3,7 +3,7 @@ name: herb-kubernetes
 description: Reconstruct the engineering history of a Kubernetes enhancement (KEP) into a HERB human replay, a time-indexed record of issues, KEP revisions, design alternatives, PR reviews, commits, decisions, delays, releases, and defects. Use when selecting, collecting, building, or validating a HERB case from kubernetes/enhancements and kubernetes/kubernetes history.
 compatibility: Requires uv, git, gh (authenticated), curl, go, and internet access to GitHub, Google Docs, and raw.githubusercontent.com.
 metadata:
-  version: "0.6.0"
+  version: "0.7.0"
 ---
 
 # HERB: Kubernetes human replay
@@ -14,7 +14,7 @@ This skill stops at the full replay. The separate, Operator-invoked [herb-distil
 
 Leading words:
 
-- **Fog of war**: every moment records when its information first became knowable, read from the artifact's historical version. Downstream consumers rebuild the team's view at any instant from this, so a wrong `knowable_at` is a defect.
+- **Fog of war**: every moment records when its information first became knowable, read from the artifact's historical version (`collect.py` fetches issue and PR body edit histories for this). Downstream consumers rebuild the team's view at any instant from this, so a wrong `knowable_at` is a defect.
 - **Fidelity**: originals are the record. Labels and prose sit beside originals and point to them.
 
 Scripts do the mechanical work. Judgment (what matters, how to classify it, what it meant) is yours. Field definitions, folders, and moment kinds are in [references/SCHEMA.md](references/SCHEMA.md). Record every friction point in `case-report.md`.

@@ -24,6 +24,8 @@ STEPs (default: all, in this order):
   changelog   case.yaml changelog_*       -> sources/docs/changelog-<v>.txt
   meetings    case.yaml meeting_docs      -> sources/discussions/<name>.txt
   tests       case.yaml test_snapshots    -> sources/tests/<label>/<path_with_underscores>
+  edits       body edit history (GraphQL userContentEdits) for every collected issue/PR
+              -> sources/<folder>/<stem>-edits.json (each version's full text, newest first)
   community   case.yaml community_files   -> sources/discussions/<basename> (kubernetes/community, pinned SHA)
   absences    writes README.md in any empty artifact folder (edit the text by hand)
 
@@ -244,6 +246,38 @@ def step_community(c):
         c.say(f"{p.relative_to(c.root)} @ community {sha[:12]}")
 
 
+EDITS_Q = """query($owner:String!,$name:String!,$n:Int!,$endCursor:String){repository(owner:$owner,name:$name){
+issueOrPullRequest(number:$n){... on Issue{userContentEdits(first:100,after:$endCursor){totalCount pageInfo{hasNextPage endCursor}
+nodes{createdAt editedAt deletedAt editor{login} diff}}} ... on PullRequest{userContentEdits(first:100,after:$endCursor){totalCount
+pageInfo{hasNextPage endCursor} nodes{createdAt editedAt deletedAt editor{login} diff}}}}}}"""
+
+
+def step_edits(c):
+    refs = [(f, r) for kind in ("issues", "prs") for f, rs in (c.cfg.get(kind) or {}).items() for r in rs]
+    n_edited = 0
+    for folder, ref in refs:
+        repo, n = parse_ref(ref)
+        p = c.S / folder / f"{stem(repo, n, kind_is_pr(c, folder, ref))}-edits.json"
+        if c.skip(p):
+            continue
+        owner, name = repo.split("/")
+        out = gh("api", "graphql", "--paginate", "-f", f"query={EDITS_Q}", "-F", f"owner={owner}",
+                 "-F", f"name={name}", "-F", f"n={n}")
+        nodes, dec, i = [], json.JSONDecoder(), 0
+        while i < len(out.strip()):  # --paginate emits one JSON object per page
+            page, i = dec.raw_decode(out, i)
+            while i < len(out) and out[i].isspace():
+                i += 1
+            nodes += page["data"]["repository"]["issueOrPullRequest"]["userContentEdits"]["nodes"]
+        write_json(p, {"ref": ref, "edits": nodes})
+        n_edited += bool(nodes)
+    c.say(f"{len(refs)} bodies checked, {n_edited} with edit history")
+
+
+def kind_is_pr(c, folder, ref):
+    return ref in ((c.cfg.get("prs") or {}).get(folder) or [])
+
+
 def step_absences(c):
     for t in ARTIFACT_TYPES:
         d = c.S / t
@@ -255,7 +289,7 @@ def step_absences(c):
 
 STEPS = dict(issues=step_issues, prs=step_prs, inline=step_inline, timelines=step_timelines,
              patches=step_patches, kep=step_kep, drafts=step_drafts, changelog=step_changelog,
-             meetings=step_meetings, tests=step_tests, community=step_community, absences=step_absences)
+             meetings=step_meetings, tests=step_tests, edits=step_edits, community=step_community, absences=step_absences)
 
 
 def triage(keps):

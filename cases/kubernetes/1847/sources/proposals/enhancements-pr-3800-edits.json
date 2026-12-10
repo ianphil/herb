@@ -1,0 +1,23 @@
+{
+  "ref": "kubernetes/enhancements#3800",
+  "edits": [
+    {
+      "createdAt": "2023-01-31T01:12:53Z",
+      "editedAt": "2023-01-31T01:12:53Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mattcary"
+      },
+      "diff": "- Update KEP #1847 status for beta graduation\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: #1847 \r\n\r\n<!-- other comments or additional information -->\r\n- Other comments: No changes are necessary for beta. This KEP was almost ready for beta in 1.26, but needs more e2e test soak time as the statefulset e2e tests were not being run in alpha clusters since cloud provider extraction / CSI migration (see also https://github.com/kubernetes/kubernetes/issues/114955).\r\n\r\n/cc @msau42 \r\n/cc @johnbelamaric "
+    },
+    {
+      "createdAt": "2023-01-31T01:12:53Z",
+      "editedAt": "2023-01-30T23:49:49Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mattcary"
+      },
+      "diff": "- Update KEP #1847 status for beta graduation\r\n\r\n<!-- link to the k/enhancements issue -->\r\n- Issue link: #1847 \r\n\r\n<!-- other comments or additional information -->\r\n- Other comments: No changes are necessary for beta. This KEP was almost ready for beta in 1.26, but needs more e2e test soak time as the statefulset e2e tests were not being run in alpha clusters since cloud provider extraction / CSI migration.\r\n\r\n/cc @msau42 \r\n/cc @johnbelamaric "
+    }
+  ]
+}

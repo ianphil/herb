@@ -1,0 +1,176 @@
+{
+  "ref": "kubernetes/kubernetes#118310",
+  "edits": [
+    {
+      "createdAt": "2023-05-30T18:09:37Z",
+      "editedAt": "2023-05-30T18:09:37Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers. This was discovered in the context of preemption while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the phase transitions when the pod container exits with 0 (when restartPolicy=Always):\r\n| scenario                                         | 1.26             |  1.27 \r\n| -----------                                          | -----------       |  -----------\r\n|  preemption                                  |  Failed         | Succeeded\r\n|  eviction due to node pressure                      |  Failed         | Succeeded\r\n| node shutdown                            | Failed | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n\r\nNote that eviction due to exceeding storage limits isn't affected because it uses grace period=0. In that case, SIGKILL is sent directly, and the containers end with 137. \r\n\r\nAre the changed phases a bug?\r\n- if a bug, how to approach fixing it?\r\n- if not a bug, we should clean up the setting of the phase as Failed in the component status updates, like here: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n\r\nNote: The change of phase for \"node shutdown\" was discovered earlier and uncovered a DaemonSet issue that was fixed: https://github.com/kubernetes/kubernetes/issues/117018"
+    },
+    {
+      "createdAt": "2023-05-30T17:39:53Z",
+      "editedAt": "2023-05-30T17:39:53Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers. This was discovered in the context of preemption while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the phase transitions when the pod container exits with 0 (when restartPolicy=Always):\r\n| scenario                                         | 1.26             |  1.27 \r\n| -----------                                          | -----------       |  -----------\r\n|  preemption                                  |  Failed         | Succeeded\r\n|  eviction due to node pressure                      |  Failed         | Succeeded\r\n| node shutdown                            | Failed | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n\r\nNote that eviction due to exceeding storage limits isn't affected because it uses grace period=0. In that case, SIGKILL is sent directly, and the containers end with 137. \r\n\r\nAre the changed phases a bug?\r\n- if a bug, how to fix it?\r\n- if not a bug, we should clean up the setting of the phase as Failed in the component status updates, like here: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n\r\nNote: The change of phase for \"node shutdown\" was discovered earlier and uncovered a DaemonSet issue that was fixed: https://github.com/kubernetes/kubernetes/issues/117018"
+    },
+    {
+      "createdAt": "2023-05-30T17:10:08Z",
+      "editedAt": "2023-05-30T17:10:08Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers. This was discovered in the context of preemption while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the phase transitions when the pod container exits with 0 (when restartPolicy=Always):\r\n| scenario                                         | 1.26             |  1.27 \r\n| -----------                                          | -----------       |  -----------\r\n|  preemption                                  |  Failed         | Succeeded\r\n|  eviction due to node pressure                      |  Failed         | Succeeded\r\n| node shutdown                            | Succeeded (needs test to confirm) | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n\r\nNote that eviction due to exceeding storage limits isn't affected because it uses grace period=0. In that case, SIGKILL is sent directly, and the containers end with 137. \r\n\r\nAre the changed phases a bug?\r\n- if a bug, how to fix it?\r\n- if not a bug, we should clean up the setting of the phase as Failed in the component status updates, like here: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n"
+    },
+    {
+      "createdAt": "2023-05-29T18:35:52Z",
+      "editedAt": "2023-05-29T18:35:52Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers. This was discovered in the context of preemption while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the phase transitions when the pod container exits with 0 (when restartPolicy=Always):\r\n| scenario                                         | 1.26             |  1.27 \r\n| -----------                                          | -----------       |  -----------\r\n|  preemption                                  |  Failed         | Succeeded\r\n|  eviction due to node pressure                      |  Failed         | Succeeded\r\n| node shutdown                            | Succeeded | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n\r\nNote that eviction due to exceeding storage limits isn't affected because it uses grace period=0. In that case, SIGKILL is sent directly, and the containers end with 137. \r\n\r\nAre the changed phases a bug?\r\n- if a bug, how to fix it?\r\n- if not a bug, we should clean up the setting of the phase as Failed in the component status updates, like here: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n"
+    },
+    {
+      "createdAt": "2023-05-29T14:23:48Z",
+      "editedAt": "2023-05-29T14:23:48Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers. This was discovered in the context of preemption while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the phase transitions when the pod container exits with 0 (when restartPolicy=Always):\r\n| scenario                                         | 1.26             |  1.27 \r\n| -----------                                          | -----------       |  -----------\r\n|  preemption                                  |  Failed         | Succeeded\r\n|  eviction due to node pressure                      |  Failed         | probably Succeeded (needs test to confirm)\r\n| node shutdown                            | Succeeded | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n\r\nNote that eviction due to exceeding storage limits isn't affected because it uses grace period=0. In that case, SIGKILL is sent directly, and the containers end with 137. \r\n\r\nAre the changed phases a bug?\r\n- if a bug, how to fix it?\r\n- if not a bug, we should clean up the setting of the phase as Failed in the component status updates, like here: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n"
+    },
+    {
+      "createdAt": "2023-05-29T14:22:49Z",
+      "editedAt": "2023-05-29T14:22:49Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers. This was discovered in the context of preemption while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the phase transitions when the pod container exits with 0 (when restartPolicy=Always):\r\n| scenario                                         | 1.26             |  1.27 \r\n| -----------                                          | -----------       |  -----------\r\n|  preemption                                  |  Failed         | Succeeded\r\n|  eviction due to node pressure                      |  Failed         | probably Succeeded (needs test to confirm)\r\n| node shutdown                            | Succeeded | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n\r\nAre the changed phases a bug?\r\n- if a bug, how to fix it?\r\n- if not a bug, we should clean up the setting of the phase as Failed in the component status updates, like here: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n"
+    },
+    {
+      "createdAt": "2023-05-29T14:22:40Z",
+      "editedAt": "2023-05-29T14:22:40Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers. This was discovered in the context of preemption while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the phase transitions when the pod container exits with 0 (when restartPolicy=Always):\r\n| scenario                                         | 1.26             |  1.27 \r\n| -----------                                          | -----------       |  -----------\r\n|  preemption                                  |  Failed         | Succeeded\r\n|  eviction due to pressure                      |  Failed         | probably Succeeded (needs test to confirm)\r\n| node shutdown                            | Succeeded | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n\r\nAre the changed phases a bug?\r\n- if a bug, how to fix it?\r\n- if not a bug, we should clean up the setting of the phase as Failed in the component status updates, like here: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n"
+    },
+    {
+      "createdAt": "2023-05-29T14:08:52Z",
+      "editedAt": "2023-05-29T14:08:52Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers. This was discovered in the context of preemption while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the phase transitions when the pod container exits with 0 (when restartPolicy=Always):\r\n| scenario                                         | 1.26             |  1.27 \r\n| -----------                                          | -----------       |  -----------\r\n|  preemption                                  |  Failed         | Succeeded\r\n|  eviction_manager                       |  Failed         | probably Succeeded (needs test to confirm)\r\n| node shutdown                            | Succeeded | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n\r\nAre the changed phases a bug?\r\n- if a bug, how to fix it?\r\n- if not a bug, we should clean up the setting of the phase as Failed in the component status updates, like here: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n"
+    },
+    {
+      "createdAt": "2023-05-29T14:08:17Z",
+      "editedAt": "2023-05-29T14:08:17Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers. This was discovered in the context of preemption while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the phase transitions when the pod container exits with 0:\r\n| scenario                                         | 1.26             |  1.27 \r\n| -----------                                          | -----------       |  -----------\r\n|  preemption                                  |  Failed         | Succeeded\r\n|  eviction_manager                       |  Failed         | probably Succeeded (needs test to confirm)\r\n| node shutdown                            | Succeeded | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n\r\nAre the changed phases a bug?\r\n- if a bug, how to fix it?\r\n- if not a bug, we should clean up the setting of the phase as Failed in the component status updates, like here: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n"
+    },
+    {
+      "createdAt": "2023-05-29T14:08:01Z",
+      "editedAt": "2023-05-29T14:08:01Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers. This was discovered in the context of preemption while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the phase transitions when the pod container exits with 0:\r\n| scenario                                         | 1.26             |  1.27 \r\n| -----------                                          | -----------       |  -----------\r\n|  preemption                                  |  Failed         | Succeeded\r\n|  eviction_manager                       |  Failed         | probably Succeeded (needs confirmation)\r\n| node shutdown                            | Succeeded | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n\r\nAre the changed phases a bug?\r\n- if a bug, how to fix it?\r\n- if not a bug, we should clean up the setting of the phase as Failed in the component status updates, like here: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n"
+    },
+    {
+      "createdAt": "2023-05-29T13:44:19Z",
+      "editedAt": "2023-05-29T13:44:19Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers. This was discovered in the context of preemption while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the phase transitions when the pod container exits with 0:\r\n| scenario                                         | 1.26             |  1.27 \r\n| -----------                                          | -----------       |  -----------\r\n|  preemption                                  |  Failed         | Succeeded\r\n|  eviction_manager                       |  Failed         | Succeeded\r\n| node shutdown                            | Succeeded | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n\r\nAre the changed phases a bug?\r\n- if a bug, how to fix it?\r\n- if not a bug, we should clean up the setting of the phase as Failed in the component status updates, like here: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n"
+    },
+    {
+      "createdAt": "2023-05-29T13:43:32Z",
+      "editedAt": "2023-05-29T13:43:32Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers. This was discovered in the context of preemption while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the phase changes when the pod container exits with 0:\r\n| scenario                                         | 1.26             |  1.27 \r\n| -----------                                          | -----------       |  -----------\r\n|  preemption                                  |  Failed         | Succeeded\r\n|  eviction_manager                       |  Failed         | Succeeded\r\n| node shutdown                            | Succeeded | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n\r\nAre the changed phases a bug?\r\n- if a bug, how to fix it?\r\n- if not a bug, we should clean up the setting of the phase as Failed in the component status updates, like here: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n"
+    },
+    {
+      "createdAt": "2023-05-29T13:42:52Z",
+      "editedAt": "2023-05-29T13:42:52Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers, here: https://github.com/kubernetes/kubernetes/blob/11067ceb328cb2b133af24431df63670d2f73b25/pkg/kubelet/kubelet_pods.go#L1473. This was discovered while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the phase changes when the pod container exits with 0:\r\n| scenario                                         | 1.26             |  1.27 \r\n| -----------                                          | -----------       |  -----------\r\n|  preemption                                  |  Failed         | Succeeded\r\n|  eviction_manager                       |  Failed         | Succeeded\r\n| node shutdown                            | Succeeded | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n\r\nAre the changed phases a bug?\r\n- if a bug, how to fix it?\r\n- if not a bug, we should clean up the setting of the phase as Failed in the component status updates, like here: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n"
+    },
+    {
+      "createdAt": "2023-05-29T13:37:16Z",
+      "editedAt": "2023-05-29T13:37:16Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers, here: https://github.com/kubernetes/kubernetes/blob/11067ceb328cb2b133af24431df63670d2f73b25/pkg/kubelet/kubelet_pods.go#L1473.\r\n\r\nHowever, the kubelet sub-components which kill pods still set the phase in the status functions, places like this: \r\n- kubelet preemption: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n- shutdown manager: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/nodeshutdown/nodeshutdown_manager_linux.go#L379\r\n- eviction manager: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/eviction/eviction_manager.go#L582\r\n\r\nThis is misleading, because the line is ignored. If we agree that setting of the phase purely based on the container exit codes is good in these scenarios, then we should clean up these places. Otherwise, we should fix the bug and allow to force the Failed phase by the sub-components.\r\n\r\nContext: the scenarios above of kubelet preemption and eviction manager (when grace period > 0) where missed when developing [#115331](https://github.com/kubernetes/kubernetes/pull/115331) (see release notes). This was discovered while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the change when the pod container exits with 0:\r\n| scenario                                         | 1.26             |  1.27 \r\n| -----------                                          | -----------       |  -----------\r\n|  preemption                                  |  Failed         | Succeeded\r\n|  eviction_manager                       |  Failed         | Succeeded\r\n| node shutdown                            | Succeeded | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n"
+    },
+    {
+      "createdAt": "2023-05-29T13:36:30Z",
+      "editedAt": "2023-05-29T13:36:30Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers, here: https://github.com/kubernetes/kubernetes/blob/11067ceb328cb2b133af24431df63670d2f73b25/pkg/kubelet/kubelet_pods.go#L1473.\r\n\r\nHowever, the kubelet sub-components which kill pods still set the phase in the status functions, places like this: \r\n- kubelet preemption: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n- shutdown manager: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/nodeshutdown/nodeshutdown_manager_linux.go#L379\r\n- eviction manager: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/eviction/eviction_manager.go#L582\r\n\r\nThis is misleading, because the line is ignored. If we agree that setting of the phase purely based on the container exit codes is good in these scenarios, then we should clean up these places. Otherwise, we should fix the bug and allow to force the Failed phase by the sub-components.\r\n\r\nContext: the scenarios above of kubelet preemption and eviction manager (when grace period > 0) where missed when developing [#115331](https://github.com/kubernetes/kubernetes/pull/115331) (see release notes). This was discovered while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the change when the pod container exits with 0:\r\n| scenario | 1.26 | 1.27 |\r\n| ----------- | ----------- |  ----------- | \r\n|  preemption |  Failed         | Succeeded\r\n|  eviction_manager |  Failed         | Succeeded\r\n| node shutdown                            | Succeeded | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n"
+    },
+    {
+      "createdAt": "2023-05-29T13:35:28Z",
+      "editedAt": "2023-05-29T13:35:28Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers, here: https://github.com/kubernetes/kubernetes/blob/11067ceb328cb2b133af24431df63670d2f73b25/pkg/kubelet/kubelet_pods.go#L1473.\r\n\r\nHowever, the kubelet sub-components which kill pods still set the phase in the status functions, places like this: \r\n- kubelet preemption: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n- shutdown manager: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/nodeshutdown/nodeshutdown_manager_linux.go#L379\r\n- eviction manager: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/eviction/eviction_manager.go#L582\r\n\r\nThis is misleading, because the line is ignored. If we agree that setting of the phase purely based on the container exit codes is good in these scenarios, then we should clean up these places. Otherwise, we should fix the bug and allow to force the Failed phase by the sub-components.\r\n\r\nContext: the scenarios above of kubelet preemption and eviction manager (when grace period > 0) where missed when developing [#115331](https://github.com/kubernetes/kubernetes/pull/115331) (see release notes). This was discovered while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nSummary of the change when the pod container exits with 0:\r\n| scenario | 1.26 | 1.27 |\r\n| ----------- | ----------- |  ----------- | \r\n|  eviction_manager, preemption |  Failed         | Succeeded\r\n| node shutdown                            | Succeeded | Succeeded\r\n| active deadline exceeded           | Failed          | Failed\r\n"
+    },
+    {
+      "createdAt": "2023-05-29T08:13:09Z",
+      "editedAt": "2023-05-29T08:13:09Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers, here: https://github.com/kubernetes/kubernetes/blob/11067ceb328cb2b133af24431df63670d2f73b25/pkg/kubelet/kubelet_pods.go#L1473.\r\n\r\nHowever, the kubelet sub-components which kill pods still set the phase in the status functions, places like this: \r\n- kubelet preemption: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n- shutdown manager: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/nodeshutdown/nodeshutdown_manager_linux.go#L379\r\n- eviction manager: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/eviction/eviction_manager.go#L582\r\n\r\nThis is misleading, because the line is ignored. If we agree that setting of the phase purely based on the container exit codes is good in these scenarios, then we should clean up these places. Otherwise, we should fix the bug and allow to force the Failed phase by the sub-components.\r\n\r\nContext: the scenarios above of kubelet preemption and eviction manager (when grace period > 0) where missed when developing [#115331](https://github.com/kubernetes/kubernetes/pull/115331) (see release notes). This was discovered while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221."
+    },
+    {
+      "createdAt": "2023-05-29T08:11:45Z",
+      "editedAt": "2023-05-29T08:11:45Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers, here: https://github.com/kubernetes/kubernetes/blob/11067ceb328cb2b133af24431df63670d2f73b25/pkg/kubelet/kubelet_pods.go#L1473.\r\n\r\nHowever, the kubelet sub-components which kill pods still set the phase in the status functions, places like this: \r\n- kubelet preemption: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n- shutdown manager: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/nodeshutdown/nodeshutdown_manager_linux.go#L379\r\n- eviction manager: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/eviction/eviction_manager.go#L582\r\n\r\nAbove, the scenarios of kubelet preemption and eviction manager (when grace period > 0) where missed when developing [#115331](https://github.com/kubernetes/kubernetes/pull/115331). The \"issue\" was discovered while doing a cherry-pick to 1.26, and observing that the phase changed: https://github.com/kubernetes/kubernetes/pull/118221.\r\n\r\nThis is misleading, because the line is ignored. If we agree that setting of the phase purely based on the container exit codes is good in these scenarios, then we should clean up these places. Otherwise, we should fix the bug and allow to force the Failed phase by the sub-components."
+    },
+    {
+      "createdAt": "2023-05-29T08:11:45Z",
+      "editedAt": "2023-05-29T08:10:34Z",
+      "deletedAt": null,
+      "editor": {
+        "login": "mimowo"
+      },
+      "diff": "/sig node\r\n\r\nAfter https://github.com/kubernetes/kubernetes/pull/115331 the phase of terminal pods killed with killPodFunc is determined based on the exit codes of the containers, here: https://github.com/kubernetes/kubernetes/blob/11067ceb328cb2b133af24431df63670d2f73b25/pkg/kubelet/kubelet_pods.go#L1473.\r\n\r\nHowever, the kubelet sub-components which kill pods still set the phase in the status functions, places like this: \r\n- kubelet preemption: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/preemption/preemption.go#L106\r\n- shutdown manager: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/nodeshutdown/nodeshutdown_manager_linux.go#L379\r\n- eviction manager: https://github.com/kubernetes/kubernetes/blob/master/pkg/kubelet/eviction/eviction_manager.go#L582\r\n\r\nAbove, the scenarios of kubelet preemption and eviction manager (when grace period > 0) where missed when developing [#115331](https://github.com/kubernetes/kubernetes/pull/115331).\r\n\r\nThis is misleading, because the line is ignored. If we agree that setting of the phase purely based on the container exit codes is good in these scenarios, then we should clean up these places. Otherwise, we should fix the bug and allow to force the Failed phase by the sub-components."
+    }
+  ]
+}
