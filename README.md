@@ -2,9 +2,9 @@
 
 HERB reconstructs the engineering history of real software features into **human replays**: time-indexed, source-backed records of what a human team knew, proposed, decided, built, and learned.
 
-A replay is the human baseline. Downstream work, which is out of scope for this repo, distills a replay into a solution-free problem, hands it to other engineering approaches (for example, AI software factories), and compares their process and results with the human team's.
+A replay is the historical reference. For a matched 3x vs. SSSF trial, [`herb-distill`](.agents/skills/herb-distill/SKILL.md) turns one selected replay into a shared, solution-free brief and a private evaluator record. Running the trial and comparing results happen downstream.
 
-## The skill
+## Collect a replay
 
 [`.agents/skills/herb-kubernetes`](.agents/skills/herb-kubernetes/SKILL.md) is an [Agent Skill](https://agentskills.io/specification) that reconstructs a Kubernetes Enhancement Proposal (KEP) into a replay. An agent follows its seven steps; scripts do the mechanical work and the agent supplies judgment.
 
@@ -100,6 +100,6 @@ Full field definitions are in [`references/SCHEMA.md`](.agents/skills/herb-kuber
 
 ## Scope
 
-HERB **does** produce and validate human replays.
+HERB **does** produce and validate human replays and, on request, distill them for a matched trial.
 
-HERB **does not** distill problems, run engineering methods, implement features or compare approaches. Those consume HERB's output elsewhere.
+HERB **does not** run engineering workflows, implement features, or score the trial.

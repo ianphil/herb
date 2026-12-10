@@ -10,7 +10,7 @@ metadata:
 
 Reconstruct the complete engineering history of a Kubernetes feature as a **human replay**: a time-indexed record of what the human team knew, proposed, decided, built, and learned, with the human solution and outcomes stated openly.
 
-HERB's output is the replay. Distilling it into a solution-free problem, running software factories, and comparing their work with the human team's all happen downstream, outside this repo.
+This skill stops at the full replay. The separate, Operator-invoked [herb-distill skill](../herb-distill/SKILL.md) prepares a solution-free brief for a matched trial. Running and comparing workflows happen outside this repo.
 
 Leading words:
 
