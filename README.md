@@ -2,7 +2,7 @@
 
 HERB reconstructs the engineering history of real software features into **human replays**: time-indexed, source-backed records of what a human team knew, proposed, decided, built, and learned.
 
-A replay is the historical reference. For a matched 3x vs. SSSF trial, [`herb-distill`](.agents/skills/herb-distill/SKILL.md) distills one case into two files: a solution-free brief for both builders and a private evaluator record. Running the trial and comparing results happen downstream.
+A replay is the historical reference. For a matched 3x vs. SSSF trial, [`herb-distill`](.agents/skills/herb-distill/SKILL.md) distills one case into a solution-free brief for both builders and private evaluator and Operator run records. Running the trial and comparing results happen downstream.
 
 ## Collect a replay
 

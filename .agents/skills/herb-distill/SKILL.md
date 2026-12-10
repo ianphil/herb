@@ -1,24 +1,24 @@
 ---
 name: herb-distill
-description: Distill one HERB case into two files for a matched 3x vs. SSSF trial, a solution-free brief for both builders and a private evaluator record. Use only when the Operator explicitly asks to distill a named HERB case; never while collecting or validating replays.
-compatibility: Requires a completed herb-kubernetes case (cases/kubernetes/<kep>/). Reads case files only.
+description: Distill one HERB case into a shared builder brief, a private evaluator record, and a private Operator run record for a matched 3x vs. SSSF trial. Use only when the Operator explicitly asks to distill a named case.
+compatibility: Requires a completed herb-kubernetes case (cases/kubernetes/<kep>/). Documents only.
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
   invocation: operator-only
 ---
 
 # Distill a HERB case
 
-**Same problem, not the same solution.** Read one case's files and write two Markdown files from the templates in `assets/`:
+**Same problem, not the same solution.** Read one case and write three files from the templates below. Use a neutral case ID (for example `P-07`) in builder-visible text and paths. Store the packet outside the repos, under separate access roots agreed with the Operator:
 
-- **`brief.md`**: solution-free, but complete enough to solve from. It gives both builders everything the human team knew at the time: the problem, the constraints they faced, and the starting code. It leaves out how the humans solved it.
-- **`evaluator.md`**: private. It records where each brief claim came from, what was withheld, how to judge results, and the human reference.
+- `builders/<id>/brief.md`: the only packet file both builders receive, byte-identical.
+- `operator/<id>/evaluator.md` and `operator/<id>/run-record.md`: private; builders must not be able to read these files or the replay. A sibling directory is not an access boundary.
 
-Work only from the case files: `manifest.yaml`, `baseline.yaml`, `timeline.jsonl`, `events.jsonl`, `narrative.md`, `case-report.md` and `sources/`. Field meanings are in the [replay schema](../herb-kubernetes/references/SCHEMA.md). Use a neutral case ID (for example `P-07`) in the brief and in file paths, never the KEP number. Running the trial is out of scope.
+Use `manifest.yaml`, `baseline.yaml`, `timeline.jsonl`, `events.jsonl`, `narrative.md`, `case-report.md` and `sources/` as case evidence. See the [replay schema](../herb-kubernetes/references/SCHEMA.md) for field meanings. Leave the replay unchanged. Do not stage the seed, run the harness, or launch either workflow.
 
 ## 1. Pick the cutoff and base commit
 
-Choose an exclusive UTC cutoff: the point in history the builders start from. Everything dated before it is what the team knew; everything after is the human team's future. Pick the moment the problem and its constraints were known, before the human design direction appeared. A good default is just before the first public proposal of the approach the humans took. Only material dated strictly before the cutoff is knowable.
+Choose an exclusive UTC cutoff when the problem and its constraints were actionable, before the human design direction appeared. A good default is just before the first public proposal of that approach. Only material shown to have been available strictly before the cutoff is eligible.
 
 Take the base commit hash from `baseline.yaml` (`base_commit` or an entry in `alternative_bases`). It must be dated before the cutoff. If none qualifies, stop and ask for one to be added to the case.
 
@@ -33,17 +33,22 @@ Include a fact only if it passes both tests:
 
 Err toward completeness on constraints. A brief missing a constraint the humans knew is an unfair problem, not a blinder one.
 
-Sometimes the trial needs a requirement that history only stated after the cutoff. Include it, and mark it **study-defined** in `evaluator.md` with its pre-cutoff justification.
+If the trial needs a requirement not established at kickoff, mark it **study-defined** in the evaluator record. Give the pre-cutoff justification or the study rationale, and mark approval pending.
 
-**Done when** every brief claim has a dated event ID, and everything withheld is listed with its reason.
+**Done when** every historical claim has a dated event or exact versioned source, and each excluded item considered for the brief has a reason.
 
-## 3. Write the two files
+## 3. Write the packet
 
-**`brief.md`** uses the headings Problem, Deliverable, Success criteria (mandatory, preferences, open decisions) and Starting point. Three rules:
-- **Describe current behavior exactly.** Give each rule's full conditions and its scope, and keep related concepts apart.
-- **Rule out known bypasses by stating the property the result must keep.** Don't name the workaround.
-- **Keep the criteria consistent.** No open decision may be settled by a mandatory criterion.
+**[Brief](assets/brief.md):** State the problem, committed deliverable, numbered observable criteria, and starting point. Describe baseline behavior with its conditions and scope. Rule out bypasses by stating the property the result must preserve, without naming the workaround. Keep open decisions consistent with mandatory criteria. Keep workflow setup, held-out checks, and the human solution out.
 
-**`evaluator.md`** uses the headings Cutoff and base, Claim ledger, Withheld, Judging criteria, Human reference and Contamination risks. In Judging criteria, give each brief criterion an observable pass/fail condition at the same strength as the brief. Judge behavior, not the human mechanism. Include one condition that an allow-everything result fails and one that a block-everything result fails. Human reference lists timeline IDs for later comparison; it is not an answer key.
+**[Evaluator](assets/evaluator.md):** Map every mandatory criterion by number to a check with observable pass, fail, and inconclusive outcomes at the same strength as the brief. Judge behavior, not the human mechanism. Missing candidate evidence that the brief requires is a failure; a check the reviewer cannot execute because of the environment is inconclusive. Separate base controls (reproduce the problem and verify a case that should still work) from candidate-only checks. Name the reachable fixtures and expected results, including controls against trivial solutions where applicable. For compatibility claims, list the actual version or commit pairs and expected behavior; mark unresolved pairs `pending`. Reserve the human reference for after grading.
 
-**Done when** a builder could solve the problem from the brief alone, the brief contains none of the human's names, numbers or design, and every brief criterion has a matching judging condition.
+**[Run record](assets/run-record.md):** Prefill the neutral ID, base SHA, and SHA-256 of the exact draft brief. Mark unknown decisions and unverified preflight items `pending`. Leave run results unfilled. Keep matching rules and launch logistics here rather than in the brief.
+
+**Done when** all three files exist, one solution-free brief can be shared verbatim with both builders, and each mandatory criterion has a matching evaluator check.
+
+## 4. Hand off for review
+
+Check builder-visible content and paths for solution clues, including upstream issue or PR identifiers, links, and filenames. Record residual risks privately. Report paths and pending items as **ready for Operator review**, not ready to launch.
+
+**Done when** the handoff identifies every unresolved check. Only the Operator freezes the packet for launch after approving the brief, rubric and study-defined requirements and verifying the seeds, isolation, matched environments and evaluator harness.
